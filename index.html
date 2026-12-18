@@ -603,10 +603,33 @@ $('fileOpen').onclick=()=>{
  $('export').onclick=downloadProgress;
  $('import').onclick=()=>$('importFile').click()
 };
+function progressSummary(current,incoming){
+ const sameList=(a,b,equal=(x,y)=>x===y)=>a.length===b.length&&a.every((v,i)=>equal(v,b[i]));
+ const records=(key,label,a,b,equal)=>{
+  const ids=Object.keys(a),count=Object.keys(b).length;
+  return [key,label,ids.length,count,ids.length===count&&ids.every(id=>Object.hasOwn(b,id)&&equal(a[id],b[id]))];
+ };
+ const list=(key,label,equal)=>{
+  const a=current[key],b=incoming[key];
+  return [key,label,a.length,b.length,sameList(a,b,equal)];
+ };
+ const activeItems=p=>Object.fromEntries(Object.entries(p.items).filter(([,v])=>v.started||v.note||v.done.length));
+ const rows=[
+  records('items','Квадраты с прогрессом',activeItems(current),activeItems(incoming),
+   (a,b)=>a.note===b.note&&a.started===b.started&&a.done.length===b.done.length&&a.done.every(i=>b.done.includes(i))),
+  list('queue','Квадраты в очереди'),
+  list('newIdeas','Добавленные идеи',sameList),
+  records('decisions','Местные решения',current.decisions,incoming.decisions,
+   (a,b)=>a.decision===b.decision&&a.note===b.note)
+ ];
+ return '<div id="importSummary" class="info"><b>'+(rows.every(r=>r[4])?'Рабочие данные совпадают':'Рабочие данные отличаются')+
+  '</b><br>Сейчас → в файле<ul style="margin:5px 0 0;padding-left:1.2em">'+rows.map(([key,label,before,after,same])=>
+   '<li data-summary="'+key+'">'+label+': '+before+' → '+after+' · '+(same?'без изменений':'<b>есть изменения</b>')+'</li>').join('')+'</ul></div>';
+}
 $('importFile').onchange=async e=>{
  const f=e.target.files[0];if(!f)return;e.target.value='';
  try{if(f.size>15e6)throw Error();const next=decode(JSON.parse(await f.text()));
- dialog('Заменить местные отметки?','<p>В файле участков с данными — '+Object.keys(next.items).length+'. В очереди — '+next.queue.length+'. Загрузка заменит галочки, заметки, очередь, решения, добавленные идеи и историю местных действий.</p><p>Перед заменой можно скачать резервную копию текущего прогресса.</p><div class="row wrap">'+btn('exportBeforeLoad','Скачать текущий прогресс','down')+btn('cancelLoad','Отмена','')+btn('confirmLoad','Заменить прогресс','','btn primary')+'</div>');
+ dialog('Заменить местные отметки?',progressSummary(store,next)+'<p>Загрузка заменит рабочие данные и историю местных действий. Перед заменой можно скачать резервную копию текущего прогресса.</p><div class="row wrap">'+btn('exportBeforeLoad','Скачать текущий прогресс','down')+btn('cancelLoad','Отмена','')+btn('confirmLoad','Заменить прогресс','','btn primary')+'</div>');
  $('exportBeforeLoad').onclick=downloadProgress;
  $('cancelLoad').onclick=()=>$('modal').close();
  $('cancelLoad').focus();
