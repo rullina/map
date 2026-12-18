@@ -13,6 +13,8 @@ on:
       - 'docs/Q01/**'
       - 'tools/Q01/grid.json'
       - 'tools/Q01/streetscape.py'
+      - 'tools/check_border_profile.py'
+      - 'tools/test_border_profile.py'
       - 'tools/requirements-atlas.txt'
       - 'tools/test_progress_import.py'
       - 'Packages/manifest.json'
@@ -29,6 +31,8 @@ on:
       - 'docs/Q01/**'
       - 'tools/Q01/grid.json'
       - 'tools/Q01/streetscape.py'
+      - 'tools/check_border_profile.py'
+      - 'tools/test_border_profile.py'
       - 'tools/requirements-atlas.txt'
       - 'tools/test_progress_import.py'
       - 'Packages/manifest.json'
@@ -52,6 +56,10 @@ jobs:
           python-version: '3.12'
       - name: Check generated Atlas files
         run: python map/build.py --check
+      - name: Test terrain boundary preflight
+        run: |
+          python tools/check_border_profile.py --neighbor Q02
+          python tools/test_border_profile.py -v
       - name: Install Chromium test dependencies
         run: |
           python -m pip install -r tools/requirements-atlas.txt
