@@ -6,6 +6,7 @@ from datetime import date, datetime, timezone
 from ipaddress import IPv6Address
 import re
 import sys
+from unicodedata import category
 from urllib.parse import urlsplit
 
 HEADER = ["source_id", "provider", "terms_url", "checked_on", "credit"]
@@ -29,7 +30,7 @@ def valid_host(url):
 
 
 def has_control(value):
-    return any(ord(char) < 32 or ord(char) == 127 for char in value)
+    return any(category(char) == "Cc" for char in value)
 
 
 def valid_terms_url(value):
@@ -110,4 +111,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Keep Russian diagnostics readable even when a redirected stream defaults
+    # to a legacy encoding that cannot represent them.
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     sys.exit(main())
