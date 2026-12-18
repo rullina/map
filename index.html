@@ -321,14 +321,20 @@ const decode=x=>{
 let store=decode(seed),sel=cells.get(location.hash.slice(1))||school,tab=0,mode='district',timer,enableGrid=true,showLabels=true,showSeams=false,showRender=true,selectedAddress=null;
 const msg=s=>{clearTimeout(timer);$('toast').hidden=false;$('toast').textContent=s;timer=setTimeout(()=>$('toast').hidden=true,3100)};
 function recorded(ok){$('saved').innerHTML=icon('save')+(ok?'Сохранено локально':'Нужен экспорт JSON')}
-try{const v=localStorage.getItem(key);if(v)store=decode(JSON.parse(v));recorded(true)}catch{recorded(false)}
+// undefined means storage could not be read; null means there is no saved progress.
+let observedProgress;
+try{observedProgress=localStorage.getItem(key);if(observedProgress)store=decode(JSON.parse(observedProgress));recorded(true)}catch{recorded(false)}
 function trace(id,t,target=store){
  const prev=target.log.at(-1),r=[new Date().toISOString(),id,t];
  if(prev&&prev[1]===id&&prev[2]===t)target.log.pop();
  target.log.push(r);target.log=target.log.slice(-200)
 }
 if(store.base!==atlas.version)msg('Загружены локальные отметки прошлой версии. Сверьте их с журналом.');
-function persist(progress){localStorage.setItem(key,JSON.stringify(progress))}
+function persist(progress){
+ const raw=JSON.stringify(progress);
+ localStorage.setItem(key,raw);
+ observedProgress=raw
+}
 function save(){try{persist(store);recorded(true)}catch{recorded(false)}}
 const info=c=>store.items[c.id]||{done:[],note:'',started:false},queued=c=>store.queue.includes(c.id);
 function edit(c){return store.items[c.id]??={done:[],note:'',started:false}}
@@ -626,6 +632,21 @@ function progressSummary(current,incoming){
   '</b><br>Сейчас → в файле<ul style="margin:5px 0 0;padding-left:1.2em">'+rows.map(([key,label,before,after,same])=>
    '<li data-summary="'+key+'">'+label+': '+before+' → '+after+' · '+(same?'без изменений':'<b>есть изменения</b>')+'</li>').join('')+'</ul></div>';
 }
+function canReplaceProgress(){
+ let reason='Не удалось сверить прогресс с хранилищем браузера.';
+ try{
+  const latest=localStorage.getItem(key);
+  if(observedProgress!==undefined){
+   if(latest===observedProgress)return true;
+   reason='Прогресс в хранилище браузера изменился с момента загрузки или последнего сохранения в этой вкладке.';
+  }
+ }catch{}
+ dialog('Импорт остановлен','<p>'+reason+' Импорт ничего не заменил.</p><p>Если вам нужны правки из этой вкладки, сначала скачайте их копию. Затем обновите страницу и заново выберите файл для импорта.</p><div class="row wrap">'+btn('exportAfterConflict','Скачать прогресс этой вкладки','down')+btn('cancelConflict','Отмена','')+'</div>');
+ $('exportAfterConflict').onclick=downloadProgress;
+ $('cancelConflict').onclick=()=>$('modal').close();
+ $('cancelConflict').focus();
+ return false
+}
 $('importFile').onchange=async e=>{
  const f=e.target.files[0];if(!f)return;e.target.value='';
  try{if(f.size>15e6)throw Error();const next=decode(JSON.parse(await f.text()));
@@ -634,6 +655,7 @@ $('importFile').onchange=async e=>{
  $('cancelLoad').onclick=()=>$('modal').close();
  $('cancelLoad').focus();
  $('confirmLoad').onclick=()=>{
+  if(!canReplaceProgress())return;
   trace('JSON','Импортированы отметки',next);
   try{persist(next)}catch{
    dialog('Импорт остановлен','Не удалось записать файл в хранилище браузера. Текущий прогресс не изменён. Проверьте доступ к хранилищу и свободное место, затем повторите загрузку.');
