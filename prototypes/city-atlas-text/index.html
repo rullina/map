@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Городской Атлас · Текстовый каталог</title>
+  <style>
+    :root { color-scheme: light; font: 100%/1.5 system-ui, sans-serif;
+      color: #18283a; background: #f3f6f7; }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    main { width: min(68rem, 100%); margin-inline: auto; padding: clamp(.875rem, 4vw, 2.5rem); }
+    header { border-block-start: .375rem solid #18584d; padding-block: 1rem; }
+    h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
+    h1 { font-size: clamp(1.65rem, 4.8vw, 2.6rem); line-height: 1.15; margin-block: .35rem .7rem; }
+    h2 { font-size: 1.35rem; }
+    h3 { font-size: 1.12rem; line-height: 1.3; margin-block: .35rem; }
+    .eyebrow, .tag { color: #18584d; font-weight: 700; }
+    .eyebrow { font-size: .875rem; }
+    .fine { color: #445467; }
+    form { background: #fff; border: 1px solid #b0bdc7; padding: 1rem;
+      border-radius: .75rem; margin-block: .75rem 1.25rem; }
+    .filters { display: grid; align-items: end; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: .75rem; }
+    .field, input, select, button { min-inline-size: 0; }
+    label { display: block; font-weight: 650; margin-block-end: .25rem; }
+    input, select, button { font: inherit; width: 100%; min-block-size: 2.75rem; padding: .4rem .65rem;
+      color: #18283a; background: #fff; border: 1px solid #637586; border-radius: .35rem; }
+    button { background: #18584d; color: #fff; border-color: #18584d; font-weight: 650; cursor: pointer; }
+    :where(input, select, button):focus-visible { outline: 3px solid #105bc0; outline-offset: 3px; }
+    #search-hint { margin-block-start: .65rem; font-size: .9rem; }
+    #result-count { margin-block: .3rem .75rem; color: #445467; }
+    #empty { background: #fff; border: 1px solid #b0bdc7; border-radius: .75rem; padding: 1rem; }
+    .cards { margin: 0; padding: 0; list-style: none;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .card { min-inline-size: 0; background: #fff; border: 1px solid #b0bdc7;
+      border-radius: .75rem; padding: .9rem 1rem; }
+    .tag { font-size: .85rem; }
+    @media (max-width: 43rem) { .filters, .cards { grid-template-columns: minmax(0, 1fr); } }
+    @media (forced-colors: active) { :where(input, select, button):focus-visible { outline-color: Highlight; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Городской Атлас · офлайн-прототип</p>
+      <h1>Текстовый каталог</h1>
+      <p class="fine">Восемь учебных карточек. Все примеры вымышлены и не описывают реальные места.</p>
+    </header>
+
+    <form id="filters" aria-label="Поиск и фильтры каталога" hidden>
+      <div class="filters">
+        <div class="field">
+          <label for="query">Поиск по карточкам</label>
+          <input id="query" type="search" autocomplete="off" aria-describedby="search-hint">
+        </div>
+        <div class="field">
+          <label for="category">Категория</label>
+          <select id="category">
+            <option value="">Все категории</option>
+            <option value="environment">Среда</option>
+            <option value="culture">Культура</option>
+            <option value="movement">Передвижение</option>
+            <option value="care">Уход за городом</option>
+          </select>
+        </div>
+        <button type="reset">Сбросить фильтры</button>
+      </div>
+      <p id="search-hint" class="fine">Можно искать по названию, категории или описанию.</p>
+    </form>
+    <noscript><p>Поиск и фильтр требуют JavaScript. Ниже доступен полный список.</p></noscript>
+
+    <section aria-labelledby="result-heading">
+      <h2 id="result-heading">Карточки</h2>
+      <p id="result-count" role="status" aria-live="polite" aria-atomic="true">Найдено карточек: 8 из 8.</p>
+      <p id="empty" hidden>Ничего не нашлось. Попробуйте другой запрос или нажмите «Сбросить фильтры» выше.</p>
+      <ul id="cards" class="cards" role="list">
+        <li class="card" data-category="environment">
+          <p class="tag">Среда</p>
+          <h3>Малые зелёные зоны</h3>
+          <p>Какие растения дают тень и не требуют частого полива.</p>
+        </li>
+        <li class="card" data-category="environment">
+          <p class="tag">Среда</p>
+          <h3>Сезонное озеленение</h3>
+          <p>Что учесть при планировании цветения в разные месяцы.</p>
+        </li>
+        <li class="card" data-category="culture">
+          <p class="tag">Культура</p>
+          <h3>Места для чтения</h3>
+          <p>Тишина, мягкий свет и удобная высота книжных полок.</p>
+        </li>
+        <li class="card" data-category="culture">
+          <p class="tag">Культура</p>
+          <h3>Городские выставки</h3>
+          <p>Короткие подписи, крупный шрифт и понятный порядок просмотра.</p>
+        </li>
+        <li class="card" data-category="movement">
+          <p class="tag">Передвижение</p>
+          <h3>Повседневные маршруты</h3>
+          <p>Как выбирать между ходьбой, велосипедом и общественным транспортом.</p>
+        </li>
+        <li class="card" data-category="movement">
+          <p class="tag">Передвижение</p>
+          <h3>Комфорт пересадок</h3>
+          <p>Читаемое расписание, укрытие от дождя и место для ожидания.</p>
+        </li>
+        <li class="card" data-category="care">
+          <p class="tag">Уход за городом</p>
+          <h3>Уборка общих пространств</h3>
+          <p>Как распределять разные виды работ между сезонами.</p>
+        </li>
+        <li class="card" data-category="care">
+          <p class="tag">Уход за городом</p>
+          <h3>Раздельный сбор</h3>
+          <p>Как объяснить назначение контейнеров простыми словами.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    "use strict";
+
+    const form = document.querySelector("#filters");
+    const query = document.querySelector("#query");
+    const category = document.querySelector("#category");
+    const list = document.querySelector("#cards");
+    const status = document.querySelector("#result-count");
+    const empty = document.querySelector("#empty");
+    const normalize = text => text.normalize("NFKC").toLocaleLowerCase("ru").replaceAll("ё", "е");
+    const cards = Array.from(list.children, element => ({
+      element, category: element.dataset.category, text: normalize(element.textContent)
+    }));
+
+    function render() {
+      const words = normalize(query.value.trim()).split(/\s+/).filter(Boolean);
+      let count = 0;
+      for (const card of cards) {
+        const matches = (!category.value || card.category === category.value)
+          && words.every(word => card.text.includes(word));
+        card.element.hidden = !matches;
+        count += Number(matches);
+      }
+      list.hidden = count === 0;
+      empty.hidden = count !== 0;
+      const message = `Найдено карточек: ${count} из ${cards.length}.`;
+      if (status.textContent !== message) status.textContent = message;
+    }
+
+    query.addEventListener("input", render);
+    category.addEventListener("change", render);
+    form.addEventListener("submit", event => { event.preventDefault(); render(); });
+    form.addEventListener("reset", event => {
+      event.preventDefault();
+      query.value = "";
+      category.value = "";
+      render();
+      query.focus();
+    });
+    render();
+    form.hidden = false;
+  </script>
+</body>
+</html>
