@@ -1,0 +1,60 @@
+name: Atlas offline checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/atlas.yml'
+      - 'index.html'
+      - 'map/**'
+      - 'docs/ATLAS.md'
+      - 'docs/IDEAS.md'
+      - 'docs/WEB_BACKLOG.md'
+      - 'docs/Q01/**'
+      - 'tools/Q01/grid.json'
+      - 'tools/Q01/streetscape.py'
+      - 'tools/requirements-atlas.txt'
+      - 'tools/test_progress_import.py'
+      - 'Packages/manifest.json'
+      - 'ProjectSettings/ProjectVersion.txt'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/atlas.yml'
+      - 'index.html'
+      - 'map/**'
+      - 'docs/ATLAS.md'
+      - 'docs/IDEAS.md'
+      - 'docs/WEB_BACKLOG.md'
+      - 'docs/Q01/**'
+      - 'tools/Q01/grid.json'
+      - 'tools/Q01/streetscape.py'
+      - 'tools/requirements-atlas.txt'
+      - 'tools/test_progress_import.py'
+      - 'Packages/manifest.json'
+      - 'ProjectSettings/ProjectVersion.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  atlas:
+    name: Atlas / Chromium
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check generated Atlas files
+        run: python map/build.py --check
+      - name: Install Chromium test dependencies
+        run: |
+          python -m pip install -r tools/requirements-atlas.txt
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Test offline progress import in Chromium
+        run: python tools/test_progress_import.py -v
