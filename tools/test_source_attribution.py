@@ -65,6 +65,24 @@ class AttributionCheck(unittest.TestCase):
             with self.subTest(url=url):
                 self.run_csv(HEADER + "\n" + GOOD.replace(URL, url) + "\n", 1)
 
+
+    def test_malformed_https_authorities_are_rejected(self):
+        for authority in (
+            "example..invalid", "-example.invalid", "example_.invalid",
+            "example.invalid:", "[::1]suffix", "%ZZ.invalid",
+        ):
+            with self.subTest(authority=authority):
+                url = f"https://{authority}/terms"
+                result = self.run_csv(HEADER + "\n" + GOOD.replace(URL, url) + "\n", 1)
+                self.assertNotIn(authority, result.stdout + result.stderr)
+                self.assertIn("Строка 2: terms_url", result.stderr)
+
+    def test_supported_https_authorities_are_preserved(self):
+        for authority in ("пример.invalid", "example.invalid.", "[2001:db8::1]:8443"):
+            with self.subTest(authority=authority):
+                url = f"https://{authority}/terms"
+                self.run_csv(HEADER + "\n" + GOOD.replace(URL, url) + "\n", 0)
+
     def test_invalid_id_and_control_character_never_echoed(self):
         self.run_csv(HEADER + "\n" + GOOD.replace("base-01", MARKER + " invalid") + "\n", 1)
         self.run_csv(HEADER + "\n" + GOOD.replace("Указание", MARKER + "\nline") + "\n", 1)

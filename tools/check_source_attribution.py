@@ -3,6 +3,7 @@
 
 import csv
 from datetime import date, datetime, timezone
+from ipaddress import IPv6Address
 import re
 import sys
 from urllib.parse import urlsplit
@@ -10,6 +11,21 @@ from urllib.parse import urlsplit
 HEADER = ["source_id", "provider", "terms_url", "checked_on", "credit"]
 SOURCE_ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}")
 ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+HOST_LABEL = re.compile(r"[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?")
+IPV6_AUTHORITY = re.compile(r"\[[0-9a-fA-F:.]+\](?::[0-9]+)?")
+
+
+def valid_host(url):
+    host = url.hostname
+    if not host:
+        return False
+    if url.netloc.startswith("["):
+        if not IPV6_AUTHORITY.fullmatch(url.netloc):
+            return False
+        IPv6Address(host)
+        return True
+    name = host.encode("idna").decode("ascii").removesuffix(".")
+    return len(name) <= 253 and all(HOST_LABEL.fullmatch(label) for label in name.split("."))
 
 
 def has_control(value):
@@ -24,10 +40,11 @@ def valid_terms_url(value):
         port = url.port
         return bool(
             url.scheme == "https"
-            and url.hostname
+            and not url.netloc.endswith(":")
             and url.username is None
             and url.password is None
             and (port is None or port > 0)
+            and valid_host(url)
         )
     except ValueError:
         return False
@@ -57,7 +74,7 @@ def validate(rows, today):
                 if not value.strip() or has_control(value):
                     errors.append(f"{label}: требуется непустая строка без управляющих символов")
             if not valid_terms_url(terms):
-                errors.append("terms_url: нужен HTTPS-адрес без данных для входа")
+                errors.append("terms_url: проверьте HTTPS, имя хоста и порт; данные для входа недопустимы")
             try:
                 if not ISO_DATE.fullmatch(checked_on) or date.fromisoformat(checked_on) > today:
                     raise ValueError
