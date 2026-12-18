@@ -25,3 +25,4 @@ __pycache__/
 .env.*
 /progress-*.json
 /tavda-progress-*.json
+/tools/Q01/models/

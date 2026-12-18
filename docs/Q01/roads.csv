@@ -1,0 +1,13 @@
+﻿way,имя,класс OSM,surface OSM,ширина оценка м,длина в Q01 м,без покрытия до м,без покрытия после м,мин H м,макс H м,макс уклон модели на 10 м %,OSM
+46033690,улица Пушкина,residential,unpaved,6.0,312.708,297.781,0.0,78.2,80.0,4.7,https://www.openstreetmap.org/way/46033690
+129876268,улица Калинина,residential,unpaved,5.0,69.626,64.896,0.0,75.31,76.0,1.4,https://www.openstreetmap.org/way/129876268
+168349910,улица Калинина,residential,unpaved,4.5,17.756,17.756,0.0,75.23,75.49,1.5,https://www.openstreetmap.org/way/168349910
+93323493,Народная улица,residential,unknown,4.5,315.155,0.616,0.0,75.23,80.0,4.9,https://www.openstreetmap.org/way/93323493
+129101940,пешеходный путь,footway,unknown,1.7,230.08,0.616,0.0,74.23,79.0,6.1,https://www.openstreetmap.org/way/129101940
+129834803,улица Куйбышева,residential,sand,5.8,313.004,0.617,0.0,76.23,78.69,4.7,https://www.openstreetmap.org/way/129834803
+130553494,пешеходный путь,footway,unknown,2.0,157.409,0.0,0.0,78.97,80.0,6.2,https://www.openstreetmap.org/way/130553494
+132737931,Рабочая улица,secondary,asphalt,7.5,261.814,0.616,0.0,74.09,79.0,6.1,https://www.openstreetmap.org/way/132737931
+142356443,пешеходный путь,footway,unknown,1.8,86.156,0.0,0.0,77.01,79.0,4.7,https://www.openstreetmap.org/way/142356443
+163764145,пешеходный путь,footway,unknown,2.6,18.901,0.0,0.0,80.0,80.0,0.0,https://www.openstreetmap.org/way/163764145
+245779802,улица Кирова,primary,asphalt,7.5,36.916,0.0,0.0,79.0,79.02,0.2,https://www.openstreetmap.org/way/245779802
+1562536892,пешеходный путь,footway,unknown,1.8,21.922,0.0,0.0,78.26,79.0,4.8,https://www.openstreetmap.org/way/1562536892

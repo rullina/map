@@ -1,0 +1,23 @@
+Welded DEM | vertices 349 triangles 572 open edges strictly at perimeter 124
+H min/max: 73.228 80.999 max triangle grade % 6.982
+goal_white 336 max bottom vs ground -0.097 above by >1cm 0
+metal_fence_dark 14364 max bottom vs ground -0.2653 above by >1cm 0
+plinth_s1_grey 462 max bottom vs ground -1.25 above by >1cm 0
+porch_concrete 420 max bottom vs ground -0.63 above by >1cm 0
+plinth_s1_grey 1084 max bottom vs ground -1.0011 above by >1cm 0
+porch_concrete 1045 max bottom vs ground -0.2983 above by >1cm 0
+plinth_s1_grey 756 max bottom vs ground -1.081 above by >1cm 0
+porch_concrete 756 max bottom vs ground -0.2992 above by >1cm 0
+plinth_s1_grey 672 max bottom vs ground -1.104 above by >1cm 0
+porch_concrete 672 max bottom vs ground -0.287 above by >1cm 0
+plinth_s1_grey 756 max bottom vs ground -1.12 above by >1cm 0
+porch_concrete 504 max bottom vs ground -0.2872 above by >1cm 0
+fence_grey 5796 max bottom vs ground -0.0824 above by >1cm 0
+fence_steel 7560 max bottom vs ground -0.0842 above by >1cm 0
+fence_wood 6594 max bottom vs ground -0.0896 above by >1cm 0
+metal_fence_dark 48888 max bottom vs ground -0.2652 above by >1cm 0
+metal_pole 147 max bottom vs ground -0.32 above by >1cm 0
+bark_trunk 36897 max bottom vs ground -0.3643 above by >1cm 0
+Visible surface vs floor | samples 16758 max (mm) 0.0142
+border_heights 1324 max error (mm) 0.0095
+seams 16 max error (mm) 0.0386

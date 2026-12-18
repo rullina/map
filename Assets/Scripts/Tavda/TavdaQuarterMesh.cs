@@ -1,0 +1,143 @@
+using System;
+using System.IO;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace Tavda3D
+{
+    // Q01M v1, baked by tools/Q01/generate.py alongside OBJ+MTL.
+    // Local Unity metres. Explicit winding, normals and sRGB tints avoid OBJ importer variation.
+    internal static class TavdaQuarterMesh
+    {
+        internal sealed class Part
+        {
+            internal Vector3[] vertices, normals;
+            internal int[][] indices;
+            internal string[] names;
+            internal Color32[] colors;
+        }
+
+        internal static Part Read(string filename, int expected)
+        {
+            using var file = new BinaryReader(new MemoryStream(File.ReadAllBytes(filename)));
+            if (file.ReadUInt32() != 0x4d313051 || file.ReadInt32() != 1)
+                throw new InvalidDataException("Unknown Q01 mesh " + filename);
+            int n = file.ReadInt32(), s = file.ReadInt32();
+            if (n < 3 || n > 1000000 || s < 1 || s > 512) throw new InvalidDataException(filename);
+            var part = new Part {
+                vertices = new Vector3[n], normals = new Vector3[n], indices = new int[s][],
+                names = new string[s], colors = new Color32[s]
+            };
+            for (int i = 0; i < n; i++)
+            {
+                part.vertices[i] = new Vector3 { x=file.ReadSingle(), y=file.ReadSingle(), z=file.ReadSingle() };
+                part.normals[i] = new Vector3 { x=file.ReadSingle(), y=file.ReadSingle(), z=file.ReadSingle() };
+            }
+            int total = 0;
+            for (int i = 0; i < s; i++)
+            {
+                part.names[i] = file.ReadString();
+                part.colors[i] = new Color32 { r=file.ReadByte(), g=file.ReadByte(), b=file.ReadByte(), a=255 };
+                int cnt = file.ReadInt32();
+                if (cnt < 3 || cnt % 3 != 0 || cnt > 3000000) throw new InvalidDataException(filename);
+                int[] ids = part.indices[i] = new int[cnt];
+                for (int j = 0; j < cnt; j++)
+                {
+                    ids[j] = file.ReadInt32();
+                    if ((uint)ids[j] >= (uint)n) throw new InvalidDataException("Bad index " + filename);
+                }
+                total += cnt / 3;
+            }
+            if (total != expected || file.BaseStream.Position != file.BaseStream.Length)
+                throw new InvalidDataException("Wrong triangle count or unexpected data " + filename);
+            return part;
+        }
+
+        internal static void ReadFloor(Dictionary<string,object> manifest,out Vector3[] vertices,out int[] indices)
+        {
+            var coords=(List<object>)manifest["walk_vertices"];
+            var ids=(List<object>)manifest["walk_triangles"];
+            if (coords.Count<3 || coords.Count>65000 || ids.Count<3 || ids.Count%3!=0)
+                throw new InvalidDataException("Invalid Q01 floor size.");
+            vertices=new Vector3[coords.Count];
+            for(int i=0;i<coords.Count;i++){
+                var p=(List<object>)coords[i];
+                vertices[i]=new Vector3 { x=Convert.ToSingle(p[0]),y=Convert.ToSingle(p[1]),z=Convert.ToSingle(p[2]) };
+            }
+            indices=new int[ids.Count];
+            for(int i=0;i<ids.Count;i++){
+                int k=Convert.ToInt32(ids[i]);
+                if ((uint)k >= (uint)vertices.Length) throw new InvalidDataException("Invalid Q01 floor index.");
+                indices[i]=k;
+            }
+        }
+
+        static bool Solid(string name)
+        {
+            // The welded walk surface already covers all terrain, courts, paths and roads.
+            if (name == "terrain_grass" || name == "stadium_grass" || name == "stadium_track_clay" ||
+                name == "paving_asphalt" || name == "sidewalk_grey" || name == "gravel_road" ||
+                name == "sand_road" || name == "unpaved_estimate" || name == "road_shoulder") return false;
+            return !(name.StartsWith("print_") || name.StartsWith("bloom_") || name.StartsWith("foliage_") || name.StartsWith("bush_") ||
+                     name.StartsWith("paint_") || name.StartsWith("trim_window") ||
+                     name == "road_worn" || name == "glass_s1");
+        }
+
+        internal static GameObject InstantiatePart(Part data, Transform parent, string name, Vector3 origin,
+            Shader lit, Shader tri, Dictionary<string, Material> cache, List<Mesh> owned, bool colliders)
+        {
+            if (lit == null) throw new InvalidOperationException("Missing Universal Render Pipeline/Lit");
+            var go = new GameObject(name) { isStatic = true };
+            go.transform.SetParent(parent, false);
+            go.transform.position = origin;
+            var mesh = new Mesh { name = name, indexFormat = IndexFormat.UInt32 };
+            owned.Add(mesh);
+            mesh.vertices = data.vertices;
+            mesh.normals = data.normals;
+            var mats = new Material[data.indices.Length];
+            mesh.subMeshCount = mats.Length;
+            var physical = new List<int>();
+            for (int i = 0; i < mats.Length; i++)
+            {
+                mesh.SetTriangles(data.indices[i], i, false);
+                string key = data.names[i];
+                if (colliders && Solid(key)) physical.AddRange(data.indices[i]);
+                string cacheKey = "Q01M|" + key;
+                if (!cache.TryGetValue(cacheKey, out var mat) || mat == null)
+                {
+                    string file = key.StartsWith("roof_") ? "roof_albedo.png" :
+                        key == "paving_asphalt" || key == "sidewalk_grey" || key.Contains("concrete") ? "asphalt_albedo.png" :
+                        key.Contains("road") || key == "unpaved_estimate" ? "soil_rock_albedo.png" :
+                        key == "wall_brick_red" ? "wall_brick_albedo.png" :
+                        key == "stadium_grass" || key == "terrain_grass" ? "grass_albedo.png" : null;
+                    Texture2D albedo = file != null && tri != null ? TavdaTextureLoader.LoadTexture(file) : null;
+                    mat = new Material(albedo != null ? tri : lit) { name = "Q01_" + key };
+                    mat.SetColor("_BaseColor", data.colors[i]);
+                    mat.SetFloat("_Smoothness", key == "glass_s1" ? .77f : key.Contains("metal") ? .4f : .14f);
+                    if (albedo != null)
+                    {
+                        mat.SetTexture("_BaseMap", albedo);
+                        mat.SetFloat("_TileScale", key.Contains("road") ? .21f : .31f);
+                        mat.SetFloat("_TexStrength", .35f);
+                    }
+                    cache[cacheKey] = mat;
+                }
+                mats[i] = mat;
+            }
+            mesh.RecalculateBounds();
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            go.AddComponent<MeshRenderer>().sharedMaterials = mats;
+            if (physical.Count > 0)
+            {
+                // Use visible positions for solid objects, separate from the continuous floor.
+                var collision = new Mesh { name = name + "_collision", indexFormat = IndexFormat.UInt32 };
+                owned.Add(collision);
+                collision.vertices = data.vertices;
+                collision.SetTriangles(physical, 0);
+                go.AddComponent<MeshCollider>().sharedMesh = collision;
+            }
+            return go;
+        }
+    }
+}
