@@ -7,6 +7,7 @@ namespace Tavda3D
     public struct TavdaTeleportPoint
     {
         public string Name;
+        public int StudyFloor;
         public Vector3 Position;
         public Vector3 LookTarget;
     }
@@ -21,6 +22,8 @@ namespace Tavda3D
         public float lookSensitivity = 2.2f;
         public List<TavdaTeleportPoint> teleportPoints = new List<TavdaTeleportPoint>();
 
+        public System.Action<int> DisplaySection;
+        private int _section;
         private Vector3 _mouse;
         private float _yaw;
         private float _pitch;
@@ -29,6 +32,8 @@ namespace Tavda3D
 
         public void MoveTo(TavdaTeleportPoint tp)
         {
+            _section=tp.StudyFloor;
+            DisplaySection?.Invoke(_section);
             transform.position = tp.Position;
             transform.LookAt(tp.LookTarget);
             SyncRotation();
@@ -45,6 +50,8 @@ namespace Tavda3D
 
         private void Update()
         {
+            if (Input.GetKeyDown(KeyCode.I) && teleportPoints.Count>=6)
+                MoveTo(teleportPoints[_section==0 ? 4 : _section==1 ? 5 : 0]);
             if (Input.GetKeyDown(KeyCode.Tab)) _showMenu = !_showMenu;
 
             Vector3 mouse = Input.mousePosition;
@@ -70,9 +77,11 @@ namespace Tavda3D
 
         private void OnGUI()
         {
+            if (_section>0 && !_showMenu)
+                GUI.Box(new Rect(12,12,354,30), $"Этаж {_section} · условная планировка · I сменить · Tab меню");
             if (!_showMenu || teleportPoints == null || teleportPoints.Count == 0) return;
-            GUILayout.BeginArea(new Rect(14, 14, 355, 225), $"Тавда · Q01 · Школа № 1   [Tab]", GUI.skin.window);
-            GUILayout.Label("ПКМ + WASD/QE · V зелень · B детали");
+            GUILayout.BeginArea(new Rect(14, 14, 385, 372), $"Тавда · Q01 · Школа № 1   [Tab]", GUI.skin.window);
+            GUILayout.Label("ПКМ + WASD/QE · V зелень · B детали · I этаж");
             _scroll = GUILayout.BeginScrollView(_scroll);
             foreach (var tp in teleportPoints)
             {

@@ -22,7 +22,17 @@ namespace Tavda3D
             {
                 root.Rebuild();
                 var q=root.ActiveTile;
-                if (!q || q.childCount!=10) throw new Exception("Incomplete Q01");
+                if (!q || q.childCount!=12) throw new Exception("Incomplete Q01");
+                var cam=Camera.main.GetComponent<TavdaFreeCameraController>();
+                foreach(int index in new int[]{4,5,0})
+                {
+                    var pose=cam.teleportPoints[index];
+                    cam.MoveTo(pose);
+                    if(q.Find("q01_g1_school1").gameObject.activeSelf!=(pose.StudyFloor==0) ||
+                       q.Find("q01_floor_1").gameObject.activeSelf!=(pose.StudyFloor==1) ||
+                       q.Find("q01_floor_2").gameObject.activeSelf!=(pose.StudyFloor==2))
+                        throw new Exception("Conflicting floor visibility");
+                }
                 int active=0;
                 foreach (Transform child in root.transform) if(child.gameObject.activeSelf) active++;
                 if(active!=1) throw new Exception("Expected one active tile");

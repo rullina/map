@@ -37,7 +37,7 @@ nodes={int(i):np.array(p) for i,p in D['nodes'].items()}
 allBuildings=unary_union(list(buildings.values())+[Polygon(b['points']) for b in D['other_homes'].values()])
 seed=290924
 rng=random.Random(seed)
-groups=[defaultdict(list) for _ in range(10)]
+groups=[defaultdict(list) for _ in range(12)]
 g=0
 def P(p,h):return (p[0],h,p[1])
 def unit(v):return v/math.hypot(*v)
@@ -199,13 +199,23 @@ def addSchool():
         solid('plinth_s1_grey',local(x,n),1,.94,y+2.54,y+2.68,u)
     # The node is on the front facade, along the path through gate 2047562343.
     out=-N
-    solid('door_dark',entrance+out*.09,2.38,.22,base,base+2.69,u)
+    solid('school_door',entrance+out*.09,2.38,.22,base,base+2.69,u)
     for j in [-1,1]:
         wall('glass_s1',entrance+out*.22+u*(j*.56+.42),entrance+out*.22+u*(j*.56-.42),base+.84,base+2.30)
         solid('trim_window_white',entrance+out*.23+j*u*1.22,.11,.15,base,base+2.72,u)
     solid('trim_window_white',entrance+out*.23,2.55,.15,base+2.63,base+2.74,u)
     solid('sign_bordeaux',entrance+out*.13-u*1.94,.80,.13,base+1.12,base+1.73,u,True)
-    solid('canopy_metal',entrance+out*1.35,4.55,2.94,base+2.94,base+3.13,u,True)
+    # Official exterior photo (objects, Pushkina 29). Gabled yellow entrance.
+    solid('yellow_canopy',entrance+out*1.26,3.96,2.56,base+2.84,base+2.99,u,True)
+    front=entrance+out*2.55
+    face('yellow_canopy',P(front+u*1.98,base+2.96),P(front,base+3.72),P(front-u*1.98,base+2.96))
+    for side in (-1,1):
+        a=entrance+side*u*2.06
+        top('roof_galvanized',P(a,base+2.97),P(a+out*2.60,base+2.97),P(entrance+out*2.60,base+3.76),P(entrance,base+3.76))
+        solid('yellow_canopy',entrance+side*u*1.64+out*.40,.38,.84,base+2.27,base+2.88,u,True)
+    solid('access_button',entrance+u*1.72+out*.09,.22,.14,base+1.02,base+1.32,u)
+    solid('handle',entrance+u*1.72+out*.18,.11,.045,base+1.10,base+1.21,u)
+    solid('access_button',entrance+u*1.72+out*.07,.38,.05,base+1.43,base+1.65,u)
     for j in [-1,1]:
         solid('metal_fence_dark',entrance+u*1.94*j+out*2.36,.12,.12,base,base+2.95,u)
     solid('porch_concrete',entrance+out*1.26,4.14,2.52,ground-.68,base+.015,u)
@@ -252,6 +262,20 @@ def addSchool():
         a=local(x,46);b=local(x,50);y=max(H(a),H(b))+2.09
         for p in [a,b]:solid('goal_white',p,.10,.10,H(p)-.1,y,u)
         beam('goal_white',a,b,.105,y-.05,y+.05)
+    # Higher protective screens and paired light heads visible on the stadium photograph.
+    for side in [-1,1]:
+        x=1.8+side*20.11
+        for j in range(7):
+            a=local(x,37.65+j*3.45)
+            trunk('court_screen',a,.055,H(a)-.32,H(a)+4.7,6)
+        for j in range(12):
+            a=local(x,37.65);b=local(x,58.35);k=.32+j*.392
+            wall('court_screen',a,b,H(a)+k,H(a)+k+.024,H(b)+k,H(b)+k+.024)
+            wall('court_screen',b,a,H(b)+k,H(b)+k+.024,H(a)+k,H(a)+k+.024)
+        a=local(1.8+side*12.0,63.5);h=H(a)
+        trunk('metal_pole',a,.096,h-.24,h+8.4)
+        solid('metal_pole',a,2.7,.096,h+8.3,h+8.42,u)
+        for off in (-1,1):solid('goal_white',a+u*off,.75,.33,h+8.16,h+8.38,u,True)
     return track.union(interior).union(court2)
 sport=addSchool()
 # Q01 carries centre lines from every intersecting chunk, including both Kalinina ways.
@@ -441,6 +465,9 @@ for tri in walk:
 D['modules'].extend([dict(file='q01_vegetation.obj',origin_world=[-1219.,35.,-356.]),
                      dict(file='q01_ground.obj',origin_world=[-1219.,35.,-356.]),
                      dict(file='q01_optional.obj',origin_world=[-1219.,35.,-356.])])
+import interior
+studyRooms=interior.build(sys.modules[__name__])
+for j in (1,2):D['modules'].append(dict(file=f'q01_floor_{j}.obj',origin_world=[-1219.,35.,-356.]))
 colors={k:v for k,v in (line.split() for line in (here/'palette.txt').read_text().splitlines() if line.strip())}
 def bake():
     out=S/'quarters'
@@ -486,6 +513,7 @@ def bake():
         spec.update(static=True,cache=cache.name,triangles=sum(len(rr)//3 for rr in ranges.values()),vertices=len(verts))
         cfg['modules'].append(spec)
         print(name,spec['vertices'],spec['triangles'])
+    (here/'rooms.json').write_text(json.dumps(dict(status='hypothesis',units='m',rooms=studyRooms),indent=2)+'\n')
     cfg['total_triangles']=sum(s['triangles'] for s in cfg['modules'])
     cfg['illustrative_trees']=len(trees)
     print('Total',cfg['total_triangles'],'trees',len(trees))

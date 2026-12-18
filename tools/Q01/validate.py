@@ -8,11 +8,11 @@ from generate import S,O,Q,raw,D,H,roads,buildings,nodes,np
 
 cfg=json.loads((S/'quarters/q01_override.json').read_text(encoding='utf-8'))
 assert not (S/'chunks').exists() and max(raw.shape)<=20
-assert len(list((S/'quarters').glob('*.bytes')))==10
-assert len(list(O.glob('*.obj')))==10
+assert len(list((S/'quarters').glob('*.bytes')))==12
+assert len(list(O.glob('*.obj')))==12
 ground=[]
 assert set(cfg['house_ids'])==set(buildings)
-assert cfg['bounds']==D['bounds'] and len(cfg['modules'])==10
+assert cfg['bounds']==D['bounds'] and len(cfg['modules'])==12
 hard=('paving_asphalt','sidewalk_grey','sand_road','gravel_road','unpaved_estimate')
 floorKeys=hard+('stadium_grass','stadium_track_clay','road_shoulder','terrain_grass')
 solid=lambda s: not s.startswith(('print_', 'bloom_')) and s not in floorKeys and not s.startswith(('foliage_','paint_','bush_','trim_window')) and s not in ('road_worn','glass_s1')
@@ -77,7 +77,7 @@ for j,spec in enumerate(cfg['modules']):
                 if np.ptp(tri[:,1])>2.75:
                     coords=np.round(tri[:,::2],3)
                     if Polygon(coords).area<1e-5:walls.append(LineString(coords))
-        if j==0 and key=='door_dark':
+        if j==0 and key=='school_door':
             front=t.reshape(-1,3)[:,::2];front=front[front[:,1]>-343]
             doorError=math.dist((front.min(0)+front.max(0))*.5,nodes[1754460608])
             assert doorError<.12
@@ -111,3 +111,9 @@ for tri in walk:
     for x,y,z in [*tri,tri.mean(0)]:
         assert abs(y-H([x,z]))<.0001
 print('PASS | continuous floor triangles:',len(walk),'visual union deficit + excess in m2:',round(foot.symmetric_difference(Q).area,6))
+
+rooms=json.loads((O.parent/'rooms.json').read_text())['rooms']
+for kind,num,area in [('class',11,532),('practice',4,193),('library',1,55),('gym',1,280)]:
+    a=[r for r in rooms if r['kind']==kind]
+    assert len(a)==num and abs(sum(r['net_m2'] for r in a)-area)<.01
+    print('PASS | assumed layout:',kind,num,area,'m2')

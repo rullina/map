@@ -37,8 +37,8 @@ namespace Tavda3D
             string dir = Path.Combine(Application.streamingAssetsPath, "quarters");
             var manifest = (Row)TavdaMiniJson.Deserialize(File.ReadAllText(Path.Combine(dir,"q01_override.json")));
             var items = (List<object>)manifest["modules"];
-            if ((string)manifest["quarter_id"] != "Q01" || items.Count != 10)
-                throw new InvalidDataException("Expected ten Q01 modules including ground and vegetation.");
+            if ((string)manifest["quarter_id"] != "Q01" || items.Count != 12)
+                throw new InvalidDataException("Expected twelve Q01 modules including ground and vegetation.");
             var shader = Resources.Load<Material>("Q01_Lit")?.shader;
             var tri = Shader.Find("Tavda3D/URP/LandmarkTriplanar");
             if (!shader || !shader.isSupported || !tri || !tri.isSupported)
@@ -74,7 +74,7 @@ namespace Tavda3D
                     if (file=="q01_optional.bytes") props = part;
                     if (file=="q01_vegetation.bytes") green = part;
                 }
-                if (!green || !props || !seen.Contains("q01_ground.bytes") || !seen.Contains("q01_g1_school1.bytes") ||
+                if (!seen.Contains("q01_floor_1.bytes") || !seen.Contains("q01_floor_2.bytes") || !green || !props || !seen.Contains("q01_ground.bytes") || !seen.Contains("q01_g1_school1.bytes") ||
                     !seen.Contains("q01_roads_seams_nw.bytes")) throw new InvalidDataException("Incomplete Q01.");
             }
             catch
@@ -95,6 +95,11 @@ namespace Tavda3D
             props.SetActive(showIllustrativeDetails);
             vegetation=green;
             green.SetActive(showVegetation);
+            var first=ActiveTile.Find("q01_floor_1").gameObject;
+            var second=ActiveTile.Find("q01_floor_2").gameObject;
+            var shell=ActiveTile.Find("q01_g1_school1").gameObject;
+            first.SetActive(false);
+            second.SetActive(false);
             tile.SetActive(true);
             Physics.SyncTransforms();
             var skyShader=Shader.Find("Tavda3D/URP/SkyDayStatic");
@@ -106,6 +111,14 @@ namespace Tavda3D
             }
             var cam=Camera.main?.GetComponent<TavdaFreeCameraController>();
             if (cam == null) return;
+            cam.DisplaySection=level=>{
+                if (!shell) return;
+                shell.SetActive(level==0);
+                first.SetActive(level==1);
+                second.SetActive(level==2);
+                Physics.SyncTransforms();
+            };
+            Vector3 Local(float x,float n,float h) => new Vector3(-1266.89f+.96267927f*x+.27064483f*n,36.549f+h,-342.36f+.27064483f*x-.96267927f*n);
             var ground=ActiveTile.Find("q01_ground").GetComponent<MeshCollider>();
             Vector3 Eye(float x,float z)
             {
@@ -115,9 +128,16 @@ namespace Tavda3D
             }
             cam.teleportPoints=new List<TavdaTeleportPoint>{
                 new TavdaTeleportPoint {Name="Обзор школы № 1", Position=new Vector3(-1150,117,-222), LookTarget=new Vector3(-1228,37,-361)},
-                new TavdaTeleportPoint {Name="Пушкина · у ворот", Position=Eye(-1229.36f,-317.85f), LookTarget=new Vector3(-1230.55f,39.2f,-332.24f)},
+                new TavdaTeleportPoint {Name="Пушкина · у ворот", Position=Eye(-1229.36f,-317.85f), LookTarget=Local(43.15f,1,2.34f)},
                 new TavdaTeleportPoint {Name="Народная · спортзал", Position=Eye(-1164,-387.79f), LookTarget=new Vector3(-1187,39,-365)},
-                new TavdaTeleportPoint {Name="Рабочая · переход", Position=Eye(-1346.84f,-351.68f), LookTarget=new Vector3(-1318,36.2f,-342)}
+                new TavdaTeleportPoint {Name="Рабочая · переход", Position=Eye(-1346.84f,-351.68f), LookTarget=new Vector3(-1318,36.2f,-342)},
+                new TavdaTeleportPoint {Name="Планировка · этаж 1 (эскиз)",StudyFloor=1, Position=Local(48,-5,69), LookTarget=Local(40,22,0)},
+                new TavdaTeleportPoint {Name="Планировка · этаж 2 (эскиз)",StudyFloor=2, Position=Local(29,-2,44), LookTarget=Local(25,12,3.8f)},
+                new TavdaTeleportPoint {Name="Внутри · учебный класс",StudyFloor=2, Position=Local(20.85f,.60f,5.46f), LookTarget=Local(23.76f,5.4f,4.76f)},
+                new TavdaTeleportPoint {Name="Внутри · библиотека",StudyFloor=1, Position=Local(40.15f,1,1.65f), LookTarget=Local(36,4.3f,1.04f)},
+                new TavdaTeleportPoint {Name="Внутри · спортзал",StudyFloor=1, Position=Local(68,34.5f,2.6f), LookTarget=Local(72,45,1.25f)},
+                new TavdaTeleportPoint {Name="Парковка · Пушкина",Position=new Vector3(-1208,46,-287),LookTarget=new Vector3(-1226,36,-321)},
+                new TavdaTeleportPoint {Name="Стадион",Position=Local(39,13,13),LookTarget=Local(-3,47,1)}
             };
             cam.MoveTo(cam.teleportPoints[0]);
         }
