@@ -20,6 +20,10 @@
 
 ## Технические источники
 
+Целевую версию 6000.3.30f1 LTS и ревизию `2fdaaa454674` подтверждает [API выпусков Unity](https://services.api.unity.com/unity/editor/release/v1/releases?version=6000.3.30f1). Пакет 17.3.0 для 6000.3 и совпадение GUID подтверждают [manifest URP](https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.3/staging/Packages/com.unity.render-pipelines.universal/package.json), [UniversalRendererData](https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.3/staging/Packages/com.unity.render-pipelines.universal/Runtime/UniversalRendererData.cs.meta), [UniversalRenderPipelineAsset](https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.3/staging/Packages/com.unity.render-pipelines.universal/Runtime/Data/UniversalRenderPipelineAsset.cs.meta) и [URP/Lit](https://raw.githubusercontent.com/Unity-Technologies/Graphics/6000.3/staging/Packages/com.unity.render-pipelines.universal/Shaders/Lit.shader.meta).
+
+Архив и прежняя проверка C# использовали Unity 6000.0.32f1.
+
 [Версия Unity](https://services.api.unity.com/unity/editor/release/v1/releases?version=6000.0.32f1), [manifest URP 17.0.3](https://raw.githubusercontent.com/Unity-Technologies/Graphics/7c90867aae06bba50809d0cd901bd1109d837a01/Packages/com.unity.render-pipelines.universal/package.json), [GUID UniversalRendererData](https://raw.githubusercontent.com/Unity-Technologies/Graphics/7c90867aae06bba50809d0cd901bd1109d837a01/Packages/com.unity.render-pipelines.universal/Runtime/UniversalRendererData.cs.meta), [GUID URP Asset](https://raw.githubusercontent.com/Unity-Technologies/Graphics/7c90867aae06bba50809d0cd901bd1109d837a01/Packages/com.unity.render-pipelines.universal/Runtime/Data/UniversalRenderPipelineAsset.cs.meta), [референсные модули UnityEngine 6000.0.32](https://nuget.bepinex.dev/v3/package/unityengine.modules/6000.0.32/unityengine.modules.6000.0.32.nupkg). Модули использованы только при проверке и в ZIP не добавлены.
 
 ## Недоступные проверки

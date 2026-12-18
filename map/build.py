@@ -63,6 +63,9 @@ for tbl in ('sectors','seams','junctions'):
     data[tbl]=csvdata(tbl)
 html=replace(html,'data',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
 checks=atlas['facts']
+project_version=take(root/'ProjectSettings/ProjectVersion.txt').splitlines()[0].removeprefix('m_EditorVersion: ')
+urp_version=json.loads(take(root/'Packages/manifest.json'))['dependencies']['com.unity.render-pipelines.universal']
+need(checks['editorVersion']==project_version and checks['urpVersion']==urp_version,'Atlas Unity version differs from the project')
 need(checks['seams']==len(data['seams']) and checks['axes']==len(csvdata('roads')),'Road metadata')
 need(checks['borderSamples']==len(csvdata('border_heights')) and len(data['sectors'])==9,'Survey metadata')
 need(sum(int(row[5]) for row in data['sectors'])==checks['buildings'],'Sector assignment')
@@ -108,7 +111,7 @@ def ref(key):
 def header(t):
     return f"# {t} · {atlas['version']}\n\n{atlas['date']} · [Карта](../index.html) · [Порядок обновления](WORKFLOW.md) · [Данные](../map/atlas.json)\n\n"
 state={'next':'Следующий шаг','wip':'В работе','after':'Нужна проверка','done':'Готово','future':'Позже'}
-plan=header('Атлас Тавды')+'## Квадраты в работе\n\n'
+plan=header('Атлас Тавды')+f"Unity **{checks['editorVersion']}** · URP {checks['urpVersion']}\n\n## Квадраты в работе\n\n"
 for q in atlas['active']:
     done=seed['items'][q]['done']
     plan+=f"### {q} · {len(done)} из {len(seed['tests'])}\n\n"
