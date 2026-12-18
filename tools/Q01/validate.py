@@ -4,7 +4,30 @@ from pathlib import Path
 from collections import defaultdict
 from shapely.geometry import Polygon, LineString, Point
 from shapely.ops import polygonize, unary_union
-from generate import S,O,Q,raw,D,H,roads,buildings,nodes,np
+from generate import S,O,Q,raw,D,H,roads,buildings,nodes,np,entrance,u,N
+from streetscape import ENTRANCE_LABELS, GLYPHS
+
+
+def check_entrance_labels(triangles, normals):
+    # From the street, the displayed Game/Player frame reads along +u after the URP pass.
+    along = triangles[:, :, ::2] @ u
+    depth = triangles[:, :, ::2] @ N
+    lettering = np.all(abs(depth - depth.min()) < .00004, axis=1)
+    assert lettering.any() and np.all(normals[lettering, ::2] @ N < 0), 'Entrance text must face the street'
+    center = (along.min() + along.max()) * .5
+    xy = np.stack((along[lettering] - center, triangles[lettering, :, 1] - H(entrance)), axis=-1)
+    ink = unary_union([Polygon(points) for points in xy])
+    for label, bottom, width, row_height in ENTRANCE_LABELS:
+        glyphs = [bytes.fromhex(GLYPHS[char]) for char in label]
+        columns = len(glyphs) * 6 - 1
+        for column in range(columns):
+            char, stroke = divmod(column, 6)
+            x = width * ((column + .5) / columns - .5)
+            for row, mask in enumerate(glyphs[char]):
+                y = bottom + (6.5 - row) * row_height
+                expected = stroke < 5 and bool(mask & (16 >> stroke))
+                assert ink.covers(Point(x, y)) == expected, (label, column, row)
+
 
 cfg=json.loads((S/'quarters/q01_override.json').read_text(encoding='utf-8'))
 assert not (S/'chunks').exists() and max(raw.shape)<=20
@@ -17,6 +40,7 @@ hard=('paving_asphalt','sidewalk_grey','sand_road','gravel_road','unpaved_estima
 floorKeys=hard+('stadium_grass','stadium_track_clay','road_shoulder','terrain_grass')
 solid=lambda s: not s.startswith(('print_', 'bloom_')) and s not in floorKeys and not s.startswith(('foliage_','paint_','bush_','trim_window')) and s not in ('road_worn','glass_s1')
 allFaces=set();triangles=0;collision=len(cfg["walk_triangles"])//3;surface=[];worst=0;count=0;plates={}
+labels_checked = False
 for j,spec in enumerate(cfg['modules']):
     f=io.BytesIO((S/'quarters'/spec['cache']).read_bytes())
     assert f.read(4)==b'Q01M'
@@ -54,6 +78,9 @@ for j,spec in enumerate(cfg['modules']):
         if solid(key):collision+=len(ids)
         norms=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0])
         assert np.all(np.sum(norms*v[ids[:,0],3:],axis=1)>0),key
+        if spec['cache'] == 'q01_optional.bytes' and key == 'print_gold':
+            check_entrance_labels(t, norms)
+            labels_checked = True
         for tri in t:
             token=tuple(sorted(tuple(row) for row in tri));assert token not in allFaces, (j,key,tri)
             allFaces.add(token)
@@ -90,11 +117,13 @@ for j,spec in enumerate(cfg['modules']):
     assert not f.read() and triangles-start==spec['triangles']
     print(spec['file'],n,'vertices,',triangles-start,'triangles')
 assert len(plates)==40 and triangles==cfg['total_triangles']
+assert labels_checked, 'Missing entrance lettering'
 roadmesh=unary_union(surface)
 for i,r in roads.items():assert r.intersection(Q).difference(roadmesh.buffer(.01)).length<.001,i
 print('PASS | mesh faces:',triangles,'collision input:',collision,'unique:',len(allFaces))
 print('PASS | roads:',len(roads),'building outlines:',len(plates),'door centre error (m):',round(doorError,4))
 print('PASS | terrain samples:',count,'max. absolute offset error (m):',round(worst,7))
+print('PASS | entrance labels: front-facing glyphs in display order')
 
 foot=unary_union(ground)
 assert abs(sum(piece.area for piece in ground)-90000)<0.05

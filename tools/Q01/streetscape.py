@@ -3,28 +3,41 @@ No photographic textures. These objects are reconstructions, not surveyed invent
 import math
 import numpy as np
 
+GLYPHS = {'Ш':'1515151515151f','К':'11121418141211','О':'0e11111111110e','Л':'0f090909090911',
+          'А':'0e11111f111111','1':'040c140404040e','2':'0e11010204081f','9':'0e11110f01020c',
+          'П':'1f111111111111','У':'11110a04040810','И':'11111315191111','Н':'1111111f111111',
+          '№':'11191d15131111',' ':'00000000000000'}
+
+# Text, height above ground, line width and row height in metres.
+ENTRANCE_LABELS = (
+    ('ШКОЛА 1', 1.997, .674, .021),
+    ('ПУШКИНА 29', 1.80, .686, .015),
+)
+
+
 def decorate(m):
     u,N,at=m.u,m.N,m.local
     H,face,solid,wall,P=m.H,m.face,m.solid,m.wall,m.P
-    # Five by seven block lettering. Reading direction from the street in Unity is -u.
-    glyphs={'Ш':'1515151515151f','К':'11121418141211','О':'0e11111111110e','Л':'0f090909090911',
-            'А':'0e11111f111111','1':'040c140404040e','2':'0e11010204081f','9':'0e11110f01020c',
-            'П':'1f111111111111','У':'11110a04040810','И':'11111315191111','Н':'1111111f111111',
-            '№':'11191d15131111',' ':'00000000000000'}
-    def label(text,c,h,w,pixel):
-        for j,char in enumerate(text):
-            for i,mask in enumerate(bytes.fromhex(glyphs[char])):
-                for k in range(5):
-                    if not (mask & (16>>k)):continue
-                    # Front normal points out along -N. Small gaps preserve the strokes.
-                    v=c-u*w*((j*6+k+.5)/(len(text)*6-1)-.5)
-                    d=u*(.504*w/(len(text)*6-1))
-                    wall('print_gold',v+d,v-d,h+(6-i)*pixel,h+(7-i)*pixel)
+    # Game and Player show the facade in map orientation, with +u to the reader's right.
+    def label(text, center, bottom, width, row_height):
+        columns = len(text) * 6 - 1
+        half_stroke = u * (.504 * width / columns)
+        for char_index, char in enumerate(text):
+            for row, mask in enumerate(bytes.fromhex(GLYPHS[char])):
+                for column in range(5):
+                    if not (mask & (16 >> column)):
+                        continue
+                    offset = width * ((char_index * 6 + column + .5) / columns - .5)
+                    stroke = center + u * offset
+                    low = bottom + (6 - row) * row_height
+                    high = bottom + (7 - row) * row_height
+                    # The vertex order keeps the front normal along -N.
+                    wall('print_gold', stroke + half_stroke, stroke - half_stroke, low, high)
     ground=H(m.entrance)
     c=m.entrance-N*.202-u*1.94
     for off in (-.26,.26):solid('print_gold',c,.77,.006,ground+1.975+off,ground+1.986+off,u)
-    label('ШКОЛА 1',c-N*.006,ground+1.997,.674,.021)
-    label('ПУШКИНА 29',c-N*.006,ground+1.80,.686,.015)
+    for text, height, width, pixel in ENTRANCE_LABELS:
+        label(text,c-N*.006,ground+height,width,pixel)
     for offset in (-.67,.67):
         solid('handle',m.entrance-N*.27+u*offset,.035,.065,ground+1.33,ground+1.76,u)
     # Shallow raised planting beds on the verges of the entrance walk, dimensions inferred.
