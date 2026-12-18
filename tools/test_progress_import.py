@@ -65,6 +65,85 @@ class ProgressImport(unittest.TestCase):
         peer.get_by_role("button", name="Заметки", exact=True).click()
         return peer
 
+    def test_stale_autosave_keeps_note_and_checklist_draft_on_mobile(self):
+        p = self.page
+        p.set_viewport_size({"width": 320, "height": 720})
+        peer = self.peer_with_note_visible()
+        peer.locator("#note").fill("Сохранено в соседней вкладке")
+
+        note = p.locator("#note")
+        note.fill("Черновик этой вкладки")
+        expect(note).to_be_focused()
+        expect(p.locator("#saveWarningText")).to_contain_text("прогресс в хранилище изменился")
+        expect(p.locator("#saveWarningText")).to_contain_text("обновите страницу")
+        expect(p.locator("#modal")).not_to_be_visible()
+        warning = p.locator("#saveWarning")
+        self.assertTrue(warning.evaluate("(node) => node.scrollWidth <= node.clientWidth"))
+        p.get_by_role("button", name="Чек-лист", exact=True).click()
+        p.locator("#test5").check()
+        expect(p.locator("#test5")).to_be_checked()
+
+        draft = self.download("#exportUnsaved")
+        self.assertEqual(draft["items"]["Q02"]["note"], "Черновик этой вкладки")
+        self.assertEqual(draft["items"]["Q02"]["done"], [5])
+        p.reload()
+        saved = self.export()
+        self.assertEqual(saved["items"]["Q02"]["note"], "Сохранено в соседней вкладке")
+        self.assertEqual(saved["items"]["Q02"]["done"], [])
+        expect(warning).not_to_be_visible()
+
+    def test_stale_decision_autosave_warns_inside_editor_and_exports_draft(self):
+        p = self.page
+        p.locator("#ideas").click()
+        idea = p.locator("[data-idea]").first
+        identifier = idea.get_attribute("data-idea")
+        peer = self.peer_with_note_visible()
+        peer.locator("#note").fill("Сохранено в соседней вкладке")
+
+        note = idea.locator("textarea")
+        note.fill("Черновик решения")
+        expect(note).to_be_focused()
+        expect(p.locator("#modalSaveWarningText")).to_contain_text("прогресс в хранилище изменился")
+        draft = self.download("#exportUnsavedModal")
+        self.assertEqual(draft["decisions"][identifier]["note"], "Черновик решения")
+        expect(p.get_by_role("dialog", name="Замысел")).to_be_visible()
+
+        p.reload()
+        saved = self.export()
+        self.assertEqual(saved["items"]["Q02"]["note"], "Сохранено в соседней вкладке")
+        self.assertNotIn(identifier, saved["decisions"])
+
+    def test_autosave_reports_denied_write_and_recovers(self):
+        p = self.page
+        p.evaluate("""() => {
+            const write = Storage.prototype.setItem;
+            Storage.prototype.setItem = () => { throw new DOMException('Full', 'QuotaExceededError'); };
+            window.enableProgressWrites = () => { Storage.prototype.setItem = write; };
+        }""")
+        note = p.locator("#note")
+        note.fill("Не сохранённая запись")
+        expect(p.locator("#saveWarningText")).to_contain_text("Не удалось записать прогресс")
+        self.assertEqual(self.download("#exportUnsaved")["items"]["Q02"]["note"], "Не сохранённая запись")
+        peer = self.peer_with_note_visible()
+        expect(peer.locator("#note")).to_have_value("Локальная заметка")
+
+        p.evaluate("window.enableProgressWrites()")
+        note.fill("Сохранённая запись")
+        expect(p.locator("#saveWarning")).not_to_be_visible()
+        p.reload()
+        self.assertEqual(self.export()["items"]["Q02"]["note"], "Сохранённая запись")
+
+    def test_autosave_refuses_unavailable_storage_read(self):
+        p = self.page
+        p.evaluate("""() => {
+            Storage.prototype.getItem = () => { throw new DOMException('Blocked', 'SecurityError'); };
+        }""")
+        p.locator("#note").fill("Черновик при закрытом доступе")
+        expect(p.locator("#saveWarningText")).to_contain_text("Не удалось прочитать хранилище браузера")
+        self.assertEqual(self.download("#exportUnsaved")["items"]["Q02"]["note"], "Черновик при закрытом доступе")
+        p.reload()
+        self.assertEqual(self.export(), self.original)
+
     def assert_import_stopped(self, reason):
         self.page.locator("#confirmLoad").click()
         expect(self.page.locator("#dialogName")).to_have_text("Импорт остановлен")
@@ -125,6 +204,9 @@ class ProgressImport(unittest.TestCase):
         })()""")
         p.reload()
         p.evaluate("window.enableStorageReads()")
+        p.get_by_role("button", name="Заметки", exact=True).click()
+        p.locator("#note").fill("Правка без исходного снимка")
+        expect(p.locator("#saveWarningText")).to_contain_text("Не удалось прочитать хранилище браузера")
         self.choose(SEED)
         self.assert_import_stopped("Не удалось сверить прогресс с хранилищем браузера")
         persisted = p.evaluate("JSON.parse(localStorage.getItem('tavda-q01-tracker-v1'))")
