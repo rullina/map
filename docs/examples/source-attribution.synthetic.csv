@@ -1,0 +1,3 @@
+source_id,provider,terms_url,checked_on,credit
+sample-01,Вымышленный поставщик A,https://example.invalid/terms-a,2020-01-15,"Вымышленные данные, пример указания авторства"
+sample-02,Вымышленный поставщик B,https://example.invalid/terms-b,2020-02-29,Вымышленный пример без запятой
