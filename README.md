@@ -1,6 +1,6 @@
 # Тавда 1:1 · Атлас и школа № 1
 
-**Текущий выпуск Q01.3** · Пушкина, 29 · 300 × 300 м · **Unity 6000.3.30f1 LTS** · URP 17.3.0
+**Текущий выпуск Q01.4** · Пушкина, 29 · 300 × 300 м · **Unity 6000.3.30f1 LTS** · URP 17.3.0
 
 **[Продолжить одним промптом на ПК](docs/NEXT.md)** · [План и журнал](docs/ATLAS.md) · [Замысел](docs/IDEAS.md) · [Ревью до и после](docs/Q01/REVIEW.md) · [Скачать проект](https://github.com/rullina/map/archive/refs/heads/main.zip)
 
@@ -18,7 +18,7 @@
 
 ## Открыть модель
 
-Установите [Unity 6000.3.30f1 LTS](https://unity.com/releases/editor/whats-new/6000.3.30f1). В Unity Hub выберите Add и укажите папку с Assets. Откройте Assets/Scenes/TavdaMain.unity и нажмите Play. Данные загружаются из StreamingAssets. Для первого запуска генерация Python не требуется.
+В Unity Hub установите редактор 6000.3.30f1 LTS, выберите Add и укажите папку с Assets. Откройте Assets/Scenes/TavdaMain.unity и нажмите Play. Фактическая версия запущенного редактора или Player указана в строке `[Q01] Unity …` в логе. Данные загружаются из StreamingAssets. Для первого запуска генерация Python не требуется. [Выпуск Unity](https://unity.com/releases/editor/whats-new/6000.3.30f1)
 
 | Клавиша | Действие |
 |---|---|

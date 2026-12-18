@@ -20,7 +20,10 @@ namespace Tavda3D
 
         void Start()
         {
-            if (buildOnStart) Rebuild();
+            if (!buildOnStart) return;
+
+            Debug.Log($"[Q01] Unity {Application.unityVersion}. Starting Q01.");
+            Rebuild();
         }
 
         void Update()

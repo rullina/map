@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de640fe3d0db1804a85f9fc8f5cadab6, type: 3}
   m_Name: TavdaURPRenderer
   m_EditorClassIdentifier: 
-  m_RendererFeatures: []
-  m_RendererFeatureMap: []
+  m_RendererFeatures:
+  - {fileID: 11400001}
+  m_RendererFeatureMap: 41f3ad0000000000
   m_OpaqueLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -24,3 +25,16 @@ MonoBehaviour:
   m_DepthPrimingMode: 0
   m_CopyDepthMode: 0
   m_AccurateGbufferNormals: 0
+--- !u!114 &11400001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04ee4c156a4643f88a5880030039ea80, type: 3}
+  m_Name: Tavda Map View
+  m_EditorClassIdentifier:
+  m_Active: 1

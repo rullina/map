@@ -18,6 +18,9 @@ namespace Tavda3D
             if (root == null) throw new InvalidOperationException("Open Assets/Scenes/TavdaMain.unity");
             if (GraphicsSettings.currentRenderPipeline is not UniversalRenderPipelineAsset urp ||
                 urp.scriptableRenderer == null) throw new InvalidOperationException("URP renderer unavailable");
+            var rendererData = AssetDatabase.LoadAssetAtPath<UniversalRendererData>("Assets/Settings/TavdaURPRenderer.asset");
+            if (!rendererData || !rendererData.rendererFeatures.Exists(feature => feature is TavdaMapView && feature.isActive))
+                throw new InvalidOperationException("Tavda Map View is missing or inactive on the Q01 renderer.");
             for (int pass = 1; pass <= 2; pass++)
             {
                 root.Rebuild();

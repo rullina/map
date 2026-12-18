@@ -59,7 +59,7 @@ namespace Tavda3D
             _mouse = mouse;
             if (Input.GetMouseButton(1) && !Input.GetMouseButtonDown(1))
             {
-                _yaw += delta.x * .10f * lookSensitivity;
+                _yaw -= delta.x * .10f * lookSensitivity;
                 _pitch = Mathf.Clamp(_pitch - delta.y * .10f * lookSensitivity, -85f, 85f);
                 transform.eulerAngles = new Vector3(_pitch, _yaw, 0f);
             }
@@ -68,8 +68,9 @@ namespace Tavda3D
             Vector3 move = Vector3.zero;
             if (Input.GetKey(KeyCode.W)) move += transform.forward;
             if (Input.GetKey(KeyCode.S)) move -= transform.forward;
-            if (Input.GetKey(KeyCode.D)) move += transform.right;
-            if (Input.GetKey(KeyCode.A)) move -= transform.right;
+            // The map view pass reflects the camera image across its vertical centerline.
+            if (Input.GetKey(KeyCode.D)) move -= transform.right;
+            if (Input.GetKey(KeyCode.A)) move += transform.right;
             if (Input.GetKey(KeyCode.E)) move += Vector3.up;
             if (Input.GetKey(KeyCode.Q)) move -= Vector3.up;
             transform.position += move * spd;
