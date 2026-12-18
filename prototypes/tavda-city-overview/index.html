@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+  <title>Тавда · город, река и леса</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #20352f; background: #f1f5ef; font: 1rem/1.5 system-ui, sans-serif; }
+    main { width: min(100%, 58rem); margin: auto; padding: clamp(1rem, 4vw, 2.5rem); }
+    header { border-top: .375rem solid #296650; padding-block: 1rem; }
+    .kicker { color: #296650; font-weight: 700; }
+    h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.1; margin: .25rem 0; }
+    h2 { font-size: 1.15rem; margin: .65rem 0 .2rem; }
+    p { margin: .45rem 0; }
+    figure { margin: .5rem 0 0; }
+    svg { width: 100%; height: auto; display: block; }
+    .legend { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); list-style: none; padding: 0; gap: .6rem; }
+    .legend li { min-width: 0; padding: .15rem .8rem .65rem; border: 1px solid #97aca1; border-radius: .6rem; background: #fff; overflow-wrap: anywhere; }
+    @media (max-width: 35rem) { .legend { grid-template-columns: minmax(0,1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Городской Атлас · географический обзор</p>
+      <h1>Тавда: город, река и леса</h1>
+      <p><strong>Условная схема, не для навигации.</strong> Положение и размеры символов не показывают расстояний, сторон света или границ.</p>
+    </header>
+    <figure>
+      <svg viewBox="0 0 660 204" role="img" aria-labelledby="plate-title plate-desc">
+        <title id="plate-title">Три условных обозначения Тавды</title>
+        <desc id="plate-desc">А — город, Б — река, В — леса. Это отдельные символы, а не вид местности сверху.</desc>
+        <rect x="3" y="3" width="210" height="198" rx="20" fill="#f2dfc9" stroke="#8e5930" stroke-width="2"/>
+        <rect x="225" y="3" width="210" height="198" rx="20" fill="#dbeef7" stroke="#245c7d" stroke-width="2"/>
+        <rect x="447" y="3" width="210" height="198" rx="20" fill="#dcebdc" stroke="#296650" stroke-width="2"/>
+        <g fill="#8e5930">
+          <path d="M70 130V83h25V65h24v35h28v30Z"/>
+          <path d="M61 136h94v7H61z"/>
+        </g>
+        <g fill="none" stroke="#245c7d" stroke-width="9" stroke-linecap="round">
+          <path d="M271 80c24-20 40-20 59 0s35 20 59 0"/>
+          <path d="M271 113c24-20 40-20 59 0s35 20 59 0"/>
+        </g>
+        <g fill="#296650">
+          <path d="M522 64l-30 62h60zM580 64l-30 62h60z"/>
+          <path d="M518 124h8v18h-8zM576 124h8v18h-8z"/>
+        </g>
+        <g fill="#20352f" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="25">
+          <text x="108" y="178">А</text>
+          <text x="330" y="178">Б</text>
+          <text x="552" y="178">В</text>
+        </g>
+      </svg>
+      <figcaption>
+        <ul class="legend">
+          <li><h2>А · Город</h2><p>Тавда стоит на одноимённой реке.</p></li>
+          <li><h2>Б · Река</h2><p>Река Тавда относится к бассейну Тобола.</p></li>
+          <li><h2>В · Леса</h2><p>Леса характерны для окрестностей Тавды.</p></li>
+        </ul>
+      </figcaption>
+    </figure>
+  </main>
+</body>
+</html>
