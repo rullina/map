@@ -24,6 +24,7 @@ aside{position:relative;min-height:0;display:flex;flex-direction:column;backgrou
 #saveWarning{margin:0 12px 10px}#modalSaveWarning{flex:0 0 100%;margin:0}
 #modal:not(.editingProgress) #modalSaveWarning{display:none}
 .saveWarning .btn{margin-top:5px;height:auto;min-height:32px;white-space:normal}
+#addMissing:disabled{opacity:.55;cursor:default}
 .tag{display:inline-flex;align-items:center;height:25px;border-radius:18px;padding:0 10px;background:#f0f3f1;color:#5d6964;font-size:12px;font-weight:750}.tag.work{background:#fff3da;color:#98500e}.tag.ready{background:#e1f6ea;color:#05664b}.tag.queue,.sq.mark{background:#e6efff;color:#2758bd;border-color:#a7c5ff}
 #panel h1{margin:10px 0 5px}#panel .meta{font-size:13px;color:#5c7069;margin-bottom:16px}
 #hero{display:block;position:relative;width:100%;border-radius:13px;overflow:hidden;background:#dbe6db;aspect-ratio:2.37}
@@ -660,7 +661,40 @@ function progressSummary(current,incoming){
   '</b><br>Сейчас → в файле<ul style="margin:5px 0 0;padding-left:1.2em">'+rows.map(([key,label,before,after,same])=>
    '<li data-summary="'+key+'">'+label+': '+before+' → '+after+' · '+(same?'без изменений':'<b>есть изменения</b>')+'</li>').join('')+'</ul></div>';
 }
-function canReplaceProgress(){
+function progressAdditions(current,incoming){
+ const absent=(a,b)=>Object.entries(b).filter(([id])=>!Object.hasOwn(a,id));
+ const items=Object.fromEntries(absent(current.items,incoming.items));
+ const oldQueue=new Set(current.queue),queue=incoming.queue.filter(id=>!oldQueue.has(id));
+ const incomingIdeas=new Map(),conflictingIdeas=new Set();
+ const differs=(a,b)=>a.some((value,i)=>value!==b[i]);
+ for(const idea of incoming.newIdeas){
+  const id=idea[0],first=incomingIdeas.get(id);
+  if(!first)incomingIdeas.set(id,idea);
+  else if(differs(idea,first))conflictingIdeas.add(id);
+ }
+ const oldIdeas=new Set();
+ for(const idea of current.newIdeas){
+  const id=idea[0],other=incomingIdeas.get(id);
+  oldIdeas.add(id);
+  if(other&&differs(idea,other))conflictingIdeas.add(id);
+ }
+ const newIdeas=[...incomingIdeas.values()].filter(idea=>!oldIdeas.has(idea[0]));
+ const decisionsToAdd=absent(current.decisions,incoming.decisions);
+ const decisions=Object.fromEntries(decisionsToAdd.filter(([id])=>!conflictingIdeas.has(id)));
+ const counts=[Object.keys(items).length,queue.length,Object.keys(decisions).length,newIdeas.length];
+ const skipped=decisionsToAdd.length-counts[2];
+ return {items,queue,decisions,newIdeas,counts,skipped};
+}
+function additivePreview({counts,skipped}){
+ const [items,queue,decisions,ideas]=counts;
+ const totals=counts.some(Boolean)
+  ?'Квадраты: '+items+' · В очередь: '+queue+' · Решения: '+decisions+' · Идеи: '+ideas+'.'
+  :'Добавлять нечего.';
+ return '<p id="additivePreview" class="info"><b>Добавить недостающее.</b> '+totals+
+  ' Текущие записи сохранятся, даже пустые, как и порядок очереди и журнал.'+
+  (skipped?' Пропущено решений для разных идей с одинаковым ID: '+skipped+'.':'')+'</p>';
+}
+function canImportProgress(){
  const status=storageStatus();
  if(status==='ready')return true;
  const reason=status==='conflict'
@@ -672,21 +706,33 @@ function canReplaceProgress(){
  $('cancelConflict').focus();
  return false
 }
+function applyProgressImport(candidate,success){
+ try{persist(candidate)}catch{
+  dialog('Импорт остановлен','Не удалось записать файл в хранилище браузера. Текущий прогресс не изменён. Проверьте доступ к хранилищу и свободное место, затем повторите загрузку.');
+  return
+ }
+ store=candidate;recorded('saved');render();redraw();$('modal').close();msg(success)
+}
 $('importFile').onchange=async e=>{
  const f=e.target.files[0];if(!f)return;e.target.value='';
- try{if(f.size>15e6)throw Error();const next=decode(JSON.parse(await f.text()));
- dialog('Заменить местные отметки?',progressSummary(store,next)+'<p>Загрузка заменит рабочие данные и историю местных действий. Перед заменой можно скачать резервную копию текущего прогресса.</p><div class="row wrap">'+btn('exportBeforeLoad','Скачать текущий прогресс','down')+btn('cancelLoad','Отмена','')+btn('confirmLoad','Заменить прогресс','','btn primary')+'</div>');
+ try{if(f.size>15e6)throw Error();const next=decode(JSON.parse(await f.text())),preview=progressAdditions(store,next);
+ dialog('Импорт прогресса',progressSummary(store,next)+additivePreview(preview)+'<p>Замена загрузит рабочие данные и историю местных действий из файла. Перед импортом можно скачать резервную копию текущего прогресса.</p><div class="row wrap">'+btn('exportBeforeLoad','Скачать текущий прогресс','down')+btn('cancelLoad','Отмена','')+btn('addMissing','Добавить недостающее','plus')+btn('confirmLoad','Заменить прогресс','','btn primary')+'</div>');
  $('exportBeforeLoad').onclick=downloadProgress;
  $('cancelLoad').onclick=()=>$('modal').close();
  $('cancelLoad').focus();
+ $('addMissing').disabled=!preview.counts.some(Boolean);
+ $('addMissing').onclick=()=>{
+  const delta=progressAdditions(store,next);
+  if(!delta.counts.some(Boolean)||!canImportProgress())return;
+  // Additions leave the current base version and local history untouched.
+  const combined={...store,items:{...store.items,...delta.items},queue:[...store.queue,...delta.queue],
+   decisions:{...store.decisions,...delta.decisions},newIdeas:[...store.newIdeas,...delta.newIdeas]};
+  applyProgressImport(combined,'Недостающий прогресс добавлен')
+ };
  $('confirmLoad').onclick=()=>{
-  if(!canReplaceProgress())return;
+  if(!canImportProgress())return;
   trace('JSON','Импортированы отметки',next);
-  try{persist(next)}catch{
-   dialog('Импорт остановлен','Не удалось записать файл в хранилище браузера. Текущий прогресс не изменён. Проверьте доступ к хранилищу и свободное место, затем повторите загрузку.');
-   return
-  }
-  store=next;recorded('saved');render();redraw();$('modal').close();msg('Прогресс загружен')
+  applyProgressImport(next,'Прогресс загружен')
  }
  }catch{dialog('Импорт остановлен','Неподходящий файл прогресса. Текущий прогресс не изменён.')}}
 $('help').onclick=()=>dialog('Как пользоваться картой','<h3>Начните с Q01</h3><p>Выберите клетку или найдите улицу, адрес и номер через поиск. Зажмите карту для перемещения. Колесо или два пальца меняют масштаб. Стрелки переходят к соседям.</p><h3>Отмечайте проверенное</h3><p>Строка раскрывает детали, галочка меняет прогресс. 100% означает заполнение всех пунктов. Исходные результаты Q01 зафиксированы в отчётах проекта. Отметки вручную не запускают проверку Unity.</p><h3>Выбирайте следующие участки</h3><p>Закладка добавляет квадрат в план. Из плана можно скопировать задание по всей очереди. Для работы здесь достаточно написать «Сделай Q02». Новые заметки передайте вместе с JSON.</p><h3>Как читать карту</h3><p>Город за пределами Q01 показан только для выбора следующих участков. Ячейки 300 × 300 м продолжают исходную нумерацию по спирали. Граница сетки условна. Рельеф измеряется только в Q01.</p><p>'+ext('Проект на GitHub',repo)+'</p>');

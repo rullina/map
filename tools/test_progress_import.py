@@ -227,6 +227,106 @@ class ProgressImport(unittest.TestCase):
                 self.page.reload()
                 self.assertEqual(self.export()["queue"], ["Q02"])
 
+    def test_additive_import_keeps_current_data_and_adds_only_missing_records(self):
+        p = self.page
+        p.set_viewport_size({"width": 320, "height": 720})
+
+        def idea(identifier, title):
+            return [identifier, "Идеи", "P2", "Рассмотреть", title, "", "Локальная запись"]
+
+        current = deepcopy(self.original)
+        current["base"] = "current-version"
+        current["items"]["Q03"] = {"done": [], "started": False, "note": ""}
+        current["queue"] = ["Q02", "Q04"]
+        current["newIdeas"] = [idea("L-1", "Старая идея"), idea("L-2", "Та же идея")]
+        current["decisions"] = {"I-01": {"decision": "Оставить", "note": "Старое решение"}}
+        self.choose(current)
+        p.locator("#confirmLoad").click()
+        before = self.export()
+
+        incoming = deepcopy(current)
+        incoming["base"] = "incoming-version"
+        incoming["log"] = []
+        incoming["items"]["Q02"]["note"] = "Чужая закрытая заметка"
+        incoming["items"]["Q03"] = {"done": [1], "started": True, "note": "Не дополнять пустую запись"}
+        incoming["items"]["Q04"] = {"done": [2], "started": True, "note": "Новая закрытая заметка"}
+        incoming["queue"] = ["Q04", "Q06", "Q02", "Q05", "Q06"]
+        incoming["newIdeas"] = [
+            idea("L-1", "Другая идея"), idea("L-2", "Та же идея"),
+            idea("L-3", "Первая новая идея"), idea("L-3", "Дубликат"), idea("L-4", "Однозначная идея"),
+        ]
+        incoming["decisions"] = {
+            "I-01": {"decision": "Убрать", "note": "Не заменять решение"},
+            "L-1": {"decision": "Убрать", "note": "Для другой идеи"},
+            "L-2": {"decision": "Оставить", "note": "Для той же идеи"},
+            "L-3": {"decision": "Оставить", "note": "Для неоднозначной идеи"},
+            "L-4": {"decision": "Оставить", "note": "Для новой идеи"},
+        }
+        self.choose(incoming)
+        dialog = p.get_by_role("dialog", name="Импорт прогресса")
+        expect(p.locator("#cancelLoad")).to_be_focused()
+        expect(p.locator("#additivePreview")).to_contain_text("Квадраты: 1 · В очередь: 2 · Решения: 2 · Идеи: 2")
+        expect(p.locator("#additivePreview")).to_contain_text("Пропущено решений для разных идей с одинаковым ID: 2")
+        expect(dialog).not_to_contain_text("закрытая заметка")
+        self.assertTrue(dialog.evaluate("(node) => node.scrollWidth <= node.clientWidth"))
+        self.assertEqual(self.download("#exportBeforeLoad"), before)
+
+        p.get_by_role("button", name="Добавить недостающее").click()
+        expect(p.locator("#toast")).to_have_text("Недостающий прогресс добавлен")
+        expected = deepcopy(before)
+        expected["items"]["Q04"] = incoming["items"]["Q04"]
+        expected["queue"] += ["Q06", "Q05"]
+        expected["newIdeas"] += [idea("L-3", "Первая новая идея"), idea("L-4", "Однозначная идея")]
+        expected["decisions"].update({key: incoming["decisions"][key] for key in ("L-2", "L-4")})
+        p.reload()
+        self.assertEqual(self.export(), expected)
+
+    def test_additive_no_op_does_not_write(self):
+        p = self.page
+        p.evaluate("""() => {
+            const write = Storage.prototype.setItem;
+            window.progressWrites = 0;
+            Storage.prototype.setItem = function(...args) {
+                window.progressWrites++;
+                return write.apply(this, args);
+            };
+        }""")
+        self.choose(self.original)
+        expect(p.locator("#additivePreview")).to_contain_text("Добавлять нечего")
+        expect(p.locator("#addMissing")).to_be_disabled()
+        expect(p.locator("#confirmLoad")).to_be_enabled()
+        p.locator("#addMissing").evaluate("(button) => button.click()")
+        self.assertEqual(p.evaluate("window.progressWrites"), 0)
+        p.locator("#cancelLoad").click()
+        self.assert_unchanged()
+
+    def test_additive_import_stops_if_peer_saves_after_preview(self):
+        p = self.page
+        self.choose({**SEED, "queue": ["Q06"]})
+        peer = self.peer_with_note_visible()
+        peer.locator("#note").fill("Сохранено в соседней вкладке")
+        p.locator("#addMissing").click()
+        expect(p.locator("#dialogName")).to_have_text("Импорт остановлен")
+        expect(p.locator("#content")).to_contain_text("Прогресс в хранилище браузера изменился")
+        self.assertEqual(self.download("#exportAfterConflict"), self.original)
+        p.locator("#cancelConflict").click()
+        p.reload()
+        progress = self.export()
+        self.assertEqual(progress["items"]["Q02"]["note"], "Сохранено в соседней вкладке")
+        self.assertEqual(progress["queue"], self.original["queue"])
+
+    def test_additive_import_is_atomic_on_write_failure(self):
+        p = self.page
+        self.choose({**SEED, "queue": ["Q06"]})
+        p.evaluate("""() => {
+            Storage.prototype.setItem = () => { throw new DOMException('Full', 'QuotaExceededError'); };
+        }""")
+        p.locator("#addMissing").click()
+        expect(p.locator("#dialogName")).to_have_text("Импорт остановлен")
+        expect(p.locator("#content")).to_contain_text("Не удалось записать файл")
+        p.locator("#close").click()
+        self.assert_unchanged()
+
     def test_bad_containers_preserve_existing_progress(self):
         for field, value in [("items", []), ("decisions", []), ("log", None), ("newIdeas", False)]:
             with self.subTest(field=field):
@@ -295,7 +395,7 @@ class ProgressImport(unittest.TestCase):
         self.assertEqual(expected["items"]["Q02"]["note"], "Несохранённая заметка")
         self.choose(SEED)
         expect(p.locator("#cancelLoad")).to_be_focused()
-        dialog = p.get_by_role("dialog", name="Заменить местные отметки?")
+        dialog = p.get_by_role("dialog", name="Импорт прогресса")
         self.assertTrue(dialog.evaluate("(node) => node.scrollWidth <= node.clientWidth"))
         self.assertEqual(self.download("#exportBeforeLoad"), expected)
         expect(dialog).to_be_visible()
