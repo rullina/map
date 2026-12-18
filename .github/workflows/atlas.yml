@@ -11,7 +11,9 @@ on:
       - 'docs/IDEAS.md'
       - 'docs/WEB_BACKLOG.md'
       - 'docs/Q01/**'
+      - 'docs/Q02/**'
       - 'tools/Q01/grid.json'
+      - 'tools/Q02/**'
       - 'tools/Q01/streetscape.py'
       - 'tools/check_border_profile.py'
       - 'tools/test_border_profile.py'
@@ -29,7 +31,9 @@ on:
       - 'docs/IDEAS.md'
       - 'docs/WEB_BACKLOG.md'
       - 'docs/Q01/**'
+      - 'docs/Q02/**'
       - 'tools/Q01/grid.json'
+      - 'tools/Q02/**'
       - 'tools/Q01/streetscape.py'
       - 'tools/check_border_profile.py'
       - 'tools/test_border_profile.py'
@@ -60,6 +64,7 @@ jobs:
         run: |
           python tools/check_border_profile.py --neighbor Q02
           python tools/test_border_profile.py -v
+          python -m py_compile tools/Q02/diagnostic_sources.py
       - name: Install Chromium test dependencies
         run: |
           python -m pip install -r tools/requirements-atlas.txt
