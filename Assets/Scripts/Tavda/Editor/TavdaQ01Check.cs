@@ -26,11 +26,14 @@ namespace Tavda3D
                 root.Rebuild();
                 var q=root.ActiveTile;
                 if (!q || q.childCount!=12) throw new Exception("Incomplete Q01");
-                var cam=Camera.main.GetComponent<TavdaFreeCameraController>();
+                var gameCamera=Camera.main;
+                var cam=gameCamera.GetComponent<TavdaFreeCameraController>();
                 foreach(int index in new int[]{4,5,0})
                 {
                     var pose=cam.teleportPoints[index];
                     cam.MoveTo(pose);
+                    if(pose.VerticalFieldOfView>0 && !Mathf.Approximately(gameCamera.fieldOfView,pose.VerticalFieldOfView))
+                        throw new Exception("Incorrect field of view for "+pose.Name);
                     if(q.Find("q01_g1_school1").gameObject.activeSelf!=(pose.StudyFloor==0) ||
                        q.Find("q01_floor_1").gameObject.activeSelf!=(pose.StudyFloor==1) ||
                        q.Find("q01_floor_2").gameObject.activeSelf!=(pose.StudyFloor==2))

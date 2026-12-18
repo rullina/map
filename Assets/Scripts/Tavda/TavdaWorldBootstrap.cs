@@ -130,7 +130,13 @@ namespace Tavda3D
                 return hit.point+Vector3.up*1.72f;
             }
             cam.teleportPoints=new List<TavdaTeleportPoint>{
-                new TavdaTeleportPoint {Name="Обзор школы № 1", Position=new Vector3(-1150,117,-222), LookTarget=new Vector3(-1228,37,-361)},
+                new TavdaTeleportPoint
+                {
+                    Name = "Обзор школы № 1",
+                    Position = new Vector3(-1150, 119, -220),
+                    LookTarget = new Vector3(-1228, 37, -361),
+                    VerticalFieldOfView = 32.8f
+                },
                 new TavdaTeleportPoint {Name="Пушкина · у ворот", Position=Eye(-1229.36f,-317.85f), LookTarget=Local(43.15f,1,2.34f)},
                 new TavdaTeleportPoint {Name="Народная · спортзал", Position=Eye(-1164,-387.79f), LookTarget=new Vector3(-1187,39,-365)},
                 new TavdaTeleportPoint {Name="Рабочая · переход", Position=Eye(-1346.84f,-351.68f), LookTarget=new Vector3(-1318,36.2f,-342)},

@@ -10,11 +10,13 @@ namespace Tavda3D
         public int StudyFloor;
         public Vector3 Position;
         public Vector3 LookTarget;
+        public float VerticalFieldOfView;
     }
 
     /// <summary>
     /// Smooth free-fly camera with scrollable teleport menu for the Q01 viewpoints.
     /// </summary>
+    [RequireComponent(typeof(Camera))]
     public class TavdaFreeCameraController : MonoBehaviour
     {
         public float moveSpeed = 35f;
@@ -23,6 +25,8 @@ namespace Tavda3D
         public List<TavdaTeleportPoint> teleportPoints = new List<TavdaTeleportPoint>();
 
         public System.Action<int> DisplaySection;
+        private Camera _camera;
+        private float _defaultFieldOfView;
         private int _section;
         private Vector3 _mouse;
         private float _yaw;
@@ -30,12 +34,19 @@ namespace Tavda3D
         private bool _showMenu;
         private Vector2 _scroll;
 
+        private void Awake()
+        {
+            _camera = GetComponent<Camera>();
+            _defaultFieldOfView = _camera.fieldOfView;
+        }
+
         public void MoveTo(TavdaTeleportPoint tp)
         {
             _section=tp.StudyFloor;
             DisplaySection?.Invoke(_section);
             transform.position = tp.Position;
             transform.LookAt(tp.LookTarget);
+            _camera.fieldOfView = tp.VerticalFieldOfView > 0 ? tp.VerticalFieldOfView : _defaultFieldOfView;
             SyncRotation();
         }
 
