@@ -58,6 +58,93 @@ class ProgressImport(unittest.TestCase):
         self.page.reload()
         self.assertEqual(self.export(), self.original)
 
+    def peer_with_note_visible(self):
+        peer = self.page.context.new_page()
+        self.addCleanup(peer.close)
+        peer.goto(self.page.url)
+        peer.get_by_role("button", name="Заметки", exact=True).click()
+        return peer
+
+    def assert_import_stopped(self, reason):
+        self.page.locator("#confirmLoad").click()
+        expect(self.page.locator("#dialogName")).to_have_text("Импорт остановлен")
+        expect(self.page.locator("#content")).to_contain_text(reason)
+        expect(self.page.locator("#confirmLoad")).to_have_count(0)
+        expect(self.page.locator("#cancelConflict")).to_be_focused()
+
+    def test_stale_before_preview_can_export_unsaved_note_without_overwriting_peer(self):
+        p = self.page
+        p.set_viewport_size({"width": 320, "height": 720})
+        p.evaluate("""() => {
+            Storage.prototype.setItem = () => { throw new DOMException('Full', 'QuotaExceededError'); };
+        }""")
+        p.locator("#note").fill("Несохранённая запись в первой вкладке")
+        peer = self.peer_with_note_visible()
+        expect(peer.locator("#note")).to_have_value("Локальная заметка")
+        peer.locator("#note").fill("Запись из второй вкладки")
+
+        self.choose(SEED)
+        self.assert_import_stopped("Прогресс в хранилище браузера изменился")
+        expect(p.locator("#content")).to_contain_text("обновите страницу")
+        snapshot = self.download("#exportAfterConflict")
+        self.assertEqual(snapshot["items"]["Q02"]["note"], "Несохранённая запись в первой вкладке")
+        dialog = p.get_by_role("dialog", name="Импорт остановлен")
+        expect(dialog).to_be_visible()
+        self.assertTrue(dialog.evaluate("(node) => node.scrollWidth <= node.clientWidth"))
+        p.locator("#cancelConflict").click()
+        expect(p.locator("#note")).to_have_value("Несохранённая запись в первой вкладке")
+        p.reload()
+        self.assertEqual(self.export()["items"]["Q02"]["note"], "Запись из второй вкладки")
+
+    def test_peer_changes_after_preview_stop_import(self):
+        self.choose(SEED)
+        peer = self.peer_with_note_visible()
+        peer.locator("#note").fill("Новая запись, пока открыт предпросмотр")
+        self.assert_import_stopped("Прогресс в хранилище браузера изменился")
+        self.assertEqual(self.download("#exportAfterConflict"), self.original)
+        self.page.locator("#cancelConflict").click()
+        self.page.reload()
+        self.assertEqual(self.export()["items"]["Q02"]["note"], "Новая запись, пока открыт предпросмотр")
+
+    def test_import_stops_if_storage_cannot_be_read(self):
+        self.choose(SEED)
+        self.page.evaluate("""() => {
+            Storage.prototype.getItem = () => { throw new DOMException('Blocked', 'SecurityError'); };
+        }""")
+        self.assert_import_stopped("Не удалось сверить прогресс с хранилищем браузера")
+        self.assertEqual(self.download("#exportAfterConflict"), self.original)
+        self.page.locator("#cancelConflict").click()
+        self.assert_unchanged()
+
+    def test_import_stops_when_startup_storage_snapshot_was_unavailable(self):
+        p = self.page
+        p.add_init_script("""(() => {
+            const read = Storage.prototype.getItem;
+            Storage.prototype.getItem = () => { throw new DOMException('Blocked', 'SecurityError'); };
+            window.enableStorageReads = () => { Storage.prototype.getItem = read; };
+        })()""")
+        p.reload()
+        p.evaluate("window.enableStorageReads()")
+        self.choose(SEED)
+        self.assert_import_stopped("Не удалось сверить прогресс с хранилищем браузера")
+        persisted = p.evaluate("JSON.parse(localStorage.getItem('tavda-q01-tracker-v1'))")
+        self.assertEqual(persisted["items"]["Q02"]["note"], "Локальная заметка")
+
+    def test_import_works_after_reading_empty_or_malformed_storage(self):
+        for raw in (None, "{malformed"):
+            with self.subTest(raw=raw):
+                self.page.evaluate("""raw => {
+                    const key = 'tavda-q01-tracker-v1';
+                    if (raw === null) localStorage.removeItem(key);
+                    else localStorage.setItem(key, raw);
+                }""", raw)
+                self.page.reload()
+                self.choose({**SEED, "queue": ["Q02"]})
+                self.page.locator("#confirmLoad").click()
+                expect(self.page.locator("#toast")).to_have_text("Прогресс загружен")
+                self.page.reload()
+                self.assertEqual(self.export()["queue"], ["Q02"])
+
     def test_bad_containers_preserve_existing_progress(self):
         for field, value in [("items", []), ("decisions", []), ("log", None), ("newIdeas", False)]:
             with self.subTest(field=field):
