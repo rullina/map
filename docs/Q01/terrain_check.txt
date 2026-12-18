@@ -2,6 +2,7 @@ Welded DEM | vertices 349 triangles 572 open edges strictly at perimeter 124
 H min/max: 73.228 80.999 max triangle grade % 6.982
 goal_white 336 max bottom vs ground -0.097 above by >1cm 0
 metal_fence_dark 14364 max bottom vs ground -0.2653 above by >1cm 0
+metal_pole 294 max bottom vs ground -0.2354 above by >1cm 0
 plinth_s1_grey 462 max bottom vs ground -1.25 above by >1cm 0
 porch_concrete 420 max bottom vs ground -0.63 above by >1cm 0
 plinth_s1_grey 1084 max bottom vs ground -1.0011 above by >1cm 0

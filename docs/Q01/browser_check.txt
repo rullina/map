@@ -1,0 +1,3 @@
+1410 885 OK 9 views, mobile width, profile, theme, search, queue, tasks, decisions, reload, journal, export / import, agent handoff, blocked list, school address
+390 846 OK 9 views, mobile width, profile, theme, search, queue, tasks, decisions, reload, journal, export / import, agent handoff, blocked list, school address
+360 745 OK 9 views, mobile width, profile, theme, search, queue, tasks, decisions, reload, journal, export / import, agent handoff, blocked list, school address

@@ -1,5 +1,5 @@
 1 JSON files decoded
-q01_g1_school1.bytes vertices 27106 sample -39.78325
+q01_g1_school1.bytes vertices 28045 sample -4.8955
 q01_g2_nw_row.bytes vertices 5092 sample -62.48349
 q01_g3_ne_row.bytes vertices 3630 sample 4.53633
 q01_g4_east_row.bytes vertices 3288 sample -33.12357
@@ -9,5 +9,7 @@ q01_static_details.bytes vertices 20477 sample 37.71055
 q01_vegetation.bytes vertices 103141 sample -97.60864
 q01_ground.bytes vertices 1854 sample -150
 q01_optional.bytes vertices 12126 sample -12.45997
-Triangles 77064
+q01_floor_1.bytes vertices 29561 sample -46.72647
+q01_floor_2.bytes vertices 27756 sample -46.72647
+Triangles 106297
 Floor v 349 faces 572

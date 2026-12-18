@@ -1,4 +1,4 @@
-q01_g1_school1.obj 27106 vertices, 14020 triangles
+q01_g1_school1.obj 28045 vertices, 14505 triangles
 q01_g2_nw_row.obj 5092 vertices, 2572 triangles
 q01_g3_ne_row.obj 3630 vertices, 1836 triangles
 q01_g4_east_row.obj 3288 vertices, 1664 triangles
@@ -8,8 +8,14 @@ q01_static_details.obj 20477 vertices, 10617 triangles
 q01_vegetation.obj 103141 vertices, 36221 triangles
 q01_ground.obj 1854 vertices, 1108 triangles
 q01_optional.obj 12126 vertices, 5534 triangles
-PASS | mesh faces: 77064 collision input: 33890 unique: 77064
+q01_floor_1.obj 29561 vertices, 14828 triangles
+q01_floor_2.obj 27756 vertices, 13920 triangles
+PASS | mesh faces: 106297 collision input: 63123 unique: 106297
 PASS | roads: 12 building outlines: 40 door centre error (m): 0.09
 PASS | terrain samples: 14406 max. absolute offset error (m): 5.3e-06
 PASS | Q01 only. Ground area (m2): 89999.999 height grid (19, 19) plants (trees): 251
 PASS | continuous floor triangles: 572 visual union deficit + excess in m2: 0.000959
+PASS | assumed layout: class 11 532 m2
+PASS | assumed layout: practice 4 193 m2
+PASS | assumed layout: library 1 55 m2
+PASS | assumed layout: gym 1 280 m2
