@@ -9,6 +9,7 @@ def run(*args):
 def snapshot():
     files=list((root/'Assets/StreamingAssets/quarters').glob('*'))+list((root/'tools/Q01/models').glob('*'))+[root/'tools/Q01/rooms.json']
     return {p.relative_to(root):hashlib.sha256(p.read_bytes()).hexdigest() for p in files if p.is_file()}
+run('tools/check_border_profile.py','--neighbor','Q02')
 before=snapshot()
 run('tools/Q01/generate.py')
 first=snapshot()
