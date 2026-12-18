@@ -56,6 +56,17 @@ if args.from_dir:
 for ident,file in [('atlas','atlas'),('seed','progress')]:
     html=replace(html,ident,raw(root/'map'/(file+'.json')))
 atlas,seed,data=(json.loads(replace(html,k)) for k in ('atlas','seed','data'))
+def csvdata(name):
+    with (root/'docs/Q01'/(name+'.csv')).open(encoding='utf-8-sig',newline='') as f:
+        return list(csv.reader(f))[1:]
+for tbl in ('sectors','seams','junctions'):
+    data[tbl]=csvdata(tbl)
+html=replace(html,'data',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
+checks=atlas['facts']
+need(checks['seams']==len(data['seams']) and checks['axes']==len(csvdata('roads')),'Road metadata')
+need(checks['borderSamples']==len(csvdata('border_heights')) and len(data['sectors'])==9,'Survey metadata')
+need(sum(int(row[5]) for row in data['sectors'])==checks['buildings'],'Sector assignment')
+need(all(data['grid'][k]==v for k,v in json.loads(take(root/'tools/Q01/grid.json')).items()),'DEM grid')
 need(atlas['schema']=='tavda-atlas-v1' and seed['schema']=='tavda-q01-v1','Schema')
 date.fromisoformat(atlas['date'])
 g=atlas['grid']
@@ -118,7 +129,10 @@ for k in dict.fromkeys(row[1] for row in atlas['ideas']):
             ideas+=f"\n### {i} · {t}\n\n{p} · {s} · {source}\n\n{desc}\n"
 web=header('Страницы для локальной проверки')+'[Задание агенту](LOCAL_AGENT.md) · [Журнал источников](Q01/SOURCES.md)\n\nНи одна из записей ниже не доказывает наличие снимка. Сохраняйте ID до закрытия.\n'
 for i,q,p,t,url,err,w in atlas['blocked']:
-    web+=f"\n### {i} · {q} · {p} · [{t}]({url})\n\n{err}\n\n{w}\n"
+    need(i in atlas['attempts'],i)
+    attempted=atlas['attempts'][i]
+    date.fromisoformat(attempted)
+    web+=f"\n### {i} · {q} · {p} · [{t}]({url})\n\n{attempted} · {err}\n\n{w}\n"
 for name,s in [('index.html',html),('map/cells.csv',buf.getvalue()),('docs/ATLAS.md',plan),('docs/IDEAS.md',ideas),('docs/WEB_BACKLOG.md',web)]:
     file=root/name
     if args.check: need(file.exists() and take(file)==s,'Stale '+name+' — run python map/build.py')

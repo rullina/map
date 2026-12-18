@@ -1,0 +1,36 @@
+"""Rebuild twice, diff hashes and test Q01, Unity metadata and Atlas. Run in a working copy."""
+import hashlib, os, re, subprocess, sys
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]
+def run(*args):
+    env=os.environ.copy()
+    env.pop('PYTHONOPTIMIZE',None)
+    subprocess.run([sys.executable,'-B','-X','utf8',*args],check=True,cwd=root,env=env)
+def snapshot():
+    files=list((root/'Assets/StreamingAssets/quarters').glob('*'))+list((root/'tools/Q01/models').glob('*'))+[root/'tools/Q01/rooms.json']
+    return {p.relative_to(root):hashlib.sha256(p.read_bytes()).hexdigest() for p in files if p.is_file()}
+before=snapshot()
+run('tools/Q01/generate.py')
+first=snapshot()
+run('tools/Q01/generate.py')
+second=snapshot()
+if first!=second:raise SystemExit('Non-deterministic bake')
+changes=[str(k) for k,v in second.items() if k.parts[:3]!=('tools','Q01','models') and before.get(k)!=v]
+print('Repeat build OK. Updated files:',changes,flush=True)
+run('tools/Q01/validate.py')
+run('tools/Q01/terrain_check.py')
+guids={}
+for p in (root/'Assets').rglob('*'):
+    if p.name.startswith('.'):continue
+    if p.suffix!='.meta':
+        if not Path(str(p)+'.meta').is_file():raise SystemExit('Missing metadata for '+str(p))
+        continue
+    m=re.search('^guid: ([a-f0-9]{32})',p.read_text(encoding='utf-8-sig'),re.M)
+    if not p.with_suffix('').exists() or not m or m[1] in guids:raise SystemExit('Invalid metadata '+str(p))
+    guids[m[1]]=p
+for p in [root/'ProjectSettings'/f for f in ('EditorBuildSettings.asset','GraphicsSettings.asset','QualitySettings.asset')]+[root/'Assets/Scenes/TavdaMain.unity']:
+    for key in re.findall(r'guid: ([0-9a-f]{32})',p.read_text(encoding='utf-8-sig')):
+        if not key.startswith('0000000000000000') and key not in guids:raise SystemExit(f'{p.name} unresolved GUID {key}')
+print(len(guids),'unique Unity GUIDs',flush=True)
+run('map/build.py','--check')
+print('Offline checks passed. Unity Play Mode check is separate.')
