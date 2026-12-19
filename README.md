@@ -4,6 +4,8 @@
 
 **[Продолжить одним промптом на ПК](docs/NEXT.md)** · [План и журнал](docs/ATLAS.md) · [Замысел](docs/IDEAS.md) · [Ревью до и после](docs/Q01/REVIEW.md) · [Скачать проект](https://github.com/rullina/map/archive/refs/heads/main.zip)
 
+Атлас Тавды ведёт геометрию и проверки местности. Состояние реализации игры и её замысел ведутся в `rullina/kvartal01`, подбор материалов и стенды — в `rullina/assets`. Эти ссылки также доступны в меню «Источники» офлайн-Атласа. [Атлас и Замысел игры](https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md) · [Ассеты](https://github.com/rullina/assets/blob/main/README.md)
+
 ![Атлас Тавды с картой и проверками](docs/views/atlas.png)
 
 ## Открыть Атлас

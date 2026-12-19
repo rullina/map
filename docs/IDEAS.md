@@ -92,6 +92,6 @@ OSM для геометрии, World Imagery для сравнения, Copernic
 
 ### R-03 · Принципы соседнего Атласа
 
-P1 · Оставить · [Основание](https://github.com/rullina/kvartal01/blob/map/unity-ideas-first/docs/map/UPDATE.md)
+P1 · Оставить · [Основание](https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md)
 
 Отдельные решения владельца, приоритеты и журнал работ. Интерактивная карта открывается локально.
