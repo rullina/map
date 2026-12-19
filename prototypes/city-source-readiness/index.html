@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Городской Атлас · Состояние источников</title>
+<style>
+:root{font:100%/1.5 system-ui,sans-serif;color:#172e32;background:#eef3f2}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}
+main{max-width:55rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}
+header{border-top:.375rem solid #205748;padding:1rem 0}
+h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.12;margin:.35rem 0 .65rem}
+p{margin:.4rem 0}
+.kicker{font-weight:700;color:#205748}
+.choice{display:flex;align-items:center;gap:.45rem;width:fit-content;min-height:2.75rem;padding:.3rem .7rem;background:#fff;border:1px solid #78948c;border-radius:.35rem;cursor:pointer}
+input:focus-visible{outline:3px solid #1359b9;outline-offset:3px}
+#summary{font-weight:650;margin:1rem 0 .55rem}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin:0}
+.counts>div{min-width:0;padding:.65rem .8rem;background:#fff;border:1px solid #9fb1ab;border-radius:.55rem;overflow-wrap:anywhere}
+dt{font-weight:650}
+dd{margin:0;font-size:clamp(1.4rem,4vw,2rem);font-variant-numeric:tabular-nums}
+.note{color:#30474b;margin-block:.8rem}
+@media(max-width:44rem){.counts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">Городской Атлас · офлайн-прототип</p>
+<h1>Состояние источников</h1>
+<p>Только агрегированные числа по вымышленным метаданным. День проверки зафиксирован: <time datetime="2030-03-01">1 марта 2030</time>. Порог свежести в примере: 90 дней.</p>
+</header>
+<label id="scenario" class="choice" hidden><input id="empty" type="checkbox"> Показать пустой набор</label>
+<p id="summary" role="status" aria-live="polite" aria-atomic="true">Сводка ещё не рассчитана.</p>
+<dl class="counts" aria-label="Количество источников по состояниям">
+<div><dt>Проверено</dt><dd id="verified">—</dd></div>
+<div><dt>Устарело</dt><dd id="stale">—</dd></div>
+<div><dt>На проверке</dt><dd id="unchecked">—</dd></div>
+<div><dt>Нет данных</dt><dd id="noData">—</dd></div>
+</dl>
+<p class="note">«На проверке» означает, что данные есть, но подтверждённой даты проверки нет. «Нет данных» означает, что для записи ещё не получены метаданные источника. Сводка не оценивает готовность карты.</p>
+<noscript><p>Для расчёта демонстрационной сводки включите JavaScript.</p></noscript>
+</main>
+<script id="summary-logic">
+"use strict";
+
+const AS_OF = "2030-03-01";
+const MAX_AGE_DAYS = 90;
+const DAY_MS = 86_400_000;
+const EXAMPLE = [
+  { hasData: true, checkedOn: "2030-02-22" },
+  { hasData: true, checkedOn: "2029-12-01" },
+  { hasData: true, checkedOn: "2029-11-30" },
+  { hasData: true, checkedOn: null },
+  { hasData: true, checkedOn: null },
+  { hasData: false, checkedOn: null }
+];
+
+function dayNumber(iso) {
+  if (typeof iso !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+    throw new Error("Некорректный формат даты");
+  }
+  const value = Date.parse(iso + "T00:00:00Z");
+  if (!Number.isFinite(value) || new Date(value).toISOString().slice(0, 10) !== iso) {
+    throw new Error("Некорректная календарная дата");
+  }
+  return value / DAY_MS;
+}
+
+function summarize(records, asOf = AS_OF, limit = MAX_AGE_DAYS) {
+  if (!Array.isArray(records) || !Number.isInteger(limit) || limit < 0) {
+    throw new Error("Некорректные параметры сводки");
+  }
+  const reference = dayNumber(asOf);
+  const counts = { verified: 0, stale: 0, unchecked: 0, noData: 0 };
+  for (const record of records) {
+    if (!record || typeof record.hasData !== "boolean") {
+      throw new Error("Некорректная запись");
+    }
+    if (!record.hasData) {
+      if (record.checkedOn !== null) throw new Error("Дата без данных");
+      counts.noData++;
+    } else if (record.checkedOn === null) {
+      counts.unchecked++;
+    } else {
+      const age = reference - dayNumber(record.checkedOn);
+      if (age < 0) throw new Error("Дата проверки позже дня сводки");
+      counts[age <= limit ? "verified" : "stale"]++;
+    }
+  }
+  return counts;
+}
+</script>
+<script id="summary-ui">
+"use strict";
+
+const emptyChoice = document.querySelector("#empty");
+const scenario = document.querySelector("#scenario");
+
+function renderSummary() {
+  const records = emptyChoice.checked ? [] : EXAMPLE;
+  const counts = summarize(records);
+  for (const [key, value] of Object.entries(counts)) {
+    document.querySelector("#" + key).textContent = String(value);
+  }
+  document.querySelector("#summary").textContent = records.length === 0
+    ? "Нет записей для оценки."
+    : "Всего записей: " + records.length + ".";
+}
+
+emptyChoice.addEventListener("change", renderSummary);
+renderSummary();
+scenario.hidden = false;
+</script>
+</body>
+</html>
