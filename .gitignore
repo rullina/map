@@ -25,4 +25,7 @@ __pycache__/
 .env.*
 /progress-*.json
 /tavda-progress-*.json
+# Keep dated browser backups (including numbered copies) private in subfolders.
+tavda-progress-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].json
+tavda-progress-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9] ([0-9]*).json
 /tools/Q01/models/
