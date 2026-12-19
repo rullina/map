@@ -71,5 +71,5 @@ jobs:
         run: |
           python -m pip install -r tools/requirements-atlas.txt
           python -m playwright install --with-deps --only-shell chromium
-      - name: Test offline progress import in Chromium
+      - name: Test offline progress import in desktop Chromium
         run: python tools/test_progress_import.py -v

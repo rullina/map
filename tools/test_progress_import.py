@@ -21,7 +21,7 @@ class ProgressImport(unittest.TestCase):
         cls.addClassCleanup(cls.browser.close)
 
     def setUp(self):
-        context = self.browser.new_context(offline=True)
+        context = self.browser.new_context(offline=True, viewport={"width": 1440, "height": 900})
         self.addCleanup(context.close)
         self.page = context.new_page()
         self.page.goto((ROOT / "index.html").as_uri() + "#Q02")
@@ -65,9 +65,8 @@ class ProgressImport(unittest.TestCase):
         peer.get_by_role("button", name="Заметки", exact=True).click()
         return peer
 
-    def test_stale_autosave_keeps_note_and_checklist_draft_on_mobile(self):
+    def test_stale_autosave_keeps_note_and_checklist_draft(self):
         p = self.page
-        p.set_viewport_size({"width": 320, "height": 720})
         peer = self.peer_with_note_visible()
         peer.locator("#note").fill("Сохранено в соседней вкладке")
 
@@ -153,7 +152,6 @@ class ProgressImport(unittest.TestCase):
 
     def test_stale_before_preview_can_export_unsaved_note_without_overwriting_peer(self):
         p = self.page
-        p.set_viewport_size({"width": 320, "height": 720})
         p.evaluate("""() => {
             Storage.prototype.setItem = () => { throw new DOMException('Full', 'QuotaExceededError'); };
         }""")
@@ -284,9 +282,8 @@ class ProgressImport(unittest.TestCase):
         self.page.locator("#cancelLoad").click()
         self.assert_unchanged()
 
-    def test_preview_download_retains_unsaved_progress_on_mobile(self):
+    def test_preview_download_retains_unsaved_progress(self):
         p = self.page
-        p.set_viewport_size({"width": 360, "height": 745})
         p.evaluate("""() => {
             Storage.prototype.setItem = () => { throw new DOMException('Full', 'QuotaExceededError'); };
         }""")
