@@ -136,6 +136,7 @@ header{gap:25px}nav{gap:20px}#fileOpen{white-space:nowrap}
   ["T-07","Q01","P1","done","Изолировать первый квадрат","В проекте остался один квадрат. Картографическая подложка вынесена из Unity.","docs/Q01/validation.txt"]
  ],
  "events":[
+  ["E-13","2026-12-19","Q01","Связи с Атласом игры и ассетами","Из меню «Источники» доступны Атлас и Замысел игры, подбор ассетов и стенды.","README.md"],
   ["E-12","2026-12-19","Q01","Готовые ассеты для «Квартала 01»","В правилах закрепили работу с приобретёнными пакетами Unity и готовыми материалами по персональным разрешениям владельца.","AGENTS.md"],
   ["E-11","2026-12-18","Q01","Читаемость входной таблички","Исправлены обе строки в генераторе и пересобран кэш. Старый кэш провалил проверку порядка букв, новый её прошёл. Подтверждение в Game и Player открыто.","docs/Q01/REVIEW.md"],
   ["E-10","2026-12-18","Q01","Проверка Game и Win64 Player","На 0c8ed0f проверены сборка, обе пересборки, ориентация кадра и маршруты PhysX. Выявлено отражение входной таблички. ПКМ в Player остаётся проверить.","docs/Q01/REVIEW.md"],
@@ -163,7 +164,7 @@ header{gap:25px}nav{gap:20px}#fileOpen{white-space:nowrap}
  ["C-05","Ограничения","P0","Оставить","Использовать готовые ассеты","Выбирать готовые материалы по задаче и применять их в пределах приобретённых лицензий и персональных разрешений владельца. Атрибуцию сохранять по условиям использования.","Владелец"],
  ["R-01","Референсы","P0","Оставить","Официальные материалы школы","Страница объектов с разбивкой по адресам, фотографиями и справкой об оснащении.","https://tavda-sosh1.edusite.ru/sveden/objects"],
  ["R-02","Референсы","P1","Оставить","План и высоты","OSM для геометрии, World Imagery для сравнения, Copernicus DSM для контроля. Дворы и дорога требуют дополнительных источников.","docs/SOURCES.md"],
- ["R-03","Референсы","P1","Оставить","Принципы соседнего Атласа","Отдельные решения владельца, приоритеты и журнал работ. Интерактивная карта открывается локально.","https://github.com/rullina/kvartal01/blob/map/unity-ideas-first/docs/map/UPDATE.md"]
+ ["R-03","Референсы","P1","Оставить","Принципы соседнего Атласа","Отдельные решения владельца, приоритеты и журнал работ. Интерактивная карта открывается локально.","https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md"]
  ],
  "attempts":{"WEB-01": "2026-12-18", "WEB-02": "2026-12-18", "WEB-03": "2026-12-18", "WEB-04": "2026-12-18", "WEB-05": "2026-12-18", "WEB-06": "2026-12-18", "WEB-07": "2026-12-18", "WEB-08": "2026-12-18", "WEB-09": "2026-12-18", "WEB-10": "2026-12-18", "WEB-11": "2026-12-18"},
  "blocked":[
@@ -778,7 +779,15 @@ function appendTasks(){
 }
 $('ideas').onclick=()=>ideasPage();$('history').onclick=historyPage;$('agent').onclick=ai;
 const baseSources=$('sources').onclick;
-$('sources').onclick=()=>{baseSources();$('content').insertAdjacentHTML('afterbegin','<div class="row wrap">'+btn('missing','Локальному агенту · '+atlas.blocked.length+' страниц','list','btn primary')+'</div>');$('missing').onclick=missing};
+$('sources').onclick=()=>{
+ baseSources();
+ $('content').insertAdjacentHTML('afterbegin',
+  '<div class="row wrap">'+btn('missing','Локальному агенту · '+atlas.blocked.length+' страниц','list','btn primary')+'</div>'+
+  '<h3>Квартал 01</h3><div class="links">'+
+  ext('Атлас и Замысел игры','https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md')+
+  ext('Ассеты и стенды','https://github.com/rullina/assets/blob/main/README.md')+'</div>');
+ $('missing').onclick=missing
+};
 $('theme').onclick=()=>{document.body.classList.toggle('dark');if($('profile'))profile();redraw()};
 window.addEventListener('keydown',e=>{if($('modal').open||['INPUT','TEXTAREA'].includes(e.target.tagName)||e.ctrlKey||e.metaKey)return;if(e.code==='KeyJ')historyPage();if(e.code==='KeyF')$('city').click()})
 
