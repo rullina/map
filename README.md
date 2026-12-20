@@ -42,7 +42,7 @@
 
 Для работы над «Кварталом 01» можно использовать готовые ассеты из `Assets` и `rullina/assets` в пределах приобретённых лицензий и персональных разрешений владельца. [Правила работы с ассетами](AGENTS.md#готовые-ассеты-для-квартала-01)
 
-[Инструкции агенту](AGENTS.md) · [Правила и сборка](docs/WORKFLOW.md) · [Источники](docs/SOURCES.md) · [Сверка Q01](docs/Q01/SOURCES.md) · [Недоступные страницы](docs/WEB_BACKLOG.md) · [Локальный поиск](docs/LOCAL_AGENT.md) · [Gemini](docs/GEMINI.md)
+[Инструкции агенту](AGENTS.md) · [Правила и сборка](docs/WORKFLOW.md) · [Источники](docs/SOURCES.md) · [Сверка Q01](docs/Q01/SOURCES.md) · [Недоступные страницы](docs/WEB_BACKLOG.md) · [Локальный поиск](docs/LOCAL_AGENT.md)
 
 [Квадраты CSV](map/cells.csv) · [События, задачи и решения](map/atlas.json) · [Проверки](map/progress.json) · [Сборка Атласа](map/build.py) · [Генератор Unity](tools/Q01/generate.py)
 
