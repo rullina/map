@@ -6,7 +6,7 @@
 
 Атлас Тавды ведёт геометрию и проверки местности. Состояние реализации игры и её замысел ведутся в `rullina/kvartal01`, подбор материалов и стенды — в `rullina/assets`. Эти ссылки также доступны в меню «Источники» офлайн-Атласа. [Атлас и Замысел игры](https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md) · [Ассеты](https://github.com/rullina/assets/blob/main/README.md)
 
-**Работа с чатами.** [Передача задачи](.agents/skills/task-handoff/SKILL.md) — продолжить одну работу. [Раздача](.agents/skills/razdacha/SKILL.md) — получить независимые результаты в разных чатах.
+**Работа с чатами.** [Передача задачи](.agents/skills/task-handoff/SKILL.md) — продолжить одну работу.
 
 ![Атлас Тавды с картой и проверками](docs/views/atlas.png)
 
