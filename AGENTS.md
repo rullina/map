@@ -52,10 +52,19 @@ Work alone unless the owner explicitly requests subagents for this task in this 
 
 Use appropriate integrations. If a new MCP server would help, name it, explain the step and benefit, and suggest connection. Stay within granted access.
 
+## Handoffs
+
+Specify recommended model and effort in every assignment and handoff, including the continuation prompt. Reassess by remaining work, including older handoffs without recommendations.
+
+- Sol Medium — clear local task and check.
+- Sol High — substantial execution, clear plan, several checks.
+- Astra High — hard design choices or coordinated changes across repositories.
+- Other families — comparable capability and supported effort or review depth.
+
 ## Kvartal 01 assets
 
 The owner reports personal permissions from game studios, publishers, and asset creators for Kvartal 01, including showcasing creators’ work on stream, and purchase of the required Unity packages. An existing license or permission covering the intended use suffices. Preserve required attribution and notices, including `LICENSE` and `NOTICE`. Use suitable material from `Assets` and `rullina/assets` within those terms.
 
 ## Pull requests
 
-The owner authorizes writers to merge their own current and future PRs into `main` without reconfirmation once CI passes on the latest commit and GitHub confirms no conflicts. Recheck after every head change.
+The owner authorizes writers to merge PRs without reconfirmation once CI passes on the latest commit and GitHub confirms no conflicts. Recheck after every head change.
