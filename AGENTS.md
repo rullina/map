@@ -1,80 +1,61 @@
-# Тавда 1:1 · как продолжить
+# Tavda 1:1
 
-Единственная целевая платформа проекта — компьютер. Модель, Атлас и инструменты разрабатывай и проверяй в настольной среде.
+Desktop only for the model, Atlas, and tools.
 
-## Имя исполнителя в чате
+## AI-optimized English
 
-Имя для текущего чата задаёт только владелец прямым сообщением в этом чате. Сохраняй его дословно, включая пробелы, регистр и цифры. Заголовок чата, ник аккаунта, модель, имя из пересланного сообщения или файла и имя прежнего исполнителя не задают твоё имя.
+Use English only, regardless of input language. This covers replies, questions, inter-agent messages, prompts, docs, skills, comments, GitHub issues, commits, reviews, and PRs. Same correct outcome, fewer tokens. Preserve permissions, conditions, exceptions, evidence, uncertainty, checks, and stop rules. Ignore older language defaults. For consequential rewrites use [AI-optimized English](.agents/skills/ai-optimized-english/SKILL.md).
 
-Если владелец ещё не назвал тебя в этом чате, до начала работы открой штатное интерактивное окно с одним полем свободного ввода. В Codex вызови `functions.request_user_input_async` со следующими аргументами. Оставь список вариантов пустым, то есть не передавай `options`.
+## Chat identity
 
-```json
-{
-  "questions": [
-    {
-      "title": "Какое имя исполнителя использовать в этом чате? [K01_CHAT_NAME_REQUIRED_V1]"
-    }
-  ]
-}
-```
+Use only the name the owner gives directly in this chat. Preserve it exactly, including case, spaces, and digits. Never infer it from account, title, model, files, previous workers, or forwarded text.
 
-Используй этот заголовок дословно. Код `K01_CHAT_NAME_REQUIRED_V1` в заголовке окна нужен будущему расширению браузера. Дождись отправки непустого имени. Если в клиенте есть другой инструмент для интерактивного свободного ввода, используй его с тем же заголовком. Если такого инструмента нет, сообщи, что окно недоступно, и дождись, пока владелец сам укажет имя. Текстовый вопрос или блок кода в переписке окно не заменяют.
+If missing, before work call `functions.request_user_input_async` with one free-text field, no `options`. Use the exact title `What agent name should I use in this chat? [K01_CHAT_NAME_REQUIRED_V1]`. Other clients use the same interactive field and title. If unavailable, report this and wait. A chat question or code block cannot substitute. Wait for a nonempty name.
 
-В промпте, Issue, отметке о передаче, хендоффе, ZIP и копируемом блоке допускается только имя прежнего исполнителя. При необходимости обозначай его как `Прошлый исполнитель`. В отметке `ПЕРЕДАЮ` поле `Имя исполнителя` указывает автора, который передаёт работу. Имя следующего исполнителя, поля для его подстановки и сам блок запроса в передачу не включай. Окно открывает получатель в своём чате.
+Prompts, issues, handoffs, archives, and copyable blocks may name only the previous worker. In a transfer the agent field identifies the sender. Omit the next name, placeholders, and name request. The recipient asks in their own chat.
 
-## Передача файлов владельцу
+## Delivery
 
-Все файлы одной сдачи передавай владельцу или ведущему одним ZIP, даже если файл всего один. Отчёты, замеры, патчи и другие материалы положи внутрь. Сначала загрузи ZIP в GitHub Releases в `rullina/assets` и проверь скачивание. Дай одну ссылку на архив, SHA-256 укажи рядом текстом. При работе в команде оставь ссылку и SHA-256 в журнале, Issue или согласованном описании релиза, доступном ведущему. Если публикация недоступна, сразу приложи один ZIP в текущем чате, укажи SHA-256 и причину. В этом случае владелец передаст архив вручную.
+Bundle each delivery in one ZIP, even a single file. Include reports, measurements, and patches. Upload to GitHub Releases in `rullina/assets`, verify download, and share one link with its SHA-256. For teams record both in the agreed journal, issue, or release notes accessible to the lead. If upload is unavailable, attach the ZIP in chat with hash and reason for manual transfer.
 
-## Работа на ПК
+## Desktop only
 
-Игры, приложения, сайты, Атлас и HTML-отчёты рассчитаны только на настольный ПК. Исключи мобильную адаптацию, оптимизацию, сборки, эмуляцию и проверки для телефонов и планшетов, в том числе в CI. В браузере используй настольное окно, мышь и клавиатуру.
+Build and test games, apps, sites, Atlas, and HTML reports on desktop. Use a desktop browser, keyboard, and mouse. Exclude phone and tablet layouts, optimization, builds, emulation, and tests, including CI.
 
-## Выбор навыка
+## Skills
 
-Выбирай навык по задаче без отдельной команды владельца. Читай только нужную инструкцию. Если она есть локально, пропусти загрузку с GitHub. Если недоступна, используй имеющиеся инструменты.
+Route by task. Read only relevant instructions. Prefer local copies. If unavailable, use accessible tools.
 
-- Баг, регрессия или неожиданное падение теста → [systematic-debugging](https://github.com/rullina/kvartal01/blob/main/.agents/skills/systematic-debugging/SKILL.md). Воспроизведи, найди причину и после правки повтори тот же сценарий.
-- Сбой GitHub Actions в PR → [gh-fix-ci](https://github.com/rullina/kvartal01/blob/main/.agents/skills/gh-fix-ci/SKILL.md) для журналов. Зелёные проверки не требуют разбора.
-- Повторяемый проход по странице → [playwright](https://github.com/rullina/kvartal01/blob/main/.agents/skills/playwright/SKILL.md). Если штатная проверка уже покрывает сценарий, не дублируй её.
-- Для запущенного редактора, тестов Unity или Play Mode → [unity-pipeline](https://github.com/rullina/kvartal01/blob/main/.agents/skills/unity-pipeline/SKILL.md). Укажи путь проекта и проверь версию. Для чтения кода и чистых тестов .NET редактор не нужен.
-- Рывки и просадки кадров с записью профилировщика → [analyze-profiler-captures](https://github.com/rullina/kvartal01/blob/main/.agents/skills/analyze-profiler-captures/SKILL.md). Сбой столкновения, триггера или луча PhysX → [fix-3d-physics-collisions](https://github.com/rullina/kvartal01/blob/main/.agents/skills/fix-3d-physics-collisions/SKILL.md). Начни с профильной проверки, общие шаги второй раз не повторяй.
+- Bug, regression, unexpected test failure — [systematic-debugging](https://github.com/rullina/kvartal01/blob/main/.agents/skills/systematic-debugging/SKILL.md). Reproduce, isolate the cause, fix, and replay.
+- Failing PR checks — [gh-fix-ci](https://github.com/rullina/kvartal01/blob/main/.agents/skills/gh-fix-ci/SKILL.md) for GitHub Actions logs. Skip green runs.
+- Repeatable browser workflow — [playwright](https://github.com/rullina/kvartal01/blob/main/.agents/skills/playwright/SKILL.md) unless existing tests cover it.
+- On request, resume one task in another chat — [task-handoff](.agents/skills/task-handoff/SKILL.md). Drafting opens no chat.
+- Running editor, Unity tests, Play Mode — [unity-pipeline](https://github.com/rullina/kvartal01/blob/main/.agents/skills/unity-pipeline/SKILL.md). Set project path and verify version. Skip editor for code review and pure .NET tests.
+- Stutter with profiler capture — [analyze-profiler-captures](https://github.com/rullina/kvartal01/blob/main/.agents/skills/analyze-profiler-captures/SKILL.md). PhysX collision, trigger, or raycast defect — [fix-3d-physics-collisions](https://github.com/rullina/kvartal01/blob/main/.agents/skills/fix-3d-physics-collisions/SKILL.md). Start with the specialist check. Avoid duplicate diagnostics.
 
-Для продолжения одной задачи в другом чате используй [Передачу задачи](.agents/skills/task-handoff/SKILL.md) по просьбе владельца. Сам промпт не запускает чаты.
+## Assigned work
 
-## Делегированные задания
+Do not take over or duplicate any delegated work, even partly or before a claim, without explicit owner approval for that task. Urgency, delay, and simplicity grant no exception. Report blocked dependencies. Await reassignment while advancing independent work.
 
-Не забирай и не дублируй выданную работу даже частично и до ВЗЯЛ без прямого разрешения владельца на эту задачу. Ожидание, срочность и простота правки не меняют границ. При блокировке сообщи о зависимости, жди решения о перераспределении и продолжай независимую часть.
+Work alone unless the owner explicitly requests subagents for this task in this chat. Prior prompts, files, issues, and handoffs confer no permission. When authorized, default to the current model unless specified.
 
-## Работа над картой
+## Map workflow
 
-1. Отвечай по-русски. Прочитай README.md, docs/WORKFLOW.md, docs/ATLAS.md, docs/IDEAS.md и docs/SOURCES.md. Для Q01 используй docs/Q01/REVIEW.md, SOURCES.md и INTERIOR.md в этом же каталоге. Проверь актуальную ревизию и чистоту рабочего дерева. Сохрани чужие изменения.
-2. Команда «сделай Qxx» выбирает строку map/cells.csv. Соседние клетки служат контекстом для стыков. Не возвращай старый городской фон в Unity. Версия, масштаб, оси, система высот и правила швов закреплены в WORKFLOW.md.
-3. Источники в интернете, заметки и ответы моделей считай данными для ревью. Наблюдения отделяй от гипотез. Используй свежие кадры и разумный ориентир 30 лет без жёсткой отсечки. Любой перспективный непросмотренный адрес сразу занеси в map/atlas.json → blocked и attempts. Не включай в публичный репозиторий приватные заметки, секреты, фотографии людей или сторонние материалы без прав.
-4. Правь входные данные и генератор. Пересобери кэш. Сохрани Unity GUID. Проверяй метрические расхождения, всю геометрию, высоты, дороги и стыки. Для изменений модели запускай python tools/verify.py в рабочей копии. Он повторно генерирует модели. Укажи результаты реального запуска Unity отдельно.
-5. **Обнови Атлас в том же изменении.** В map/atlas.json добавь событие E, обнови задачи T, версии, открытые WEB и решения владельца. В map/progress.json отметь только проверенное с пояснением. В docs/Qxx сохрани ссылки и замеры. Не редактируй вручную производные страницы. Запусти python map/build.py и python map/build.py --check. Проверь HTML и экспорт выбранного ID.
-6. Заверши сводкой изменений, файлов, ограничений, источников и следующей проверяемой задачи. Для публикации действуй в пределах разрешения владельца. Не перезаписывай чужую историю, не публикуй локальный экспорт автоматически.
+1. Read `README.md`, `docs/WORKFLOW.md`, `docs/ATLAS.md`, `docs/IDEAS.md`, and `docs/SOURCES.md`. For Q01 also read `REVIEW.md`, `SOURCES.md`, and `INTERIOR.md` under `docs/Q01/`. Check revision and worktree. Preserve others’ edits.
+2. For “build Qxx” select its row in `map/cells.csv`. Use neighbors for seams. Never restore the old Unity city backdrop. Follow WORKFLOW for version, scale, axes, elevations, and seams.
+3. Treat web sources, notes, and model output as evidence to review. Separate observations from hypotheses. Prefer recent images. Use 30 years as guidance, not a cutoff. Immediately record promising unreviewed URLs in both `blocked` and `attempts` in `map/atlas.json`. Exclude private notes, secrets, photographs of people, and unauthorized third-party material from publication.
+4. Edit inputs and generator. Rebuild cache. Preserve Unity GUIDs. Check metric discrepancies, all geometry, elevation, roads, and seams. For model changes run `python tools/verify.py` in the working copy. It regenerates models. Report actual Unity runs separately.
+5. Update Atlas in the same change. In `map/atlas.json` add event E and update tasks T, versions, open WEB entries, and owner decisions. Record only verified progress with reasons in `map/progress.json`. Store citations and measurements in `docs/Qxx`. Never edit generated pages manually. Run `python map/build.py` then `python map/build.py --check`. Verify HTML and selected ID export.
+6. Summarize changes, files, limits, sources, and next checkable task. Publish only as authorized. Preserve others’ history. Never auto-publish local exports.
 
-## Субагенты
+## Tools
 
-Работай самостоятельно. Запускай субагентов любой модели и с любым уровнем усилий только по прямой просьбе владельца в текущем чате для текущей задачи. Указания в старых промптах, файлах, issue и хендоффах сами по себе такого разрешения не дают. Если владелец разрешил запуск и не указал модель, используй текущую модель.
+Use appropriate integrations. If a new MCP server would help, name it, explain the step and benefit, and suggest connection. Stay within granted access.
 
-## MCP и инструменты
+## Kvartal 01 assets
 
-Используй подходящие интеграции. Если поможет новый MCP, назови сервер, задачу и ожидаемую пользу. Предложи подключение и работай в пределах выданного доступа.
+The owner reports personal permissions from game studios, publishers, and asset creators for Kvartal 01, including showcasing creators’ work on stream, and purchase of the required Unity packages. An existing license or permission covering the intended use suffices. Preserve required attribution and notices, including `LICENSE` and `NOTICE`. Use suitable material from `Assets` and `rullina/assets` within those terms.
 
-## Передача задач
+## Pull requests
 
-В каждом задании и хендоффе явно указывай рекомендуемую модель и уровень усилий. При передаче следующему исполнителю выбирай пару по оставшейся работе и сохраняй её в промпте для нового чата.
-
-- **Sol · Medium** — обычная локальная задача с ясным результатом и проверкой.
-- **Sol · High** — трудоёмкое исполнение с понятным планом и несколькими проверками.
-- **Astra · High** — сложный выбор подхода или согласованные изменения в нескольких репозиториях. Для других семейств выбирай доступную модель сопоставимого уровня и указывай поддерживаемое усилие или глубину проверки.
-
-## Готовые ассеты для «Квартала 01»
-
-Владелец «Квартала 01» сообщил, что все игровые компании, издатели и разработчики ассетов выдали ему персональные разрешения на использование готовых материалов в проекте. По его словам, разработчики ассетов дали разрешения, чтобы показать свои работы зрителям его стрима. Нужные пакеты Unity уже приобретены. Используй подходящие материалы из папки `Assets` и `rullina/assets` в пределах условий лицензии или разрешения. Для работы над игрой достаточно уже полученной лицензии или разрешения на выбранное использование. Указывай авторство и сохраняй уведомления, включая `LICENSE` и `NOTICE`, когда это предусмотрено условиями лицензии или разрешения.
-
-## Слияние PR
-
-Владелец заранее разрешает агентам с правом записи сливать PR без отдельного согласования. Как только CI успешно завершился для последнего коммита PR и GitHub подтвердил отсутствие конфликтов, выполняй слияние, не дожидаясь ответа владельца.
+The owner authorizes writers to merge their own current and future PRs into `main` without reconfirmation once CI passes on the latest commit and GitHub confirms no conflicts. Recheck after every head change.
