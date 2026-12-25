@@ -1,8 +1,8 @@
-# Замысел · Q01.8
+# Design · Q01.8
 
-2026-12-19 · [Карта](../index.html) · [Порядок обновления](WORKFLOW.md) · [Данные](../map/atlas.json)
+2026-12-19 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
-Решения владельца отделены от гипотез и результатов проверки. P0 имеет высший приоритет.
+Owner decisions are separate from hypotheses and test results. P0 has the highest priority.
 
 ## Идеи
 
@@ -86,18 +86,18 @@ P0 · Оставить · Владелец
 
 ### R-01 · Официальные материалы школы
 
-P0 · Оставить · [Основание](https://tavda-sosh1.edusite.ru/sveden/objects)
+P0 · Оставить · [Source](https://tavda-sosh1.edusite.ru/sveden/objects)
 
 Страница объектов с разбивкой по адресам, фотографиями и справкой об оснащении.
 
 ### R-02 · План и высоты
 
-P1 · Оставить · [Основание](../docs/SOURCES.md)
+P1 · Оставить · [Source](../docs/SOURCES.md)
 
 OSM для геометрии, World Imagery для сравнения, Copernicus DSM для контроля. Дворы и дорога требуют дополнительных источников.
 
 ### R-03 · Принципы соседнего Атласа
 
-P1 · Оставить · [Основание](https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md)
+P1 · Оставить · [Source](https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md)
 
 Отдельные решения владельца, приоритеты и журнал работ. Интерактивная карта открывается локально.

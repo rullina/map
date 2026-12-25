@@ -1,49 +1,49 @@
-# Регламент работы по квадратам
+# Cell workflow
 
-[Текущая очередь](ATLAS.md) · [Решения](IDEAS.md) · [Проверка на ПК](NEXT.md) · [Каталог источников](SOURCES.md)
+[Current queue](ATLAS.md) · [Decisions](IDEAS.md) · [PC checks](NEXT.md) · [Source catalog](SOURCES.md)
 
-## От команды до патча
+## From request to patch
 
-1. Зафиксировать коммит, ID и границы из [cells.csv](../map/cells.csv). Выделить соседей, запрос владельца и критерии готовности. Разделить увиденное в сцене, создаваемое при Play, файлы на диске и обещания в отчёте. Сохранить сравнимые ракурсы до правок.
-2. Сделать паспорт docs/Qxx. Для нового квадрата использовать структуру [Q01](Q01/REVIEW.md). Копировать схему таблиц, наполнять новыми наблюдениями. Девять секторов по 100 м. Для каждого записать обзор сверху, уровень глаз, высоты и белые пятна. Отдельно проверить края, частные дворы, пустыри и короткие пути.
-3. Сначала устранить ошибки запуска, масштаба и привязки. Затем рельеф и дороги, крупные объёмы и входы, ограды и деревья. Мелкие предметы и фактуры уточнять после проверки основы. Для каждой правки хранить сектор, ID, наблюдение, ссылку, дату, точность, вывод, изменение в коде и результат теста.
-4. Не выдавать рендер Blender за скриншот редактора. Для повторных кадров фиксировать XYZ, направление, FOV и разрешение. Выдерживать общий период. Публичные материалы проверять по [правилам](SOURCES.md), отказы записывать по [инструкции](LOCAL_AGENT.md).
-5. Перед сдачей выполнить сборку, сравнить результаты с предыдущей версией, записать открытые расхождения и обновить Атлас. Передать патч с исходниками и кэшем, лог проверок и краткое следующее задание. Коммитить законченными частями без перезаписи истории.
+1. Record the commit and the cell ID and bounds from [cells.csv](../map/cells.csv). Identify neighbors, the owner’s request and acceptance criteria. Distinguish scene observations, objects created on Play, files on disk and report claims. Save comparable views before editing.
+2. Create a cell record in `docs/Qxx`. For a new cell, reuse the [Q01](Q01/REVIEW.md) table structure with fresh observations. For each of nine 100 m sectors, record overhead and eye-level views, elevations and gaps. Check edges, private yards, vacant lots and shortcuts separately.
+3. Fix startup, scale and alignment first. Then address terrain and roads, major structures and entrances, fences and trees. Refine small objects and textures after validating the basics. For each edit record sector, ID, observation, link, date, accuracy, conclusion, code change and test result.
+4. Identify Blender renders accurately. Never present them as editor screenshots. For repeatable views, record XYZ, direction, FOV and resolution. Keep a consistent time period. Apply [source rules](SOURCES.md) to public material and [log access failures](LOCAL_AGENT.md).
+5. Before delivery, build, compare with the previous version, document unresolved differences and update Atlas. Deliver the source and cache patch, check log and a short next task. Commit coherent changes without rewriting history.
 
-При передаче задачи или патча укажи модель и уровень усилий для оставшейся работы. [Правила выбора](../AGENTS.md#передача-задач)
+Recommend a [model and effort](../AGENTS.md#handoffs) for the remaining work with every task or patch handoff.
 
-## Уроки исходного архива
+## Lessons from the original archive
 
-| Обнаружено | Как избежать повторения |
+| Finding | Prevent recurrence |
 |---|---|
-| Фоновый чанк 1 км приняли за рабочее окно | Активный квадрат имеет сторону 300 м. Источник границ — строка CSV. Городской слой остаётся в Атласе |
-| Внешние стены перенесены точно, ось двери разошлась с узлом на 17,66 м | Проверять входы отдельно от контура. Сейчас до узла 0,09 м. Для высоты нужен самостоятельный источник |
-| Маска убрала участки Пушкина и Калинина | Из 1 841,45 м осей 382,90 м остались без покрытия. Измерять разность линии и объединения фактических полигонов дорог целиком. Проверять ширины и обочины отдельно |
-| Ошибочный север, несовпадение методов интерполяции | Проверять координаты нескольких удалённых узлов, обе диагонали, загруженные float32 и сечение коллайдера. Работать в одной системе до самого экспорта |
-| Ошибки CS0246, CS0120, CS0139, неверный GUID URP | Сборка игрового кода, проверка связей, импорт, Play и повторная сборка нужны раздельно. Проверить лог Console и загрузку шейдеров в Player |
-| Условные сараи, ямы и машины выглядели как факты | Убраны 33 добавочные постройки. Переменные детали отделены, проработка каждого предмета зависит от доказательств. Семена генератора фиксируются |
-| Несколько адресов школы, старые вывески | Подтвердить корпус по соседям и геометрии. Не переносить план и подписи по названию организации. Указывать альтернативы и дату |
-| Процент без проверок смешивает разные виды готовности | У каждой галочки критерий и документ. Полнота чек-листа, охват фотографиями и точность положения независимы |
+| A 1 km background chunk was mistaken for the work area | Use the CSV row for the 300 m square. Keep the city layer in Atlas. |
+| Accurate exterior walls still left the door axis 17.66 m from its node | Check entrances independently of the outline. The gap is now 0.09 m. Get a separate source for height. |
+| A mask removed sections of Pushkina and Kalinina | Of 1,841.45 m of centerlines, 382.90 m lacked coverage. Measure the full line difference against the union of actual road polygons. Check widths and shoulders separately. |
+| North was wrong and interpolation methods differed | Check widely separated nodes, both diagonals, loaded float32 values and a collider section. Use one coordinate system through export. |
+| CS0246, CS0120, CS0139 and an incorrect URP GUID | Check game compilation, references, import, Play and rebuild separately. Inspect Console and shader loading in Player. |
+| Speculative sheds, potholes and cars appeared factual | 33 extra buildings were removed. Keep variable details separate, scale detail to evidence and fix generator seeds. |
+| Multiple school addresses and old signs | Identify the building by neighbors and geometry. Never infer plans or labels from the organization name. Record alternatives and dates. |
+| One percentage conflated different kinds of readiness | Require a criterion and supporting document for every check. Track checklist completion, photo coverage and positional accuracy separately. |
 
-## Пространственный контракт
+## Spatial contract
 
-Координаты в метрах. X = (долгота − 65.274283) × 58918.784086. Z = (58.043420 − широта) × 111319.490793. Y вверх, H = 44 + Y. Сферическая локальная аппроксимация. Вертикальный датум исходного PNG неизвестен. Для OBJ локальный X отражён и порядок треугольников изменён. Бинарный Q01M уже соответствует Unity. origin_world добавляется один раз.
+Use meters. X = (longitude − 65.274283) × 58918.784086. Z = (58.043420 − latitude) × 111319.490793. Y points up. H = 44 + Y. This local spherical approximation uses a source PNG with unknown vertical datum. For OBJ, local X is mirrored and triangle winding is reversed. Binary Q01M already uses Unity coordinates. Add `origin_world` exactly once.
 
-Минимальные X и Z включены, максимальные исключены. Владелец здания определяется центром по правилам исходной сетки, средним вершин без замыкающей. Хранить OSM ID, даже когда геометрия выступает. Например, 274846171 принадлежит Q01 и пересекает Q02 на 0,46 м². Не создавать копию. При проверке выбирать все пересекающие окно линии, включая объекты с внешней исходной точкой.
+Include minimum X and Z and exclude maxima. Assign a building by the original grid’s center rule, averaging vertices without the closing duplicate. Keep the OSM ID even for protruding geometry. For example, 274846171 belongs to Q01 and overlaps Q02 by 0.46 m². Never duplicate it. Check every line intersecting the window, even when its starting point lies outside.
 
-Сверить минимум четыре разнесённые контрольные точки и независимую пятую, записать ΔX, ΔZ и расстояние с точностью источника. Для Q01 спорный узел Пушкина × Народная дал 13,1 м по снимку с полем точности 5 м. Проверить независимость следующего снимка, не переносить всю сеть по этому узлу.
+Check at least four widely spaced control points and an independent fifth. Record ΔX, ΔZ and distance with source accuracy. At the disputed Pushkina–Narodnaya node in Q01, one image gave 13.1 m with stated accuracy of 5 m. Check that the next image is independent. Do not shift the entire network based on this node.
 
-Рельеф задают tools/Q01/grid.json и height_Q01.png. Порядок строк с севера, Y = U16 × 70 / 65535. Внутри ячейки общая диагональ u + v = 1. Пользоваться H из generate.py. Нарезать покрытия по обоим треугольникам, исключать двойное перекрытие, держать единый пол. Разметка получает только визуальный отступ. Для углубления проверять фактическую глубину и одновременно менять видимую поверхность, коллайдер и профили.
+Use `tools/Q01/grid.json` and `height_Q01.png` for terrain. Rows start in the north. Y = U16 × 70 / 65535. Both triangles share the diagonal u + v = 1. Use H from `generate.py`. Clip surfaces to both triangles, avoid double coverage and maintain one ground surface. Offset markings visually only. For depressions, verify actual depth and update surface, collider and profiles together.
 
-Сравнить [границы](Q01/border_heights.csv) с обеих сторон, включая вершины переломов, профиль между узлами и [16 выходов](Q01/seams.csv). Согласовать ширину, направление, материал, Y, тротуар, обочину и канавы при наличии. Пройти стык в обоих направлениях и проверить дубли и мерцание. Сейчас загрузчик рассчитан на один Q01. При добавлении Q02 сделать отдельный манифест, список выбранных участков и тест двух соседей, сохранив возможность открыть Q01 отдельно.
+Compare [boundary heights](Q01/border_heights.csv) from both sides, including breakpoints, profiles between nodes and [16 exits](Q01/seams.csv). Match width, direction, material, Y, sidewalk, shoulder and any ditches. Cross both ways and check for duplicates and flicker. The loader currently supports Q01 alone. When adding Q02, create a separate manifest, list the selected areas and test both neighbors together. Keep Q01 independently loadable.
 
-Для первого стыка рельефа Q01–Q02 см. [предварительную проверку T‑06](Q01/T06_PREFLIGHT.md). Она проверяет профиль на линии общей границы; проверка геометрии и сцены остаётся отдельной.
+Start with [T-06 preflight](Q01/T06_PREFLIGHT.md) for the Q01–Q02 terrain seam. It checks the shared boundary profile. Test geometry and the scene separately.
 
-## Запуск из корня проекта
+## Run from the project root
 
-Целевая версия редактора — Unity 6000.3.30f1 LTS, ревизия `2fdaaa454674`. Hub читает её из [ProjectVersion.txt](../ProjectSettings/ProjectVersion.txt). Версия URP 17.3.0 закреплена в [manifest.json](../Packages/manifest.json).
+Use Unity 6000.3.30f1 LTS, revision `2fdaaa454674`. Hub reads [ProjectVersion.txt](../ProjectSettings/ProjectVersion.txt). [manifest.json](../Packages/manifest.json) pins URP 17.3.0.
 
-Проверено с Python 3.12. В виртуальном окружении установить зависимости. Команда verify дважды перезаписывает производные файлы, запускать в рабочей копии после сохранения правок.
+Tested with Python 3.12. Install dependencies in a virtual environment. Save edits first and run in a working copy because verification rewrites derived files twice.
 
 ```sh
 python -m pip install -r tools/Q01/requirements.txt
@@ -51,25 +51,25 @@ python map/build.py
 python tools/verify.py
 ```
 
-Источник геометрии — tools/Q01/source.json, grid.json, height_Q01.png, palette.txt, generate.py, streetscape.py и interior.py. Генератор пишет tools/Q01/models, rooms.json и Assets/StreamingAssets/quarters. OBJ и MTL исключены из Git как воспроизводимые. Для редактора нужен кэш в репозитории и все .meta. Проверка сверяет SHA-256 двух генераций, геометрию, материалы, дорожные линии, контуры, площади помещений, треугольники, уклоны, основания, границы, метаданные и Атлас. После изменений сравнить git diff. Прохождение проверок вне Unity не закрывает [проверку редактора](NEXT.md).
+Geometry inputs in `tools/Q01` are `source.json`, `grid.json`, `height_Q01.png`, `palette.txt`, `generate.py`, `streetscape.py` and `interior.py`. Generation writes `tools/Q01/models`, `rooms.json` and `Assets/StreamingAssets/quarters`. Git excludes reproducible OBJ and MTL files. The editor needs the tracked cache and all `.meta` files. Verification compares SHA-256 across two runs and checks geometry, materials, road lines, outlines, room areas, triangles, slopes, foundations, boundaries, metadata and Atlas. Review `git diff` after changes. Offline checks cannot complete [editor verification](NEXT.md).
 
-## Обновление Атласа человеком или агентом
+## Update Atlas
 
-Замысел хранит решения по местности, план перечисляет работу, журнал фиксирует результат. Файлы читаются локально без ключей и сервера. Для задач по ассетам указывай ID вместе с репозиторием, например `map/T-03`. [Атлас и Замысел игры](https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md) · [Ассеты](https://github.com/rullina/assets/blob/main/README.md)
+Design stores terrain decisions, the plan lists work and the journal records results. Open the files locally without keys or a server. Qualify asset task IDs by repository, for example `map/T-03`. [Game Atlas and Design](https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md) · [Assets](https://github.com/rullina/assets/blob/main/README.md)
 
-* В map/atlas.json изменить version, date и active. facts относятся к Q01. Добавить в начало events строку [ID, дата ISO, квадрат, заголовок, изменение и проверка, путь]. Старые события сохранить. Задачи tasks используют [ID, квадрат, P0–P3, статус, название, критерий, путь]. Статусы next, wip, after, done, future. Сохранять ID при переходе между статусами.
-* ideas хранит [ID, группа, приоритет, решение, заголовок, текст, источник]. Группы — Идеи, Хотелки, Ограничения, Референсы. Решения — Рассмотреть, Оставить, Отложить, Убрать. Предложение агента остаётся на рассмотрении до решения владельца. Принятие идеи не закрывает тест.
-* blocked содержит [WEB-ID, квадрат, приоритет, сервис, URL, причина, что проверить]. attempts содержит дату последней проверки по ID. Записывать сразу при каждом отказе. Результаты, включая отрицательные, хранить в журнале квадрата.
-* В map/progress.json поле items привязано к ID. done содержит индексы от 0 до 9. Не переставлять критерии без миграции. В tests первое поле — название, второе — общий критерий, третье — свидетельство Q01. Для следующего квадрата вести его собственные свидетельства. Не переносить галочки Q01. queue хранит выбранный порядок.
-* Сравнить версию пакета tavda-handoff-v1 с main. Объединить по ID заметки, локальные решения и задачи, проверить каждую новую галочку. При конфликте показать обе версии. Не заменять файлы репозитория локальным экспортом. В журнале действий не хранятся черновые тексты каждого нажатия клавиши. Актуальные значения доступны в progress.
-* Запустить команды ниже. build.py переносит сведения из JSON и трёх таблиц Q01 в HTML. Обновляет docs/ATLAS.md, IDEAS.md, WEB_BACKLOG.md и map/cells.csv. Проверить, что не потеряны ссылки, имена, даты и доказательства. Сохранять данные, страницу и журнал в одной ревизии.
+- Update `version`, `date` and `active` in `map/atlas.json`. The `facts` apply to Q01. Prepend `[ID, ISO date, cell, title, change and verification, path]` to `events`. Keep previous events. Each `tasks` row is `[ID, cell, P0–P3, status, title, criterion, path]`. Keep IDs stable through `next`, `wip`, `after`, `done` and `future`.
+- Each `ideas` row is `[ID, group, priority, decision, title, text, source]`. Group values are `Идеи`, `Хотелки`, `Ограничения`, `Референсы`. Decision values are `Рассмотреть`, `Оставить`, `Отложить`, `Убрать`. Keep agent proposals under consideration until the owner decides. Accepting an idea leaves its test open.
+- Each `blocked` row is `[WEB-ID, cell, priority, service, URL, reason, check]`. Store the latest attempt date by ID in `attempts`. Record every failure immediately. Log all results, including negative ones, in the cell journal.
+- In `map/progress.json`, key `items` by ID. The `done` indices run from 0 to 9. Never reorder criteria without migration. Each `tests` row holds the name, common criterion and Q01 evidence in that order. Record separate evidence for the next cell. Never copy Q01 checkmarks. Preserve the selected order in `queue`.
+- Compare the `tavda-handoff-v1` package version with main. Merge notes, local decisions and tasks by ID. Verify every new checkmark. Show both versions on conflict. Never replace repository files with a local export. The action log excludes per-keystroke drafts. Read current values from `progress`.
+- Run the commands below. The builder copies JSON and three Q01 tables into HTML and regenerates `docs/ATLAS.md`, `docs/IDEAS.md`, `docs/WEB_BACKLOG.md` and `map/cells.csv`. Check links, names, dates and evidence for losses. Commit data, page and journal together.
 
 ```sh
 python map/build.py
 python map/build.py --check
 ```
 
-Для правки самой карты извлечь файлы в новую папку вне репозитория. Там находятся template.html, app.js, data.json и изображения WebP. Заменять ракурсы после изменения модели. Данные sectors, seams и junctions всегда берутся из docs/Q01. В случае изменения рельефа обновить grid.data в data.json, профиль и подписи высот. Старую нумерацию клеток сохранять.
+To edit the map, extract into a new directory outside the repository. It contains `template.html`, `app.js`, `data.json` and WebP images. Replace views after model changes. Always source sectors, seams and junctions from `docs/Q01`. After terrain changes, update `grid.data` in `data.json`, the profile and elevation labels. Preserve existing cell numbers.
 
 ```sh
 python map/build.py --extract ../atlas-edit
@@ -77,9 +77,9 @@ python map/build.py --from-dir ../atlas-edit
 python map/build.py --check
 ```
 
-Контроль в настольном браузере на ПК — поиск по Q02 и Пушкина 29, план и галочка, решение и заметка, перезагрузка, экспорт и восстановление, выбор высоты, галерея, пакет ИИ и WEB. Экспортировать резервную копию до смены версии или браузера.
+In a desktop browser, test search for Q02 and Пушкина 29, plan and checkmark, decision and note, reload, export and restore, elevation selection, gallery, AI package and WEB. Export a backup before switching versions or browsers.
 
-Тест переноса прогресса открывает локальный `index.html` без сети в новом профиле и не затрагивает сохранённые данные пользователя. Локальный запуск:
+The progress transfer test opens local `index.html` offline in a fresh profile and leaves user data untouched. Run locally with these commands.
 
 ```sh
 python -m pip install -r tools/requirements-atlas.txt
@@ -87,6 +87,6 @@ python -m playwright install --only-shell chromium
 python tools/test_progress_import.py -v
 ```
 
-Если Chromium уже установлен, можно вместо его установки указать путь к нему в переменной окружения `CHROMIUM`.
+If Chromium is installed, set `CHROMIUM` to its path instead of installing it.
 
-В GitHub Actions проверка **Atlas offline checks** запускается при изменении файлов Атласа в PR в `main` и при отправке таких изменений в `main`. Её можно запустить вручную на вкладке Actions. Она проверяет актуальность сгенерированных файлов и прогоняет браузерные тесты, но не запускает Unity.
+GitHub Actions runs **Atlas offline checks** on Atlas changes in PRs targeting `main` and pushes to `main`. You can also run it manually from Actions. It checks generated files and browser behavior. It does not launch Unity.

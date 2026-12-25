@@ -109,28 +109,28 @@ for key,n in [('events',6),('ideas',7),('tasks',7),('blocked',7)]:
 def ref(key):
     return key if key.startswith('https://') else '../'+key
 def header(t):
-    return f"# {t} · {atlas['version']}\n\n{atlas['date']} · [Карта](../index.html) · [Порядок обновления](WORKFLOW.md) · [Данные](../map/atlas.json)\n\n"
-state={'next':'Следующий шаг','wip':'В работе','after':'Нужна проверка','done':'Готово','future':'Позже'}
-plan=header('Атлас Тавды')+f"Unity **{checks['editorVersion']}** · URP {checks['urpVersion']}\n\n## Квадраты в работе\n\n"
+    return f"# {t} · {atlas['version']}\n\n{atlas['date']} · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)\n\n"
+state={'next':'Next','wip':'In progress','after':'Needs review','done':'Done','future':'Later'}
+plan=header('Tavda Atlas')+f"Unity **{checks['editorVersion']}** · URP {checks['urpVersion']}\n\n## Active cells\n\n"
 for q in atlas['active']:
     done=seed['items'][q]['done']
-    plan+=f"### {q} · {len(done)} из {len(seed['tests'])}\n\n"
+    plan+=f"### {q} · {len(done)} of {len(seed['tests'])}\n\n"
     for j,(t,common,detail) in enumerate(seed['tests']):
         plan+=f"- [{'x' if j in done else ' '}] **{t}**. {detail if q=='Q01' else common}\n"
-plan+='\n## План\n\n'
+plan+='\n## Plan\n\n'
 for i,q,p,s,t,desc,r in atlas['tasks']:
-    plan+=f"### {i} · {p} · {q} · {state[s]}\n\n**{t}**. {desc} [Основание]({ref(r)})\n\n"
-plan+='## Журнал\n\n'
+    plan+=f"### {i} · {p} · {q} · {state[s]}\n\n**{t}**. {desc} [Source]({ref(r)})\n\n"
+plan+='## Journal\n\n'
 for i,d,q,t,desc,r in atlas['events']:
-    plan+=f"### {i} · {q} · {d} · {t}\n\n{desc} [Материалы]({ref(r)})\n\n"
-ideas=header('Замысел')+'Решения владельца отделены от гипотез и результатов проверки. P0 имеет высший приоритет.\n'
+    plan+=f"### {i} · {q} · {d} · {t}\n\n{desc} [Materials]({ref(r)})\n\n"
+ideas=header('Design')+'Owner decisions are separate from hypotheses and test results. P0 has the highest priority.\n'
 for k in dict.fromkeys(row[1] for row in atlas['ideas']):
     ideas+='\n## '+k+'\n'
     for i,kind,p,s,t,desc,r in atlas['ideas']:
         if kind==k:
-            source=f"[Основание]({ref(r)})" if r.startswith(('docs/','https://')) else r
+            source=f"[Source]({ref(r)})" if r.startswith(('docs/','https://')) else r
             ideas+=f"\n### {i} · {t}\n\n{p} · {s} · {source}\n\n{desc}\n"
-web=header('Страницы для локальной проверки')+'[Задание агенту](LOCAL_AGENT.md) · [Журнал источников](Q01/SOURCES.md)\n\nНи одна из записей ниже не доказывает наличие снимка. Сохраняйте ID до закрытия.\n'
+web=header('Pages to check locally')+'[Agent task](LOCAL_AGENT.md) · [Source log](Q01/SOURCES.md)\n\nNo entry below proves an image exists. Keep each ID until closure.\n'
 for i,q,p,t,url,err,w in atlas['blocked']:
     need(i in atlas['attempts'],i)
     attempted=atlas['attempts'][i]

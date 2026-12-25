@@ -414,6 +414,30 @@ class ProgressImport(unittest.TestCase):
         self.page.locator("#close").click()
         self.assert_unchanged()
 
+    def test_checklist_translation_preserves_indices_and_selected_handoff(self):
+        # The reader keys completion by position, even with older display text.
+        legacy = deepcopy(self.original)
+        legacy["tests"][0][0] = "Earlier label"
+        legacy["items"]["Q02"]["done"] = [0, 9]
+        self.choose(legacy)
+        self.page.locator("#exportBeforeLoad").click()
+        self.page.get_by_role("button", name="Заменить прогресс").click()
+        self.page.reload()
+        restored = self.export()
+        self.assertEqual(restored["items"], legacy["items"])
+        self.assertEqual(restored["tests"], SEED["tests"])
+        self.page.locator("#agent").click()
+        with self.page.expect_download() as download:
+            self.page.locator("#handoff").click()
+        packet = json.loads(download.value.path().read_text(encoding="utf-8"))
+        self.assertEqual(packet["schema"], "tavda-handoff-v1")
+        self.assertEqual(packet["selected"], "Q02")
+        self.assertEqual(packet["progress"]["items"], legacy["items"])
+        self.assertIn(legacy["items"]["Q02"]["note"], packet["prompt"])
+        self.assertNotIn(SEED["tests"][0][1], packet["prompt"])
+        self.assertIn(SEED["tests"][1][1], packet["prompt"])
+        self.assertNotIn(SEED["tests"][9][1], packet["prompt"])
+
     def test_roundtrip_browser_export(self):
         p = self.page
         p.locator("#mark").click()
