@@ -127,16 +127,17 @@ header{gap:25px}nav{gap:20px}#fileOpen{white-space:nowrap}
  "grid":{"crs":"local spherical tangent approximation","origin":[58.04342,65.274283],"scale":[58918.784086,111319.490793],"axis":["east","up","south"],"originQ01":[-1219,-356],"cell":300,"heightBase":44,"bounds":[-3469,-3806,6731,6394]},
  "facts":{"buildings":40,"axes":12,"ground_m2":90000,"height_m":[73.23,81.00],"samples":16758,"seams":16,"borderSamples":1324,"editorVersion":"6000.3.30f1","urpVersion":"17.3.0","editorTested":true,"editorTestedCommit":"0c8ed0f9b4b612b38c5f19104cba1d563b0acfdb","floorPlanVerified":false},
  "tasks":[
-  ["T-01","Q01","P0","wip","Проверить в Unity","На 0c8ed0f собрался Win64 Player с 0 ошибок и 0 предупреждений, оба Pass прошли. Проверить табличку Q01.8, ПКМ в Player и завершить проверку ракурсов и слоёв по протоколу.","docs/Q01/REVIEW.md"],
-  ["T-08","Q01","P0","wip","Сверить сборку с опубликованными ракурсами","На 0c8ed0f Game и Player совпали побайтно при 1344 × 814. Ориентация и A/D подтверждены. Исправленный кэш таблички Q01.8 прошёл проверку букв. Нужны кадры Game и Player и тест ПКМ в Player.","docs/Q01/REVIEW.md"],
-  ["T-02","Q01","P0","wip","Проверить привязку перекрёстка","Для Пушкина × Народная получены 2,1 м по WV02 от 15.04.2021 и 13,1 м по WV03 от 20.09.2024. Нужна наземная привязка или ортофото с независимой геопривязкой.","docs/Q01/visual_check_wayback.csv"],
-  ["T-03","Q01","P1","wip","Детали девяти секторов","Снять и сверить обочины, тропы, повреждения, клумбы, номера домов и опоры. Привязать каждое наблюдение.","docs/Q01/sectors.csv"],
-  ["T-04","Q01","P1","after","Проверить школьный макет","Есть площади и фотографии. Проверить этажи и отделку. Сопоставить фасад дома 29 со свежим кадром.","docs/Q01/INTERIOR.md"],
+  ["T-01","Q01","P0","wip","Verify in Unity","At 0c8ed0f the Win64 Player built with zero errors and warnings. Both passes succeeded. Check the Q01.8 sign, the right mouse button in Player and the remaining views and layers per protocol.","docs/Q01/REVIEW.md"],
+  ["T-08","Q01","P0","wip","Compare the build with published views","At 0c8ed0f Game and Player matched byte for byte at 1344 × 814. Orientation and A/D were confirmed. The corrected Q01.8 sign cache passed the lettering check. Capture Game and Player frames and test the right mouse button in Player.","docs/Q01/REVIEW.md"],
+  ["T-02","Q01","P0","wip","Check intersection alignment","At Pushkina and Narodnaya, WV02 on 2021-04-15 gave 2.1 m and WV03 on 2024-09-20 gave 13.1 m. Obtain ground control or an independently georeferenced orthophoto.","docs/Q01/visual_check_wayback.csv"],
+  ["T-03","Q01","P1","wip","Survey all nine sectors","Capture and verify shoulders, paths, damage, flower beds, house numbers and poles. Locate each observation.","docs/Q01/sectors.csv"],
+  ["T-04","Q01","P1","after","Check the school mock-up","Use available areas and photos. Verify floors and finishes. Compare the facade of number 29 with a recent image.","docs/Q01/INTERIOR.md"],
   ["T-05","Q01","P0","done","Поверхности на уклоне","На 0c8ed0f временная капсула прошла крыльцо, переход, кромки дороги, поле и открытый склон.","docs/Q01/REVIEW.md"],
-  ["T-06","Q01","P1","future","Стыки по границе","Когда будет выбран сосед, сверить все выходы, высоты, принадлежность домов и ограждения.","docs/Q01/seams.csv"],
+  ["T-06","Q01","P1","future","Check boundary seams","Once a neighbor is selected, check all exits, elevations, building ownership and fences.","docs/Q01/seams.csv"],
   ["T-07","Q01","P1","done","Изолировать первый квадрат","В проекте остался один квадрат. Картографическая подложка вынесена из Unity.","docs/Q01/validation.txt"]
  ],
  "events":[
+  ["E-21","2026-12-25","Q01","English task and verification guidance","Translated agent prompts and checklist guidance. Kept checklist indices and reviewed the Q01 evidence against the recorded revision. No new Unity acceptance.","docs/WORKFLOW.md"],
   ["E-20","2026-12-21","Q01","Ответственность за выданные поручения","Выданное поручение можно забрать, выполнить целиком или частично либо дублировать только с прямого разрешения владельца, в том числе до ВЗЯЛ. При блокировке ведущий ждёт решения владельца и продолжает независимую работу.","AGENTS.md"],
   ["E-19","2026-12-21","Q01","Единый запрос имени исполнителя","Владелец задаёт имя прямо в чате получателя. Если имени нет, агент открывает окно ввода K01_CHAT_NAME_REQUIRED_V1.","AGENTS.md"],
   ["E-18","2026-12-20","Q01","Модель и усилие в хендоффах","В заданиях и передачах указываются рекомендуемая модель и уровень усилий по оставшейся работе.","AGENTS.md"],
@@ -196,16 +197,16 @@ header{gap:25px}nav{gap:20px}#fileOpen{white-space:nowrap}
  "queue":[],
  "items":{"Q01":{"done":[0,1,2,3,4],"started":true,"note":""}},
  "tests":[
- ["Границы и масштаб","Сверить границы по ID и общей сетке. Проверить 1 м на единицу Unity.","Проверено. 300 × 300 м, X от −1369 до −1069, Z от −506 до −206. Север по −Z. Абсолютная привязка проверяется отдельно."],
- ["Контуры зданий","Сопоставить пятна с OSM и снимком. Учесть центры на границе.","Проверено. 40 пятен зданий. Два соседних контура учтены для стыков, их модели не загружены."],
- ["Дороги и тропы","Проверить все пересечения осей с фактическими треугольниками.","Все 12 осей покрыты. На 1 841,45 м исходных линий просветов в плане не обнаружено. Ширины оценочные."],
- ["Рельеф и коллайдер","Сравнить поверхность движения и сетку после экспорта. Проверить основания.","16 758 проб на единой поверхности. На 0c8ed0f капсула в Unity прошла крыльцо, переход, кромки дороги, поле и открытый склон. Просадки и канавы требуют съёмки."],
- ["Пересборка и файлы","Пересобрать всё из исходников дважды. Сравнить хеши, проверить компиляцию и кэши.","Повторная генерация и офлайн-проверки пройдены. На 0c8ed0f в Unity 6000.3.30f1 прошли Pass 1/2 и Pass 2/2. Win64 Player собрался с 0 ошибок и 0 предупреждений."],
- ["Привязка по местности","Сверить перекрёстки с независимым снимком и указать погрешность.","Пушкина × Народная. Отдельные съёмки дали 13,1 м в 2024 г. и 2,1 м в 2021 г. Поле точности обеих — 5 м. Нужна независимая наземная или ортофотопривязка."],
- ["Фасады и помещения","Проверить входы, окна и уровни. Различать фотографии разных адресов.","Есть официальные фото фасада и данные площадей. Уточнить оконные оси, цвет отделки, кровлю и расположение комнат. Не путать дома 27 и 29."],
- ["Дворы и уличные детали","Пройти все девять секторов по фото. Отметить таблички, парковку, клумбы, состояние дороги и ограждения.","Проверить по свежим кадрам проходы, тротуары, парковку, фонари, знаки, таблички, клумбы и выбоины. Машины и цветники отключаемы. Ямы не подтверждены."],
- ["Стыки с соседями","Сверить профили границ, покрытия и общие объекты с соседними моделями.","Есть 16 выходов и 1 324 значения профиля. Детальных соседей Q02, Q04, Q06 и Q08 для проверки в движении ещё нет."],
- ["Проверка в Unity","Импорт, повторная сборка, Play Mode, PhysX, шейдеры, маршруты и Profiler.","На 0c8ed0f стартовые кадры совпали побайтно при 1344 × 814, A/D подтверждены в Game и Player. Табличка Q01.8 прошла проверку кэша. В Game и Player сверить надпись, в Player отдельно проверить ПКМ."]
+ ["Bounds and scale","Check ID and shared grid bounds. Verify 1 m per Unity unit.","Verified 300 × 300 m. X runs from −1369 to −1069, Z from −506 to −206. North is −Z. Check absolute alignment separately."],
+ ["Building footprints","Compare footprints with OSM and imagery. Account for centers on boundaries.","Verified 40 footprints. Two adjacent outlines inform seam checks. Their models are unloaded."],
+ ["Roads and paths","Check every centerline intersection against actual triangles.","All 12 centerlines are covered. No plan-view gaps found along 1,841.45 m of source lines. Widths are estimates."],
+ ["Terrain and collider","Compare the movement surface and mesh after export. Check foundations.","16,758 samples on one surface. At 0c8ed0f a Unity capsule traversed the porch, crossing, road edges, field and open slope. Subsidence and ditches need survey data."],
+ ["Rebuild and files","Rebuild twice from source. Compare hashes and check compilation and caches.","Regeneration and offline checks passed. At 0c8ed0f in Unity 6000.3.30f1, Pass 1/2 and Pass 2/2 succeeded. The Win64 Player built with zero errors and warnings."],
+ ["Georeferencing","Check intersections against independent imagery and report error.","At Pushkina and Narodnaya, separate captures gave offsets of 13.1 m in 2024 and 2.1 m in 2021. Both list 5 m accuracy. Obtain independent ground control or orthophoto alignment."],
+ ["Facades and rooms","Check entrances, windows and levels. Distinguish photos by address.","Official facade photos and area figures are available. Verify window axes, finish color, roof and room layout. Distinguish numbers 27 and 29."],
+ ["Yards and street details","Review all nine sectors in photos. Record signs, parking, flower beds, road condition and fences.","Use recent images to check passages, sidewalks, parking, lights, signs, plaques, flower beds and potholes. Cars and flower beds can be hidden. Potholes remain unconfirmed."],
+ ["Neighbor seams","Compare boundary profiles, surfaces and shared objects with adjacent models.","16 exits and 1,324 profile values are available. Detailed models of Q02, Q04, Q06 and Q08 are unavailable for traversal tests."],
+ ["Unity checks","Verify import, rebuild, Play Mode, PhysX, shaders, routes and Profiler.","At 0c8ed0f the initial frames matched byte for byte at 1344 × 814. A/D worked in Game and Player. The Q01.8 sign passed cache validation. Check the lettering in Game and Player and test the right mouse button separately in Player."]
  ]
 }
 </script>
@@ -619,10 +620,10 @@ function gallery(n){
 const repo='https://github.com/rullina/map';
 function task(c){
  let todo=seed.tests.filter((_,i)=>!info(c).done.includes(i)).map(([n,t,e])=>'• '+n+'. '+(c===school?e:t)).join('\n');
- return c.id+' · '+title(c)+' · '+(c===school?'Пушкина, 29':'Тавда')+'\nX ['+(c.x-150)+', '+(c.x+150)+'), Z ['+(c.z-150)+', '+(c.z+150)+'). Центр WGS84 '+lat(c.z)+', '+lon(c.x)+'.\n'+c.roads.join(', ')+'\n'+(todo||'Все пункты отмечены. Выполни контрольную сверку перед приёмкой.')+(info(c).note?'\nМои замечания\n'+info(c).note:'')
+ return c.id+' · '+title(c)+' · '+(c===school?'29 Pushkina Street':'Tavda')+'\nX ['+(c.x-150)+', '+(c.x+150)+'), Z ['+(c.z-150)+', '+(c.z+150)+'). WGS84 center '+lat(c.z)+', '+lon(c.x)+'.\n'+c.roads.join(', ')+'\n'+(todo||'All items are checked. Verify them again before acceptance.')+(info(c).note?'\nMy notes\n'+info(c).note:'')
 }
 async function copyJob(list){
- const v='Тавда 1:1 · '+repo+'\nПрочитай README.md, AGENTS.md, docs/WORKFLOW.md и docs/SOURCES.md в main. Работай с копией последнего коммита. Подготовь редактируемый черновик. Сохрани Q01 и систему координат. Сторона ячейки 300 м, +X восток, +Z юг, +Y вверх. Одна единица равна метру. H = 44 + Y.\n\n'+list.map(task).join('\n\n')+'\n\nУкажи ID, ссылки и даты съёмки. Условные детали вынеси в отдельный слой. Проверь рельеф, дороги и стыки. Не выдавай непроверенные вещи за факты. Верни правки исходников, отчёт и изменения map/atlas.json и map/progress.json. Синхронизируй карту через python map/build.py и выполни python map/build.py --check. Не публикуй изменения автоматически.';
+ const v='Tavda 1:1 · '+repo+'\nRead README.md, AGENTS.md, docs/WORKFLOW.md and docs/SOURCES.md on main. Work in a copy of the latest commit. Prepare an editable draft. Preserve Q01 and the coordinate system. Each cell is 300 m square. +X east, +Z south, +Y up. One unit equals one meter. H = 44 + Y.\n\n'+list.map(task).join('\n\n')+'\n\nInclude IDs, links and capture dates. Put speculative details on a separate layer. Check terrain, roads and seams. Never present unverified claims as facts. Return source edits, a report and updates to map/atlas.json and map/progress.json. Sync the map with python map/build.py and run python map/build.py --check. Do not publish changes automatically.';
  try{await navigator.clipboard.writeText(v);msg('Задание скопировано · '+list.map(c=>c.id).join(', '));}
  catch{dialog('Задание для копирования','<textarea id="job" readonly></textarea>'+btn('again','Выделить текст','copy'));$('job').value=v;$('again').onclick=()=>$('job').select();$('job').select()}
 }

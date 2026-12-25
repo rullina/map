@@ -1,10 +1,10 @@
-# Страницы для локальной проверки · Q01.8
+# Pages to check locally · Q01.8
 
-2026-12-19 · [Карта](../index.html) · [Порядок обновления](WORKFLOW.md) · [Данные](../map/atlas.json)
+2026-12-19 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
-[Задание агенту](LOCAL_AGENT.md) · [Журнал источников](Q01/SOURCES.md)
+[Agent task](LOCAL_AGENT.md) · [Source log](Q01/SOURCES.md)
 
-Ни одна из записей ниже не доказывает наличие снимка. Сохраняйте ID до закрытия.
+No entry below proves an image exists. Keep each ID until closure.
 
 ### WEB-01 · Q01 · P0 · [ВКонтакте · публичная лента](https://vk.com/tavda_shcool1)
 

@@ -1,51 +1,52 @@
-# Тавда 1:1 · Атлас и школа № 1
+# Tavda 1:1 · Atlas and School No. 1
 
-**Текущий выпуск Q01.8** · Пушкина, 29 · 300 × 300 м · **Unity 6000.3.30f1 LTS** · URP 17.3.0
+**Current release Q01.8** · 29 Pushkina Street · 300 × 300 m · **Unity 6000.3.30f1 LTS** · URP 17.3.0
 
-**[Продолжить одним промптом на ПК](docs/NEXT.md)** · [План и журнал](docs/ATLAS.md) · [Замысел](docs/IDEAS.md) · [Ревью до и после](docs/Q01/REVIEW.md) · [Скачать проект](https://github.com/rullina/map/archive/refs/heads/main.zip)
+**[Continue on PC with one prompt](docs/NEXT.md)** · [Plan and journal](docs/ATLAS.md) · [Design](docs/IDEAS.md) · [Before and after](docs/Q01/REVIEW.md) · [Download project](https://github.com/rullina/map/archive/refs/heads/main.zip)
 
-Атлас Тавды ведёт геометрию и проверки местности. Состояние реализации игры и её замысел ведутся в `rullina/kvartal01`, подбор материалов и стенды — в `rullina/assets`. Эти ссылки также доступны в меню «Источники» офлайн-Атласа. [Атлас и Замысел игры](https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md) · [Ассеты](https://github.com/rullina/assets/blob/main/README.md)
+Tavda Atlas tracks geometry and terrain checks. Use `rullina/kvartal01` for game implementation and design, and `rullina/assets` for material selection and test rigs. Both links appear in the offline Atlas Sources menu. [Game Atlas and Design](https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md) · [Assets](https://github.com/rullina/assets/blob/main/README.md)
 
-**Работа с чатами.** [Передача задачи](.agents/skills/task-handoff/SKILL.md) — продолжить одну работу.
+Use [Task Handoff](.agents/skills/task-handoff/SKILL.md) to resume one task in another chat.
 
-![Атлас Тавды с картой и проверками](docs/views/atlas.png)
+![Tavda Atlas map and checks](docs/views/atlas.png)
 
-## Открыть Атлас
+<a name="открыть-атлас"></a>
+## Open Atlas
 
-На компьютере скачайте ZIP, распакуйте и откройте **index.html** в настольном браузере. Для карты достаточно одного этого файла. GitHub показывает исходный HTML. Карта, поиск, рельеф и ракурсы работают без внешних тайлов. Внешние ссылки требуют сети.
+Download and extract the ZIP on a PC. Open **index.html** in a desktop browser. That file alone runs the map. GitHub displays its HTML source. The map, search, terrain and views work without external tiles. External links require a network connection.
 
-* Введите Q02 или Пушкина 29, выберите клетку либо используйте стрелки. Сетка из 1 156 клеток служит для планирования. В Unity оставлен только Q01. Соседи по сторонам света — Q06 на севере, Q04 на востоке, Q02 на юге и Q08 на западе.
-* Нажмите на изображение школы для девяти ракурсов. В режиме «Рельеф» выберите точку. График показывает профиль через неё с севера на юг. Для Q01 перепад модели 7,77 м. В паспорте указаны секторы и выходы дорог.
-* Раскройте строку чек-листа для пояснения. В Q01 подтверждено 5 из 10 проверок. Владелец проверил сборку Win64 Player и маршруты PhysX на ревизии `0c8ed0f`. Проверка игрового вида продолжается. [Результаты Unity](docs/Q01/REVIEW.md#проверка-в-редакторе-и-win64-player--q016)
-* Закладка добавляет клетку в план. «Замысел» хранит идеи, пожелания, ограничения и референсы. «Журнал» объединяет опубликованные события и историю последних 200 местных действий. «Источники» открывает список ссылок для локального браузера.
-* Если сохранённый прогресс изменился после загрузки страницы или последнего сохранения в этой вкладке, автосохранение оставит новые правки только в открытой вкладке. Нажмите «Скачать прогресс этой вкладки» перед обновлением страницы. Правки разных вкладок не объединяются автоматически.
-* «Прогресс» сохраняет и загружает резервный JSON. Перед заменой Атлас показывает, что отличается: отметки и заметки, очередь, идеи или решения. Нажмите «Скачать текущий прогресс», чтобы сохранить копию. Импорт остановится, если сохранённый прогресс изменился после загрузки страницы или последнего сохранения в этой вкладке. При необходимости скачайте копию правок этой вкладки, обновите страницу и повторите импорт. Ошибка чтения файла или записи в хранилище также не заменяет текущий прогресс. Перед переносом файла, сменой браузера или версии сделайте экспорт. «ИИ» скачивает пакет выбранного квадрата вместе с заметками, решениями и задачами. Проверьте его перед передачей. Локальные правки появляются в GitHub после проверки и коммита.
-* «Добавить недостающее» переносит из резервной копии только новые записи квадратов, очереди, решений и идей. Записи, которые уже есть, не заменяются, даже если они пустые. Новые квадраты встают в конец очереди, журнал и версия текущего прогресса не меняются. Решение для идеи с тем же ID, но другим содержанием, не переносится.
+- Search for Q02 or Пушкина 29, select a cell or use the arrow keys. The 1,156 cells are for planning. Only Q01 remains in Unity. Its neighbors are Q06 north, Q04 east, Q02 south and Q08 west.
+- Click the school image for nine views. Select a point in Terrain to see its north–south profile. Q01 has 7.77 m of modeled relief. The cell record lists sectors and road exits.
+- Expand a checklist row for details. Q01 has passed 5 of 10 checks. The owner verified the Win64 Player build and PhysX routes at `0c8ed0f`. Gameplay view checks continue. [Unity results](docs/Q01/REVIEW.md#проверка-в-редакторе-и-win64-player--q016)
+- Bookmark a cell to add it to the plan. Design stores ideas, wishes, constraints and references. The journal combines published events with the last 200 local actions. Sources lists links for a local browser.
+- If saved progress changes after loading or last saving in this tab, autosave keeps new edits only in the open tab. Download this tab’s progress before reloading. Tabs do not merge automatically.
+- Progress exports and loads JSON backups. Before replacement, review changes to checks, notes, queue, ideas and decisions. Download current progress to keep a copy. Import stops if stored progress changed since this tab loaded or last saved. Download this tab’s edits if needed, reload and retry. File read and storage write failures also preserve current progress. Export before moving the file or changing browsers or versions. The AI button downloads the selected cell with notes, decisions and tasks. Review it before sharing. Local edits reach GitHub only after review and commit.
+- **Add missing** imports only new cell, queue, decision and idea records. Existing records, even empty ones, remain unchanged. New cells go to the end of the queue. Current history and version stay intact. A decision for a matching idea ID with different content does not transfer.
 
-## Открыть модель
+## Open the model
 
-В Unity Hub установите редактор 6000.3.30f1 LTS, выберите Add и укажите папку с Assets. Откройте Assets/Scenes/TavdaMain.unity и нажмите Play. Фактическая версия запущенного редактора или Player указана в строке `[Q01] Unity …` в логе. Данные загружаются из StreamingAssets. Для первого запуска генерация Python не требуется. [Выпуск Unity](https://unity.com/releases/editor/whats-new/6000.3.30f1)
+Install Unity 6000.3.30f1 LTS in Unity Hub. Choose Add and select the folder containing `Assets`. Open `Assets/Scenes/TavdaMain.unity` and press Play. Check the running editor or Player version in the `[Q01] Unity …` log line. Data loads from StreamingAssets. The first launch requires no Python generation. [Unity release](https://unity.com/releases/editor/whats-new/6000.3.30f1)
 
-| Клавиша | Действие |
+| Key | Action |
 |---|---|
-| Tab | 11 ракурсов школы, двора и помещений |
-| ПКМ, WASD, Q/E | Поворот и свободный полёт. Shift ускоряет, Ctrl замедляет |
-| I | Первый этаж, второй этаж, возврат к наружному виду |
-| B / V | Условные детали / растительность |
+| Tab | Cycle through 11 school, yard and interior views |
+| Right mouse button, WASD, Q/E | Rotate and fly. Shift speeds up and Ctrl slows down |
+| I | Cycle through ground floor, upper floor and exterior |
+| B / V | Toggle speculative details / vegetation |
 
-| Школа и двор | Учебный класс |
+| School and yard | Classroom |
 |---|---|
-| ![Школа](docs/views/fresh_bird.webp) | ![Класс](docs/views/fresh_inside.webp) |
-| ![Вход](docs/views/fresh_eye.webp) | ![Разрез](docs/views/fresh_second.webp) |
+| ![School](docs/views/fresh_bird.webp) | ![Classroom](docs/views/fresh_inside.webp) |
+| ![Entrance](docs/views/fresh_eye.webp) | ![Section](docs/views/fresh_second.webp) |
 
-Кадры получены из геометрии проекта в Blender. [Условные интерьеры](docs/Q01/INTERIOR.md) опираются на общие площади и фотографии. Реальный план не установлен. Шесть автомобилей и две клумбы иллюстрируют возможный вид. Неподтверждённые выбоины не меняют физику.
+Blender rendered these views from project geometry. The [illustrative interiors](docs/Q01/INTERIOR.md) use floor areas and photos. The actual layout is unknown. Six cars and two flower beds illustrate one possibility. Unconfirmed potholes have no effect on physics.
 
-## Продолжить работу
+## Continue work
 
-Для работы над «Кварталом 01» можно использовать готовые ассеты из `Assets` и `rullina/assets` в пределах приобретённых лицензий и персональных разрешений владельца. [Правила работы с ассетами](AGENTS.md#готовые-ассеты-для-квартала-01)
+For Kvartal 01, use existing assets from `Assets` and `rullina/assets` within the owner’s purchased licenses and personal permissions. [Asset rules](AGENTS.md#kvartal-01-assets)
 
-[Инструкции агенту](AGENTS.md) · [Правила и сборка](docs/WORKFLOW.md) · [Источники](docs/SOURCES.md) · [Сверка Q01](docs/Q01/SOURCES.md) · [Недоступные страницы](docs/WEB_BACKLOG.md) · [Локальный поиск](docs/LOCAL_AGENT.md)
+[Agent instructions](AGENTS.md) · [Workflow and build](docs/WORKFLOW.md) · [Sources](docs/SOURCES.md) · [Q01 checks](docs/Q01/SOURCES.md) · [Unavailable pages](docs/WEB_BACKLOG.md) · [Local search](docs/LOCAL_AGENT.md)
 
-[Квадраты CSV](map/cells.csv) · [События, задачи и решения](map/atlas.json) · [Проверки](map/progress.json) · [Сборка Атласа](map/build.py) · [Генератор Unity](tools/Q01/generate.py)
+[Cell CSV](map/cells.csv) · [Events, tasks and decisions](map/atlas.json) · [Checks](map/progress.json) · [Atlas build](map/build.py) · [Unity generator](tools/Q01/generate.py)
 
 Геоданные © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [Атрибуция высот](docs/Q01/TERRAIN_ATTRIBUTION.md). Шрифт Manrope, SIL OFL 1.1. Для остальных материалов сохраняются соответствующие права.
