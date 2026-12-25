@@ -1,154 +1,152 @@
-# Школа № 1, Тавда · независимое ревью Q01
+# School No. 1, Tavda · Independent Q01 review
 
-**Вердикт до правок.** Черновик годится как географическая основа. Сцену нельзя было рекомендовать для запуска. Игровые скрипты не компилировались, а маска исключала у школы дороги, для которых не было полноценной замены. В исходном черновике внешние стены точно перенесены из OSM. Эта точность не распространяется на положение входов, высоты и вид с улицы.
+**Before corrections.** The draft offered a geographic base. Launch was blocked by game script compilation failures and a mask removing school roads without adequate replacements. Accurate OSM exterior walls established neither entrance positions, heights nor street appearance.
 
-[Атлас](../ATLAS.md) · [Источники](SOURCES.md)
+[Atlas](../ATLAS.md) · [Sources](SOURCES.md)
 
-## Сравнение исходной и новой геометрии
+## Original and revised geometry
 
-Рендеры из Blender. Импорт, свет и материалы в Unity требуют отдельной проверки. В кадрах исходника показаны извлечённые модули. Пустые места за границами участка не входят в оценку.
+Blender renders. Check Unity import, lighting and materials separately. Original views show extracted modules. Exclude gaps outside the site from evaluation.
 
-| Исходный архив | Чистый Q01 |
+| Original archive | Clean Q01 |
 |---|---|
-| ![Архив сверху](../views/old_top.webp) | ![Q01 сверху](../views/fresh_top.webp) |
-| ![Архив двор](../views/old_bird.webp) | ![Q01 двор](../views/fresh_bird.webp) |
-| ![Архив школа](../views/old_eye.webp) | ![Q01 школа](../views/fresh_eye.webp) |
+| ![Archive overhead](../views/old_top.webp) | ![Q01 overhead](../views/fresh_top.webp) |
+| ![Archive yard](../views/old_bird.webp) | ![Q01 yard](../views/fresh_bird.webp) |
+| ![Archive school](../views/old_eye.webp) | ![Q01 school](../views/fresh_eye.webp) |
 
-| Критерий | Исходный черновик | Основание |
+| Criterion | Original draft | Evidence |
 |---|---|---|
-| География | Хорошая передача векторной базы, ограниченная абсолютная точность | Все 40 внешних контуров в детальных OBJ найдены, до 0,54 мм расхождения с JSON. В пяти местах относительно снимка ориентировочно 1,6–13,1 м |
-| Узнаваемость | Средняя сверху, слабая доказательность с улицы | Читается силуэт школы. Переход к залу, вход и стадион требовали правки. В исходнике фасад не обоснован. Официальные фото найдены при повторном проходе |
-| Детали | Неравномерно | Есть окна, трубы и ограждения. Важные участки Пушкина и Калинина отсутствуют, множество условных ям и машин создаёт ложную определённость |
-| Техническая готовность | Блокирована | Ошибки CS0246, CS0120 и CS0139. Ошибочная ссылка рендерера, расхождение дорожной и грунтовой геометрии |
+| Geography | Faithful vectors, limited absolute accuracy | All 40 exterior outlines in detailed OBJs matched JSON within 0.54 mm. Five approximate imagery discrepancies ranged from 1.6 to 13.1 m. |
+| Recognition | Moderate overhead, weak street evidence | Recognizable school outline. Gym link, entrance and stadium needed revision. Original facade lacked support. Second pass found official photos. |
+| Detail | Uneven | Windows, pipes and fences present. Key Pushkina and Kalinina segments missing. Speculative potholes and cars overstated certainty. |
+| Technical readiness | Blocked | CS0246, CS0120, CS0139, incorrect renderer reference and mismatched road and ground geometry |
 
-## Что действительно прислано
+## Archive contents
 
-Unity 6000.0.32f1, URP 17.0.3. В Assets/Scenes/TavdaMain.unity три корневых объекта — Main Camera, Directional Light и TavdaWorld. При Play метод TavdaWorldBootstrap.Start вызывает BuildFullStaticCity. Сначала создаётся рельеф, затем TavdaQuarterManager читает индекс и заменяет фон в активных границах. TavdaChunkManager подгружает окружение. TavdaExportedLandmarkLoader создаёт разрешённые ориентиры, затем подключаются HUD и камера. Меню редактора расположено в Tavda 3D.
+Unity 6000.0.32f1, URP 17.0.3. `Assets/Scenes/TavdaMain.unity` has three roots, Main Camera, Directional Light and TavdaWorld. At Play, `TavdaWorldBootstrap.Start` calls `BuildFullStaticCity`. After terrain generation, TavdaQuarterManager reads the index and replaces the background inside active bounds. TavdaChunkManager streams surroundings. TavdaExportedLandmarkLoader creates permitted landmarks before HUD and camera setup. Editor menu under Tavda 3D.
 
-В файлах 71 чанк, 7 277 зданий, 1 330 дорог, 60 ж/д линий, 30 водных объектов, 52 лесных полигона и 6 730 записей ограждений. 376 фоновых OBJ соответствуют манифесту, их фактическая сумма 1 048 936 треугольников, 594 записи вывесок. В старом плане 1 048 792. Шесть точек привязки, включая Landmark_School1 и два Street_School1…Stop, лежат в Q01 и маскируются. Объекты в архиве и одновременно видимые объекты — разные счётчики. Исходный Q01 состоит из семи OBJ с 46 808 треугольниками. Исходного генератора этих OBJ в ZIP нет. Сценарии мастер-плана на 1000 шагов и прежние PASS не доказывают запуск этой версии.
+The archive has 71 chunks, 7,277 buildings, 1,330 roads, 60 rail lines, 30 water features, 52 forest polygons and 6,730 fence records. The 376 background OBJs match the manifest, totaling 1,048,936 triangles versus 1,048,792 in the old plan. There are 594 sign records. Six anchors including Landmark_School1 and two Street_School1…Stop lie inside masked Q01. Archive counts exceed simultaneous visibility. Original Q01 has seven OBJs and 46,808 triangles. The ZIP lacks their generator. The 1,000-step master plan and old PASS records cannot establish a run of this version.
 
-## Паспорт и привязка
+## Coordinates and registration
 
-| Величина | Значение |
+| Quantity | Value |
 |---|---|
-| Начало XZ | WGS84 58,043420° с. ш., 65,274283° в. д. |
-| Единица и оси | 1 м. +X восток, −Z север, +Y вверх. OBJ отражает X и меняет порядок индексов. Q01M уже в координатах Unity |
-| Формула | X = (λ − 65,274283) × 58 918,784086. Z = (58,043420 − φ) × 111 319,490793. Углы в градусах, сферическая локальная привязка с R = 6 378 137 м |
-| Вертикаль | Условная отметка проекта H = 44 + Y. Датум PNG неизвестен |
-| Фоновый километр K | Чанк −2,−1. X от −2000 до −1000, Z от −1000 до 0. СЗ 58,0524032 / 65,2403380, ЮВ 58,0434200 / 65,2573105 |
-| Активный Q01 | X [−1369, −1069), Z [−506, −206), 300 × 300 м, 9 га. СЗ 58,0479655 / 65,2510476, ЮВ 58,0452705 / 65,2561394 |
-| Школа 291268462 | Центр Q01 (−1219, −356). Якорь G1 (−1218,94, 35,585, −356,83) находится в 0,83 м от центра. Центроид пятна по площади (−1221,26, −353,08), около 3,69 м к юго-западу от центра |
+| XZ origin | WGS84 58.043420° N, 65.274283° E |
+| Unit and axes | 1 m. +X east, −Z north, +Y up. OBJ reflects X and reverses winding. Q01M already uses Unity coordinates. |
+| Formula | X = (λ − 65.274283) × 58918.784086. Z = (58.043420 − φ) × 111319.490793. Degrees, local spherical approximation with R = 6378137 m |
+| Vertical | Project reference H = 44 + Y. PNG datum unknown |
+| Background kilometer K | Chunk −2,−1. X −2000 to −1000, Z −1000 to 0. NW 58.0524032 / 65.2403380, SE 58.0434200 / 65.2573105 |
+| Active Q01 | X [−1369, −1069), Z [−506, −206), 300 × 300 m, 9 ha. NW 58.0479655 / 65.2510476, SE 58.0452705 / 65.2561394 |
+| School 291268462 | Q01 center (−1219, −356). Anchor G1 (−1218.94, 35.585, −356.83) lies 0.83 m from center. Area centroid (−1221.26, −353.08) lies about 3.69 m southwest. |
 
-Масштаб восстановлен по приращениям координат узлов школы и проверен на остальных линиях. Поворот города не нужен. Весь участок проверен поиском пересечений во всех файлах, поскольку длинный путь может храниться в соседнем чанке. В K пересекаются 520 зданий, включая 506 с центром внутри, и 121 дорога или тропа. Те же ID найдены в отдельной выгрузке OSM. Максимальное двухстороннее расстояние Хаусдорфа по ломаным полного объекта меньше 0,008 м. Для Q01 получены 42 контура и 12 линий. Внешние центры принадлежат 274846141 и 274846192. Учитывались ways с building и highway, без гарантии полноты точечных объектов, отношений, дворов и сараев. Толщина округления JSON около сантиметра. Масштаб на сфере приближённый. Миллиметровые числа в таблицах проверяют сохранность исходных данных.
+Recovered scale from school node deltas and checked remaining lines. No city rotation required. Search all files for crossings because neighboring chunks may hold long ways. K intersects 520 buildings (506 centers inside) and 121 roads or paths. A separate OSM export contained the same IDs. Maximum symmetric Hausdorff distance on complete polylines was below 0.008 m. Q01 has 42 outlines and 12 lines. Centers of 274846141 and 274846192 are outside. Coverage of building and highway ways gives no completeness guarantee for nodes, relations, yards or sheds. JSON rounding is roughly 1 cm. Spherical scale is approximate. Millimeter figures check source preservation.
 
-**Независимая проверка.** По снимку World Imagery в [реестре](SOURCES.md) вручную оценены центры пересечений и перехода в окне 1100 × 1058 пикселей. Отсчёт слева сверху. Диапазон EPSG:3857 по X 7263652,434…7264309,219, по Y 7976797,270…7977428,978. Использован обратный переход в WGS84 и формула выше. Точность источника 5 м, у размытых примыканий неопределённость центра дополнительно несколько метров.
+**Independent check.** Estimated junction and crossing centers manually on the [World Imagery record](SOURCES.md), 1100 × 1058 pixels from upper left. EPSG:3857 X 7263652.434…7264309.219, Y 7976797.270…7977428.978. Convert back to WGS84 and apply the formula above. Source accuracy is 5 m. Blurred joins add several meters of center uncertainty.
 
-| Контроль | ΔX, м | ΔZ, м | По плану, м |
+| Control | ΔX m | ΔZ m | Plan distance m |
 |---|---:|---:|---:|
-| Куйбышева × Рабочая | −6,2 | −1,2 | 6,3 |
-| Куйбышева × Народная | −0,8 | −1,4 | 1,6 |
-| Пушкина × Рабочая | −5,9 | −3,5 | 6,9 |
-| Пушкина × Народная | −10,9 | −7,3 | 13,1 |
-| Переход на Рабочей | −6,1 | +0,1 | 6,1 |
+| Kuybysheva × Rabochaya | −6.2 | −1.2 | 6.3 |
+| Kuybysheva × Narodnaya | −0.8 | −1.4 | 1.6 |
+| Pushkina × Rabochaya | −5.9 | −3.5 | 6.9 |
+| Pushkina × Narodnaya | −10.9 | −7.3 | 13.1 |
+| Rabochaya crossing | −6.1 | +0.1 | 6.1 |
 
-Знак — снимок минус модель. Наблюдается тенденция к западу, но единый перенос ухудшил бы согласие на Куйбышева × Народная и создал бы разрыв с фоном. Самое спорное примыкание — Пушкина × Народная, где на фото расширение и подход под углом. Рекомендован второй независимый снимок или контроль на земле. Семь проверенных адресных пинов Яндекса внутри Q01 попадают в соответствующие полигоны. Пин дома 29 удалён от центроида на 22 м и при этом лежит внутри длинного корпуса. Для соседнего дома 27 пин примерно в 2 м вне контура. Переносить дома на пины оснований нет.
+Offsets equal imagery minus model. A westward trend exists, but a uniform shift worsens Kuybysheva × Narodnaya and breaks the background seam. Pushkina × Narodnaya widens with an angled approach. Seek independent imagery or ground controls. Seven checked Yandex pins in Q01 fall inside their polygons. No. 29 lies 22 m from the centroid within the long building. No. 27 lies about 2 m outside its outline. Never reposition buildings solely from pins.
 
-### Повторная сверка по отдельной съёмке · Q01.6
+### Separate capture comparison · Q01.6
 
-На съёмке WorldView-2 от 15.04.2021 повторно оценены четыре перекрёстка. Поле точности источника — 5 м. Центр примыкания определялся визуально по направлениям видимых подходов. На грунте границы размыты, поэтому к точности привязки снимка добавляется неопределённость выбора центра в несколько метров. Десятые доли метра в таблице относятся к расчёту координат.
+Rechecked four intersections on WorldView-2 from 2021-04-15. Accuracy field 5 m. Visually extrapolated visible approaches. Indistinct dirt edges add several meters of center uncertainty. Tenths reflect calculation precision only.
 
-| Контроль | WV03 от 20.09.2024, м | WV02 от 15.04.2021, м |
+| Control | WV03 2024-09-20 m | WV02 2021-04-15 m |
 |---|---:|---:|
-| Куйбышева × Рабочая | 6,3 | 0,4 |
-| Куйбышева × Народная | 1,6 | 0,4 |
-| Пушкина × Рабочая | 6,9 | 1,2 |
-| Пушкина × Народная | 13,1 | 2,1 |
-| Переход на Рабочей | 6,1 | Разметка уверенно не выделяется |
+| Kuybysheva × Rabochaya | 6.3 | 0.4 |
+| Kuybysheva × Narodnaya | 1.6 | 0.4 |
+| Pushkina × Rabochaya | 6.9 | 1.2 |
+| Pushkina × Narodnaya | 13.1 | 2.1 |
+| Rabochaya crossing | 6.1 | Markings unclear |
 
-На WV02 оценки ближе к проектным узлам. Для Пушкина × Народная видимый центр чувствителен к выбору подхода на широкой грунтовой развилке. Для переноса оси нужна привязка по наземной съёмке или ортофото с независимым геопривязыванием. До этой проверки оси оставлены в исходном положении. [Отсчёты и разности WV02](visual_check_wayback.csv) · [Реестр съёмок](SOURCES.md)
+WV02 centers lie closer to project nodes. At the wide dirt fork of Pushkina × Narodnaya, approach choice changes the apparent center. Preserve axes pending ground control or independently registered orthophotos. [WV02 readings and differences](visual_check_wayback.csv) · [Imagery log](SOURCES.md)
 
-## Сверка отображения в Unity · Q01.4
+## Unity display · Q01.4
 
-Владелец подтвердил ожидаемый вид на опубликованных кадрах и сообщил о расхождении в собранном проекте. Сравнили направление обзора с осями Атласа и фактическими координатами кэша. В проектной системе север вдоль −Z, восток вдоль +X. У северной камеры Unity экранное право направлено вдоль −X. При прямом выводе игровой кадр отражает местность по горизонтали. [Координатная система Unity](https://docs.unity3d.com/6000.3/Documentation/Manual/QuaternionAndEulerRotationsInUnity.html)
+The owner confirmed the published views and reported a build mismatch. Compared view direction with Atlas axes and cache coordinates. North is −Z and east +X. In a north-facing Unity camera, screen right is −X, mirroring the uncorrected view. [Unity coordinates](https://docs.unity3d.com/6000.3/Documentation/Manual/QuaternionAndEulerRotationsInUnity.html)
 
-Контроль проекции выполнен для начального обзора с XYZ (−1150, 117, −222), направлением на (−1228, 37, −361), вертикальным FOV 60° и кадром 1344 × 814. На прямой проекции Пушкина × Рабочая получилась на 79,6% ширины от левого края, Пушкина × Народная — на 52,0%. После преобразования кадра они находятся на 20,4% и 48,0% соответственно. Рабочая оказывается слева, как на опубликованном виде.
+Tested initial XYZ (−1150, 117, −222), target (−1228, 37, −361), vertical FOV 60°, 1344 × 814. From the left, Pushkina × Rabochaya and Pushkina × Narodnaya projected at 79.6% and 52.0%. After correction they fall at 20.4% and 48.0%, putting Rabochaya on the left as published.
 
-Игровая камера разворачивает по горизонтали готовый цветовой кадр через RenderGraph в URP 17.3.0. Для ПКМ, A и D учтено направление движения в показанном кадре. Проверка двух пересборок контролирует подключение прохода. По двум запускам Python кэш сохранил контрольные суммы, подтверждены 40 контуров, 12 осей, 16 758 проб поверхности и 16 выходов на границах. Живой кадр, компиляция и тесты Game и Player в Unity 6000.3.30f1 остаются открытыми.
+The game camera flips the final color frame horizontally through URP 17.3.0 RenderGraph. Right mouse, A and D follow displayed movement. Both rebuild checks verify pass connection. Two Python runs preserved cache checksums and verified 40 outlines, 12 axes, 16,758 surface samples and 16 exits. At this stage live frames, compilation, Game and Player remained pending in Unity 6000.3.30f1.
 
-### Кадрирование начального обзора · Q01.5
+### Opening frame · Q01.5
 
-Кадр владельца подтвердил отражение. Спортзал был слева, красная площадка — справа от поля. В кадре также помещалось больше окрестностей, чем в опубликованном обзоре. Сопоставили девять точек на разметке модели с обзором 1344 × 814. Для постановки камеры использовали только геометрию модели, положение точек в кадре измеряли вручную.
+The owner’s frame confirmed mirroring with the gym on the left, red court right of the field and extra surroundings visible. Compared nine model markings with the 1344 × 814 overview. Used model geometry only for placement and read screen points manually.
 
-Начальный обзор получил XYZ (−1150, 119, −220), направление на (−1228, 37, −361) и вертикальный FOV 32,8°. Среднеквадратичное расхождение координат контрольных точек с опубликованным обзором сократилось примерно с 64 до 1–2 пикселей после учёта отражения. Остальные позиции Tab используют поле зрения камеры из сцены. Для сравнения цвета, света и читаемости разметки нужен кадр Unity. [Опубликованный обзор](../views/fresh_bird.webp)
+New XYZ (−1150, 119, −220), target (−1228, 37, −361), vertical FOV 32.8°. After reflection correction, RMS discrepancy against the published overview fell from about 64 to 1–2 pixels. Other Tab views use scene camera FOV. Check color, lighting and marking readability in Unity. [Published view](../views/fresh_bird.webp)
 
-### Проверка в редакторе и Win64 Player · Q01.6
+<a id="проверка-в-редакторе-и-win64-player--q016"></a>
+### Editor and Win64 Player verification · Q01.6
 
-Владелец проверил `0c8ed0f9b4b612b38c5f19104cba1d563b0acfdb` в Unity **6000.3.30f1** (`2fdaaa454674`) с URP **17.3.0**. Запись ниже основана на результатах, переданных владельцем. Кадры, журналы и численные данные Profiler хранятся в его локальном протоколе. [Проверенная ревизия](https://github.com/rullina/map/commit/0c8ed0f9b4b612b38c5f19104cba1d563b0acfdb)
+The owner tested `0c8ed0f9b4b612b38c5f19104cba1d563b0acfdb` in Unity **6000.3.30f1** (`2fdaaa454674`) with URP **17.3.0**. Results below come from the owner, who retains frames, logs and numeric Profiler data locally. [Tested revision](https://github.com/rullina/map/commit/0c8ed0f9b4b612b38c5f19104cba1d563b0acfdb)
 
-| Проверка | Результат |
+| Check | Result |
 |---|---|
-| Сборка Win64 Player | 0 ошибок, 0 предупреждений |
-| Начальный обзор | PNG из Game и Player при 1344 × 814 совпали побайтно. Спортзал справа, красная площадка слева от поля |
-| Управление | A/D проверены в Game и Player. Поворот с ПКМ записан в Game, отдельная проверка в Player открыта |
-| Пересборка в Unity | `Pass 1/2` и `Pass 2/2` прошли |
-| PhysX | Временная тестовая капсула прошла крыльцо, переход, кромки дороги, поле и открытый склон |
-| Табличка | Зеркальная надпись у входа |
+| Win64 Player build | 0 errors, 0 warnings |
+| Opening view | Game and Player PNGs matched byte for byte at 1344 × 814. Gym right, red court left of the field. |
+| Controls | A/D verified in both. Right-button rotation recorded in Game and still pending in Player. |
+| Unity rebuild | `Pass 1/2` and `Pass 2/2` passed |
+| PhysX | Temporary capsule crossed porch, crossing, road edges, field and open slope |
+| Sign | Mirrored entrance lettering |
 
-### Читаемость входной таблички · Q01.8
+### Entrance sign readability · Q01.8
 
-Генератор размещал буквы вдоль −u, как для камеры до коррекции игрового кадра. После вывода кадра в ориентации Атласа это отражало обе строки. Теперь «ШКОЛА 1» и «ПУШКИНА 29» читаются вдоль +u со стороны улицы. Порядок вершин каждой буквы сохраняет лицевую сторону к улице. [Генератор надписей](../../tools/Q01/streetscape.py)
+The generator placed letters along −u for the original camera. Atlas orientation then mirrored both lines. “ШКОЛА 1” and “ПУШКИНА 29” now read along +u from the street. Winding keeps letter fronts street-facing. [Sign generator](../../tools/Q01/streetscape.py)
 
-Офлайн-проверка проецирует треугольники из кэша и сверяет каждую ячейку обеих строк. На кэше 0c8ed0f проверка обнаружила отражение, на новом кэше прошла. Из материалов `q01_optional.bytes` изменился только `print_gold`. Все 106 297 треугольников, коллайдеры и GUID проверены. Следующая проверка — чтение таблички в Game и Win64 Player и поворот с ПКМ в Player. [Проверка кэша](../../tools/Q01/validate.py)
+Offline projection checks every cell in both lines against cached triangles. It caught mirroring in 0c8ed0f and passed the new cache. Only `print_gold` changed among `q01_optional.bytes` materials. All 106,297 triangles, colliders and GUIDs were checked. Verify the sign in Game and Win64 Player, plus right-button rotation in Player. [Cache check](../../tools/Q01/validate.py)
 
-Обновлённый кадр «У ворот» отрисован из кэша Q01.8 в Blender при 1344 × 814. Камера слегка смещена вправо от игровой позиции у ворот, чтобы стойка открывала табличку. Позиция XYZ (−1227,75, 37,719, −318,02), направление на (−1225,08, 38,889, −331,64), вертикальный FOV 60°. [Ракурс у ворот](../views/fresh_eye.webp)
+The revised “У ворот” view used Blender and Q01.8 cache at 1344 × 814. The camera moved slightly right of the game position to clear a post. XYZ (−1227.75, 37.719, −318.02), target (−1225.08, 38.889, −331.64), vertical FOV 60°. [Gate view](../views/fresh_eye.webp)
 
-## Журнал исправлений
+## Correction log
 
-| Объект | До, основание и результат | Уверенность |
+| Object | Evidence and change | Confidence |
 |---|---|---|
-| Пушкина 46033690, Калинина 129876268 и 168349910 | Без покрытия оставались 297,78 из 312,71 м, 64,90 из 69,63 м и 17,76 из 17,76 м соответственно. Все три оси восстановлены. Покрытие unpaved по OSM, на верхнем снимке светлое | Высокая по непрерывности осей, средняя по материалу |
-| Куйбышева 129834803, Рабочая 132737931, Кирова 245779802, Народная 93323493 | В исходнике однотипный асфальт. Введены песок на Куйбышева, асфальт на Рабочей и Кирова. На Народной светлый грунт — версия по виду сверху, surface отсутствует. Тропы отделены по ширине | Высокая по тегам, средняя и низкая по ширине и обочинам |
-| Рабочая 1450316728, 1558035944 | Переход исходного OBJ был на Народной. Переход на Рабочей виден сверху, подтверждён OSM. Сместил туда разметку и добавил ориентир остановки на обочине. Павильон не подтверждён | Высокая по месту, низкая по знаку и точной стороне |
-| Школа 291268462 | Пятно 1 552,5 м² сохранено. В исходнике общий высокий объём, кровля над вогнутой фигурой. Разделены основной двухэтажный корпус с вальмами, пристройка, одноэтажная связка и двухэтажный объём спортзала. Карниз основного корпуса примерно 7,7 м над землёй у входа, конёк порядка 10 м. Это параметры реконструкции | Высокая по контуру и этажам OSM, средняя по типу кровли, низкая по высотам, окнам и цвету |
-| Вход 1754460608, воротная точка 2047562343 | Центр дверного блока в исходнике в 17,66 м от узла. Теперь ось входа проведена через узел, объём двери выступает на 0,09 м. Подход от ворот 14,81 м. Добавлены ступени и козырёк. Обновлена линия ограды 93323430. Размеры остаются оценочными | Высокая по привязке, низкая по внешнему виду |
-| Спортивный двор QA1–QB2 | В исходнике поле и полоса, части скрывались грунтом. Вид сверху показывает зелёное поле, красную дорожку и две красные площадки. Пересобраны отдельными поверхностями. Размеры поля около 40 × 20 м, оценка | Средняя, разметка условна |
-| Частный сектор и зелень | Сохранены остальные 39 пятен. Убраны 33 придуманные хозпостройки промежуточного варианта. В отдельном слое 251 дерево, seed 290924. Входы, цвета и ограды частично условные | Высокая по контурам, низкая по декору, воротам и породам |
-| Улица | Шесть машин и две клумбы в переключаемом наборе B, надписи «ШКОЛА 1» и «ПУШКИНА 29». Вместо тёмных пятен ям оставлены тональные следы движения. Глубина выбоин не вводилась | Временные объекты для масштаба. Тексты и типографика условные |
-| Школа, новый проход | Двускатный жёлтый козырёк, красная дверь и кнопка вызова по фото. Уточнены сетки и свет у поля. Добавлены два независимых [разреза](INTERIOR.md) | Внешние признаки подтверждаются лучше расположения деталей. Модель классов гипотетическая |
+| Pushkina 46033690, Kalinina 129876268 and 168349910 | Uncovered lengths were 297.78 of 312.71 m, 64.90 of 69.63 m and 17.76 of 17.76 m respectively. Restored all three centerlines. OSM unpaved, light overhead. | High continuity, medium material |
+| Kuybysheva 129834803, Rabochaya 132737931, Kirova 245779802, Narodnaya 93323493 | Replaced uniform asphalt with sand on Kuybysheva and asphalt on Rabochaya and Kirova. Light dirt on Narodnaya is an overhead inference without a surface tag. Paths differ by width. | High tags, medium to low widths and shoulders |
+| Rabochaya 1450316728, 1558035944 | Original OBJ put the crossing on Narodnaya. Moved markings to Rabochaya per imagery and OSM. Added roadside stop marker. Shelter unconfirmed. | High location, low sign and exact side |
+| School 291268462 | Preserved 1,552.5 m² footprint. Split one tall concave roof volume into two-story hipped main building, annex, one-story link and two-story gym volume. Reconstructed main eaves about 7.7 m above entrance ground and ridge about 10 m. | High OSM outline and floors, medium roof type, low heights, windows and color |
+| Entrance 1754460608, gate 2047562343 | Original door center offset 17.66 m. Entrance axis now crosses the node. Door projects 0.09 m. Gate approach 14.81 m. Added steps and canopy. Updated fence 93323430. Dimensions estimated. | High registration, low appearance |
+| Sports yard QA1–QB2 | Terrain hid parts of the old field and strip. Rebuilt separate green field, red track and two red courts from overhead evidence. Field about 40 × 20 m. | Medium, illustrative markings |
+| Residential area and vegetation | Kept 39 other footprints. Removed 33 speculative outbuildings from an interim version. Separate layer of 251 trees, seed 290924. Entrances, colors and fences partly speculative. | High outlines, low decoration, gates and species |
+| Street | Toggle set B has six cars and two flower beds. Signs read “ШКОЛА 1” and “ПУШКИНА 29”. Tonal wear replaced dark pothole marks. No inferred depths. | Temporary scale objects, illustrative text and typography |
+| School follow-up | Yellow gable canopy, red door and call button from photos. Refined nets and field lighting. Added two independent [sections](INTERIOR.md). | Features better supported than placement. Classrooms hypothetical. |
 
-Ближайшие расстояния от контура школы до осей по данным проекта — Пушкина 32,29 м, Народная 7,39 м, Куйбышева 29,51 м, Рабочая 72,22 м, тротуар 130553494 в 17,49 м. При принятых ширинах 6 и 2 м до краёв Пушкина и тротуара получается около 29,3 и 16,5 м. Тропа 163764145 подходит к самому входу. Это минимумы по плану, а не длины пешего маршрута. Значения ширины в roads.csv — оценки.
+Minimum plan distances from school outline to axes are Pushkina 32.29 m, Narodnaya 7.39 m, Kuybysheva 29.51 m, Rabochaya 72.22 m and sidewalk 130553494 17.49 m. Assuming 6 and 2 m widths gives about 29.3 and 16.5 m to Pushkina and sidewalk edges. Path 163764145 reaches the entrance. These minima exclude walking routes. Treat roads.csv widths as estimates.
 
-## Рельеф и техническое состояние
+## Terrain and technical status
 
-PNG 512 × 512, шаг проекта 20,27 × 20,27 м. В исходнике LoadImage с RGBA32 не обеспечивал точное сохранение 16 бит. При gridStep=2 коллайдер пропускал каждую вторую строку и колонку. Высоты других объектов вычислялись билинейно по полной сетке. На исходных вершинах асфальта расчётный просвет от −0,44 до +0,59 м, на тротуарах от −0,41 до +0,94 м. 65 из 588 вершин беговой полосы оказались ниже грунта. Для оценки взяты исходные 16 бит, без допущения о фактической декодировке в Unity.
+Original PNG 512 × 512, project step 20.27 × 20.27 m. LoadImage with RGBA32 could lose 16-bit precision. At gridStep=2 the collider skipped alternate rows and columns while other heights used full-grid bilinear interpolation. Calculated clearance ranged from −0.44 to +0.59 m on asphalt and −0.41 to +0.94 m on sidewalks. Ground covered 65 of 588 track vertices. These estimates use original 16-bit data without assuming actual Unity decoding.
 
+The clean project uses a padded 19 × 19 16-bit crop with unchanged spacing and row 0 north. Roads, courts and ground share clipping planes and one indexed MeshCollider of 349 vertices and 572 triangles. Removed the interim 6.5 cm step. Thin markings add no steps. After float32 rounding the maximum visible base surface and collider difference across 16,758 samples was 0.0142 mm. This measures internal consistency only. Real ground uncertainty is orders of magnitude larger.
 
-В чистом проекте используется 16-битный фрагмент 19 × 19 с запасом. Шаг сохранён. Строка 0 смотрит на север. Треугольники дорог, площадок и земли подрезаны по одним и тем же плоскостям. Вся площадь опирается на единый индексированный MeshCollider из 349 вершин и 572 треугольников. Ступенька 6,5 см из промежуточной версии исключена. Тонкие отметки на поверхности не создают отдельных ступеней. После округления float32 по 16 758 пробам максимальная разность базовой видимой поверхности и коллайдера составила 0,0142 мм. Это внутреннее согласие двух представлений одной модели. Погрешность относительно реальной земли на порядки больше.
+Q01 elevations range from 73.23 to 81.00 m, dropping 7.77 m from near the south edge toward the north. K ranges from 54.20 to 83.00 m. On a 5 m grid the Copernicus DSM gives 72.95–85.10 m in Q01 with mean absolute model difference 1.05 m, versus 0.84 m in K. Vertical references may differ. No DSM correction applied. Over 10 m, modeled peak grades reach about 4.7% on Pushkina and Kuybysheva and 6.1% on Rabochaya. Asphalt heights, subsidence depths, drainage and ditches lack reliable evidence.
 
-**Отметки модели** в Q01 от 73,23 до 81,00 м, перепад 7,77 м, понижение к северной кромке, максимум у южной. В K от 54,20 до 83,00 м. На сетке через 5 м в Q01 Copernicus DSM даёт 72,95–85,10 м, средняя абсолютная разность с моделью 1,05 м. В K та же оценка 0,84 м. Системы высот могут различаться. Коррекцию по DSM не применял. На 10-метровой базе максимальные уклоны по модели на Пушкина и Куйбышева около 4,7%, на Рабочей 6,1%. Надёжных высот асфальта, глубин просадок, водоотвода и канав нет.
-
-| Перекрёсток | H проекта, м | DSM, м |
+| Intersection | Project H m | DSM m |
 |---|---:|---:|
-| Пушкина × Рабочая | 78,41 | 76,31 |
-| Пушкина × Народная | 80,00 | 81,19 |
-| Куйбышева × Рабочая | 76,23 | 75,00 |
-| Куйбышева × Народная | 78,38 | 76,85 |
-| Калинина × Народная | 75,31 | 75,18 |
+| Pushkina × Rabochaya | 78.41 | 76.31 |
+| Pushkina × Narodnaya | 80.00 | 81.19 |
+| Kuybysheva × Rabochaya | 76.23 | 75.00 |
+| Kuybysheva × Narodnaya | 78.38 | 76.85 |
+| Kalinina × Narodnaya | 75.31 | 75.18 |
 
+### Clean Q01 baseline
 
-### Что вошло в чистый Q01
+- Removed the old city generator dependency, masks, minimap, background build and 71 chunks. Corrected URP renderer GUID. The archive referenced missing TavdaTeleportPoint, accessed an instance field from a static method and had two continue statements outside loops. The controller now supplies the type. Old city components are excluded.
+- [TavdaWorldBootstrap](../../Assets/Scripts/Tavda/TavdaWorldBootstrap.cs) loads one manifest at Play. The scene holds camera, light and entry point. Startup builds Q01M models. Five building groups, road, details, vegetation, ground, decoration and two sections give 12 modules. Old object removal and activation switching prevent duplicate drawing on rebuild.
+- All alternatives total 106,297 triangles. Decorated exterior has 77,549 including 36,221 vegetation triangles. Compare Profiler frames with V on and off. Triangle counts cannot predict FPS. Collision inputs were checked separately.
+- Two generator runs matched checksums. Checked [Python output](validation.txt). A C# reader loaded JSON, all 12 caches and the movement mesh. See [readback](readback.txt) and [height check](terrain_check.txt). Game code compiled outside the editor against UnityEngine 6000.0.32. At baseline Unity Editor, editor menu, PhysX, shaders, player build and performance still required Unity. [Browser check](browser_check.txt) used local HTTP.
+- All nine school sectors had plan, overhead and elevation checks. None had systematic street coverage. Fragment photos cannot complete a sector. See [sectors.csv](sectors.csv). A is west on the left, 1 north at the top. K denotes original context excluded from the build.
 
-* Удалены зависимость от старого генератора города, система маскирования, старая мини-карта, фоновая сборка и 71 чанк. Исправлен GUID рендерера URP. В архиве были ссылка на отсутствующий TavdaTeleportPoint, обращение к полю экземпляра из статического метода и два continue вне цикла. В новом проекте контроллер содержит нужный тип. Старые компоненты построения города исключены.
-* [TavdaWorldBootstrap](../../Assets/Scripts/Tavda/TavdaWorldBootstrap.cs) при Play загружает один манифест. Сцена хранит камеру, свет и точку запуска. Модели создаются из Q01M во время запуска. Пять основных групп застройки, дорога, детали, зелень, грунт, декор и два разреза дают 12 модулей. Удаление старого объекта и переключение активного состояния защищают от повторной отрисовки при пересборке.
-* В сумме 106 297 треугольников во всех альтернативных модулях, 77 549 в наружном варианте с декором. Из них 36 221 у растительности. Сравнить кадр с V и без V в Profiler. Число треугольников нельзя переводить в FPS. Входные данные для коллизий проверены отдельно.
-* Генератор отработал два раза с совпадением контрольных сумм. Проверен [вывод Python](validation.txt), сценарий C# прочитал JSON, все 12 кэшей и сетку движения. [Журнал чтения](readback.txt) и [контроль высот](terrain_check.txt). Игровой код скомпилирован вне редактора с модулями UnityEngine 6000.0.32. Unity Editor, меню Editor, PhysX, шейдеры, сборка игрока и производительность остаются задачами для машины с Unity. [Браузерная проверка](browser_check.txt) выполнена через локальный HTTP.
-* У школы 9 из 9 секторов проверены по плану, виду сверху и модели высот. Систематического уличного обхода нет ни в одном. Фотографии отдельных фрагментов не закрывают целый сектор. Реестр — [sectors.csv](sectors.csv). A слева на западе, 1 сверху на севере. Обозначение K относится к контексту исходника. В сборке его нет.
+## Seams and causes
 
-## Стыки и причины ошибок
+Own north and west edges. Join continuous surfaces at boundaries. Building 274846171 belongs to Q01 by center with about 0.46 m² extending into Q02. Never trim or duplicate it. Axis exits number four north to Q06, six west to Q08, two south to Q02 and four east to Q04. See seams.csv and border_heights.csv. No ditch lines confirmed. Neighbors have only bounds and background, preventing continuous checks against active detailed cells.
 
-Владение северной и западной границами, непрерывные поверхности стыкуются по линии края. По центру здания 274846171 остаётся в Q01, около 0,46 м² его пятна заходит в Q02. Не обрезать эту постройку и не создавать вторую. Стороны и количество выходов осей — север Q06 4, запад Q08 6, юг Q02 2, восток Q04 4. Полные координаты и профили в seams.csv и border_heights.csv. Подтверждённых линий канав нет. По соседям доступны только границы и фон. Активных детальных соседей для сквозной проверки нет.
+The original description conflated the kilometer chunk and replacement area. Missing task history makes this a possible cause only. Source limits constrain heights, tree species and decoration. Compilation failures, missing road segments, incorrect north and mismatched terrain sampling were implementation errors. Preserve one origin, separate modules, ID checks and reproducible generation.
 
-**Причины.** Входное описание не разделяло километровый чанк и участок замены. Полная история исходного задания недоступна, поэтому это возможная причина неоднозначности. Высоты, породы деревьев и декор ограничены материалами. Ошибки компиляции, потеря целых отрезков дорог, неверный север и несовместимая дискретизация рельефа относятся к реализации. Стоит сохранить привязку от единого начала, раздельные модули, контроль ID и воспроизводимую генерацию.
-
-
-[Контуры](buildings.csv) · [Дороги](roads.csv) · [Высоты узлов](junctions.csv) · [Сравнение со снимком](visual_check.csv) · [Проверка адресов](addresses.csv) · [Выходы](seams.csv) · [Профили](border_heights.csv)
+[Outlines](buildings.csv) · [Roads](roads.csv) · [Node heights](junctions.csv) · [Imagery comparison](visual_check.csv) · [Address checks](addresses.csv) · [Exits](seams.csv) · [Profiles](border_heights.csv)

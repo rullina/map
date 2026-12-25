@@ -6,68 +6,68 @@
 
 No entry below proves an image exists. Keep each ID until closure.
 
-### WEB-01 · Q01 · P0 · [ВКонтакте · публичная лента](https://vk.com/tavda_shcool1)
+### WEB-01 · Q01 · P0 · [VK · public feed](https://vk.com/tavda_shcool1)
 
-2026-12-18 · CONNECT 403 до загрузки. Адрес сообщества взят из карточки организации. Проверить школу и корпус.
+2026-12-18 · CONNECT 403 before content loaded. Community URL from organization card. Verify school and building.
 
-Свежий вид фасада дома 29 и двора, общие планы помещений без людей.
+Find recent facade and yard views for No. 29 and wide interior views without people.
 
-### WEB-02 · Q01 · P1 · [ВКонтакте · альтернативный домен](https://vk.ru/tavda_shcool1)
+### WEB-02 · Q01 · P1 · [VK · alternate domain](https://vk.ru/tavda_shcool1)
 
-2026-12-18 · Нет подключения. Та же группа, что WEB-01.
+2026-12-18 · No connection. Same group as WEB-01.
 
-Если WEB-01 не открылся, проверить публичные записи о ремонте двора и стадиона.
+If WEB-01 fails, check public posts on yard and stadium repairs.
 
-### WEB-03 · Q01 · P0 · [Яндекс · панорамы](https://yandex.ru/maps/20685/tavda/?ll=65.25360%2C58.04662&z=18&l=map%2Cstv%2Csta)
+### WEB-03 · Q01 · P0 · [Yandex · panoramas](https://yandex.ru/maps/20685/tavda/?ll=65.25360%2C58.04662&z=18&l=map%2Cstv%2Csta)
 
-2026-12-18 · Карточки открылись, доступного уличного кадра не получено.
+2026-12-18 · Cards loaded without usable street views.
 
-С обеих сторон Пушкина, 29 и на перекрёстке с Народной. Зафиксировать год и ракурс.
+Check both sides of 29 Pushkina and the Narodnaya junction. Record year and angle.
 
-### WEB-04 · Q01 · P1 · [2ГИС · Тавда](https://2gis.ru/tavda)
+### WEB-04 · Q01 · P1 · [2GIS · Tavda](https://2gis.ru/tavda)
 
-2026-12-18 · HTTP 403. Покрытие города не подтверждено.
+2026-12-18 · HTTP 403. City coverage unconfirmed.
 
-Найти Пушкина, 29 и 27, уточнить этажность, фото, таблички и обочины.
+Find 29 and 27 Pushkina. Verify floors, photos, signs and shoulders.
 
 ### WEB-05 · Q01 · P1 · [Google Maps / Street View](https://www.google.com/maps/@58.04662,65.25360,18z)
 
-2026-12-18 · В предыдущем проходе HTTP 429. Кадров нет.
+2026-12-18 · Previous HTTP 429. No frames.
 
-Проверить наличие уличных фото, дату и происхождение подложки.
+Check street imagery availability, date and basemap provenance.
 
 ### WEB-06 · Q01 · P1 · [Google Earth](https://earth.google.com/web/search/58.04662,65.25360)
 
-2026-12-18 · Открылась страница продукта. Съёмка для участка не получена.
+2026-12-18 · Product page only. No site image.
 
-Найти датированный вид района школы, парковки и примыкания к Народной.
+Find dated school, parking and Narodnaya junction views.
 
 ### WEB-07 · Q01 · P1 · [Mapillary](https://www.mapillary.com/app/?lat=58.04662&lng=65.25360&z=17)
 
-2026-12-18 · Загрузилась оболочка. Наличие кадров неизвестно.
+2026-12-18 · Shell loaded. Frames unknown.
 
-Проверить доступные последовательности по Рабочей, Пушкина и Калинина.
+Check sequences on Rabochaya, Pushkina and Kalinina.
 
 ### WEB-08 · Q01 · P2 · [KartaView](https://kartaview.org/map/@58.04662,65.2536,17z)
 
-2026-12-18 · Карта открывается как оболочка. API вернул Restricted access.
+2026-12-18 · Map shell loaded. API returned Restricted access.
 
-Проверить публичный слой съёмок, записать ссылки на доступные фото.
+Check the public imagery layer and record available photo links.
 
-### WEB-09 · Q01 · P2 · [Яндекс · спутниковый слой](https://yandex.ru/maps/20685/tavda/?ll=65.25360%2C58.04662&z=18&l=sat)
+### WEB-09 · Q01 · P2 · [Yandex · satellite](https://yandex.ru/maps/20685/tavda/?ll=65.25360%2C58.04662&z=18&l=sat)
 
-2026-12-18 · Слой не подтверждён. Снимок Esri есть.
+2026-12-18 · Layer unconfirmed. Esri image available.
 
-Сопоставить пересечение Пушкина и Народной с контрольными точками. Исключить дублирование снимка.
+Compare Pushkina × Narodnaya against controls. Exclude duplicate imagery.
 
-### WEB-10 · Q01 · P2 · [Esri Wayback · выпуск 16.05.2018](https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2018_r07/MapServer)
+### WEB-10 · Q01 · P2 · [Esri Wayback · 2018-05-16 release](https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2018_r07/MapServer)
 
-2026-12-18 · Два запроса Identify для Пушкина × Народная не дождались ответа. Дата съёмки для Q01 неизвестна.
+2026-12-18 · Two Identify requests at Pushkina × Narodnaya timed out. Q01 capture date unknown.
 
-Проверить источник и дату съёмки для третьего контроля перекрёстка.
+Verify source and capture date for a third intersection check.
 
-### WEB-11 · Q01 · P2 · [Esri Wayback · выпуск 11.08.2021](https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2021_r11/MapServer)
+### WEB-11 · Q01 · P2 · [Esri Wayback · 2021-08-11 release](https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2021_r11/MapServer)
 
-2026-12-18 · Два запроса Identify для Пушкина × Народная не дождались ответа. Дата съёмки для Q01 неизвестна.
+2026-12-18 · Two Identify requests at Pushkina × Narodnaya timed out. Q01 capture date unknown.
 
-Проверить появление другого ракурса и исключить дубли WV02 и WV03.
+Check for another view and exclude WV02 and WV03 duplicates.
