@@ -1,39 +1,39 @@
-# Проверка атрибуции источников
+# Check source attribution
 
-Для отдельного реестра общегородских источников проверка находит пустые поля, повторяющиеся идентификаторы, некорректные ссылки и даты. Она читает только локальный CSV. Карта для запуска не нужна.
+Check the separate citywide registry for missing values, duplicate IDs, invalid links and dates. Only a local CSV is required.
 
-## Первый запуск
+## First run
 
-Из корня репозитория запустите проверку на [готовом учебном CSV](examples/source-attribution.synthetic.csv):
+From the root, test the [synthetic CSV](examples/source-attribution.synthetic.csv).
 
 ```sh
 python3 tools/check_source_attribution.py docs/examples/source-attribution.synthetic.csv
 ```
 
-Ожидаемый результат: «Заполненность атрибуции проверена; условия источников не проверялись.» (код `0`). В примере два вымышленных источника и нерабочие URL на `example.invalid`. Интернет для проверки не нужен.
+Expect “Заполненность атрибуции проверена; условия источников не проверялись.” and exit `0`. The two fictional sources use inactive `example.invalid` URLs. No network required.
 
-## Свой реестр
+## Check another registry
 
-Замените путь к учебному CSV на путь к своему файлу. Первая строка CSV в UTF-8:
+Substitute the file path. Start the UTF-8 CSV with this header.
 
 ```csv
 source_id,provider,terms_url,checked_on,credit
 ```
 
-- `source_id` — уникальный идентификатор (латинские буквы, цифры, точки, подчёркивания или дефисы; начинается с буквы или цифры). Регистр не различается.
-- `provider` — поставщик источника.
-- `terms_url` — HTTPS-ссылка на условия с корректным именем хоста и портом (если указан), без данных для входа.
-- `checked_on` — дата, когда условия проверили вручную, в формате `ГГГГ-ММ-ДД`.
-- `credit` — текст указания авторства. Если в нём запятая, заключите поле в кавычки.
+- `source_id` must be unique ignoring case. Start with a Latin letter or digit. Also allow dots, underscores and hyphens thereafter.
+- `provider` names the source provider.
+- `terms_url` requires HTTPS, valid hostname and optional valid port. Exclude credentials.
+- `checked_on` records manual terms review as `YYYY-MM-DD`.
+- `credit` gives attribution. Quote values containing commas.
 
-Проверка не открывает ссылки, не подтверждает лицензию или право использования, не сверяет полноту списка с картой. В ошибках показывает только номер строки и тип проблемы, без значений CSV. Сообщения выводятся в UTF-8, в том числе при перенаправлении вывода. Коды завершения: `0` — проверка пройдена, `1` — ошибки в полях или заголовке, `2` — ошибка чтения, формата CSV или запуска.
+The checker never opens links, establishes rights or checks inventory completeness against the map. Errors show row and issue type only. Output remains UTF-8 when redirected. Exit `0` means pass, `1` a field or header error and `2` a read, CSV format or invocation error.
 
-## Что проверено
+## Recorded verification
 
 ```sh
 python3 tools/test_source_attribution.py -v
 ```
 
-Команда из раздела «Первый запуск» проверена в чистом временном каталоге: учебный CSV прошёл, а его копия с пустым авторством была отклонена на строке 2.
+In a clean temporary directory the example passed and a copy with empty credit failed on row 2.
 
-12 тестов (37 вызовов CLI) прошли. Проверены кириллица, кавычки и запятые, дубликаты, пустые поля, неверные даты и HTTPS-ссылки, управляющие символы Unicode, ошибки чтения и отсутствие исходных значений в выводе. При `PYTHONIOENCODING=cp1252` сообщения остаются читаемыми в UTF-8, а коды `0`, `1` и `2` не меняются. Реестр с реальными источниками не создавался; карта, её сборка и CI не менялись.
+All 12 tests (37 CLI calls) passed, covering Cyrillic, quotes, commas, duplicates, blanks, invalid dates and HTTPS links, Unicode control characters, read failures and output privacy. With `PYTHONIOENCODING=cp1252` output stayed UTF-8 and exit codes `0`, `1` and `2` were unchanged. This check created no real registry and changed no map, build or CI.

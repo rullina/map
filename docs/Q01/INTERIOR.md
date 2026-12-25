@@ -1,20 +1,20 @@
-# Школа № 1 · Пушкина, 29
+# School No. 1 · 29 Pushkina
 
-**Статус — условный двухэтажный макет для осмотра.** Официальная [страница материальной базы](https://tavda-sosh1.edusite.ru/sveden/objects) даёт назначение и площади. [Ведомость оснащения](https://tavda-sosh1.edusite.ru/sveden/files/8558bcb5c833cd454ac6e86849de06b7.pdf) подтверждает использование обоих этажей, в том числе информатику на втором и наличие 14 рабочих мест. Если прямая ссылка перенаправляет на сайт, откройте документ со страницы материальной базы. Достоверной поэтажной схемы в просмотренных материалах нет.
+**Illustrative two-floor mock-up for inspection.** The official [facilities page](https://tavda-sosh1.edusite.ru/sveden/objects) gives uses and areas. The [equipment list](https://tavda-sosh1.edusite.ru/sveden/files/8558bcb5c833cd454ac6e86849de06b7.pdf) confirms both floors, computing upstairs and 14 workstations. If redirected, open the document from the facilities page. No reliable floor plan was found.
 
-| Назначение | Сведения учреждения | Принято в модели |
+| Use | School figures | Model |
 |---|---|---|
-| Учебные кабинеты | 11, суммарно 532 м² | Одинаковые расчётные площади. Парты, стулья, доски, компьютерный класс |
-| Практические занятия | 4, суммарно 193 м² | Четыре зоны для показа. По документу возможен пересекающийся учёт кабинетов |
-| Библиотека | 55 м², пять мест | Стеллажи и столы |
-| Спортзал | 280 м² | Разметка, щиты и инвентарь |
+| Classrooms | 11 totaling 532 m² | Equal calculated areas. Desks, chairs, boards and computer lab |
+| Practical work | 4 totaling 193 m² | Four illustrative zones. Counts may overlap classrooms |
+| Library | 55 m², five seats | Shelves and tables |
+| Gym | 280 m² | Markings, backboards and equipment |
 
-Площади рассчитаны в плане внутри условных прямоугольников. Выдержано их суммарное значение по каждой категории. Из этих чисел нельзя восстановить взаимное расположение комнат. Общие 1 884 м² на сайте и площадь пятна OSM 1 552,5 м² относятся к разным способам учёта. Стадион фигурирует как территория 7 521 м², это не размер игрового поля.
+Rectangular plan areas preserve category totals without establishing room relationships. The reported 1,884 m² and OSM footprint of 1,552.5 m² use different measures. The stadium’s 7,521 m² covers grounds beyond the playing field.
 
-На фотографиях центра «Точка роста» видны красное покрытие, компьютеры, светлая мебель, контрастные спинки и стол для совместной работы. Они использованы как образцы отделки. Принадлежность каждого помещения дому 29 требует уточнения. Нельзя переносить подписи или планировку с Пушкина, 27 либо Советской, 17а. Точные номера комнат, коридоры, направления проходов и места мебели по документам не определены.
+“Точка роста” photos suggest red flooring, computers, pale furniture, contrasting chair backs and a shared table. Treat as finish references. Verify each room belongs to No. 29. Never transfer labels or layouts from 27 Pushkina or 17a Sovetskaya. Room numbers, corridors, routes and furniture positions remain unknown.
 
-В Unity нажмите I или откройте Tab. Это два независимых разреза, которые заменяют наружный модуль при просмотре. Камера свободная. Сквозного прохода с улицы и физической симуляции движения внутри нет. В Атласе нажмите на фотографию модели в карточке Q01. В галерее доступны оба этажа, класс и зал.
+In Unity press I or open Tab. Two independent sections replace the exterior during inspection. Use the free camera. No through route from outside or simulated interior movement exists. In Atlas select the model image in Q01 for both floors, a classroom and the gym.
 
-[Генератор](../../tools/Q01/interior.py) · [Расчётные габариты](../../tools/Q01/rooms.json) · [Основания и фотографии](SOURCES.md) · [Проверка площадей](validation.txt)
+[Generator](../../tools/Q01/interior.py) · [Calculated dimensions](../../tools/Q01/rooms.json) · [Sources and photos](SOURCES.md) · [Area checks](validation.txt)
 
-Следующий проход — датированные общие планы отделки, пола, светильников и мебели с подтверждением корпуса. Сохранять ссылку и визуальный признак. Не публиковать лица, данные учеников, расписания, персональные сведения или служебные схемы.
+Next find dated wide views of finishes, floors, lights and furniture with confirmed building identity. Record link and visual evidence. Never publish faces, student data, schedules, personal information or internal plans.

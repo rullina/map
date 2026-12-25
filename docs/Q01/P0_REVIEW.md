@@ -1,27 +1,27 @@
-# Q01 · Проверка открытых P0
+# Q01 · Open P0 review
 
-18.12.2026 · база `5b3d99b0123a5335dcddfa4cbdcb7016a279d242` · Q01.8
+2026-12-18 · base `5b3d99b0123a5335dcddfa4cbdcb7016a279d242` · Q01.8
 
-## T‑02 · Геопривязка: пока не менять геометрию
+## T-02 · Preserve geometry pending registration checks
 
-Сопоставлены **четыре общих дорожных перекрёстка** из двух уже опубликованных таблиц: [съёмка 15.04.2021](visual_check_wayback.csv) и [съёмка 20.09.2024](visual_check.csv). Служебные строки исключены. На этих четырёх точках разность между датированными оценками положения составляет **1,55–11,76 м**.
+Compared four shared road intersections in the published [2021-04-15](visual_check_wayback.csv) and [2024-09-20](visual_check.csv) imagery tables, excluding administrative rows. Positions differed by **1.55–11.76 m**.
 
-| Проверка | RMS до вычитания общего смещения | RMS после вычитания | Макс. ошибка при исключении одной точки |
+| Comparison | RMS before removing mean shift | RMS after | Max held-out error |
 | --- | ---: | ---: | ---: |
-| Съёмка 2021 относительно модели | 1,22 м | 1,05 м | 1,90 м |
-| Съёмка 2024 относительно модели | 8,09 м | 4,33 м | 8,44 м |
-| Разность съёмок 2024 и 2021 | 7,64 м | 3,98 м | 7,55 м |
+| 2021 vs model | 1.22 m | 1.05 m | 1.90 m |
+| 2024 vs model | 8.09 m | 4.33 m | 8.44 m |
+| 2024 vs 2021 | 7.64 m | 3.98 m | 7.55 m |
 
-Метод: соединение по названию перекрёстка, остатки в метрах из колонок `ΔX`, `ΔZ`. Общий сдвиг — среднее двух компонент по четырём точкам. RMS — корень из среднего квадрата длины остатка. Для последнего столбца сдвиг подбирается по трём точкам, затем проверяется на четвёртой; в таблице максимум четырёх таких проверок. Используются округлённые отсчёты из таблиц, а не новые наземные измерения.
+Join by intersection name. Use rounded `ΔX` and `ΔZ` residuals in meters. Average each component across four points for the common shift. RMS is the square root of mean squared residual length. Fit three points and test the fourth in all four combinations for maximum held-out error. No new ground survey.
 
-**Решение:** один общий сдвиг не объясняет всё расхождение 2024 года. Это не доказательство ошибки модели или конкретного снимка: четыре ручных отсчёта и поле точности 5 м в [метаданных источников](SOURCES.md) не заменяют независимый контроль. [Esri различает дату выпуска подложки и дату съёмки](https://www.esri.com/arcgis-blog/products/arcgis-living-atlas/imagery/wayback-with-world-imagery-metadata); разные выпуски архива сами по себе не независимы.
+One shift cannot explain all 2024 differences. Four manual readings and a 5 m [metadata accuracy field](SOURCES.md) cannot identify whether the model or imagery is wrong. [Esri distinguishes imagery release from capture](https://www.esri.com/arcgis-blog/products/arcgis-living-atlas/imagery/wayback-with-world-imagery-metadata). Different archive releases may share data.
 
-- [OpenAerialMap](https://docs.openaerialmap.org/api/api/): запрос каталога по окрестностям Тавды вернул 0 записей на дату проверки. Это отсутствие в этом каталоге, не доказательство отсутствия съёмки.
-- [Региональный фонд](https://sromski.ru/files/11142.aspx#page=1) подтверждает программу выпуска ортофотопланов, но наличие датированного файла с подходящими метаданными для нужного района не подтверждено; [портал метаданных](https://rgis.egov66.ru/rfpd/catalog/services) в проверке ответил HTTP 503. Не заменять независимый источник ещё одним скриншотом без происхождения.
-- Следующий доказательный материал: ортофотоплан или наземные контрольные точки с датой, источником, системой координат и заявленной точностью, из них хотя бы одна точка не участвует в подборе. **T‑02 остаётся открытой.**
+- [OpenAerialMap](https://docs.openaerialmap.org/api/api/) returned zero local catalog records that day. Other imagery may exist.
+- The [regional fund](https://sromski.ru/files/11142.aspx#page=1) confirms an orthophoto program. A dated file with suitable local metadata remains unconfirmed. The [metadata portal](https://rgis.egov66.ru/rfpd/catalog/services) returned HTTP 503. Reject screenshots without provenance as independent evidence.
+- Obtain an orthophoto or ground controls with date, source, coordinate system and stated accuracy. Hold out at least one point. **T-02 remains open.**
 
-## T‑01 / T‑08 · Unity: актуальных результатов пока нет
+## T-01 / T-08 · Unity results missing for this revision
 
-Целевой режим: Unity **6000.3.30f1** (`2fdaaa454674`), URP **17.3.0**, текущий SHA. Приёмка в редакторе и Win64 Player в [журнале](REVIEW.md#проверка-в-редакторе-и-win64-player--q016) относится к `0c8ed0f`, а не к `5b3d99b`. На доступном облачном Linux нет Unity и нет подключённого Windows-компьютера с редактором. В этом проходе не запускались Game и Win64 Player. [Сравнение ревизий](https://github.com/rullina/map/compare/0c8ed0f9b4b612b38c5f19104cba1d563b0acfdb...5b3d99b0123a5335dcddfa4cbdcb7016a279d242) показывает один изменённый Unity-кэш и отсутствие изменений кода C#, сцены, пакетов и настроек проекта. Старый результат полезен как ориентир, но предъявленный кэш не запускался в текущем проходе. [Успешный запуск родственного проекта](https://github.com/rullina/kvartal01/actions/runs/50339898679) показывает, что эта версия запускалась в другом проекте, но не подтверждает доступ к его лицензии, исполнителю или сборке для `rullina/map`.
+Target Unity **6000.3.30f1** (`2fdaaa454674`), URP **17.3.0**, current SHA. The [editor and Win64 Player record](REVIEW.md#проверка-в-редакторе-и-win64-player--q016) covers `0c8ed0f` only. Cloud Linux lacked Unity and a connected Windows editor. Neither Game nor Win64 Player ran here. The [revision comparison](https://github.com/rullina/map/compare/0c8ed0f9b4b612b38c5f19104cba1d563b0acfdb...5b3d99b0123a5335dcddfa4cbdcb7016a279d242) shows one changed Unity cache and unchanged C#, scene, packages and settings. The earlier result is a reference. A [related project run](https://github.com/rullina/kvartal01/actions/runs/50339898679) establishes version use elsewhere without proving license, runner or build access for `rullina/map`.
 
-При следующей проверке нужна одна запись на текущий SHA: версия редактора и URP, Linux/Windows и способ запуска, журнал импорта и Win64-сборки, результаты обоих прогонов сцены, сопоставимые кадры Game/Player и отдельный результат проверки правой кнопки мыши в Win64 Player. Успешная сборка не заменяет проверку взаимодействия в запущенном Player. Полный локальный `python tools/verify.py` на `5b3d99b` завершился успешно: повторная генерация не изменила производные данные, проверены 1 324 отсчёта границы и 41 GUID. Это не является приёмкой Unity. **T‑01 и T‑08 остаются открытыми.**
+Record current SHA, editor and URP versions, OS, launch method, import and Win64 build logs, both scene passes, comparable Game and Player frames and a separate Win64 right-click test. A build alone cannot verify interaction. At `5b3d99b`, `python tools/verify.py` reproduced derived data unchanged and checked 1,324 boundary samples and 41 GUIDs. Unity acceptance is pending. **T-01 and T-08 remain open.**

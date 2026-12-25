@@ -43,7 +43,7 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ### T-05 · P0 · Q01 · Done
 
-**Поверхности на уклоне**. На 0c8ed0f временная капсула прошла крыльцо, переход, кромки дороги, поле и открытый склон. [Source](../docs/Q01/REVIEW.md)
+**Sloped surfaces**. At 0c8ed0f a temporary capsule crossed the porch, crossing, road edges, field and open slope. [Source](../docs/Q01/REVIEW.md)
 
 ### T-06 · P1 · Q01 · Later
 
@@ -51,91 +51,95 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ### T-07 · P1 · Q01 · Done
 
-**Изолировать первый квадрат**. В проекте остался один квадрат. Картографическая подложка вынесена из Unity. [Source](../docs/Q01/validation.txt)
+**Isolate the first cell**. One cell remains in the project. The map background moved outside Unity. [Source](../docs/Q01/validation.txt)
 
 ## Journal
+
+### E-22 · Q01 · 2026-12-25 · Shared English guidance
+
+Centralized the agent rule and translated technical reviews, source guidance and Atlas records. Preserved identifiers, decisions, check status and Unity evidence. No new model or acceptance claims. [Materials](../AGENTS.md)
 
 ### E-21 · Q01 · 2026-12-25 · English task and verification guidance
 
 Translated agent prompts and checklist guidance. Kept checklist indices and reviewed the Q01 evidence against the recorded revision. No new Unity acceptance. [Materials](../docs/WORKFLOW.md)
 
-### E-20 · Q01 · 2026-12-21 · Ответственность за выданные поручения
+### E-20 · Q01 · 2026-12-21 · Assignment ownership
 
-Выданное поручение можно забрать, выполнить целиком или частично либо дублировать только с прямого разрешения владельца, в том числе до ВЗЯЛ. При блокировке ведущий ждёт решения владельца и продолжает независимую работу. [Materials](../AGENTS.md)
+Only explicit owner permission allows taking over or duplicating assigned work, even in part or before ВЗЯЛ. When blocked, await reassignment and continue independent work. [Materials](../AGENTS.md)
 
-### E-19 · Q01 · 2026-12-21 · Единый запрос имени исполнителя
+### E-19 · Q01 · 2026-12-21 · Consistent name request
 
-Владелец задаёт имя прямо в чате получателя. Если имени нет, агент открывает окно ввода K01_CHAT_NAME_REQUIRED_V1. [Materials](../AGENTS.md)
+The owner names the worker directly in the receiving chat. Without a name open the K01_CHAT_NAME_REQUIRED_V1 input. [Materials](../AGENTS.md)
 
-### E-18 · Q01 · 2026-12-20 · Модель и усилие в хендоффах
+### E-18 · Q01 · 2026-12-20 · Handoff model and effort
 
-В заданиях и передачах указываются рекомендуемая модель и уровень усилий по оставшейся работе. [Materials](../AGENTS.md)
+Recommend a model and effort for remaining work in assignments and transfers. [Materials](../AGENTS.md)
 
-### E-17 · Q01 · 2026-12-19 · Проверка атрибуции источников
+### E-17 · Q01 · 2026-12-19 · Source attribution check
 
-В main добавлены проверка CSV, инструкция и синтетический пример. Прошли 12 тестов Python. [Materials](https://github.com/rullina/map/pull/16)
+Main gained a CSV checker, instructions and a synthetic example. Twelve Python tests passed. [Materials](https://github.com/rullina/map/pull/16)
 
-### E-16 · Q01 · 2026-12-19 · Защита локальных копий
+### E-16 · Q01 · 2026-12-19 · Local backup protection
 
-Git игнорирует датированные резервные копии в подпапках. Проверка индекса выявляет принудительно добавленную копию. [Materials](https://github.com/rullina/map/pull/17)
+Git ignores dated backups in subdirectories. The index check catches forced additions. [Materials](https://github.com/rullina/map/pull/17)
 
-### E-15 · Q01 · 2026-12-19 · Импорт недостающих записей
+### E-15 · Q01 · 2026-12-19 · Import missing records
 
-В main добавлен выборочный перенос прогресса без замены существующих записей. На пробном объединении прошёл 21 настольный тест Chromium. [Materials](https://github.com/rullina/map/pull/6)
+Main gained selective progress import without replacing existing records. A trial merge passed 21 desktop Chromium tests. [Materials](https://github.com/rullina/map/pull/6)
 
-### E-14 · Q01 · 2026-12-19 · Проверки только на ПК
+### E-14 · Q01 · 2026-12-19 · Desktop checks only
 
-Владелец закрепил компьютер как единственную целевую платформу. Браузерные тесты импорта и восстановления прогресса выполняются в настольном Chromium. [Materials](../docs/WORKFLOW.md)
+The owner selected desktop exclusively. Test progress import and recovery in desktop Chromium. [Materials](../docs/WORKFLOW.md)
 
-### E-13 · Q01 · 2026-12-19 · Связи с Атласом игры и ассетами
+### E-13 · Q01 · 2026-12-19 · Game Atlas and asset links
 
-Из меню «Источники» доступны Атлас и Замысел игры, подбор ассетов и стенды. [Materials](../README.md)
+The “Источники” menu links to the game Atlas, Design, asset selection and test rigs. [Materials](../README.md)
 
-### E-12 · Q01 · 2026-12-19 · Готовые ассеты для «Квартала 01»
+### E-12 · Q01 · 2026-12-19 · Ready-made Kvartal 01 assets
 
-В правилах закрепили работу с приобретёнными пакетами Unity и готовыми материалами по персональным разрешениям владельца. [Materials](../AGENTS.md)
+Rules cover purchased Unity packages and materials under the owner’s personal permissions. [Materials](../AGENTS.md)
 
-### E-11 · Q01 · 2026-12-18 · Читаемость входной таблички
+### E-11 · Q01 · 2026-12-18 · Entrance sign readability
 
-Исправлены обе строки в генераторе и пересобран кэш. Старый кэш провалил проверку порядка букв, новый её прошёл. Подтверждение в Game и Player открыто. [Materials](../docs/Q01/REVIEW.md)
+Corrected both lines in the generator and rebuilt the cache. Old lettering order failed and the new cache passed. Game and Player confirmation pending. [Materials](../docs/Q01/REVIEW.md)
 
-### E-10 · Q01 · 2026-12-18 · Проверка Game и Win64 Player
+### E-10 · Q01 · 2026-12-18 · Game and Win64 Player
 
-На 0c8ed0f проверены сборка, обе пересборки, ориентация кадра и маршруты PhysX. Выявлено отражение входной таблички. ПКМ в Player остаётся проверить. [Materials](../docs/Q01/REVIEW.md)
+Verified build, both rebuilds, frame orientation and PhysX routes at 0c8ed0f. The entrance sign was mirrored. Player right-click pending. [Materials](../docs/Q01/REVIEW.md)
 
-### E-09 · Q01 · 2026-12-18 · Второй датированный снимок перекрёстков
+### E-09 · Q01 · 2026-12-18 · Second dated intersection capture
 
-На WV02 измерены четыре перекрёстка. На Пушкина × Народная оценка отличается от WV03, геометрия открыта для дальнейшей сверки. Источники и отсчёты сохранены. [Materials](../docs/Q01/visual_check_wayback.csv)
+Measured four junctions on WV02. Pushkina × Narodnaya differs from WV03. Keep geometry under review. Saved sources and readings. [Materials](../docs/Q01/visual_check_wayback.csv)
 
-### E-08 · Q01 · 2026-12-18 · Начальный обзор Unity
+### E-08 · Q01 · 2026-12-18 · Unity opening view
 
-По девяти точкам разметки подогнано поле зрения начального обзора к опубликованному кадру. Окончательная сверка Game и Player открыта. [Materials](../docs/Q01/REVIEW.md)
+Fitted the opening field of view to nine published markings. Final Game and Player comparison pending. [Materials](../docs/Q01/REVIEW.md)
 
-### E-07 · Q01 · 2026-12-18 · Ориентация игрового кадра
+### E-07 · Q01 · 2026-12-18 · Game frame orientation
 
-Проверка проекции выявила отражение игрового кадра. Добавлен проход URP и согласовано управление камерой. Кэш воспроизводится без расхождений. Сверка кадра в Unity остаётся открытой. [Materials](../docs/Q01/REVIEW.md)
+Projection revealed mirroring. Added a URP pass and aligned camera controls. Cache reproduced exactly. Unity frame check pending. [Materials](../docs/Q01/REVIEW.md)
 
-### E-06 · Q01 · 2026-12-18 · Целевая версия Unity
+### E-06 · Q01 · 2026-12-18 · Unity target
 
-По требованию владельца закреплены Unity 6000.3.30f1 LTS и URP 17.3.0. Сверены ревизия и GUID URP. Компиляция и запуск в новом редакторе открыты. [Materials](../docs/Q01/SOURCES.md)
+Owner selected Unity 6000.3.30f1 LTS and URP 17.3.0. Verified revision and URP GUIDs. Compilation and launch in the new editor pending. [Materials](../docs/Q01/SOURCES.md)
 
-### E-05 · Q01 · 2026-12-18 · Атлас и Замысел
+### E-05 · Q01 · 2026-12-18 · Atlas and Design
 
-Карта, рельеф, чек-листы, журнал, очередь, реестр страниц, экспорт, задания для агентов. Готовность по фактам отделена от решений. [Materials](../map/progress.json)
+Map, terrain, checklists, journal, queue, page registry, export and agent tasks. Track evidence separately from decisions. [Materials](../map/progress.json)
 
-### E-04 · Q01 · 2026-12-18 · Фасад и два этажа
+### E-04 · Q01 · 2026-12-18 · Facade and two floors
 
-По фото школы исправлены козырёк и дверь. Добавлены кнопка вызова, защитные экраны и свет у поля. Планировка гипотетическая. [Materials](../docs/Q01/INTERIOR.md)
+Corrected canopy and door using school photos. Added a call button, screens and field lights. Layout remains hypothetical. [Materials](../docs/Q01/INTERIOR.md)
 
-### E-03 · Q01 · 2026-12-18 · Съёмный декор
+### E-03 · Q01 · 2026-12-18 · Optional decoration
 
-Убраны 33 неподтверждённые постройки. У ворот шесть машин и две условные клумбы, зелень вынесена в отдельный слой. [Materials](../tools/Q01/streetscape.py)
+Removed 33 unverified structures. Six cars and two illustrative flower beds near the gate. Vegetation moved to a separate layer. [Materials](../tools/Q01/streetscape.py)
 
-### E-02 · Q01 · 2026-12-18 · Убран фон и перепад на краях дорог
+### E-02 · Q01 · 2026-12-18 · Background and road step removed
 
-71 городской чанк исключён из Unity. Теперь у дорог и грунта один коллайдер. Прежняя ступенька 6,5 см убрана. [Materials](../docs/Q01/terrain_check.txt)
+Excluded 71 city chunks from Unity. Roads and terrain now share one collider. Removed the 6.5 cm step. [Materials](../docs/Q01/terrain_check.txt)
 
-### E-01 · Q01 · 2026-12-18 · Независимое ревью
+### E-01 · Q01 · 2026-12-18 · Independent review
 
-Исправлены ошибки C#, ориентация севера, 382,90 м осей без покрытия и вход школы. Отклонение от узла OSM сократилось с 17,66 до 0,09 м. [Materials](../docs/Q01/roads.csv)
+Fixed C# errors, north orientation, 382.90 m of uncovered axes and the school entrance. OSM node offset fell from 17.66 to 0.09 m. [Materials](../docs/Q01/roads.csv)
 

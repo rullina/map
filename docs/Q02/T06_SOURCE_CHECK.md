@@ -1,22 +1,22 @@
-# T‑06 · Пробные профили северной границы Q02
+# T-06 · Q02 north edge trial profiles
 
-2026‑12‑18 · база `0b488c80` · [порядок приёмки стыка](../Q01/T06_PREFLIGHT.md)
+2026-12-18 · base `0b488c80` · [seam acceptance](../Q01/T06_PREFLIGHT.md)
 
-Северная граница Q02 взята из номинальной сетки Атласа. Высоты независимо считаны из двух открытых растров; значения на границе Q01 **не копировались** и не использовались для подгонки. Это диагностические профили поверхностей источников, а не утверждённая модель грунта. Q02 не добавлен в Unity.
+Take the north edge from the nominal Atlas grid. Heights came separately from two public rasters without copying or fitting to Q01. These profiles diagnose source surfaces. Ground remains unapproved and Q02 stays outside Unity.
 
-| Источник | Нативные столбцы внутри границы | Строки профиля | Узлы обеих сторон | Разность Q02 − Q01 | Макс. модуль |
+| Source | Native interior columns | Profile rows | Combined nodes | Q02 − Q01 | Max absolute |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Copernicus GLO‑30 | 12 | 313 | 343 | −1,267…+1,970 м | 1,970 м |
-| Mapzen Terrarium z12 | 15 | 316 | 346 | −0,278…+0,008 м | 0,278 м |
+| Copernicus GLO‑30 | 12 | 313 | 343 | −1.267…+1.970 m | 1.970 m |
+| Mapzen Terrarium z12 | 15 | 316 | 346 | −0.278…+0.008 m | 0.278 m |
 
-У обоих файлов прошли проверки формата, покрытия и направления. Двусторонняя проверка высот вернула `1`: отличие больше технического допуска 1 мм. Допуск проверяет совпадение цифровых поверхностей, а не точность измерения местности. **T‑06 не закрыта.**
+Both passed format, coverage and direction. The two-sided height check exited `1` because differences exceeded 1 mm. This tests digital agreement only. **T-06 remains open.**
 
-Copernicus — модель поверхности (в неё входят кроны и застройка) в EGM2008; вертикальная система исходного PNG Q01 неизвестна. Для сравнения только чисел из каждого источника вычтено 44 м (`Y = H − 44`), преобразование датумов не выполнялось. Разные знаки и размах расхождений Copernicus (3,24 м) не дают основания исправлять модель постоянным сдвигом. Исходная проверка [Q01](../Q01/SOURCES.md) уже указывала на вероятный общий источник PNG и Terrarium; совпадение многих точек Terrarium не является независимым геодезическим контролем.
+Copernicus includes canopy and buildings in EGM2008. Q01 PNG’s vertical datum is unknown. For numerical comparison use `Y = H − 44` m without datum conversion. Copernicus residuals span 3.24 m and change sign, so avoid constant shifts. [Q01](../Q01/SOURCES.md) found likely common PNG and Terrarium provenance. Similar readings cannot establish independent survey control.
 
-## Воспроизвести без изменения проекта
+## Reproduce outside project data
 
-1. Скачать исходные файлы отдельно: [Copernicus N58 E065](https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N58_00_E065_00_DEM/Copernicus_DSM_COG_10_N58_00_E065_00_DEM.tif) и [Mapzen Terrarium z12](https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2790/1232.png). Скрипт проверяет SHA‑256 обоих входов перед чтением.
-2. Из корня репозитория запустить Python 3.11+ с модулями GDAL (`osgeo.gdal`) и NumPy. Скрипт использует центр пикселя, билинейную интерполяцию, целые метры и узлы исходного растра по общей границе. Шаг 1 м не добавляет детализации к исходникам.
+1. Download [Copernicus N58 E065](https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N58_00_E065_00_DEM/Copernicus_DSM_COG_10_N58_00_E065_00_DEM.tif) and [Mapzen Terrarium z12](https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2790/1232.png) separately. The script checks both SHA‑256 values before reading.
+2. Run from the root with Python 3.11+, GDAL (`osgeo.gdal`) and NumPy. The script uses pixel centers, bilinear interpolation, whole meters and native raster nodes along the common edge. A 1 m step adds no detail.
 
 ```sh
 python tools/Q02/diagnostic_sources.py --copernicus cop30.tif --terrarium terrarium-z12.png --output-dir /tmp/q02-diagnostic
@@ -24,8 +24,8 @@ python tools/check_border_profile.py --neighbor Q02 --candidate /tmp/q02-diagnos
 python tools/check_border_profile.py --neighbor Q02 --candidate /tmp/q02-diagnostic/Q02-north-terrarium-diagnostic.csv
 ```
 
-Следующий этап: получить высоты грунта в согласованной системе либо явно выбрать общий источник для черновых поверхностей обоих квадратов, затем снять профиль уже с отдельной модели Q02. До этого Q01 не сдвигать, границу не подгонять и результат Unity не заявлять.
+Obtain ground heights in a common system or explicitly select a common draft source for both cells. Then extract a profile from the separate Q02 model. Until then leave Q01 in place, avoid seam fitting and claim no Unity result.
 
-Источники и условия использования: [Copernicus DEM](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM), [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), [атрибуция Terrain Tiles](../Q01/TERRAIN_ATTRIBUTION.md).
+[Copernicus DEM](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) · [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) · [Terrain Tiles attribution](../Q01/TERRAIN_ATTRIBUTION.md).
 
 Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA, all rights reserved.

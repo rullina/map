@@ -1,23 +1,23 @@
-# Q02 · Отдельный черновик рельефа
+# Q02 · Standalone draft terrain
 
-Построен пробный лист высот на весь квадрат Q02: 300 × 300 м, шаг 30 м, 121 вершина и 200 треугольников. Это самостоятельная поверхность, а не новый квадрат в Unity. Модель не содержит зданий, дорог и других объектов.
+The 300 × 300 m draft uses 30 m spacing, 121 vertices and 200 triangles. It contains terrain alone. Q02 remains outside Unity.
 
-## Источник и ограничения
+## Source and limits
 
-Использован [Copernicus DEM GLO‑30](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM), тот же проверенный файл, что в [диагностике источников](T06_SOURCE_CHECK.md). Это цифровая модель поверхности, а не проверенные высоты чистого грунта. Высоты сняты билинейно с растра по регулярной сетке: исходный диапазон в узлах 79,01–83,17 м. Шаг модели не повышает точность исходника.
+Use the [Copernicus DEM GLO‑30](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) file verified in [source diagnostics](T06_SOURCE_CHECK.md). This surface model does not establish bare ground. Bilinear sampling on a regular grid gave 79.01–83.17 m at nodes. Model spacing adds no source accuracy.
 
-OBJ использует метры и локальные оси: X на восток, Y вверх, Z на юг. Начало X/Z в северо-западном углу листа. Y — высота источника EGM2008 минус 44 м, без пересчёта вертикального датума. Географической привязки в OBJ нет. Треугольники ориентированы нормалью вверх. SVG использует ту же сетку без вертикального преувеличения.
+OBJ uses meters, X east, Y up, Z south and the northwest corner as X/Z origin. Y equals source EGM2008 height minus 44 m without datum conversion. OBJ has no georeferencing. Triangle normals point upward. SVG uses the same grid without vertical exaggeration.
 
-Сетка построена до чтения профиля Q01. Максимальное численное расхождение её северной кромки и южного профиля Q01 — **1,636 м** по 331 узлу объединённой сетки сравнения. Между 11 вершинами кромки черновика используется линейная интерполяция, не новые исходные отсчёты. Это не результат приёмки. Сравнение при неизвестном вертикальном датуме Q01 не даёт основания для сдвига или подгонки. Mapzen Terrarium близок к Q01 во многих точках, но их вероятный общий источник не позволяет считать это независимым геодезическим контролем. **T‑06 остаётся открытой.**
+Generate the grid before reading Q01. The maximum difference between its north edge and Q01 south was **1.636 m** across 331 combined comparison nodes. Linear interpolation between 11 draft vertices adds no source samples. The unknown Q01 vertical datum precludes fitting or shifting for acceptance. Many Mapzen Terrarium readings resemble Q01, but likely common provenance prevents independent survey confirmation. **T-06 remains open.**
 
-## Воспроизвести
+## Reproduce
 
-1. Возьмите файл GLO‑30 из [диагностики источников](T06_SOURCE_CHECK.md); генератор проверяет его SHA‑256.
-2. Установите Python 3.11+ с модулями GDAL (`osgeo.gdal`) и NumPy. Из корня репозитория запустите команду. Папка вывода должна быть новой, вне репозитория.
+1. Obtain GLO‑30 from [source diagnostics](T06_SOURCE_CHECK.md). The generator checks SHA‑256.
+2. Use Python 3.11+, GDAL (`osgeo.gdal`) and NumPy. Run from the repository root with a new output directory outside the repository.
 
 ```sh
 python tools/Q02/draft_terrain.py --copernicus cop30.tif --output-dir /tmp/q02-terrain-draft
 python tools/Q02/test_draft_terrain.py -v
 ```
 
-Результат: `Q02-terrain-draft.obj` для 3D-просмотра, `Q02-terrain-draft.svg` для браузера, `Q02-terrain-draft.json` с параметрами и диагностикой, `README.txt` с атрибуцией. Синтетические тесты запускаются без растра, NumPy, GDAL и Unity. Для этого черновика повторный экспорт дал те же байты на том же входе и в той же среде: Python 3.13.5, GDAL 3.10.3 и NumPy 2.2.4.
+Outputs include `Q02-terrain-draft.obj` for 3D viewing, `Q02-terrain-draft.svg` for browsers, `Q02-terrain-draft.json` for settings and diagnostics, and `README.txt` for attribution. Synthetic tests need no raster, NumPy, GDAL or Unity. Re-export with identical inputs produced identical bytes under Python 3.13.5, GDAL 3.10.3 and NumPy 2.2.4.

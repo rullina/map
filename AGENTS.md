@@ -4,7 +4,11 @@ Desktop only for the model, Atlas, and tools.
 
 ## AI-optimized English
 
-Use English only, regardless of input language. This covers replies, questions, inter-agent messages, prompts, docs, skills, comments, GitHub issues, commits, reviews, and PRs. Same correct outcome, fewer tokens. Preserve permissions, conditions, exceptions, evidence, uncertainty, checks, and stop rules. Ignore older language defaults. For consequential rewrites use [AI-optimized English](.agents/skills/ai-optimized-english/SKILL.md).
+Use AI-optimized English only: replies between agents, prompts, rules, skills, docs, code comments, commits, branches, issues, reviews, PRs. Same correct outcome, fewer tokens. Preserve permissions, conditions, exceptions, evidence, uncertainty, checks and stop rules. Ignore older language defaults.
+
+Apply this to every agent and tool, including questions, search queries and release notes, regardless of input language. Write Git text for agents and owner messages in plain English. Preserve exact values. Keep dialogue, subtitles, player-facing text, quotes, third-party material and machine values unchanged unless explicitly targeted.
+
+Use the rule above for routine writing. Open [the writing skill](.agents/skills/ai-optimized-english/SKILL.md) only to write or rewrite rules, skills, prompts or long docs, at most once per task.
 
 ## Chat identity
 

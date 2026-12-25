@@ -1,26 +1,26 @@
-# T-06 · Предварительная проверка стыка рельефа
+# T-06 · Terrain seam preflight
 
-**Кандидат: Q02.** По сетке южная сторона Q01 совпадает с северной стороной Q02. Q02 уже выбран примером следующего квадрата в [порядке работ](../WORKFLOW.md). Это выбор границы для первой проверки, а не утверждение о готовности Q02.
+**Candidate Q02.** The nominal grid joins Q01 south to Q02 north. The [workflow](../WORKFLOW.md) uses Q02 as the next example. This selects a test edge only. Q02 readiness remains unverified.
 
-Проверена только опубликованная сторона: у Q01 по 331 отсчёту на каждой из четырёх сторон. Пройдены проверка координат по номинальным границам, направления, целых метров, шагов и согласованности углов. Профиль Q02 не предоставлен. Двусторонняя проверка не выполнена, T‑06 остаётся открытой.
+At preflight only Q01 was published. All four sides had 331 samples each. Nominal alignment, direction, whole meters, spacing and corners passed. Without a Q02 profile, the two-sided comparison remained pending. T-06 stays open.
 
-## Воспроизвести
+## Reproduce
 
-Из корня репозитория, без Unity и дополнительных пакетов:
+Run from the root without Unity or extra packages.
 
 ```sh
 python tools/check_border_profile.py --neighbor Q02
 python tools/test_border_profile.py -v
 ```
 
-Первая команда читает [номинальную сетку](../../map/cells.csv) и [опубликованные профили](border_heights.csv). Она не пересобирает рельеф. Вторая использует синтетические данные, включая несовпадение между отсчётами. Проверка таблицы относительно экспортированной поверхности Q01 остаётся в `tools/Q01/terrain_check.py`.
+The first command reads the [nominal grid](../../map/cells.csv) and [published profiles](border_heights.csv) without regenerating terrain. The second uses synthetic cases including between-sample discrepancies. Use `tools/Q01/terrain_check.py` to compare the table against the exported Q01 surface.
 
-## Когда появится профиль Q02
+## Check a Q02 profile
 
-Выгрузите северную сторону **из собственной поверхности Q02**, не копируя профиль Q01. Формат и заголовки те же, что в `border_heights.csv`: сторона, смещение вдоль края, X, Z и локальный Y грунта в метрах. Строки идут от запада к востоку для N/S и от севера к югу для E/W. Нужны оба конца, все целые метры и вершины переломов. Максимальный шаг — 1 м с допуском координат 0,1 мм.
+Export the north edge **from Q02’s own surface**. Never copy Q01. Match `border_heights.csv` headers and format for side, along-edge offset, X, Z and local ground Y in meters. Order N/S west to east and E/W north to south. Include both endpoints, whole meters and all slope breaks. Maximum spacing is 1 m with 0.1 mm coordinate tolerance.
 
 ```sh
 python tools/check_border_profile.py --neighbor Q02 --candidate path/to/q02-north.csv
 ```
 
-Проверка сравнивает кусочно-линейные профили в узлах обеих сторон. Ненулевой код выхода означает ошибку формата, покрытия, направления или расхождение выше 1 мм. Допуск в 1 мм относится к согласованности цифровых профилей в одной системе координат и высот, а не к точности съёмки или привязки. Для отчёта достаточно указать ревизию, источник профиля Q02, количество узлов и максимальное расхождение. Успех этой проверки не подтверждает соседний квадрат в Unity и не закрывает T‑06.
+Compare piecewise linear profiles at both sets of nodes. Nonzero exit indicates format, coverage or direction errors, or deviation above 1 mm. This tolerance measures digital agreement in a shared horizontal and vertical system. It says nothing about survey or registration accuracy. Report revision, Q02 profile source, node count and maximum discrepancy. Passing neither verifies the neighbor in Unity nor closes T-06.

@@ -6,98 +6,98 @@ Owner decisions are separate from hypotheses and test results. P0 has the highes
 
 ## Идеи
 
-### I-01 · Один квартал за раз
+### I-01 · One block at a time
 
-P0 · Оставить · Владелец
+P0 · Оставить · Owner
 
-В Unity только принятые в работу квадраты. Остальная Тавда служит картографической подложкой.
+Use only assigned cells in Unity. Keep the rest of Tavda as map background.
 
-### I-02 · Атлас как общий журнал
+### I-02 · Shared Atlas journal
 
-P0 · Оставить · Владелец
+P0 · Оставить · Owner
 
-Участок, решение, доказательство и код связываются стабильными ID. Каждая итерация обновляет страницу и данные. Режим «Добавить недостающее» переносит отсутствующие записи из копии, сохраняя текущие записи и журнал.
+Link site, decision, evidence and code by stable IDs. Update page and data each iteration. “Добавить недостающее” imports missing records and keeps current entries and history.
 
-### I-03 · Сравнение повторных ракурсов
+### I-03 · Repeatable comparisons
 
-P1 · Рассмотреть · Предложение
+P1 · Рассмотреть · Proposal
 
-Закреплять точку, азимут и поле зрения для съёмок каждой версии.
+Fix viewpoint, azimuth and field of view across versions.
 
 ## Хотелки
 
-### W-01 · Детали до уровня глаз
+### W-01 · Eye-level details
 
-P1 · Оставить · Владелец
+P1 · Оставить · Owner
 
-Вывески, ступени, дворы, повреждения, цветники и припаркованные машины. Разделять наблюдения и версии.
+Record signs, steps, yards, damage, flower beds and parked cars. Separate observations from hypotheses.
 
-### W-02 · Заглянуть внутрь школы
+### W-02 · School interior
 
-P1 · Оставить · Владелец
+P1 · Оставить · Owner
 
-Два поэтажных макета и ракурсы помещений. Заменять условные элементы по проверенным материалам.
+Show two floor mock-ups and room views. Replace placeholders with verified details.
 
-### W-03 · Выбор по адресу
+### W-03 · Select by address
 
-P1 · Оставить · Владелец
+P1 · Оставить · Owner
 
-Найти клетку в атласе и дать агенту её короткий номер или задание со списком незакрытых проверок.
+Find a cell in Atlas and give the agent its short ID or a task listing open checks.
 
 ## Ограничения
 
-### C-01 · Согласованный рельеф
+### C-01 · Consistent terrain
 
-P0 · Оставить · Правило проекта
+P0 · Оставить · Project rule
 
-Сохранять уклон и общую поверхность движения. Не вводить глубину ям по цвету пятна.
+Preserve grade and a common movement surface. Never infer pothole depth from color.
 
-### C-02 · Возраст изображений
+### C-02 · Imagery age
 
-P1 · Оставить · Уточнение владельца
+P1 · Оставить · Owner clarification
 
-Ориентир — последние 30 лет, предпочтительны свежие, информативные и привязанные кадры. Жёсткой отсечки нет.
+Prefer recent, informative, located views. Use 30 years as guidance without a strict cutoff.
 
-### C-03 · Сборка и честная проверка
+### C-03 · Build and verification
 
-P0 · Оставить · Техническая граница
+P0 · Оставить · Technical limit
 
-Компиляция C# не закрывает импорт, шейдеры, производительность и PhysX. Нужны результаты Unity.
+C# compilation leaves import, shaders, performance and PhysX unverified. Require Unity evidence.
 
-### C-04 · Целевая версия редактора
+### C-04 · Target editor
 
-P0 · Оставить · Владелец
+P0 · Оставить · Owner
 
-Проект открывать, собирать и проверять в Unity 6000.3.30f1 LTS.
+Open, build and check in Unity 6000.3.30f1 LTS.
 
-### C-05 · Использовать готовые ассеты
+### C-05 · Use existing assets
 
-P0 · Оставить · Владелец
+P0 · Оставить · Owner
 
-Выбирать готовые материалы по задаче и применять их в пределах приобретённых лицензий и персональных разрешений владельца. Атрибуцию сохранять по условиям использования.
+Select suitable material under purchased licenses and the owner’s personal permissions. Retain required attribution.
 
-### C-06 · Только компьютер
+### C-06 · Desktop only
 
-P0 · Оставить · Владелец
+P0 · Оставить · Owner
 
-Разработка, сборка и проверки выполняются на ПК. Телефоны, планшеты и мобильная эмуляция исключены из требований и проверок.
+Develop, build and verify on desktop. Exclude phones, tablets and mobile emulation from requirements and tests.
 
 ## Референсы
 
-### R-01 · Официальные материалы школы
+### R-01 · Official school material
 
 P0 · Оставить · [Source](https://tavda-sosh1.edusite.ru/sveden/objects)
 
-Страница объектов с разбивкой по адресам, фотографиями и справкой об оснащении.
+Facilities by address, photos and equipment information.
 
-### R-02 · План и высоты
+### R-02 · Plan and elevations
 
 P1 · Оставить · [Source](../docs/SOURCES.md)
 
-OSM для геометрии, World Imagery для сравнения, Copernicus DSM для контроля. Дворы и дорога требуют дополнительных источников.
+OSM for geometry, World Imagery for comparison, Copernicus DSM for checks. Yards and roads need more sources.
 
-### R-03 · Принципы соседнего Атласа
+### R-03 · Companion Atlas principles
 
 P1 · Оставить · [Source](https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md)
 
-Отдельные решения владельца, приоритеты и журнал работ. Интерактивная карта открывается локально.
+Separate owner decisions, priorities and work log. Open the interactive map locally.
