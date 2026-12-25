@@ -1,3 +1,1 @@
-# GitHub Copilot
-
-Use AI-optimized English only. Follow [AGENTS.md](../AGENTS.md#ai-optimized-english) and its project rules.
+Use AI-optimized English. Keep UI and player-facing text unchanged. Preserve decisions and checks. Follow [AGENTS.md](../AGENTS.md).

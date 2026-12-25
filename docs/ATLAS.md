@@ -55,6 +55,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Journal
 
+### E-23 · Q01 · 2026-12-25 · Agent reading and merge safeguards
+
+Moved task-specific instructions behind required links. Kept name and assignment rules. No change to model evidence or acceptance. [Materials](../AGENTS.md)
+
 ### E-22 · Q01 · 2026-12-25 · Shared English guidance
 
 Centralized the agent rule and translated technical reviews, source guidance and Atlas records. Preserved identifiers, decisions, check status and Unity evidence. No new model or acceptance claims. [Materials](../AGENTS.md)
