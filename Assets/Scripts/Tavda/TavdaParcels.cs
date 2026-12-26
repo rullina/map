@@ -12,6 +12,7 @@ namespace Tavda3D
         {
             public string id,cell,address,epoch;
             public float[] world_xyz,front_eye,target;
+            public float verticalFov;
             public Shape glb,collision;
         }
         Parcel[] parcels=Array.Empty<Parcel>();
@@ -61,7 +62,7 @@ namespace Tavda3D
             lots[index].SetActive(true);
             Physics.SyncTransforms();
             return new TavdaTeleportPoint { Name=ParcelName(index),Position=Point(parcel.front_eye),
-                LookTarget=Point(parcel.target),VerticalFieldOfView=46 };
+                LookTarget=Point(parcel.target),VerticalFieldOfView=parcel.verticalFov>0 ? parcel.verticalFov : 46 };
         }
     }
 }

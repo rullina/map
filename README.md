@@ -1,5 +1,7 @@
 # Tavda 1:1 · Atlas and School No. 1
 
+[Q01.17 · Five optional Unity property views](docs/District17/README.md) · [107 Kirova](docs/District17/captures/Q33.png) · [48 Lenina](docs/District17/captures/Q16.png) · [77 Lenina](docs/District17/captures/Q35.png)
+
 [Q01.16 · Terrain lighting and two optional property views](docs/District16/README.md) · [57 Lenina](docs/District16/captures/Q18.png) · [92A Maksima Gorkogo](docs/District16/captures/Q36.png)
 
 [Q01.15 local merge](docs/District15/README.md) · 24 connected terrain tiles · 207 Unity views · [held studies](Studies/README.md) · [district overview](docs/District15/captures/MergedDistrict.png). The older downloads and figures below refer to previous versions.

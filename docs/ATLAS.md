@@ -1,4 +1,4 @@
-# Tavda Atlas · Q01.16
+# Tavda Atlas · Q01.17
 
 2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -297,6 +297,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Plan
 
+### T-11 · P0 · Q33 · In progress
+
+**Inspect new frontages and district limits**. Check the open southern edge at 107 Kirova, gate and asphalt contact at 48 Lenina, and screen at 77 Lenina. Profile first-use uploads. [Source](../docs/District17/README.md)
+
 ### T-10 · P0 · Q01 · In progress
 
 **Review new properties and terrain lighting**. Check rear walls, yard evidence and missing neighbors at 57 Lenina and 92A Maksima Gorkogo. Keep 40 Lenina on hold. Distant Kirova tree silhouettes need individual checks. [Source](../docs/District16/README.md)
@@ -338,6 +342,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 **Isolate the first cell**. M switches to school-only mode. Play Mode verifies neighboring geometry is absent. [Source](../docs/Q01/DISTRICT.md)
 
 ## Journal
+
+### E-37 · Q33 · 2026-12-26 · Review five properties in Unity
+
+Added 107 Kirova, 48 and 77 Lenina. All five roof probes and direct switches passed. No new height data or owner approval. [Materials](../docs/District17/README.md)
 
 ### E-36 · Q01 · 2026-12-26 · Resume work on the 24 joined cells
 

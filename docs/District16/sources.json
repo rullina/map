@@ -12,5 +12,41 @@
   "collision": "8062b9dace8c8375691526beec3db2244e2f75767ece66ba272844bf6fef49b8",
   "blend": "8c156f86cdc17d970a5d749702269a1bc20269d2e749fe6eb0725412ce516d83",
   "terrain": "e4a6d74b6ef534701a0e2fd17cf73a9caf09bec901f046862c2397c0ea6be835"
+ },
+ "Q16": {
+  "blend": "0a87bd650a3abb758b69c67a6f7edd85634230b3915cf46d9d1225ce5a307d3c",
+  "glb": "73dc40a0c15995ed8793fab3a1d950c219eacd407f9e8679ae330ea5973524d1",
+  "collision": "11690d8210615a7a3f4e05d6d70696569bce54994166de903da12debf8515b8e",
+  "placement": "0e8264fcb868ca9b7bedee3289bcb17d504a750a52e1cc23f1d069eb1620947b",
+  "terrain": "a21ededeed595f9ee43cecde992a74f658b3fb630784f01a1e81878c9326acf6",
+  "leaf_masks": [],
+  "geometry_only": true,
+  "verticalFov": 51
+ },
+ "Q33": {
+  "blend": "0b482195fc0156b79c0dbed82af3851a51531ff3b5ca855b0a643fce2e2c465c",
+  "glb": "f32a997d0dc56dae03e886659eb87593ea65c020af066fa3721d3238487f2262",
+  "collision": "18bc7f66b8de22db92bd0a56527cbde2405fd67a14a906d67e7bf7f787af8898",
+  "placement": "91f3be58784f7498175205a6c4ed21a78cb88fe7dec15d558dc4b739a87963cf",
+  "terrain": "08216f41c94abe66bc3b74048e0bbb33dee404612aba6a1f9dfbc9ed872d3425",
+  "leaf_masks": [
+   "Tip",
+   "July"
+  ],
+  "geometry_only": true,
+  "verticalFov": 60
+ },
+ "Q35": {
+  "blend": "55e9300cd5a912a2880846a56b666f60ac7e530ecb154d5e34a9aa4452d1efb8",
+  "glb": "a6a46b41272f398af203485fa0d07442ef1e27cd0e7ab276ece6b4fe78089f77",
+  "collision": "0ca5a39a1a4bc8ddaf55a1e06fee19ed3f34f04a8909eb22e3b394eebf6109ae",
+  "placement": "93e6912144a96b67f2983dfaa46af63a93bae9653257beb6535cee85748dba18",
+  "terrain": "6a5bc707ef0fae2666de107012799b28474287fb550e9b203d2e1036e9cdeb9b",
+  "leaf_masks": [
+   "Shade",
+   "Foliage"
+  ],
+  "geometry_only": true,
+  "verticalFov": 49
  }
 }

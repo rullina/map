@@ -1,4 +1,4 @@
-# Pages to check locally · Q01.16
+# Pages to check locally · Q01.17
 
 2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -197,3 +197,75 @@ Recheck public coverage at the junction and along each approach.
 2026-12-26 · Image stayed black in the available viewing interval.
 
 Seek a clearer corridor view if accessible.
+
+### WEB-33 · Q16 · P1 · [Cian](https://hmao.cian.ru/dom/sverdlovskaya-oblast-tavda-ulica-lenina-dom-48-2430562/)
+
+2026-12-26 · CAPTCHA, no image checked
+
+Look for dated courtyard and rear views of 48 Lenina.
+
+### WEB-34 · Q16 · P1 · [Yandex Mirrors](https://yandex.ru/maps/20685/tavda/?l=mrc&lang=en_US&ll=65.263980%2C58.049560&mrc%5Bid%5D=3169249818&mrc%5BsegmentIndex%5D=15&z=18)
+
+2026-12-26 · 10 October 2026 frame viewed from map. Direct replay limited.
+
+Check closer westbound frame at 48 and eastbound return when available.
+
+### WEB-35 · Q16 · P1 · [Housing listing](https://ekaterinburg.n1.ru/view/120759562/)
+
+2026-12-26 · Unavailable via web reviewer, facade not confirmed
+
+Look for rear and east end photos. Exclude private material.
+
+### WEB-36 · Q16 · P1 · [Housing listing](https://ekb.cian.ru/sale/flat/333423217/)
+
+2026-12-26 · CAPTCHA, no image checked
+
+Look for rear and east end photos. Exclude private material.
+
+### WEB-37 · Q33 · P1 · [Google Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.042906,65.26686&heading=17&pitch=6&fov=80)
+
+2026-12-26 · No image at requested coordinate
+
+Try nearby blue line
+
+### WEB-38 · Q33 · P1 · [Yandex Maps](https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.267053%2C58.042904&mrc%5Bid%5D=2996865369&mrc%5BsegmentIndex%5D=100&z=19)
+
+2026-12-26 · New session limited. Prior frame 2996865369 looks past 99.
+
+Inspect preceding westbound photos for No. 99
+
+### WEB-39 · Q33 · P1 · [Google Maps](https://www.google.com/maps/@58.0428604,65.2668689,3a,92y,8h,93t/data=!3m5!1e1!3m3!1seIjbbst7ytVUS0qoYg76EA!2e0?hl=en)
+
+2026-12-26 · Black viewport then map on direct link
+
+Check coverage from west or Srednyaya
+
+### WEB-40 · Q33 · P1 · [Google Maps](https://www.google.com/maps/@58.0428862,65.2667032,3a,75y,340.72h,90t/data=!3m5!1e1!3m3!1sKH_bn9RryJMCWYmdjo0v2w!2e0)
+
+2026-12-26 · No Street View imagery displayed
+
+Check west side from Srednyaya
+
+### WEB-41 · Q33 · P1 · [Google Maps](https://www.google.com/maps/@58.0432081,65.2667421,3a,75y,173.75h,90t/data=!3m5!1e1!3m3!1sQY7Rs3yCnGPmOr9-jRoO2Q!2e0)
+
+2026-12-26 · Side street did not display imagery
+
+Recheck 99 from Srednyaya before modeling it
+
+### WEB-42 · Q33 · P1 · [Yandex Maps](https://yandex.com/maps/org/notarius_nikitina/139428887912/)
+
+2026-12-26 · Gallery unreviewed. Listing moved, image location and date unconfirmed.
+
+Check for exterior photos matching eight entrances before use
+
+### WEB-43 · Q35 · P1 · [Google Street View](https://www.google.com/maps/@?api=1&map_action=pano&pano=XvNakm56Iz0e1CR0_SKJ2w&heading=310)
+
+2026-12-26 · First frame black, retry loaded. East concealed by foliage or earlier season.
+
+Review corner vegetation and side wall
+
+### WEB-44 · Q35 · P1 · [Google Street View](https://www.google.com/maps/@?api=1&map_action=pano&pano=gRaHC6E-e-kXFUF_n3dpSQ&heading=43)
+
+2026-12-26 · First frame black, retry loaded. East concealed by foliage or earlier season.
+
+Review corner vegetation and side wall

@@ -8,7 +8,7 @@ using Tavda3D;
 var c=Camera.main;
 var f=c.GetComponent<TavdaFreeCameraController>();
 var world=f.Source;
-var dir=Path.Combine(Application.temporaryCachePath,"District16");
+var dir=Path.Combine(Application.temporaryCachePath,"District17");
 Directory.CreateDirectory(dir);
 var results=new List<string>();
 void Require(bool v,string message){ if(!v)throw new InvalidDataException(message); }
@@ -63,27 +63,36 @@ world.SetStudy(true,2);
 View("Survey · School trees · July 2020");Snap("SchoolTrees");
 world.SetStudy(true,0);View("Kirova · 57 and 59");
 var studies=world.Studies;
-Require(studies.ParcelCount==2 && studies.ActiveParcel==-1,"Default parcels");
-var keys=new[]{"Q18/Q18-129302144","Q36/Q36-144903977"};
+Require(studies.ParcelCount==5 && studies.ActiveParcel==-1,"Default parcels");
+var keys=new[]{"Q18/Q18-129302144","Q36/Q36-144903977","Q16/Q16-128848227","Q33/Q33-128818913","Q35/Q35-129401382"};
+var roofs=new[]{new Vector3(-963.08213f,29.27000f,-855.43661f),new Vector3(-339.17529f,20.44000f,-823.65343f),new Vector3(-618.72377f,38.28000f,-654.22031f),new Vector3(-311.69040f,54.20000f,71.67873f),new Vector3(-380.51216f,27.62600f,-696.01746f)};
+var counts=new[]{72,256,1190,1032,1012};
 for (int i=0;i<keys.Length;i++){
  var view=studies.InspectParcel(i);
  var lot=world.ActiveGroup.Find(keys[i]);
  var solid=lot.GetComponentInChildren<MeshCollider>();
  var visible=lot.GetComponentsInChildren<MeshRenderer>();
- Require(lot.gameObject.activeInHierarchy && solid && visible.Length==1 && solid.sharedMesh.triangles.Length==(i==0?72:256)*3,"Parcel layers");
+ Require(lot.gameObject.activeInHierarchy && solid && visible.Length==1 && solid.sharedMesh.triangles.Length==counts[i]*3,"Parcel layers");
  Require(visible[0].sharedMaterials.All(m=>m && m.shader.isSupported),"Missing material");
- var ray=new Ray(lot.position+Vector3.up*35,Vector3.down);
- Require(solid.Raycast(ray,out var hit,40),"Roof test");
+ var ray=new Ray(roofs[i]+Vector3.up*35,Vector3.down);
+ Require(solid.Raycast(ray,out var hit,40) && hit.point.y>lot.position.y+2,"Roof test "+keys[i]);
  results.Add($"{keys[i]} roof y={hit.point.y:F4} visible materials={visible[0].sharedMaterials.Length}");
  f.MoveTo(view);
  var id=keys[i].Substring(0,3);
  Snap(id+"Warm");Snap(id);
- Shot(id+"Rear",2*lot.position-view.Position+Vector3.up*8,view.LookTarget,46);
- Shot(id+"Top",lot.position+new Vector3(0,55,0.05f),lot.position,57);
+ if(i==2) Shot(id+"Rear",new Vector3(-612.92186f,31.17000f,-527.55500f),new Vector3(-594.09213f,29.48000f,-589.15118f),50);
+ if(i==3) Shot(id+"Rear",new Vector3(-392.29674f,44.70000f,15.43609f),new Vector3(-352.41956f,43.57000f,50.68960f),50);
+ if(i==4) Shot(id+"Rear",new Vector3(-395.61435f,21.37538f,-720.34718f),new Vector3(-378.40816f,23.26000f,-697.79607f),50);
+ if(i<2) Shot(id+"Rear",2*lot.position-view.Position+Vector3.up*8,view.LookTarget,46);
+ Shot(id+"Top",solid.bounds.center+new Vector3(0,i==2 || i==3 ? 150 : 55,0.05f),solid.bounds.center,57);
  f.MoveTo(view);
  world.SetStudy(true,0);
  Require(!solid.gameObject.activeInHierarchy && !visible[0].gameObject.activeInHierarchy && studies.ActiveParcel==-1,"Parcel reset");
  Snap(id+"Base");
+}
+for(int i=0;i<keys.Length;i++){
+ studies.InspectParcel(i);
+ Require(keys.Count(k=>world.ActiveGroup.Find(k).gameObject.activeInHierarchy)==1,"Overlapping studies");
 }
 studies.InspectParcel(0); studies.InspectParcel(1);
 Require(!world.ActiveGroup.Find(keys[0]).gameObject.activeInHierarchy,"Duplicate parcel");

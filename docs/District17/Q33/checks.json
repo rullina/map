@@ -1,0 +1,397 @@
+{
+  "cell": "Q33",
+  "revision": "6f08a3ecb2239390b780d198279c8937df56f6bd",
+  "feature": "128818913",
+  "center": [
+    -328.8615762440749,
+    59.74146005869167
+  ],
+  "ground": "08216f41c94abe66bc3b74048e0bbb33dee404612aba6a1f9dfbc9ed872d3425",
+  "blend": "0b482195fc0156b79c0dbed82af3851a51531ff3b5ca855b0a643fce2e2c465c",
+  "visual": {
+    "sha256": "f32a997d0dc56dae03e886659eb87593ea65c020af066fa3721d3238487f2262",
+    "zero_uv": 0,
+    "degenerate": 0,
+    "inverted": 0,
+    "tris": 104288,
+    "nodes": 81,
+    "embedded_png": 50,
+    "materials": 25,
+    "min_XZ": [
+      -394.4350320546218,
+      24.049596045019797
+    ],
+    "max_XZ": [
+      -265.51422516985616,
+      93.09910700083034
+    ]
+  },
+  "collision": {
+    "sha256": "18bc7f66b8de22db92bd0a56527cbde2405fd67a14a906d67e7bf7f787af8898",
+    "zero_uv": 0,
+    "degenerate": 0,
+    "inverted": 0,
+    "tris": 1032,
+    "nodes": 35,
+    "embedded_png": 2,
+    "materials": 1,
+    "min_XZ": [
+      -388.8348314015456,
+      41.38858721018093
+    ],
+    "max_XZ": [
+      -271.2620813099929,
+      88.53653070688503
+    ]
+  },
+  "placement": "91f3be58784f7498175205a6c4ed21a78cb88fe7dec15d558dc4b739a87963cf",
+  "clearance": {
+    "solid_path_m": 0.5985061699067737,
+    "trunk_path_m": 0.9966643985913773,
+    "balcony_path_m": 0.29827690222690034,
+    "solid_traffic_including_shoulder_m": 2.227777855159648,
+    "overlay_path_m": 0.03199899904411786,
+    "overlay_traffic_m": 0.03199897473296121,
+    "overlay_grade_range_m": [
+      0.02599990649122219,
+      0.026000115037959404
+    ]
+  },
+  "door_probes": [
+    {
+      "station": 8.736060774273254,
+      "door_hit_d": -0.13899990336810084,
+      "landing_depth": 1.3700007015385591,
+      "max_riser_m": 0.06500000000000483
+    },
+    {
+      "station": 23.87238005282929,
+      "door_hit_d": -0.13899995830707887,
+      "landing_depth": 1.3700001954253846,
+      "max_riser_m": 0.06500000000000483
+    },
+    {
+      "station": 37.86367841180805,
+      "door_hit_d": -0.13899981026615285,
+      "landing_depth": 1.6900002825095732,
+      "max_riser_m": 0.14954496041512755
+    },
+    {
+      "station": 51.59564042652633,
+      "door_hit_d": -0.13899994350249237,
+      "landing_depth": 1.6900000503584995,
+      "max_riser_m": 0.11096336639111826
+    },
+    {
+      "station": 66.13090189641932,
+      "door_hit_d": -0.1390000327895081,
+      "landing_depth": 1.3700000570890505,
+      "max_riser_m": 0.1422467814483923
+    },
+    {
+      "station": 80.42687366988208,
+      "door_hit_d": -0.13900009191367632,
+      "landing_depth": 1.6900001493292216,
+      "max_riser_m": 0.09753010824552888
+    },
+    {
+      "station": 94.52931617716179,
+      "door_hit_d": -0.1390004860571077,
+      "landing_depth": 1.6900001363619652,
+      "max_riser_m": 0.11104718509884037
+    },
+    {
+      "station": 109.71968490626996,
+      "door_hit_d": -0.13899946278084868,
+      "landing_depth": 1.6900003859558552,
+      "max_riser_m": 0.09759975402384669
+    }
+  ],
+  "trunk_embed_m": [
+    0.10847,
+    0.10978,
+    0.11376,
+    0.10997,
+    0.1105,
+    0.10565,
+    0.10359,
+    0.10413,
+    0.10568,
+    0.11091,
+    0.11114,
+    0.10586,
+    0.11917,
+    0.11579
+  ],
+  "volumes_m3": {
+    "SOLID | 02 | Main closed shell": 27099.329,
+    "SOLID | 04 | Projecting bay 1 | level 2 F": 0.8754,
+    "SOLID | 04 | Projecting bay 2 | level 2 W": 1.4256,
+    "SOLID | 04 | Projecting bay 3 | level 2 F": 1.4208,
+    "SOLID | 04 | Projecting bay 4 | lower pale screen": 8.7496,
+    "SOLID | 04 | Projecting bay 4 | level 2 W": 1.4351,
+    "SOLID | 04 | Projecting bay 5 | lower pale screen": 9.8886,
+    "SOLID | 04 | Projecting bay 5 | level 2 W": 1.4351,
+    "SOLID | 04 | Projecting bay 6 | lower pale screen": 11.0562,
+    "SOLID | 04 | Projecting bay 6 | level 2 W": 1.4256,
+    "SOLID | 04 | Projecting bay 7 | lower pale screen": 13.962,
+    "SOLID | 04 | Projecting bay 7 | level 2 F": 1.4208,
+    "SOLID | 04 | Projecting bay 8 | level 2 F": 0.8898,
+    "SOLID | 06 | Entry 8 | outline measured, finish provisional": 3.4177,
+    "SOLID | 06 | Entry 7 | outline measured, finish provisional": 3.4177,
+    "SOLID | 06 | Entry 6 | outline measured, finish provisional": 3.687,
+    "SOLID | 06 | Entry 5 | outline measured, finish provisional": 3.7025,
+    "SOLID | 06 | Entry 4 | outline measured, finish provisional": 3.4177,
+    "SOLID | 06 | Entry 3 | outline measured, finish provisional": 3.6988,
+    "SOLID | 06 | Entry 2 | outline measured, finish provisional": 3.7025,
+    "SOLID | 06 | Entry 1 | outline measured, finish provisional": 3.6988,
+    "SOLID | 08 | Crown 01 | approximate support": 0.0823,
+    "SOLID | 08 | Crown 02 | approximate support": 0.1775,
+    "SOLID | 08 | Crown 03 | approximate support": 0.1106,
+    "SOLID | 08 | Crown 04 | approximate support": 0.0911,
+    "SOLID | 08 | Crown 05 | approximate support": 0.1845,
+    "SOLID | 08 | Crown 06 | approximate support": 0.09,
+    "SOLID | 08 | Crown 07 | approximate support": 0.1172,
+    "SOLID | 08 | Crown 08 | approximate support": 0.0678,
+    "SOLID | 08 | Crown 09 | approximate support": 0.0582,
+    "SOLID | 08 | Crown 10 | approximate support": 0.1179,
+    "SOLID | 08 | Crown 11 | approximate support": 0.1067,
+    "SOLID | 08 | Crown 12 | approximate support": 0.1676,
+    "SOLID | 08 | Crown 13 | approximate support": 0.1695,
+    "SOLID | 08 | Crown 14 | approximate support": 0.1115
+  },
+  "front_eye_height": 1.72,
+  "proxy_ids": [],
+  "unity": "not run",
+  "owner": "pending",
+  "slot": {
+    "exit": 0,
+    "pid": 36844,
+    "packed_images": 50,
+    "sampler_warnings": 2,
+    "glb_samplers": [
+      {
+        "magFilter": 9729,
+        "minFilter": 9987
+      }
+    ]
+  },
+  "source_map_max_and_mean_abs_channel_difference": {
+    "Plinth_base": [
+      0,
+      0.0
+    ],
+    "Plinth_normal": [
+      0,
+      0.0
+    ],
+    "Cast_base": [
+      0,
+      0.0
+    ],
+    "Cast_normal": [
+      0,
+      0.0
+    ],
+    "Lead_base": [
+      0,
+      0.0
+    ],
+    "Lead_normal": [
+      0,
+      0.0
+    ],
+    "Seal_base": [
+      0,
+      0.0
+    ],
+    "Seal_normal": [
+      0,
+      0.0
+    ],
+    "Silicate_base": [
+      0,
+      0.0
+    ],
+    "Silicate_normal": [
+      0,
+      0.0
+    ],
+    "Lintel_base": [
+      0,
+      0.0
+    ],
+    "Lintel_normal": [
+      0,
+      0.0
+    ],
+    "Chalk_base": [
+      0,
+      0.0
+    ],
+    "Chalk_normal": [
+      0,
+      0.0
+    ],
+    "Sky_base": [
+      0,
+      0.0
+    ],
+    "Sky_normal": [
+      0,
+      0.0
+    ],
+    "Galvanised_base": [
+      0,
+      0.0
+    ],
+    "Galvanised_normal": [
+      0,
+      0.0
+    ],
+    "Shade_base": [
+      0,
+      0.0
+    ],
+    "Shade_normal": [
+      0,
+      0.0
+    ],
+    "Cool_base": [
+      0,
+      0.0
+    ],
+    "Cool_normal": [
+      0,
+      0.0
+    ],
+    "Repointed_base": [
+      0,
+      0.0
+    ],
+    "Repointed_normal": [
+      0,
+      0.0
+    ],
+    "Ivory_base": [
+      0,
+      0.0
+    ],
+    "Ivory_normal": [
+      0,
+      0.0
+    ],
+    "Drape_base": [
+      0,
+      0.0
+    ],
+    "Drape_normal": [
+      0,
+      0.0
+    ],
+    "Tar_base": [
+      0,
+      0.0
+    ],
+    "Tar_normal": [
+      0,
+      0.0
+    ],
+    "Fog_base": [
+      0,
+      0.0
+    ],
+    "Fog_normal": [
+      0,
+      0.0
+    ],
+    "Steel_base": [
+      0,
+      0.0
+    ],
+    "Steel_normal": [
+      0,
+      0.0
+    ],
+    "Salt_base": [
+      0,
+      0.0
+    ],
+    "Salt_normal": [
+      0,
+      0.0
+    ],
+    "Oak_base": [
+      0,
+      0.0
+    ],
+    "Oak_normal": [
+      0,
+      0.0
+    ],
+    "Walk_base": [
+      0,
+      0.0
+    ],
+    "Walk_normal": [
+      0,
+      0.0
+    ],
+    "Worn_base": [
+      0,
+      0.0
+    ],
+    "Worn_normal": [
+      0,
+      0.0
+    ],
+    "Sod_base": [
+      0,
+      0.0
+    ],
+    "Sod_normal": [
+      0,
+      0.0
+    ],
+    "Bark_base": [
+      0,
+      0.0
+    ],
+    "Bark_normal": [
+      0,
+      0.0
+    ],
+    "Tip_base": [
+      0,
+      0.0
+    ],
+    "Tip_normal": [
+      0,
+      0.0
+    ],
+    "July_base": [
+      0,
+      0.0
+    ],
+    "July_normal": [
+      0,
+      0.0
+    ]
+  },
+  "replay": {
+    "front.jpg": "f986f8c2b0dafff0ed03d04c1cb6341a1710ff87737a09a9d08e6ade5cafbf0c",
+    "close.jpg": "9d042eb97e81c4fd9836b6043f6f1c522f506281e412c411fd88a53474434bb2",
+    "side.jpg": "2bfa31c9341c6e9a0fce3f98129daa57b1bef28280d83b53377bef84714d4e6e",
+    "rear.jpg": "65db8a6a44f426c6d5bbbd8cc14db4f5d6b1635b9c00b93128da3f4a87543edb",
+    "overhead.jpg": "34911956fd70d14d7e0f944b039b2df6bf0e6751b6550a03e1e891c63aca1177",
+    "model.py": "2c268208d316486bb87db3e027eb595e86ab79e3bb7ffe7c35c170e3fcd11223",
+    "maps.py": "dce39c8fcc5e6f4c443eb569c9d9dbfb7dfc10a11c4e680113aeaf75ae048876",
+    "build.py": "49d434f41546f562b808a56a500b1510f639022220f307e87714825e204d7148",
+    "survey.py": "ac7c94093b97ff5f5ef7ed9d3a3f3d3d7f16bfa48cd1ce68675f8e2783f6db60",
+    "preview.py": "2146f08e2215d67cb83d66b257c500e759306401437101e205b84a3e0bf49670",
+    "inventory.json": "abcfcc3cd1e315c4e3817b8a9da4da3e01c3f80affc5d73f794a37a9daf32821",
+    "views.json": "2879b30e1cc5d6a89ccfccfc03d84c518677b14ddd841d4baf9e2f51411a86c1",
+    "materials.json": "5ab008bde059ccfe538938334b4a36a19d40e7cbd13d49ad64ab4a364950984d",
+    "checks.py": "5ebeb343f693f405ce98582c7890a3b79dfbc89e728d7de82004b9e8655e74cd"
+  }
+}

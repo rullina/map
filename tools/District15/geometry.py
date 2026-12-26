@@ -92,7 +92,7 @@ class GLB:
         return dict(name=name,albedo=tex,normal=normal,cutoff=cutoff,
                     metallic=a.get('metallicFactor',1),rough=a.get('roughnessFactor',1),
                     both=m.get('doubleSided',False)),np.array(factor[:3],'f4')
-    def meshes(self):
+    def meshes(self, *, collision_only=False):
         j=self.j
         visited=set()
         def visit(k,parent):
@@ -118,7 +118,13 @@ class GLB:
                     u=self.array(keys['TEXCOORD_0'])
                     v['uv'][:,0]=u[:,0]
                     v['uv'][:,1]=1-u[:,1]
-                mat,col=self.material(prim['material'])
+                if collision_only:
+                    # PhysX consumes only positions and indices. TVD1 needs one index range.
+                    mat=dict(name='Collision',albedo='',normal='',cutoff=0,
+                             metallic=0,rough=1,both=False)
+                    col=np.ones(3,'f4')
+                else:
+                    mat,col=self.material(prim['material'])
                 if 'COLOR_0' in keys:
                     col=col*self.array(keys['COLOR_0'])[:,:3]
                 v['color'][:,:3]=srgb(col)
@@ -170,7 +176,7 @@ def bake(path,key,style='plant'):
     vertices=[]
     base=0
     total=bad=flipped=0
-    items=car_obj(path) if path.suffix=='.obj' else GLB(path).meshes()
+    items=car_obj(path) if path.suffix=='.obj' else GLB(path).meshes(collision_only=style=='collision')
     for mat,v,idx in items:
         if len(v)<3 or not np.isfinite(v['pos']).all() or not np.isfinite(v['uv']).all() or idx.min()<0 or idx.max()>=len(v):
             raise ValueError(path)

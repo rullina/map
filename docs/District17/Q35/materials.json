@@ -1,0 +1,212 @@
+{
+  "Dash": {
+    "srgb": "908e86",
+    "metres": 3.8,
+    "roughness": 0.86,
+    "metallic": 0,
+    "finish": "rough"
+  },
+  "Slab": {
+    "srgb": "969188",
+    "metres": 2,
+    "roughness": 0.8,
+    "metallic": 0,
+    "finish": "rough"
+  },
+  "Foot": {
+    "srgb": "75655b",
+    "metres": 2.7,
+    "roughness": 0.85,
+    "metallic": 0,
+    "finish": "rough"
+  },
+  "Walk": {
+    "srgb": "7a7a75",
+    "metres": 3.5,
+    "roughness": 0.87,
+    "metallic": 0,
+    "finish": "grit"
+  },
+  "Drive": {
+    "srgb": "a29584",
+    "metres": 3.8,
+    "roughness": 0.89,
+    "metallic": 0,
+    "finish": "soil"
+  },
+  "Ruts": {
+    "srgb": "766858",
+    "metres": 2.4,
+    "roughness": 0.88,
+    "metallic": 0,
+    "finish": "soil"
+  },
+  "Verge": {
+    "srgb": "696947",
+    "metres": 7.2,
+    "roughness": 0.91,
+    "metallic": 0,
+    "finish": "turf"
+  },
+  "Scales": {
+    "srgb": "56483c",
+    "metres": 1.28,
+    "roughness": 0.89,
+    "metallic": 0,
+    "finish": "bark"
+  },
+  "Cut": {
+    "srgb": "937850",
+    "metres": 0.62,
+    "roughness": 0.8,
+    "metallic": 0,
+    "finish": "boards"
+  },
+  "Foliage": {
+    "srgb": "587437",
+    "metres": 1,
+    "roughness": 0.74,
+    "metallic": 0,
+    "finish": "twigs"
+  },
+  "Shade": {
+    "srgb": "3d5e2d",
+    "metres": 1,
+    "roughness": 0.8,
+    "metallic": 0,
+    "finish": "twigs"
+  },
+  "Fibre": {
+    "srgb": "b7b5ae",
+    "metres": 1.86,
+    "roughness": 0.72,
+    "metallic": 0,
+    "finish": "wave"
+  },
+  "Bronze": {
+    "srgb": "473034",
+    "metres": 1.5,
+    "roughness": 0.48,
+    "metallic": 0.23,
+    "finish": "paint"
+  },
+  "Cabernet": {
+    "srgb": "892f38",
+    "metres": 1.25,
+    "roughness": 0.44,
+    "metallic": 0.19,
+    "finish": "paint"
+  },
+  "Creme": {
+    "srgb": "c6b597",
+    "metres": 1.65,
+    "roughness": 0.54,
+    "metallic": 0.09,
+    "finish": "paint"
+  },
+  "Ochre": {
+    "srgb": "906d41",
+    "metres": 1.6,
+    "roughness": 0.52,
+    "metallic": 0.12,
+    "finish": "paint"
+  },
+  "Steel": {
+    "srgb": "868988",
+    "metres": 1.7,
+    "roughness": 0.47,
+    "metallic": 0.48,
+    "finish": "paint"
+  },
+  "Tin": {
+    "srgb": "b3b3ad",
+    "metres": 1.6,
+    "roughness": 0.51,
+    "metallic": 0.32,
+    "finish": "paint"
+  },
+  "Flashing": {
+    "srgb": "885342",
+    "metres": 1.5,
+    "roughness": 0.69,
+    "metallic": 0.31,
+    "finish": "paint"
+  },
+  "White": {
+    "srgb": "dbdcd5",
+    "metres": 1.3,
+    "roughness": 0.44,
+    "metallic": 0.09,
+    "finish": "paint"
+  },
+  "Spruce": {
+    "srgb": "3a7561",
+    "metres": 1.8,
+    "roughness": 0.62,
+    "metallic": 0.12,
+    "finish": "paint"
+  },
+  "Aqua": {
+    "srgb": "486060",
+    "metres": 1.6,
+    "roughness": 0.63,
+    "metallic": 0,
+    "finish": "boards"
+  },
+  "Iron": {
+    "srgb": "353333",
+    "metres": 1.6,
+    "roughness": 0.53,
+    "metallic": 0.4,
+    "finish": "paint"
+  },
+  "Gas": {
+    "srgb": "d4ac59",
+    "metres": 1.3,
+    "roughness": 0.57,
+    "metallic": 0.16,
+    "finish": "paint"
+  },
+  "Glazing": {
+    "srgb": "30404b",
+    "metres": 1.9,
+    "roughness": 0.19,
+    "metallic": 0.32,
+    "finish": "glass"
+  },
+  "Dusk": {
+    "srgb": "233032",
+    "metres": 2.1,
+    "roughness": 0.23,
+    "metallic": 0.26,
+    "finish": "glass"
+  },
+  "Blind": {
+    "srgb": "d4d6d2",
+    "metres": 0.96,
+    "roughness": 0.51,
+    "metallic": 0.22,
+    "finish": "slats"
+  },
+  "Shutter": {
+    "srgb": "554449",
+    "metres": 0.96,
+    "roughness": 0.56,
+    "metallic": 0.17,
+    "finish": "slats"
+  },
+  "Galvanised": {
+    "srgb": "a5aaad",
+    "metres": 2.5,
+    "roughness": 0.54,
+    "metallic": 0.28,
+    "finish": "slats"
+  },
+  "Palisade": {
+    "srgb": "786c59",
+    "metres": 1.95,
+    "roughness": 0.86,
+    "metallic": 0,
+    "finish": "boards"
+  }
+}

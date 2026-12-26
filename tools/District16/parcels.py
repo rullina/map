@@ -1,4 +1,4 @@
-"""Build opt-in reviews from two verified ground-only district handoffs."""
+"""Build opt-in reviews from verified district handoffs without proxy replacements."""
 import argparse
 import json
 from pathlib import Path
@@ -23,8 +23,18 @@ def build(folder):
         files = {k:checked(source/item[k],pins[k]) for k in ('blend','glb','collision')}
         obj = {k:item[k] for k in ('id','address','epoch','world_xyz','front_eye','target')}
         obj['cell'] = cell
+        if 'verticalFov' in pins:
+            obj['verticalFov']=pins['verticalFov']
         for k in ('glb','collision'):
-            mesh = bake(files[k],key+('-solid' if k=='collision' else ''),'building')
+            style='collision' if k=='collision' and pins.get('geometry_only') else 'building'
+            mesh = bake(files[k],key+('-solid' if k=='collision' else ''),style)
+            masks=pins.get('leaf_masks',[])
+            if k=='glb' and masks:
+                found={m['name'] for m in mesh['materials'] if m['cutoff'] and m['both'] and m['albedo']}
+                if found!=set(masks):
+                    raise ValueError((key,'leaf masks',found))
+                for mat in mesh['materials']:
+                    mat['leaf']=mat['name'] in masks
             if mesh['opposed'] or mesh['degenerate'] or mesh['source'] != pins[k]:
                 raise ValueError((key,k,mesh['opposed'],mesh['degenerate']))
             obj[k] = mesh

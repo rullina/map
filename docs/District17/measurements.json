@@ -1,0 +1,34 @@
+[
+ {
+  "cell": "Q18",
+  "eye_m": 1.72,
+  "road_or_path_gap_m": 0.70754,
+  "road_or_path_overlap_m2": 0.0
+ },
+ {
+  "cell": "Q36",
+  "eye_m": 1.72,
+  "road_or_path_gap_m": 6.23494,
+  "road_or_path_overlap_m2": 0.0
+ },
+ {
+  "cell": "Q16",
+  "eye_m": 1.72,
+  "road_or_path_gap_m": 0.00089,
+  "road_or_path_overlap_m2": 0.0,
+  "previous_geometry_gap_m": 10.50225,
+  "previous_geometry_overlap_m2": 0.0
+ },
+ {
+  "cell": "Q33",
+  "eye_m": 1.72,
+  "road_or_path_gap_m": 0.59851,
+  "road_or_path_overlap_m2": 0.0
+ },
+ {
+  "cell": "Q35",
+  "eye_m": 1.72,
+  "road_or_path_gap_m": 2.44528,
+  "road_or_path_overlap_m2": 0.0
+ }
+]

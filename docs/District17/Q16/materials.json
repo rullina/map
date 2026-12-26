@@ -1,0 +1,486 @@
+{
+ "cast": {
+  "repeat_m": 1.42,
+  "roughness": 0.84,
+  "metallic": 0,
+  "recipe": "aggregate",
+  "srgb": [
+   185,
+   176,
+   159
+  ]
+ },
+ "light": {
+  "repeat_m": 1.42,
+  "roughness": 0.84,
+  "metallic": 0,
+  "recipe": "aggregate",
+  "srgb": [
+   197,
+   190,
+   176
+  ]
+ },
+ "shade": {
+  "repeat_m": 1.42,
+  "roughness": 0.84,
+  "metallic": 0,
+  "recipe": "aggregate",
+  "srgb": [
+   170,
+   163,
+   151
+  ]
+ },
+ "grout": {
+  "repeat_m": 1.6,
+  "roughness": 0.83,
+  "metallic": 0,
+  "recipe": "base",
+  "srgb": [
+   116,
+   111,
+   105
+  ]
+ },
+ "stone": {
+  "repeat_m": 1.6,
+  "roughness": 0.83,
+  "metallic": 0,
+  "recipe": "base",
+  "srgb": [
+   144,
+   135,
+   123
+  ]
+ },
+ "basement": {
+  "repeat_m": 1.6,
+  "roughness": 0.83,
+  "metallic": 0,
+  "recipe": "base",
+  "srgb": [
+   119,
+   100,
+   89
+  ]
+ },
+ "sand": {
+  "repeat_m": 1.6,
+  "roughness": 0.83,
+  "metallic": 0,
+  "recipe": "base",
+  "srgb": [
+   189,
+   168,
+   143
+  ]
+ },
+ "rose": {
+  "repeat_m": 1.6,
+  "roughness": 0.83,
+  "metallic": 0,
+  "recipe": "base",
+  "srgb": [
+   158,
+   118,
+   97
+  ]
+ },
+ "concrete": {
+  "repeat_m": 1.6,
+  "roughness": 0.83,
+  "metallic": 0,
+  "recipe": "base",
+  "srgb": [
+   157,
+   152,
+   141
+  ]
+ },
+ "mortar": {
+  "repeat_m": 1.6,
+  "roughness": 0.83,
+  "metallic": 0,
+  "recipe": "base",
+  "srgb": [
+   200,
+   196,
+   184
+  ]
+ },
+ "sky": {
+  "repeat_m": 2.4,
+  "roughness": 0.25,
+  "metallic": 0.13,
+  "recipe": "glass",
+  "srgb": [
+   80,
+   95,
+   103
+  ]
+ },
+ "slate": {
+  "repeat_m": 2.4,
+  "roughness": 0.25,
+  "metallic": 0.13,
+  "recipe": "glass",
+  "srgb": [
+   57,
+   69,
+   77
+  ]
+ },
+ "shadow": {
+  "repeat_m": 2.4,
+  "roughness": 0.25,
+  "metallic": 0.13,
+  "recipe": "glass",
+  "srgb": [
+   38,
+   46,
+   53
+  ]
+ },
+ "grey": {
+  "repeat_m": 2.4,
+  "roughness": 0.25,
+  "metallic": 0.13,
+  "recipe": "glass",
+  "srgb": [
+   103,
+   111,
+   112
+  ]
+ },
+ "roof": {
+  "repeat_m": 2.2,
+  "roughness": 0.53,
+  "metallic": 0.32,
+  "recipe": "sheet",
+  "srgb": [
+   79,
+   83,
+   89
+  ]
+ },
+ "flashing": {
+  "repeat_m": 2.2,
+  "roughness": 0.53,
+  "metallic": 0.32,
+  "recipe": "sheet",
+  "srgb": [
+   108,
+   111,
+   114
+  ]
+ },
+ "maroon": {
+  "repeat_m": 2.2,
+  "roughness": 0.53,
+  "metallic": 0.32,
+  "recipe": "sheet",
+  "srgb": [
+   103,
+   47,
+   51
+  ]
+ },
+ "warm": {
+  "repeat_m": 1.42,
+  "roughness": 0.6,
+  "metallic": 0.04,
+  "recipe": "lap",
+  "srgb": [
+   224,
+   210,
+   166
+  ]
+ },
+ "cool": {
+  "repeat_m": 1.42,
+  "roughness": 0.6,
+  "metallic": 0.04,
+  "recipe": "lap",
+  "srgb": [
+   151,
+   157,
+   162
+  ]
+ },
+ "milk": {
+  "repeat_m": 1.42,
+  "roughness": 0.6,
+  "metallic": 0.04,
+  "recipe": "lap",
+  "srgb": [
+   209,
+   207,
+   196
+  ]
+ },
+ "mint": {
+  "repeat_m": 1.42,
+  "roughness": 0.6,
+  "metallic": 0.04,
+  "recipe": "lap",
+  "srgb": [
+   154,
+   164,
+   144
+  ]
+ },
+ "chalk": {
+  "repeat_m": 0.8,
+  "roughness": 0.5,
+  "metallic": 0.04,
+  "recipe": "coating",
+  "srgb": [
+   220,
+   218,
+   207
+  ]
+ },
+ "putty": {
+  "repeat_m": 0.8,
+  "roughness": 0.69,
+  "metallic": 0,
+  "recipe": "coating",
+  "srgb": [
+   165,
+   152,
+   133
+  ]
+ },
+ "steel": {
+  "repeat_m": 0.8,
+  "roughness": 0.47,
+  "metallic": 0.57,
+  "recipe": "coating",
+  "srgb": [
+   87,
+   88,
+   85
+  ]
+ },
+ "iron": {
+  "repeat_m": 0.8,
+  "roughness": 0.43,
+  "metallic": 0.53,
+  "recipe": "coating",
+  "srgb": [
+   42,
+   40,
+   42
+  ]
+ },
+ "cherry": {
+  "repeat_m": 0.8,
+  "roughness": 0.39,
+  "metallic": 0.24,
+  "recipe": "coating",
+  "srgb": [
+   163,
+   49,
+   53
+  ]
+ },
+ "brass": {
+  "repeat_m": 0.8,
+  "roughness": 0.41,
+  "metallic": 0.4,
+  "recipe": "coating",
+  "srgb": [
+   218,
+   154,
+   68
+  ]
+ },
+ "oxide": {
+  "repeat_m": 0.8,
+  "roughness": 0.58,
+  "metallic": 0.35,
+  "recipe": "coating",
+  "srgb": [
+   82,
+   96,
+   79
+  ]
+ },
+ "door": {
+  "repeat_m": 0.8,
+  "roughness": 0.52,
+  "metallic": 0.27,
+  "recipe": "coating",
+  "srgb": [
+   83,
+   80,
+   74
+  ]
+ },
+ "bark": {
+  "repeat_m": 0.8,
+  "roughness": 0.94,
+  "metallic": 0,
+  "recipe": "coating",
+  "srgb": [
+   77,
+   61,
+   51
+  ]
+ },
+ "twig": {
+  "repeat_m": 0.8,
+  "roughness": 0.94,
+  "metallic": 0,
+  "recipe": "coating",
+  "srgb": [
+   104,
+   86,
+   71
+  ]
+ },
+ "dry": {
+  "repeat_m": 0.8,
+  "roughness": 0.85,
+  "metallic": 0,
+  "recipe": "coating",
+  "srgb": [
+   112,
+   86,
+   65
+  ]
+ },
+ "olive": {
+  "repeat_m": 0.8,
+  "roughness": 0.89,
+  "metallic": 0,
+  "recipe": "coating",
+  "srgb": [
+   87,
+   100,
+   49
+  ]
+ },
+ "leaf": {
+  "repeat_m": 0.8,
+  "roughness": 0.81,
+  "metallic": 0,
+  "recipe": "coating",
+  "srgb": [
+   111,
+   126,
+   63
+  ]
+ },
+ "umber": {
+  "repeat_m": 0.8,
+  "roughness": 0.89,
+  "metallic": 0,
+  "recipe": "coating",
+  "srgb": [
+   108,
+   74,
+   52
+  ]
+ },
+ "pavers": {
+  "repeat_m": 1.44,
+  "roughness": 0.76,
+  "metallic": 0,
+  "recipe": "tile",
+  "srgb": [
+   164,
+   118,
+   107
+  ]
+ },
+ "cream": {
+  "repeat_m": 1.92,
+  "roughness": 0.76,
+  "metallic": 0,
+  "recipe": "tile",
+  "srgb": [
+   208,
+   203,
+   183
+  ]
+ },
+ "grass": {
+  "repeat_m": 3.8,
+  "roughness": 0.76,
+  "metallic": 0,
+  "recipe": "soil",
+  "srgb": [
+   114,
+   126,
+   67
+  ]
+ },
+ "thatch": {
+  "repeat_m": 3.8,
+  "roughness": 0.76,
+  "metallic": 0,
+  "recipe": "soil",
+  "srgb": [
+   130,
+   135,
+   80
+  ]
+ },
+ "dirt": {
+  "repeat_m": 4,
+  "roughness": 0.76,
+  "metallic": 0,
+  "recipe": "soil",
+  "srgb": [
+   165,
+   146,
+   113
+  ]
+ },
+ "digits": {
+  "repeat_m": 1,
+  "roughness": 0.76,
+  "metallic": 0,
+  "recipe": "digits",
+  "srgb": [
+   160,
+   46,
+   51
+  ]
+ },
+ "number": {
+  "repeat_m": 1,
+  "roughness": 0.76,
+  "metallic": 0,
+  "recipe": "number",
+  "srgb": [
+   235,
+   226,
+   203
+  ]
+ },
+ "poster": {
+  "repeat_m": 1,
+  "roughness": 0.76,
+  "metallic": 0,
+  "recipe": "poster",
+  "srgb": [
+   160,
+   46,
+   51
+  ]
+ },
+ "gradient": {
+  "repeat_m": 1,
+  "roughness": 0.76,
+  "metallic": 0,
+  "recipe": "gradient",
+  "srgb": [
+   160,
+   46,
+   51
+  ]
+ }
+}
