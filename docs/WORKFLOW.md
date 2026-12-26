@@ -53,7 +53,7 @@ python map/build.py
 python tools/verify.py
 ```
 
-Geometry inputs in `tools/Q01` are `source.json`, `grid.json`, `height_Q01.png`, `palette.txt`, `generate.py`, `streetscape.py` and `interior.py`. Generation writes `tools/Q01/models`, `rooms.json` and `Assets/StreamingAssets/quarters`. Git excludes reproducible OBJ and MTL files. The editor needs the tracked cache and all `.meta` files. Verification compares SHA-256 across two runs and checks geometry, materials, road lines, outlines, room areas, triangles, slopes, foundations, boundaries, metadata and Atlas. Review `git diff` after changes. Offline checks cannot complete [editor verification](NEXT.md).
+Geometry inputs in `tools/Q01` are `source.json`, `grid.json`, `height_Q01.png`, `palette.txt`, `generate.py`, `streetscape.py`, `crossing.py` and `interior.py`. Generation writes `tools/Q01/models`, `rooms.json` and `Assets/StreamingAssets/quarters`. Git excludes reproducible OBJ and MTL files. The editor needs the tracked cache and all `.meta` files. Verification compares SHA-256 across two runs and checks geometry, materials, road lines, outlines, room areas, triangles, slopes, foundations, boundaries, metadata and Atlas. Review `git diff` after changes. Offline checks cannot complete [editor verification](NEXT.md).
 
 ## Update Atlas
 

@@ -3655,8 +3655,8 @@
       ],
       "static": true,
       "cache": "q01_roads_seams_nw.bytes",
-      "triangles": 1654,
-      "vertices": 3232
+      "triangles": 1694,
+      "vertices": 3326
     },
     {
       "file": "q01_static_details.obj",
@@ -3667,8 +3667,8 @@
       ],
       "static": true,
       "cache": "q01_static_details.bytes",
-      "triangles": 10617,
-      "vertices": 20477
+      "triangles": 11408,
+      "vertices": 22046
     },
     {
       "file": "q01_vegetation.obj",
@@ -3731,6 +3731,6 @@
       "vertices": 27756
     }
   ],
-  "total_triangles": 108577,
+  "total_triangles": 109408,
   "illustrative_trees": 251
 }

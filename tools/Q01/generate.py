@@ -184,8 +184,11 @@ def addSchool():
     # Close exposed changes in eaves height and cap exact concave outlines.
     for poly,y in [(school.difference(connector.union(hall)),high),(connector,low),(hall,gym)]:
         tile('roof_galvanized',poly,y)
-    wall('wall_s1_white',local(50.12,24.7),local(40.69,24.7),low,high)
-    wall('wall_s1_white',local(64.17,33.02),local(64.20,43.27),low,gym)
+    # Use exact shared edges. The taller wall faces into the low connector.
+    for a,b in loops(orient(connector).exterior):
+        mid=Point((a+b)/2)
+        if school.boundary.distance(mid)>.001:
+            wall('wall_s1_white',b,a,low,gym if hall.boundary.distance(mid)<.001 else high)
     roofblock(25.055,5.95,50.11,11.90,high,2.27)
     roofblock(4.865,16.57,9.73,16.38,high+.02,1.84)
     roofblock(45.40,16.57,9.43,16.32,high+.02,1.84)
@@ -319,8 +322,19 @@ for mat in ['paving_asphalt','sand_road','gravel_road','unpaved_estimate','sidew
     area=area.union(layer)
 cross=nodes[1450316728]
 d=unit(np.array([-1338.69,-353.98])-np.array([-1345.43,-330.86]))
+# West-side rail, sign and alternating paint observed on Rabochaya (WEB-12).
+# Keep inferred paint on asphalt. Do not emboss a speed hump from a warning sign.
+asphalt=unary_union(roadLayers['paving_asphalt'])
 for step in range(-4,5):
-    drape('paint_crossing',rect(cross+left(d)*(step*.81),d,3.4,.44))
+    stripe=rect(cross+left(d)*(step*.81),d,3.4,.44)
+    drape('paint_crossing',stripe.intersection(asphalt))
+    if step<4:
+        gap=rect(cross+left(d)*((step+.5)*.81),d,3.4,.36)
+        drape('paint_yellow',gap.intersection(asphalt))
+axis=roads[132737931]
+for sign in (-1,1):
+    segment=LineString([cross+sign*d*2.2,cross+sign*d*15])
+    drape('paint_crossing',axis.intersection(segment.buffer(1.6,cap_style=2)).buffer(.052,cap_style=2))
 # Light shoulder bands follow soft roads and stop at every other surface.
 soft=unary_union(roadLayers['gravel_road']+roadLayers['sand_road']+roadLayers['unpaved_estimate'])
 apron=soft.buffer(.65,join_style=2).difference(area).intersection(Q).difference(allBuildings)
@@ -332,6 +346,9 @@ for i in (46033690,129834803,93323493,129876268,168349910):
         mark=line.offset_curve(.92*sign,join_style=2).buffer(.23,cap_style=2,join_style=2)
         drape('road_worn',mark.difference(rest))
 g=6
+import crossing
+import sys
+crossing.build(sys.modules[__name__],cross,d)
 p=nodes[1558035944]+left(d)*4.95
 trunk('metal_pole',p,.063,H(p)-.32,H(p)+2.88)
 solid('sign_bus_blue',p,.58,.10,H(p)+2.23,H(p)+2.96,left(d),True)
@@ -461,7 +478,7 @@ for j in range(695):
 
 # Exact terrain uses the same two triangles in each DEM cell as the draped streets.
 g=9
-import sys,streetscape
+import streetscape
 streetscape.decorate(sys.modules[__name__])
 g=8
 # Each visible material owns a disjoint area. No gap/step and no hidden duplicate surface.
@@ -475,7 +492,7 @@ for g,materials in [(5,['paving_asphalt','sand_road','gravel_road','unpaved_esti
 g=8
 triangulate_ground('terrain_grass',Q.difference(occupied))
 # The decals are visual only. Merge intersecting paint to avoid coplanar overlap.
-for g,mat,offset in [(0,'paint_sport',.023),(5,'paint_crossing',.021),(5,'road_worn',.017)]:
+for g,mat,offset in [(0,'paint_sport',.023),(5,'paint_crossing',.021),(5,'paint_yellow',.021),(5,'road_worn',.017)]:
     triangulate_ground(mat,unary_union(covers[mat]),offset)
 # The uncropped interior of every DEM facet is continuous under every visible surface.
 g=8

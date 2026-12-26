@@ -123,6 +123,7 @@ namespace Tavda3D
             };
             Vector3 Local(float x,float n,float h) => new Vector3(-1266.89f+.96267927f*x+.27064483f*n,36.549f+h,-342.36f+.27064483f*x-.96267927f*n);
             var ground=ActiveTile.Find("q01_ground").GetComponent<MeshCollider>();
+            cam.Ground = ground;
             Vector3 Eye(float x,float z)
             {
                 if (!ground.Raycast(new Ray(new Vector3(x,120,z),Vector3.down),out var hit,150))
@@ -147,7 +148,10 @@ namespace Tavda3D
                 new TavdaTeleportPoint {Name=russian ? "Внутри · библиотека" : "Interior · Library",StudyFloor=1, Position=Local(40.15f,1,1.65f), LookTarget=Local(36,4.3f,1.04f)},
                 new TavdaTeleportPoint {Name=russian ? "Внутри · спортзал" : "Interior · Gym",StudyFloor=1, Position=Local(68,34.5f,2.6f), LookTarget=Local(72,45,1.25f)},
                 new TavdaTeleportPoint {Name=russian ? "Парковка · Пушкина" : "Parking · Pushkina",Position=new Vector3(-1208,46,-287),LookTarget=new Vector3(-1226,36,-321)},
-                new TavdaTeleportPoint {Name=russian ? "Стадион" : "Stadium",Position=Local(39,13,13),LookTarget=Local(-3,47,1)}
+                new TavdaTeleportPoint {Name=russian ? "Стадион" : "Stadium",Position=Local(39,13,13),LookTarget=Local(-3,47,1)},
+                new TavdaTeleportPoint {Name="Narodnaya · Downhill", FollowGround=true, Position=Eye(-1165.3f,-404.8f), LookTarget=Eye(-1136.2f,-502.8f), VerticalFieldOfView=42f},
+                new TavdaTeleportPoint {Name="Narodnaya · Uphill", FollowGround=true, Position=Eye(-1136.2f,-502.8f), LookTarget=Eye(-1165.3f,-404.8f), VerticalFieldOfView=42f},
+                new TavdaTeleportPoint {Name="Rabochaya · Uphill", FollowGround=true, Position=Eye(-1296.2f,-501f), LookTarget=Eye(-1337.6f,-357.8f), VerticalFieldOfView=42f}
             };
             cam.MoveTo(cam.teleportPoints[0]);
         }

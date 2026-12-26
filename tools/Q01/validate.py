@@ -41,6 +41,9 @@ floorKeys=hard+('stadium_grass','stadium_track_clay','road_shoulder','terrain_gr
 solid=lambda s: not s.startswith(('print_', 'bloom_')) and s not in floorKeys and not s.startswith(('foliage_','paint_','bush_','trim_window')) and s not in ('road_worn','glass_s1','court_net')
 allFaces=set();triangles=0;collision=len(cfg["walk_triangles"])//3;surface=[];worst=0;count=0;plates={}
 labels_checked = False
+final="--final" in sys.argv
+car_faces=[]
+school_faces=[]
 for j,spec in enumerate(cfg['modules']):
     f=io.BytesIO((S/'quarters'/spec['cache']).read_bytes())
     assert f.read(4)==b'Q01M'
@@ -78,6 +81,10 @@ for j,spec in enumerate(cfg['modules']):
         if solid(key):collision+=len(ids)
         norms=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0])
         assert np.all(np.sum(norms*v[ids[:,0],3:],axis=1)>0),key
+        if final and spec['cache']=='q01_optional.bytes' and key.startswith('car_'):
+            car_faces.extend(t)
+        if final and j==0 and key=='wall_s1_white':
+            school_faces.extend(t)
         if spec['cache'] == 'q01_optional.bytes' and key == 'print_gold':
             check_entrance_labels(t, norms)
             labels_checked = True
@@ -91,9 +98,9 @@ for j,spec in enumerate(cfg['modules']):
                 ground.append(Polygon(tri[:,::2]))
                 for x,y,z in [*tri,tri.mean(0),*((tri+np.roll(tri,1,axis=0))*.5)]:
                     assert abs(y-H([x,z]))<.0001 and Q.buffer(.0001).covers(Point(x,z))
-        if key in hard or key in ('stadium_grass','stadium_track_clay','paint_sport','paint_crossing','road_shoulder','road_worn'):
+        if key in hard or key in ('stadium_grass','stadium_track_clay','paint_sport','paint_crossing','paint_yellow','road_shoulder','road_worn'):
             assert norms[:,1].min()>0
-            lift={'paint_sport':.023,'paint_crossing':.021,'road_worn':.017}.get(key,0.)
+            lift={'paint_sport':.023,'paint_crossing':.021,'paint_yellow':.021,'road_worn':.017}.get(key,0.)
             for tri in t:
                 for x,y,z in [*tri,tri.mean(0),*((tri+np.roll(tri,1,axis=0))*.5)]:
                     err=abs(y-H([x,z])-lift);worst=max(err,worst);count+=1
@@ -118,6 +125,9 @@ for j,spec in enumerate(cfg['modules']):
     print(spec['file'],n,'vertices,',triangles-start,'triangles')
 assert len(plates)==40 and triangles==cfg['total_triangles']
 assert labels_checked, 'Missing entrance lettering'
+if final:
+    from check_shells import check_shells
+    check_shells(school_faces,car_faces,D)
 roadmesh=unary_union(surface)
 for i,r in roads.items():assert r.intersection(Q).difference(roadmesh.buffer(.01)).length<.001,i
 print('PASS | mesh faces:',triangles,'collision input:',collision,'unique:',len(allFaces))

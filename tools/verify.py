@@ -1,6 +1,9 @@
 """Rebuild twice, diff hashes and test Q01, Unity metadata and Atlas. Run in a working copy."""
-import hashlib, os, re, subprocess, sys
+import argparse, hashlib, os, re, subprocess, sys
 from pathlib import Path
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--final', action='store_true', help='Include final school and car shell regression checks')
+args=parser.parse_args()
 root=Path(__file__).resolve().parents[1]
 def run(*args):
     env=os.environ.copy()
@@ -18,7 +21,7 @@ second=snapshot()
 if first!=second:raise SystemExit('Non-deterministic bake')
 changes=[str(k) for k,v in second.items() if k.parts[:3]!=('tools','Q01','models') and before.get(k)!=v]
 print('Repeat build OK. Updated files:',changes,flush=True)
-run('tools/Q01/validate.py')
+run('tools/Q01/validate.py', *(['--final'] if args.final else []))
 run('tools/Q01/terrain_check.py')
 guids={}
 for p in (root/'Assets').rglob('*'):

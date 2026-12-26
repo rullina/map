@@ -4,6 +4,8 @@
 
 ## Delivery
 
+Only at final checklist review, open the [regression journal](REGRESSIONS.md). Replay existing cases first, fix returns and retest, then append new defects and outcomes, including fixes made during review. Keep prior entries. Run `python tools/verify.py --final` for Q01. No routine or startup journal reads.
+
 Bundle each delivery in one ZIP, even a single file. Include reports, measurements, and patches. Upload to GitHub Releases in `rullina/assets`, verify download, and share one link with its SHA-256. For teams record both in the agreed journal, issue, or release notes accessible to the lead. If upload is unavailable, attach the ZIP in chat with hash and reason for manual transfer.
 
 ## Skills

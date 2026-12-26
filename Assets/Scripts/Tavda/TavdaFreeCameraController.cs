@@ -8,6 +8,7 @@ namespace Tavda3D
     {
         public string Name;
         public int StudyFloor;
+        public bool FollowGround;
         public Vector3 Position;
         public Vector3 LookTarget;
         public float VerticalFieldOfView;
@@ -34,6 +35,62 @@ namespace Tavda3D
         private bool _showMenu;
         private Vector2 _scroll;
 
+        // Sample only the continuous walk surface, ignoring tree crowns and roofs.
+        public MeshCollider Ground { get; set; }
+        public bool FollowingGround { get; private set; }
+        const float EyeHeight = 1.72f;
+
+        bool GroundAt(Vector3 position, out float y)
+        {
+            position.y = 120f;
+            if (Ground && Ground.Raycast(new Ray(position, Vector3.down), out var hit, 150f))
+            {
+                y = hit.point.y;
+                return true;
+            }
+            y = 0;
+            return false;
+        }
+
+        public bool PlaceOnGround(Vector3 position)
+        {
+            if (_section != 0 || !GroundAt(position, out float y)) return false;
+            position.y = y + EyeHeight;
+            transform.position = position;
+            FollowingGround = true;
+            return true;
+        }
+
+        void DrawTerrainReadout()
+        {
+            if (Event.current.type != EventType.Repaint) return;
+            // Two short horizontal marks indicate eye level without covering the road.
+            float horizon = Screen.height * .5f * (1f - Mathf.Tan(_pitch * Mathf.Deg2Rad)
+                / Mathf.Tan(_camera.fieldOfView * .5f * Mathf.Deg2Rad));
+            if (horizon > 0 && horizon < Screen.height)
+            {
+                var previous = GUI.color;
+                GUI.color = new Color(0, 0, 0, .65f);
+                GUI.DrawTexture(new Rect(20, horizon - 1, 56, 4), Texture2D.whiteTexture);
+                GUI.DrawTexture(new Rect(Screen.width - 76, horizon - 1, 56, 4), Texture2D.whiteTexture);
+                GUI.color = Color.white;
+                GUI.DrawTexture(new Rect(20, horizon, 56, 2), Texture2D.whiteTexture);
+                GUI.DrawTexture(new Rect(Screen.width - 76, horizon, 56, 2), Texture2D.whiteTexture);
+                GUI.color = previous;
+            }
+            Vector3 p = transform.position;
+            Vector3 forward = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
+            float y = p.y - EyeHeight;
+            string drop = "Q01 edge within 50 m";
+            if (GroundAt(p + forward * 50f, out float ahead))
+            {
+                float diff = ahead - y;
+                drop = $"50 m ahead  {diff:+0.00;-0.00;0.00} m   ({diff * 2:+0.0;-0.0;0.0}%)";
+            }
+            GUI.Box(new Rect(14, Screen.height - 54, 470, 37),
+                $"G   Ground   ·   Model H  {44 + y:F2} m   ·   {drop}");
+        }
+
         private void Awake()
         {
             _camera = GetComponent<Camera>();
@@ -44,8 +101,14 @@ namespace Tavda3D
         {
             _section=tp.StudyFloor;
             DisplaySection?.Invoke(_section);
+            FollowingGround = false;
             transform.position = tp.Position;
-            transform.LookAt(tp.LookTarget);
+            if (tp.FollowGround && !PlaceOnGround(tp.Position))
+                throw new System.InvalidOperationException("Terrain view is outside the ground collider.");
+            var target = tp.LookTarget;
+            // Keep the horizon level at the start so aiming down the grade cannot hide it.
+            if (tp.FollowGround) target.y = transform.position.y;
+            transform.LookAt(target);
             _camera.fieldOfView = tp.VerticalFieldOfView > 0 ? tp.VerticalFieldOfView : _defaultFieldOfView;
             SyncRotation();
         }
@@ -84,18 +147,31 @@ namespace Tavda3D
             if (Input.GetKey(KeyCode.A)) move += transform.right;
             if (Input.GetKey(KeyCode.E)) move += Vector3.up;
             if (Input.GetKey(KeyCode.Q)) move -= Vector3.up;
-            transform.position += move * spd;
+            if (Input.GetKeyDown(KeyCode.G))
+            {
+                if (FollowingGround) FollowingGround = false;
+                else PlaceOnGround(transform.position);
+            }
+            if (FollowingGround)
+            {
+                move.y = 0;
+                if (move.sqrMagnitude > 0)
+                    PlaceOnGround(transform.position + move.normalized * spd);
+            }
+            else transform.position += move * spd;
         }
 
         internal static bool RussianUI => Application.systemLanguage == SystemLanguage.Russian;
 
         private void OnGUI()
         {
+            if (FollowingGround && !_showMenu) DrawTerrainReadout();
             if (_section>0 && !_showMenu)
                 GUI.Box(new Rect(12,12,354,30), RussianUI ? $"Этаж {_section} · условная планировка · I сменить · Tab меню" : $"Floor {_section} · Sketch · I change · Tab menu");
             if (!_showMenu || teleportPoints == null || teleportPoints.Count == 0) return;
             GUILayout.BeginArea(new Rect(14, 14, 385, 372), RussianUI ? $"Тавда · Q01 · Школа № 1   [Tab]" : "Tavda · Q01 · School No. 1   [Tab]", GUI.skin.window);
             GUILayout.Label(RussianUI ? "ПКМ + WASD/QE · V зелень · B детали · I этаж" : "RMB + WASD/QE · V plants · B details · I floor");
+            GUILayout.Label("G  Follow terrain at 1.72 m / free flight");
             _scroll = GUILayout.BeginScrollView(_scroll);
             foreach (var tp in teleportPoints)
             {

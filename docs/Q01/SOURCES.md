@@ -2,6 +2,10 @@
 
 Reviewed 2026-12-18. Distinguish map edits, publication and capture. Use dry early autumn on 2024-09-20 as the visual reference. Later OSM edits inform geometry and addresses without implying simultaneous capture.
 
+## Street review on 2026-12-26
+
+[Observation records](observations-2026-12-26.json) · [Model comparison](FIELD_REVIEW.md). [Yandex Mirrors](https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.254727%2C58.046620&mrc%5Bid%5D=2998973903&mrc%5BsegmentIndex%5D=46&z=18) frames 46–51 show the Rabochaya crossing from the north on 2026-07-09. Road frames provide visual evidence only. [Google satellite](https://www.google.com/maps/@58.04662,65.25360,18z) supports the arrangement of the school, courts, field and parking. The copyright year does not establish capture date. No street images are redistributed. No independent metric control or full panorama was established.
+
 ## Data and terms
 
 - [OpenStreetMap export](https://api.openstreetmap.org/api/0.6/map?bbox=65.239,58.042,65.259,58.053) and [school nodes](https://api.openstreetmap.org/api/0.6/way/291268462/full.json). Compared all building and road lines crossing the kilometer. See roads.csv and buildings.csv for Q01 links. The OSM layer in source.json and derived geodata use [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The API returns current data. This revision retains the coordinates used.

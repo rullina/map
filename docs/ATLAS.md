@@ -1,4 +1,4 @@
-# Tavda Atlas · Q01.9
+# Tavda Atlas · Q01.10
 
 2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -11,23 +11,23 @@ Unity **6000.3.30f1** · URP 17.3.0
 - [x] **Bounds and scale**. Verified 300 × 300 m. X runs from −1369 to −1069, Z from −506 to −206. North is −Z. Check absolute alignment separately.
 - [x] **Building footprints**. Verified 40 footprints. Two adjacent outlines inform seam checks. Their models are unloaded.
 - [x] **Roads and paths**. All 12 centerlines are covered. No plan-view gaps found along 1,841.45 m of source lines. Widths are estimates.
-- [x] **Terrain and collider**. 17,010 samples on one surface. At 0c8ed0f a Unity capsule traversed the porch, crossing, road edges, field and open slope. Subsidence and ditches need survey data.
-- [x] **Rebuild and files**. Regeneration and offline checks passed. At 0c8ed0f in Unity 6000.3.30f1, Pass 1/2 and Pass 2/2 succeeded. The Win64 Player built with zero errors and warnings.
+- [x] **Terrain and collider**. 17,010 samples on one surface. Q01.10 capsule crossed Rabochaya both ways. Remaining routes last tested at 0c8ed0f. Ditches and subsidence need ground data.
+- [x] **Rebuild and files**. Q01.10 reproduced twice. Unity 6000.3.30f1 completed both passes in two sessions. Win64 built with zero errors and warnings and initialized Q01.
 - [ ] **Georeferencing**. At Pushkina and Narodnaya, separate captures gave offsets of 13.1 m in 2024 and 2.1 m in 2021. Both list 5 m accuracy. Obtain independent ground control or orthophoto alignment.
 - [ ] **Facades and rooms**. Official facade photos and area figures are available. Verify window axes, finish color, roof and room layout. Distinguish numbers 27 and 29.
-- [ ] **Yards and street details**. Use recent images to check passages, sidewalks, parking, lights, signs, plaques, flower beds and potholes. Cars and flower beds can be hidden. Potholes remain unconfirmed.
+- [ ] **Yards and street details**. WEB-12 supports the crossing, west rail and sign in QA2. Six illustrative cars now have closed bodies. Potholes and remaining street details need evidence.
 - [ ] **Neighbor seams**. 16 exits and 1,324 profile values are available. Detailed models of Q02, Q04, Q06 and Q08 are unavailable for traversal tests.
-- [ ] **Unity checks**. At 0c8ed0f the initial frames matched byte for byte at 1344 × 814. A/D worked in Game and Player. The Q01.9 sign passed cache validation. Check the lettering in Game and Player and test the right mouse button separately in Player.
+- [ ] **Unity checks**. Q01.10 Game wall, cars, lettering and 14 scripted presets checked. Player started. Recheck Player views, physical input, full capsule routes and performance.
 
 ## Plan
 
 ### T-01 · P0 · Q01 · In progress
 
-**Verify in Unity**. At 0c8ed0f the Win64 Player built with zero errors and warnings. Both passes succeeded. Check the Q01.9 stadium and sign, the right mouse button in Player and the remaining views and layers per protocol. [Source](../docs/Q01/REVIEW.md)
+**Verify in Unity**. Q01.10 passed two Play sessions and built Win64 without warnings or errors. Check physical controls, remaining capsule routes and Profiler. [Source](../docs/Q01/FIELD_REVIEW.md)
 
 ### T-08 · P0 · Q01 · In progress
 
-**Compare the build with published views**. At 0c8ed0f Game and Player matched byte for byte at 1344 × 814. Orientation and A/D were confirmed. The corrected Q01.8 sign cache passed the lettering check. Capture Game and Player frames and test the right mouse button in Player. [Source](../docs/Q01/REVIEW.md)
+**Compare the build with published views**. The gate sign, school wall and six vehicle bodies passed in Game. Compare fresh Player views at the same poses and test right mouse rotation. [Source](../docs/Q01/FIELD_REVIEW.md)
 
 ### T-02 · P0 · Q01 · In progress
 
@@ -35,7 +35,7 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ### T-03 · P1 · Q01 · In progress
 
-**Survey all nine sectors**. Use the sector checklist for each 100 m square. Verify ground, facades, paths, street furniture and individual plants against located photos. Record gaps separately. [Source](../docs/Q01/SURVEY.md)
+**Survey all nine sectors**. QA2 has southbound Rabochaya frames. Obtain the reverse approach, school rear and Pushkina views. Keep all nine sector surveys open. [Source](../docs/Q01/FIELD_REVIEW.md)
 
 ### T-04 · P1 · Q01 · Needs review
 
@@ -54,6 +54,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 **Isolate the first cell**. One cell remains in the project. The map background moved outside Unity. [Source](../docs/Q01/validation.txt)
 
 ## Journal
+
+### E-29 · Q01 · 2026-12-26 · School wall, six cars and street grades
+
+Corrected outward faces, rebuilt the crossing and added three terrain views with ground tracking. Unity rebuilt twice per session, Win64 launched and a temporary capsule crossed both ways. Field coverage and final Player review remain open. [Materials](../docs/Q01/FIELD_REVIEW.md)
 
 ### E-28 · Q01 · 2026-12-26 · English Atlas and tools
 

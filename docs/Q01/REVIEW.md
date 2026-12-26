@@ -1,5 +1,7 @@
 # School No. 1, Tavda · Independent Q01 review
 
+[Street grades](RELIEF.md) · [Q01.10 Unity evidence and crossing update](FIELD_REVIEW.md) · Earlier Blender comparisons below.
+
 **Before corrections.** The draft offered a geographic base. Launch was blocked by game script compilation failures and a mask removing school roads without adequate replacements. Accurate OSM exterior walls established neither entrance positions, heights nor street appearance.
 
 [Atlas](../ATLAS.md) · [Sources](SOURCES.md)

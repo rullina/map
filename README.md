@@ -1,10 +1,12 @@
 # Tavda 1:1 · Atlas and School No. 1
 
-**Current release Q01.9** · 29 Pushkina Street · 300 × 300 m · **Unity 6000.3.30f1 LTS** · URP 17.3.0
+**Local candidate Q01.10** · [Unity before and after](docs/Q01/FIELD_REVIEW.md) · 29 Pushkina Street · 300 × 300 m · **Unity 6000.3.30f1 LTS** · URP 17.3.0
 
 **[Live work map and parallel cells](docs/LIVE.md)** · **[Progress on desktop](index.html#progress)** · **[Continue on PC with one prompt](docs/NEXT.md)** · [Plan and journal](docs/ATLAS.md) · [Design](docs/IDEAS.md) · [Before and after](docs/Q01/REVIEW.md) · [Download project](https://github.com/rullina/map/archive/refs/heads/main.zip)
 
 Tavda Atlas tracks geometry and terrain checks. Use `rullina/kvartal01` for game implementation and design, and `rullina/assets` for material selection and test rigs. Both links appear in the offline Atlas Sources menu. [Game Atlas and Design](https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md) · [Assets](https://github.com/rullina/assets/blob/main/README.md)
+
+Press **Tab** in Play and select **Narodnaya · Downhill** or **Rabochaya · Uphill**. Press **G** to toggle between free flight and 1.72 m above the terrain. [Grade profiles](docs/Q01/RELIEF.md)
 
 Use [Task Handoff](.agents/skills/task-handoff/SKILL.md) to resume one task in another chat.
 
@@ -32,7 +34,7 @@ Install Unity 6000.3.30f1 LTS in Unity Hub. Choose Add and select the folder con
 
 | Key | Action |
 |---|---|
-| Tab | Cycle through 11 school, yard and interior views |
+| Tab | Select one of 14 views including three street grades |
 | Right mouse button, WASD, Q/E | Rotate and fly. Shift speeds up and Ctrl slows down |
 | I | Cycle through ground floor, upper floor and exterior |
 | B / V | Toggle speculative details / vegetation |

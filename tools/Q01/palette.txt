@@ -95,3 +95,6 @@ access_button f9c63c
 court_net 8b9791
 lamp_brace 888e8f
 paint_goal 26302d
+paint_yellow dcb950
+sign_lime d3e838
+beacon_amber f5a319

@@ -16,8 +16,8 @@ porch_concrete 504 max bottom vs ground -0.2872 above by >1cm 0
 fence_grey 5796 max bottom vs ground -0.0824 above by >1cm 0
 fence_steel 7560 max bottom vs ground -0.0842 above by >1cm 0
 fence_wood 6594 max bottom vs ground -0.0896 above by >1cm 0
-metal_fence_dark 48888 max bottom vs ground -0.2652 above by >1cm 0
-metal_pole 147 max bottom vs ground -0.32 above by >1cm 0
+metal_fence_dark 49980 max bottom vs ground -0.2652 above by >1cm 0
+metal_pole 315 max bottom vs ground -0.22 above by >1cm 0
 bark_trunk 36897 max bottom vs ground -0.3643 above by >1cm 0
 Visible surface vs floor | samples 17010 max (mm) 0.0142
 border_heights 1324 max error (mm) 0.0095
