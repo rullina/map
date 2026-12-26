@@ -65,6 +65,20 @@ class ProgressImport(unittest.TestCase):
         peer.get_by_role("button", name="Заметки", exact=True).click()
         return peer
 
+    def test_local_agent_prompt_stays_english_in_both_languages(self):
+        p = self.page
+        prompts = []
+        for language in ("ru", "en"):
+            p.goto((ROOT / "index.html").as_uri() + f"?lang={language}#Q02")
+            p.evaluate("Object.defineProperty(navigator, 'clipboard', {value: null, configurable: true})")
+            p.locator("#sources").click()
+            p.locator("#missing").click()
+            p.locator("#giveLocal").click()
+            prompts.append(p.locator("#job").input_value())
+        self.assertEqual(prompts[0], prompts[1])
+        self.assertIn("Never publish, sign in or bypass restrictions.", prompts[0])
+        self.assertIn("Exclude children’s faces and license plates.", prompts[0])
+
     def test_english_and_russian_share_progress_and_decision_keys(self):
         p = self.page
         url = (ROOT / "index.html").as_uri()
