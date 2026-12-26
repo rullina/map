@@ -6,6 +6,8 @@ One writer per assigned cell. Use the current coordination directory when provid
 
 Use docs/WORKFLOW.md, docs/LIVE.md and map/cells.csv from the target checkout. Work in cell-owned paths only. Shared tools, loaders and Atlas integration belong to the integrator. The live claim/report commands can push. Check publication authority before using them.
 
+A difficult object can have a dedicated Codex chat when authorized. Reserve an exclusive object or search area and dated scope in the roster. The specialist delivers a standalone asset, transform, evidence, LODs where needed and checks in a separate folder. The cell owner or integrator accepts it once, resolving overlap by ID. Never give two writers the same cell files.
+
 ## Before joining
 
 Pin input revisions and save a snapshot of candidate handoffs. An integrator can check the selected full-edge neighbors without touching the live projects. From the trusted repository root run the skill's script, substituting the actual handoff directory and selected cells.
@@ -16,7 +18,7 @@ python -B .agents/skills/tavda-map/scripts/check_handoffs.py --handoffs PATH Q01
 
 Use the installed skill path if the checkout lacks the script. Each PATH/Qxx must contain the two CSVs. Exit 0 means only the supplied profiles and exits passed. Exit 1 blocks joining. Missing input stays open. Compare the report against the pinned evidence and repeat after changes. The helper uses this checkout's tools/check_border_profile.py and tools/assemble.py. It never reads the bug journal.
 
-- Use meters, +X east, +Y up, +Z south, H = 44 + Y. Include minima and exclude maxima for ownership. Preserve source building IDs and the center rule. Clip crossing roads even when both original endpoints are outside. Add origin_world once. OBJ mirrors X and reverses triangle winding. Binary caches use Unity coordinates.
+- Use meters, +X east, +Y up, +Z south, H = 44 + Y. Include minima and exclude maxima for ownership. Preserve source building IDs and the center rule. Clip crossing roads even when both original endpoints are outside. Buffer the full surface before clipping, including strips whose centerline misses the cell. Compare material intervals along both edges, including corners and tangencies. Matched heights and exits alone can miss a sidewalk gap. For spanning lots, sample the footprint and low wall vertices against both actual terrain meshes. Check entrances, steps and foundations from below the slope. Add origin_world once. OBJ mirrors X and reverses triangle winding. Binary caches use Unity coordinates.
 - Preserve Q01's native grid and triangle diagonal for the common terrain preview. See tools/Q01/relief.py when present. Keep survey control and diagnostic surfaces separate. Compare all breakpoints, metre anchors, corner heights and both ends. Height agreement within 1 mm is digital continuity only.
 - Check reciprocal neighbor and way IDs, XZ, ground and surface Y, width, direction, material, shoulders, ditches and paths. Current assembler requires matching numeric fields within 1 mm and opposing headings within 0.1°. Preserve raw source precision. Resolve rounding at the shared source or agreed export and regenerate both sides. Never raise tolerances, erase unmatched exits or edit just the CSV to pass.
 - If a side road ends outside the neighbor's assigned strip, identify its owner and leave that connection unresolved. Do not silently expand the assignment.
