@@ -38,7 +38,7 @@ assert set(cfg['house_ids'])==set(buildings)
 assert cfg['bounds']==D['bounds'] and len(cfg['modules'])==12
 hard=('paving_asphalt','sidewalk_grey','sand_road','gravel_road','unpaved_estimate')
 floorKeys=hard+('stadium_grass','stadium_track_clay','road_shoulder','terrain_grass')
-solid=lambda s: not s.startswith(('print_', 'bloom_')) and s not in floorKeys and not s.startswith(('foliage_','paint_','bush_','trim_window')) and s not in ('road_worn','glass_s1')
+solid=lambda s: not s.startswith(('print_', 'bloom_')) and s not in floorKeys and not s.startswith(('foliage_','paint_','bush_','trim_window')) and s not in ('road_worn','glass_s1','court_net')
 allFaces=set();triangles=0;collision=len(cfg["walk_triangles"])//3;surface=[];worst=0;count=0;plates={}
 labels_checked = False
 for j,spec in enumerate(cfg['modules']):

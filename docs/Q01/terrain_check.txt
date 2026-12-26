@@ -19,6 +19,6 @@ fence_wood 6594 max bottom vs ground -0.0896 above by >1cm 0
 metal_fence_dark 48888 max bottom vs ground -0.2652 above by >1cm 0
 metal_pole 147 max bottom vs ground -0.32 above by >1cm 0
 bark_trunk 36897 max bottom vs ground -0.3643 above by >1cm 0
-Visible surface vs floor | samples 16758 max (mm) 0.0142
+Visible surface vs floor | samples 17010 max (mm) 0.0142
 border_heights 1324 max error (mm) 0.0095
 seams 16 max error (mm) 0.0386

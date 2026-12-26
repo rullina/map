@@ -3595,8 +3595,8 @@
       ],
       "static": true,
       "cache": "q01_g1_school1.bytes",
-      "triangles": 14505,
-      "vertices": 28045
+      "triangles": 16787,
+      "vertices": 32689
     },
     {
       "file": "q01_g2_nw_row.obj",
@@ -3691,7 +3691,7 @@
       ],
       "static": true,
       "cache": "q01_ground.bytes",
-      "triangles": 1108,
+      "triangles": 1106,
       "vertices": 1854
     },
     {
@@ -3731,6 +3731,6 @@
       "vertices": 27756
     }
   ],
-  "total_triangles": 106297,
+  "total_triangles": 108577,
   "illustrative_trees": 251
 }

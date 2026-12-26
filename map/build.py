@@ -53,6 +53,12 @@ if args.from_dir:
         need(b[:4]==b'RIFF' and b[8:12]==b'WEBP',k)
         pics[k]='data:image/webp;base64,'+base64.b64encode(b).decode()
     html=replace(html,'assets',json.dumps(pics))
+# Keep the live dashboard editable outside the generated, offline HTML.
+for name,marker in [('view.html','<!-- {} -->'),('app.js','/* {} */'),('style.css','/* {} */')]:
+    start,end=[marker.format(tag+' '+name) for tag in ('BEGIN','END')]
+    need(html.count(start)==html.count(end)==1,name)
+    a,b=html.index(start)+len(start),html.index(end)
+    html=html[:a]+'\n'+take(root/'map/live'/name)+html[b:]
 for ident,file in [('atlas','atlas'),('seed','progress')]:
     html=replace(html,ident,raw(root/'map'/(file+'.json')))
 atlas,seed,data=(json.loads(replace(html,k)) for k in ('atlas','seed','data'))

@@ -92,3 +92,6 @@ yellow_canopy d5a043
 school_door 963820
 court_screen 537060
 access_button f9c63c
+court_net 8b9791
+lamp_brace 888e8f
+paint_goal 26302d

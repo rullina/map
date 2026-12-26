@@ -117,6 +117,30 @@ class ProgressImport(unittest.TestCase):
         p.locator("#close").click()
         self.assertEqual(self.export(), snapshot)
 
+    def test_live_refresh_and_disconnect_never_change_local_checks(self):
+        p = self.page
+        state = dict(schema=1, main="a"*40, records={}, accepted={"Q01": [0, 1, 2, 3, 4]})
+        p.route("https://raw.githubusercontent.com/**", lambda route: route.fulfill(
+            json=state, headers={"Access-Control-Allow-Origin": "*"}))
+        p.locator("#reportOpen").click()
+        p.locator("#syncNow").click()
+        expect(p.locator("#available")).to_have_text("Свободно 10 из 10")
+        p.locator("#jobs button").first.click()
+        expect(p.locator("#copyOne")).to_be_visible()
+        state["records"]["Q02"] = dict(cell="Q02", phase="model", message="Q02 <updated>",
+            sectors=["B2"], evidence="", sha="b"*40, branch=True, time="2026-12-26T09:00:00Z")
+        p.locator("#syncNow").click()
+        expect(p.locator("#available")).to_have_text("Свободно 9 из 10")
+        expect(p.locator("#currentCell")).to_contain_text("Q02 <updated>")
+        expect(p.locator("#copyOne")).not_to_be_visible()
+        state["schema"] = 2
+        p.locator("#syncNow").click()
+        expect(p.locator("#network")).to_contain_text("Нет связи")
+        expect(p.locator("#copyAllJobs")).to_be_disabled()
+        expect(p.locator("#currentCell")).to_contain_text("Q02 <updated>")
+        p.keyboard.press("Escape")
+        self.assertEqual(self.export(), self.original)
+
     def test_report_filters_views_and_round_trip(self):
         page = self.page
         page.locator("#reportOpen").click()
