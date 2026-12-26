@@ -12,8 +12,9 @@
   ["T-06","Q01","P1","future","Check boundary seams","Once a neighbor is selected, check all exits, elevations, building ownership and fences.","docs/Q01/seams.csv"],
   ["T-07","Q01","P1","done","Isolate the first cell","One cell remains in the project. The map background moved outside Unity.","docs/Q01/validation.txt"]
  ],
- "live":{"Q01":{"phase":"blocked","message":"Стадион уточнён по фото. Нужны уличные ракурсы, контроль перекрёстка, запуск Unity и соседние квадраты.","sectors":[]}},
+ "live":{"Q01":{"phase":"blocked","message":"Updated the stadium from a photo. Street views, intersection control, Unity verification and neighboring cells remain open.","sectors":[]}},
  "events":[
+  ["E-28","2026-12-26","Q01","English Atlas and tools","Added English desktop labels and translated field guidance. Kept v1 backup keys, measurements and acceptance unchanged. No new Unity or survey evidence.","docs/WORKFLOW.md"],
   ["E-27","2026-12-26","Q01","Stadium and live cell status","Revised the track, striped frames, goal areas and screens using the school photograph. Offline checks sampled 17,010 points. Added a shared work map for Q02–Q11. Field coverage, neighbor traversal and current Unity tests remain open.","docs/Q01/REVIEW.md"],
   ["E-26","2026-12-26","Q01","Photo review by sector","Added 14 topics per sector and linked 40 buildings, 251 illustrative trees and 195 illustrative shrubs to the plan. No new field observations or acceptance marks.","docs/Q01/SURVEY.md"],
   ["E-25","2026-12-26","Q01","Desktop progress report","Added a filterable Q01 report with nine Blender views. Two offline builds reproduced all twelve modules. Unity and the Q02 seam remain open.","index.html"],
@@ -44,7 +45,7 @@
  ],
  "ideas":[
  ["I-01","Идеи","P0","Оставить","One block at a time","Use only assigned cells in Unity. Keep the rest of Tavda as map background.","Owner"],
- ["I-02","Идеи","P0","Оставить","Shared Atlas journal","Link site, decision, evidence and code by stable IDs. Update page and data each iteration. “Добавить недостающее” imports missing records and keeps current entries and history.","Owner"],
+ ["I-02","Идеи","P0","Оставить","Shared Atlas journal","Link site, decision, evidence and code by stable IDs. Update page and data each iteration. “Add missing” imports missing records and keeps current entries and history.","Owner"],
  ["I-03","Идеи","P1","Рассмотреть","Repeatable comparisons","Fix viewpoint, azimuth and field of view across versions.","Proposal"],
  ["W-01","Хотелки","P1","Оставить","Eye-level details","Record signs, steps, yards, damage, flower beds and parked cars. Separate observations from hypotheses.","Owner"],
  ["W-02","Хотелки","P1","Оставить","School interior","Show two floor mock-ups and room views. Replace placeholders with verified details.","Owner"],

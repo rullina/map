@@ -78,7 +78,7 @@ class AttributionCheck(unittest.TestCase):
                 url = f"https://{authority}/terms"
                 result = self.run_csv(HEADER + "\n" + GOOD.replace(URL, url) + "\n", 1)
                 self.assertNotIn(authority, result.stdout + result.stderr)
-                self.assertIn("Строка 2: terms_url", result.stderr)
+                self.assertIn("Row 2: terms_url", result.stderr)
 
     def test_supported_https_authorities_are_preserved(self):
         for authority in ("пример.invalid", "example.invalid.", "[2001:db8::1]:8443"):
@@ -98,22 +98,22 @@ class AttributionCheck(unittest.TestCase):
         ):
             with self.subTest(field=field):
                 result = self.run_csv(HEADER + "\n" + GOOD.replace(original, replacement) + "\n", 1)
-                self.assertIn(f"Строка 2: {field}:", result.stderr)
+                self.assertIn(f"Row 2: {field}:", result.stderr)
 
     def test_legacy_stream_encoding_does_not_change_cli_results(self):
         env = dict(os.environ, PYTHONIOENCODING="cp1252")
         result = self.run_csv(HEADER + "\n" + GOOD + "\n", 0, env=env)
-        self.assertIn("Заполненность атрибуции проверена", result.stdout)
+        self.assertIn("Attribution fields checked", result.stdout)
         result = self.run_csv(HEADER + "\n", 1, env=env)
-        self.assertIn("CSV не содержит", result.stderr)
+        self.assertIn("CSV contains no sources", result.stderr)
         result = self.run_csv(None, 2, env=env)
-        self.assertIn("Не удалось прочитать", result.stderr)
+        self.assertIn("Cannot read", result.stderr)
         result = subprocess.run(
             [sys.executable, str(TOOL), "--help"], capture_output=True,
             text=True, encoding="utf-8", env=env, check=False,
         )
         self.assertEqual(result.returncode, 0)
-        self.assertIn("Запуск:", result.stdout)
+        self.assertIn("Usage:", result.stdout)
         self.assertEqual(result.stderr, "")
 
 

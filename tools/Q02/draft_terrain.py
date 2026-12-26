@@ -118,27 +118,27 @@ def svg_text(mesh: HeightMesh) -> str:
     credit_top, credit_bottom = ATTRIBUTION.split(" provided under ", 1)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="720" height="491" viewBox="0 0 720 491"
      role="img" aria-labelledby="heading description">
-  <title id="heading">Q02 · Черновой рельеф</title>
-  <desc id="description">Самостоятельная схема поверхности Copernicus. Стык не подтверждён.</desc>
+  <title id="heading">Q02 · Draft terrain</title>
+  <desc id="description">Standalone Copernicus surface diagram. Seam unverified.</desc>
   <metadata>{ATTRIBUTION}</metadata>
   <defs><linearGradient id="height">{stops}</linearGradient></defs>
   <rect width="720" height="491" rx="18" fill="#f3f6f1"/>
   <g font-family="system-ui, sans-serif" fill="#193634">
-    <text x="32" y="46" font-size="29" font-weight="700">Q02 · Черновой рельеф</text>
-    <text x="32" y="72" font-size="14">Copernicus GLO-30 · {width:g} × {depth:g} м · шаг {mesh.step_m:g} м</text>
-    <text x="32" y="98" font-size="13" fill="#8a481d">Пробная поверхность · стык с Q01 не подтверждён</text>
+    <text x="32" y="46" font-size="29" font-weight="700">Q02 · Draft terrain</text>
+    <text x="32" y="72" font-size="14">Copernicus GLO-30 · {width:g} × {depth:g} m · spacing {mesh.step_m:g} m</text>
+    <text x="32" y="98" font-size="13" fill="#8a481d">Trial surface · Q01 seam unverified</text>
   </g>
   <g stroke="#193634" stroke-opacity=".22" stroke-width=".65">
     {"".join(polygons)}
   </g>
   <polygon points="{rim}" fill="none" stroke="#193634" stroke-width="1.25" opacity=".8"/>
   <g font-family="system-ui, sans-serif" fill="#193634" font-size="13">
-    <text x="32" y="396">Высота исходной поверхности, м (EGM2008)</text>
+    <text x="32" y="396">Source elevation, m (EGM2008)</text>
     <rect x="32" y="407" width="330" height="9" rx="4" fill="url(#height)"/>
     <text x="32" y="437">{low+mesh.height_base_m:.2f}</text>
     <text x="362" y="437" text-anchor="end">{high+mesh.height_base_m:.2f}</text>
-    <text x="688" y="412" text-anchor="end">Только высоты · без привязки</text>
-    <text x="688" y="436" text-anchor="end">Без вертикального преувеличения</text>
+    <text x="688" y="412" text-anchor="end">Elevations only · no georeferencing</text>
+    <text x="688" y="436" text-anchor="end">No vertical exaggeration</text>
   </g>
   <g font-family="system-ui, sans-serif" fill="#435b55" font-size="9">
     <text x="32" y="458">{credit_top}</text>
@@ -184,22 +184,22 @@ def report_data(mesh: HeightMesh, digest: str, seam_knots: int, seam_error: floa
 
 
 def readme_text(mesh: HeightMesh, seam_error: float) -> str:
-    return f"""Q02 · Черновой рельеф вне Unity
+    return f"""Q02 · Draft terrain outside Unity
 
-Откройте {PREVIEW_FILE} в браузере или загрузите {OBJECT_FILE} в 3D-просмотрщик.
-В OBJ метры, X на восток, Y вверх, Z на юг. Начало X/Z в северо-западном углу листа.
-Географической привязки в файле нет. Схема не преувеличивает вертикальный масштаб.
+Open {PREVIEW_FILE} in a browser or {OBJECT_FILE} in a 3D viewer.
+The OBJ uses meters, X east, Y up and Z south. X/Z start at the northwest corner.
+The file lacks georeferencing. The diagram uses true vertical scale.
 
-Источник: Copernicus DEM GLO-30, модель отражающей поверхности, не чистого грунта.
-Высоты взяты билинейной интерполяцией с шагом {mesh.step_m:g} м, Y = H − {mesh.height_base_m:g} м;
-преобразования вертикального датума, подгонки к Q01 и изменения исходных данных нет.
-В модели только высоты: без зданий, дорог и других объектов.
+Copernicus DEM GLO-30 represents the reflecting surface, including vegetation and structures.
+Bilinear samples use {mesh.step_m:g} m spacing and Y = H − {mesh.height_base_m:g} m.
+No datum conversion, Q01 alignment or source edits. The model contains only elevations.
+Buildings, roads and other objects are excluded.
 
-Численное расхождение северной кромки этой сетки с опубликованной южной кромкой Q01:
-максимум {seam_error:.3f} м. Значения между вершинами сетки интерполированы.
-Стык не принят. Совпадение многих точек Terrarium из предыдущей диагностики
-не является независимым геодезическим контролем из-за вероятного общего источника.
-Q02 не добавлен в Unity. Подробности и SHA-256 исходника в {REPORT_FILE}.
+The north edge differs from the published Q01 south edge by up to {seam_error:.3f} m.
+Values between vertices are interpolated. The seam remains unaccepted.
+Many earlier Terrarium samples matched but likely share a source, so they cannot
+provide independent survey control. Q02 remains outside Unity.
+See {REPORT_FILE} for details and the source SHA-256.
 
 {ATTRIBUTION}
 {SOURCE_INFO}

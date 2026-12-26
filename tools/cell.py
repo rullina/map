@@ -58,7 +58,7 @@ def publish(args):
             raise ValueError('Already reserved. Stop and check ownership.')
         git('switch','-c',branch)
         record=json.loads((ROOT/path).read_text()) if (ROOT/path).exists() else dict(cell=q,sectors=[],evidence='')
-        record.update(phase='research',message='Квадрат закреплён. Проверка исходных данных.')
+        record.update(phase='research',message='Cell reserved. Checking sources.')
     else:
         if git('branch','--show-current')!=branch:
             raise ValueError('Use your claimed branch')
@@ -98,7 +98,7 @@ def snapshot():
             stamp=git('log','-1','--format=%cI',revision,'--',path)
         except (ValueError,TypeError,KeyError,subprocess.CalledProcessError):
             if not ref: raise
-            record=dict(cell=q,phase='blocked',message='Проверьте файл статуса в ветке',sectors=[],evidence='')
+            record=dict(cell=q,phase='blocked',message='Check the status file on the branch',sectors=[],evidence='')
             stamp=git('log','-1','--format=%cI',revision)
         result[q]=dict(record,sha=revision,branch=bool(ref),time=stamp)
     seed=json.loads((ROOT/'map/progress.json').read_text())

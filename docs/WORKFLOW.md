@@ -37,6 +37,8 @@ Use `tools/Q01/grid.json` and `height_Q01.png` for terrain. Rows start in the no
 
 Compare [boundary heights](Q01/border_heights.csv) from both sides, including breakpoints, profiles between nodes and [16 exits](Q01/seams.csv). Match width, direction, material, Y, sidewalk, shoulder and any ditches. Cross both ways and check for duplicates and flicker. The loader currently supports Q01 alone. When adding Q02, create a separate manifest, list the selected areas and test both neighbors together. Keep Q01 independently loadable.
 
+Boundary files use `side,m from west or north edge,X,Z,ground Y`. The reader also accepts the original Russian header. Keep column order and units unchanged.
+
 Start with [T-06 preflight](Q01/T06_PREFLIGHT.md) for the Q01–Q02 terrain seam. It checks the shared boundary profile. Test geometry and the scene separately.
 
 ## Run from the project root
@@ -58,7 +60,7 @@ Geometry inputs in `tools/Q01` are `source.json`, `grid.json`, `height_Q01.png`,
 Design stores terrain decisions, the plan lists work and the journal records results. Open the files locally without keys or a server. Qualify asset task IDs by repository, for example `map/T-03`. [Game Atlas and Design](https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md) · [Assets](https://github.com/rullina/assets/blob/main/README.md)
 
 - Update `version`, `date` and `active` in `map/atlas.json`. The `facts` apply to Q01. Prepend `[ID, ISO date, cell, title, change and verification, path]` to `events`. Keep previous events. Each `tasks` row is `[ID, cell, P0–P3, status, title, criterion, path]`. Keep IDs stable through `next`, `wip`, `after`, `done` and `future`.
-- Each `ideas` row is `[ID, group, priority, decision, title, text, source]`. Group values are `Идеи`, `Хотелки`, `Ограничения`, `Референсы`. Decision values are `Рассмотреть`, `Оставить`, `Отложить`, `Убрать`. Keep agent proposals under consideration until the owner decides. Accepting an idea leaves its test open.
+- Each `ideas` row is `[ID, group, priority, decision, title, text, source]`. Keep the original v1 keys in files and exports. Atlas displays the group keys as Ideas, Wishes, Constraints and References, and the decision keys as Consider, Keep, Defer and Remove. Group values are `Идеи`, `Хотелки`, `Ограничения`, `Референсы`. Decision values are `Рассмотреть`, `Оставить`, `Отложить`, `Убрать`. Keep agent proposals under consideration until the owner decides. Accepting an idea leaves its test open.
 - Each `blocked` row is `[WEB-ID, cell, priority, service, URL, reason, check]`. Store the latest attempt date by ID in `attempts`. Record every failure immediately. Log all results, including negative ones, in the cell journal.
 - In `map/progress.json`, key `items` by ID. The `done` indices run from 0 to 9. Never reorder criteria without migration. Each `tests` row holds the name, common criterion and Q01 evidence in that order. Record separate evidence for the next cell. Never copy Q01 checkmarks. Preserve the selected order in `queue`.
 - Compare the `tavda-handoff-v1` package version with main. Merge notes, local decisions and tasks by ID. Verify every new checkmark. Show both versions on conflict. Never replace repository files with a local export. The action log excludes per-keystroke drafts. Read current values from `progress`.
@@ -77,7 +79,7 @@ python map/build.py --from-dir ../atlas-edit
 python map/build.py --check
 ```
 
-In a desktop browser, test search for Q02 and Пушкина 29, plan and checkmark, decision and note, reload, export and restore, elevation selection, gallery, AI package and WEB. Export a backup before switching versions or browsers.
+In a desktop browser, test both `?lang=en` and `?lang=ru`. Search for Q02, Pushkina 29 and Пушкина 29, plan and checkmark, decision and note, reload, export and restore, elevation selection, gallery, AI package and WEB. Export a backup before switching versions or browsers.
 
 The progress transfer test opens local `index.html` offline in a fresh profile and leaves user data untouched. Run locally with these commands.
 

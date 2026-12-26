@@ -129,24 +129,25 @@ namespace Tavda3D
                     throw new InvalidOperationException("Camera outside the Q01 terrain.");
                 return hit.point+Vector3.up*1.72f;
             }
+            bool russian = TavdaFreeCameraController.RussianUI;
             cam.teleportPoints=new List<TavdaTeleportPoint>{
                 new TavdaTeleportPoint
                 {
-                    Name = "Обзор школы № 1",
+                    Name = russian ? "Обзор школы № 1" : "School No. 1 overview",
                     Position = new Vector3(-1150, 119, -220),
                     LookTarget = new Vector3(-1228, 37, -361),
                     VerticalFieldOfView = 32.8f
                 },
-                new TavdaTeleportPoint {Name="Пушкина · у ворот", Position=Eye(-1229.36f,-317.85f), LookTarget=Local(43.15f,1,2.34f)},
-                new TavdaTeleportPoint {Name="Народная · спортзал", Position=Eye(-1164,-387.79f), LookTarget=new Vector3(-1187,39,-365)},
-                new TavdaTeleportPoint {Name="Рабочая · переход", Position=Eye(-1346.84f,-351.68f), LookTarget=new Vector3(-1318,36.2f,-342)},
-                new TavdaTeleportPoint {Name="Планировка · этаж 1 (эскиз)",StudyFloor=1, Position=Local(48,-5,69), LookTarget=Local(40,22,0)},
-                new TavdaTeleportPoint {Name="Планировка · этаж 2 (эскиз)",StudyFloor=2, Position=Local(29,-2,44), LookTarget=Local(25,12,3.8f)},
-                new TavdaTeleportPoint {Name="Внутри · учебный класс",StudyFloor=2, Position=Local(20.85f,.60f,5.46f), LookTarget=Local(23.76f,5.4f,4.76f)},
-                new TavdaTeleportPoint {Name="Внутри · библиотека",StudyFloor=1, Position=Local(40.15f,1,1.65f), LookTarget=Local(36,4.3f,1.04f)},
-                new TavdaTeleportPoint {Name="Внутри · спортзал",StudyFloor=1, Position=Local(68,34.5f,2.6f), LookTarget=Local(72,45,1.25f)},
-                new TavdaTeleportPoint {Name="Парковка · Пушкина",Position=new Vector3(-1208,46,-287),LookTarget=new Vector3(-1226,36,-321)},
-                new TavdaTeleportPoint {Name="Стадион",Position=Local(39,13,13),LookTarget=Local(-3,47,1)}
+                new TavdaTeleportPoint {Name=russian ? "Пушкина · у ворот" : "Pushkina · Gate", Position=Eye(-1229.36f,-317.85f), LookTarget=Local(43.15f,1,2.34f)},
+                new TavdaTeleportPoint {Name=russian ? "Народная · спортзал" : "Narodnaya · Gym", Position=Eye(-1164,-387.79f), LookTarget=new Vector3(-1187,39,-365)},
+                new TavdaTeleportPoint {Name=russian ? "Рабочая · переход" : "Rabochaya · Crossing", Position=Eye(-1346.84f,-351.68f), LookTarget=new Vector3(-1318,36.2f,-342)},
+                new TavdaTeleportPoint {Name=russian ? "Планировка · этаж 1 (эскиз)" : "Floor 1 plan (sketch)",StudyFloor=1, Position=Local(48,-5,69), LookTarget=Local(40,22,0)},
+                new TavdaTeleportPoint {Name=russian ? "Планировка · этаж 2 (эскиз)" : "Floor 2 plan (sketch)",StudyFloor=2, Position=Local(29,-2,44), LookTarget=Local(25,12,3.8f)},
+                new TavdaTeleportPoint {Name=russian ? "Внутри · учебный класс" : "Interior · Classroom",StudyFloor=2, Position=Local(20.85f,.60f,5.46f), LookTarget=Local(23.76f,5.4f,4.76f)},
+                new TavdaTeleportPoint {Name=russian ? "Внутри · библиотека" : "Interior · Library",StudyFloor=1, Position=Local(40.15f,1,1.65f), LookTarget=Local(36,4.3f,1.04f)},
+                new TavdaTeleportPoint {Name=russian ? "Внутри · спортзал" : "Interior · Gym",StudyFloor=1, Position=Local(68,34.5f,2.6f), LookTarget=Local(72,45,1.25f)},
+                new TavdaTeleportPoint {Name=russian ? "Парковка · Пушкина" : "Parking · Pushkina",Position=new Vector3(-1208,46,-287),LookTarget=new Vector3(-1226,36,-321)},
+                new TavdaTeleportPoint {Name=russian ? "Стадион" : "Stadium",Position=Local(39,13,13),LookTarget=Local(-3,47,1)}
             };
             cam.MoveTo(cam.teleportPoints[0]);
         }

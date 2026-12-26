@@ -55,6 +55,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Journal
 
+### E-28 · Q01 · 2026-12-26 · English Atlas and tools
+
+Added English desktop labels and translated field guidance. Kept v1 backup keys, measurements and acceptance unchanged. No new Unity or survey evidence. [Materials](../docs/WORKFLOW.md)
+
 ### E-27 · Q01 · 2026-12-26 · Stadium and live cell status
 
 Revised the track, striped frames, goal areas and screens using the school photograph. Offline checks sampled 17,010 points. Added a shared work map for Q02–Q11. Field coverage, neighbor traversal and current Unity tests remain open. [Materials](../docs/Q01/REVIEW.md)

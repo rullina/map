@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from check_border_profile import HEADER, SIDES, main
+from check_border_profile import HEADER, LEGACY_HEADER, SIDES, main
 
 
 class SharedBorderProfileTests(unittest.TestCase):
@@ -63,6 +63,14 @@ class SharedBorderProfileTests(unittest.TestCase):
         status, _, error = self.invoke(neighbor, candidate)
         self.assertEqual(status, 1)
         self.assertIn(reason, error)
+
+    def test_english_and_legacy_header_match(self):
+        current = self.invoke()
+        self.assertEqual(current[0], 0)
+        self.write_csv(self.reference, LEGACY_HEADER, self.reference_rows)
+        self.assertEqual(self.invoke(), current)
+        self.write_csv(self.reference, (*HEADER[:-1], "wrong"), self.reference_rows)
+        self.assertNotEqual(self.invoke()[0], 0)
 
     def test_reference_only_leaves_neighbor_unvalidated(self):
         status, report, error = self.invoke()
