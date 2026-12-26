@@ -1,0 +1,2870 @@
+{
+  "cell": "Q06",
+  "base": "cae6583c619773fb95a6de44174b07dd379488a0",
+  "units": "m",
+  "target": "2024-09-20",
+  "placement": "Root position stored in world metres. X east, Y up, Z south. Apply once with identity parent.",
+  "credit": "OpenStreetMap contributors, ODbL 1.0. Original PBR. See Sources.",
+  "held_ids": [
+    129126615,
+    129704236,
+    134742254,
+    135152560,
+    243743668,
+    273447673
+  ],
+  "preview_ids": [
+    129126619,
+    129126930,
+    129127032,
+    129286225,
+    129704235,
+    129704237,
+    135152561,
+    274846123,
+    274846125,
+    274846137,
+    274846292,
+    274846293,
+    274900707,
+    274900708,
+    274900710,
+    274900712,
+    274900714,
+    274900716,
+    291269847
+  ],
+  "counts": {
+    "sites": 25,
+    "placed": 19,
+    "held": 6,
+    "materials": 40,
+    "textures": 45
+  },
+  "sites": [
+    {
+      "id": "Q06_129126615",
+      "way": 129126615,
+      "address": "5 Rabochaya Street",
+      "held": true,
+      "neighbors": [
+        "Q19"
+      ],
+      "decision": "hold complete site for border review",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_129126615/Q06_129126615.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_129126615/Q06_129126615.prefab",
+      "origin_world": [
+        -1163.6828558897582,
+        26.50345824946058,
+        -784.2409928620867
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1204.0484679197875,
+        23.785951840769172,
+        -821.5952027619891
+      ],
+      "world_max": [
+        -1111.190664575061,
+        44.7800009130348,
+        -740.2159493745379
+      ],
+      "placement": {
+        "way": 129126615,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1163.6828558897582,
+          26.50345824946058,
+          -784.2409928620867
+        ],
+        "wall_plan_world": [
+          [
+            -1160.64,
+            -820.45
+          ],
+          [
+            -1148.08,
+            -817.06
+          ],
+          [
+            -1150.85,
+            -806.81
+          ],
+          [
+            -1155.06,
+            -791.25
+          ],
+          [
+            -1159.42,
+            -775.08
+          ],
+          [
+            -1163.01,
+            -761.81
+          ],
+          [
+            -1166.73,
+            -748.02
+          ],
+          [
+            -1179.28,
+            -751.42
+          ],
+          [
+            -1160.64,
+            -820.45
+          ]
+        ],
+        "edge_review": [
+          "Q19"
+        ],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "129126615/H",
+        "record": "5 Rabochaya. Mapped five levels, roof partly outside cell. Three mapped east entries."
+      },
+      "yard": {
+        "id": "129126615/Y",
+        "record": "East parking pockets with mature trees beside yard edge. Trimmed roadside belt on the west. North part beyond cell.",
+        "gate": "unknown"
+      },
+      "vegetable_garden": {
+        "id": "129126615/G",
+        "record": "No recognizable beds in visible parking pockets. Rear canopy and northern continuation unknown.",
+        "beds": "hidden",
+        "greenhouse": "unknown",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/129126615/evidence.json",
+      "source": "cells/Q06/yards/working/129126615/129126615.glb",
+      "source_sha256": "4ff16c1928efd71ad95c3fa5f284e33b99cfc780e4faeba2da6b7a4d032f53a9",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 41633,
+      "groups": {
+        "Solid/Building": 20984,
+        "Visual/Building": 21128,
+        "Visual/Optional": 11136,
+        "Visual/Planting": 9280,
+        "Visual/Surfaces": 89
+      },
+      "buffer_sha256": "63916ef998d2ddd0286566807d1c519bcd65f094c5a65e4589fdf3d3d8f42654"
+    },
+    {
+      "id": "Q06_129126619",
+      "way": 129126619,
+      "address": "7 Rabochaya Street",
+      "held": false,
+      "neighbors": [],
+      "decision": "isolated preview",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_129126619/Q06_129126619.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_129126619/Q06_129126619.prefab",
+      "origin_world": [
+        -1186.2583445841337,
+        28.737926738985898,
+        -698.2696901788194
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1232.4111842447783,
+        26.80275382352722,
+        -747.0172831048448
+      ],
+      "world_max": [
+        -1118.7797526651884,
+        54.751026409396054,
+        -653.0714670648057
+      ],
+      "placement": {
+        "way": 129126619,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1186.2583445841337,
+          28.737926738985898,
+          -698.2696901788194
+        ],
+        "wall_plan_world": [
+          [
+            -1184.1,
+            -732.83
+          ],
+          [
+            -1169.17,
+            -728.37
+          ],
+          [
+            -1173.99,
+            -712.18
+          ],
+          [
+            -1183.07,
+            -681.66
+          ],
+          [
+            -1188.42,
+            -663.72
+          ],
+          [
+            -1203.35,
+            -668.16
+          ],
+          [
+            -1193.04,
+            -702.79
+          ],
+          [
+            -1184.1,
+            -732.83
+          ]
+        ],
+        "edge_review": [],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "129126619/H",
+        "record": "7 Rabochaya. Five visible levels, two deep loggia stacks, shop end. Rear arrangement unresolved."
+      },
+      "yard": {
+        "id": "129126619/Y",
+        "record": "Main canopy and end face from 2017, hedge and overhead lines from 2026. West parking fan. Separate courtyard strip east. Garden of 35/37 kept out.",
+        "gate": "unknown, no continuous gated yard seen"
+      },
+      "vegetable_garden": {
+        "id": "129126619/G",
+        "record": "No bed rows on clear shared apron. Dense east tree screen conceals verge. No crop or private garden attributed to block.",
+        "beds": "absent on west apron, hidden east",
+        "greenhouse": "unknown",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/129126619/evidence.json",
+      "source": "cells/Q06/yards/working/129126619/129126619.glb",
+      "source_sha256": "aed292b89764e651055b4af8e0ce9d63b60e4a0b31c2b6496663afabf66cd81f",
+      "adjustments": [],
+      "footway_ends": [
+        205086716,
+        274900722
+      ],
+      "triangles": 63813,
+      "groups": {
+        "Solid/Building": 18630,
+        "Solid/Sheds": 282,
+        "Visual/Building": 23502,
+        "Visual/Optional": 30660,
+        "Visual/Planting": 9280,
+        "Visual/Sheds": 282,
+        "Visual/Surfaces": 89
+      },
+      "buffer_sha256": "e12bf128f5d8ac7ddb448cde6229fbf35016cd6d3dc4150f7c02180f717f0ccc"
+    },
+    {
+      "id": "Q06_129126930",
+      "way": 129126930,
+      "address": "9 Rabochaya Street",
+      "held": false,
+      "neighbors": [],
+      "decision": "isolated preview",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_129126930/Q06_129126930.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_129126930/Q06_129126930.prefab",
+      "origin_world": [
+        -1225.258586807694,
+        29.9995422293431,
+        -598.5025517554365
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1262.7909239964147,
+        28.349771135020895,
+        -639.2199627966962
+      ],
+      "world_max": [
+        -1206.041467590775,
+        46.47954177157943,
+        -560.9435231299482
+      ],
+      "placement": {
+        "way": 129126930,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1225.258586807694,
+          29.9995422293431,
+          -598.5025517554365
+        ],
+        "wall_plan_world": [
+          [
+            -1221.04,
+            -634.32
+          ],
+          [
+            -1210.2,
+            -631.1
+          ],
+          [
+            -1211.72,
+            -626.01
+          ],
+          [
+            -1216.18,
+            -611.02
+          ],
+          [
+            -1219.5,
+            -599.89
+          ],
+          [
+            -1223.74,
+            -585.65
+          ],
+          [
+            -1226.18,
+            -577.43
+          ],
+          [
+            -1226.8,
+            -575.37
+          ],
+          [
+            -1221.55,
+            -573.8
+          ],
+          [
+            -1224.2,
+            -564.9
+          ],
+          [
+            -1240.28,
+            -569.69
+          ],
+          [
+            -1221.04,
+            -634.32
+          ]
+        ],
+        "edge_review": [],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "129126930/H",
+        "record": "9 Rabochaya. Mixed enclosed west loggias, courtyard entries and south return. Detailed reverse elevation unknown."
+      },
+      "yard": {
+        "id": "129126930/Y",
+        "record": "Long open western lawn toward footway. Parking strip on the east, southern tree group and short garden verge near road sign.",
+        "gate": "open service access, gate unknown"
+      },
+      "vegetable_garden": {
+        "id": "129126930/G",
+        "record": "No beds on the open lawn, southern shrubs conceal ground. Neighboring private vegetable patches belong to separate studies.",
+        "beds": "absent on visible lawn",
+        "greenhouse": "unknown",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/129126930/evidence.json",
+      "source": "cells/Q06/yards/working/129126930/129126930.glb",
+      "source_sha256": "9382e800c00252a12c5105ff77bc2b6a99df568fbcbfd33a9bb1ef8d44c60977",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 31913,
+      "groups": {
+        "Solid/Building": 24298,
+        "Visual/Building": 24466,
+        "Visual/Optional": 1176,
+        "Visual/Planting": 6196,
+        "Visual/Surfaces": 75
+      },
+      "buffer_sha256": "b3f55395bbcca8099044e58f3c42e0eccf000481ddad6b9349094dfaab2beac6"
+    },
+    {
+      "id": "Q06_129127032",
+      "way": 129127032,
+      "address": "62 9 January Street",
+      "held": false,
+      "neighbors": [],
+      "decision": "isolated preview",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_129127032/Q06_129127032.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_129127032/Q06_129127032.prefab",
+      "origin_world": [
+        -1146.4841171093726,
+        29.590667032552062,
+        -620.2835686637563
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1202.3136039562964,
+        28.349771165204345,
+        -644.8869107200308
+      ],
+      "world_max": [
+        -1111.0490737744117,
+        46.57954146797687,
+        -569.4849999381704
+      ],
+      "placement": {
+        "way": 129127032,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1146.4841171093726,
+          29.590667032552062,
+          -620.2835686637563
+        ],
+        "wall_plan_world": [
+          [
+            -1178.65,
+            -636.39
+          ],
+          [
+            -1114.46,
+            -617.31
+          ],
+          [
+            -1119.46,
+            -600.48
+          ],
+          [
+            -1127.91,
+            -603.0
+          ],
+          [
+            -1126.15,
+            -608.92
+          ],
+          [
+            -1128.52,
+            -609.62
+          ],
+          [
+            -1136.14,
+            -611.89
+          ],
+          [
+            -1152.52,
+            -616.75
+          ],
+          [
+            -1160.58,
+            -619.15
+          ],
+          [
+            -1176.6,
+            -623.91
+          ],
+          [
+            -1181.89,
+            -625.48
+          ],
+          [
+            -1178.65,
+            -636.39
+          ]
+        ],
+        "edge_review": [],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "129127032/H",
+        "record": "62 9 January. East return and five mapped entry points. Roof vents visible. Front screened by the neighboring block."
+      },
+      "yard": {
+        "id": "129127032/Y",
+        "record": "Courtyard has grouped planted islands, long service access, two parking bands and a bare patch south. Dates and car count unresolved.",
+        "gate": "unfenced lane visible, other access unknown"
+      },
+      "vegetable_garden": {
+        "id": "129127032/G",
+        "record": "No beds visible on open lawn. Bare patch may be play or service ground. Private garden ownership starts at separate southern fence.",
+        "beds": "absent on visible lawn",
+        "greenhouse": "unknown",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/129127032/evidence.json",
+      "source": "cells/Q06/yards/working/129127032/129127032.glb",
+      "source_sha256": "5d2bd11cb83affdcd966692660c2876a32fcb633fb873808f107a20cde2a8adc",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 31814,
+      "groups": {
+        "Solid/Building": 23456,
+        "Solid/Sheds": 94,
+        "Visual/Building": 23648,
+        "Visual/Optional": 716,
+        "Visual/Planting": 7224,
+        "Visual/Sheds": 94,
+        "Visual/Surfaces": 132
+      },
+      "buffer_sha256": "1d2cf862b12de011f927c7ebcc4948f73d0caf3542fbdebd22f6d24e042adf2a"
+    },
+    {
+      "id": "Q06_129286225",
+      "way": 129286225,
+      "address": "37 9 January Street",
+      "held": false,
+      "neighbors": [],
+      "decision": "isolated preview",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_129286225/Q06_129286225.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_129286225/Q06_129286225.prefab",
+      "origin_world": [
+        -1145.7378338989752,
+        28.506863714082932,
+        -662.5368347976897
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1169.4052228149908,
+        26.859160781725144,
+        -705.1283989761565
+      ],
+      "world_max": [
+        -1122.464833181812,
+        39.44884121499846,
+        -654.036820492575
+      ],
+      "placement": {
+        "way": 129286225,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1145.7378338989752,
+          28.506863714082932,
+          -662.5368347976897
+        ],
+        "wall_plan_world": [
+          [
+            -1152.2,
+            -670.58
+          ],
+          [
+            -1135.91,
+            -665.09
+          ],
+          [
+            -1139.21,
+            -654.63
+          ],
+          [
+            -1155.48,
+            -659.77
+          ],
+          [
+            -1152.2,
+            -670.58
+          ]
+        ],
+        "edge_review": [],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "129286225/H",
+        "record": "OSM number 37. Google also labels 35 on the western half. Treat as one unresolved mapped building with two roof tones."
+      },
+      "yard": {
+        "id": "129286225/Y",
+        "record": "Two separate garden candidates behind one roof. East side along drive, dense trees on west boundary. A long north shed separates the garden from the next garage court.",
+        "gate": "east break plausible, gate type unknown"
+      },
+      "vegetable_garden": {
+        "id": "129286225/G",
+        "record": "Two elongated forms with shadows, strips beside them and visible mixed soil in G. WV shows parallel pale areas, exact 2024 use unclear. West beds may belong to 35.",
+        "beds": "possible, undated",
+        "greenhouse": "two possible covers",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/129286225/evidence.json",
+      "source": "cells/Q06/yards/working/129286225/129286225.glb",
+      "source_sha256": "d692224b05e5c3e11395541c905ead1fd570252916adb099a7b46c329ee1b177",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 26420,
+      "groups": {
+        "Solid/Building": 1598,
+        "Solid/Fences": 7160,
+        "Solid/Sheds": 376,
+        "Visual/Building": 3710,
+        "Visual/Fences": 7160,
+        "Visual/Garden": 5848,
+        "Visual/Planting": 9280,
+        "Visual/Sheds": 376,
+        "Visual/Surfaces": 46
+      },
+      "buffer_sha256": "f398e009c847506d54867f1bb1a1ee6b82d9ae79d5c7e2cbac7b1ac8a8c4383c"
+    },
+    {
+      "id": "Q06_129704235",
+      "way": 129704235,
+      "address": "31 Klyuchevaya Street",
+      "held": false,
+      "neighbors": [],
+      "decision": "isolated preview",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_129704235/Q06_129704235.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_129704235/Q06_129704235.prefab",
+      "origin_world": [
+        -1319.465,
+        30.309912506254854,
+        -591.5799999999999
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1352.0429991149902,
+        29.328533891352357,
+        -637.8907948303222
+      ],
+      "world_max": [
+        -1272.2520063781737,
+        41.00990182510251,
+        -576.1216078567504
+      ],
+      "placement": {
+        "way": 129704235,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1319.465,
+          30.309912506254854,
+          -591.5799999999999
+        ],
+        "wall_plan_world": [
+          [
+            -1333.25,
+            -602.81
+          ],
+          [
+            -1301.81,
+            -593.7
+          ],
+          [
+            -1305.68,
+            -580.35
+          ],
+          [
+            -1337.12,
+            -589.46
+          ],
+          [
+            -1333.25,
+            -602.81
+          ]
+        ],
+        "edge_review": [],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "129704235/H",
+        "record": "31 Klyuchevaya. Long two-level mass beside another roof to west. Ends partly hidden under tree crowns."
+      },
+      "yard": {
+        "id": "129704235/Y",
+        "record": "Open northern lawn with lane, dark roof and several small planted-looking patches. Shed ownership unclear. East end screened.",
+        "gate": "unknown"
+      },
+      "vegetable_garden": {
+        "id": "129704235/G",
+        "record": "WV shows mottled narrow green and ochre patches. G shows open or disturbed surfaces. No resolved bed pattern.",
+        "beds": "unknown",
+        "greenhouse": "unknown",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/129704235/evidence.json",
+      "source": "cells/Q06/yards/working/129704235/129704235.glb",
+      "source_sha256": "acfefd5be79e833f320723ba219f7e61be06ca129062965ac764ee0fa44e51be",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 20873,
+      "groups": {
+        "Solid/Building": 4182,
+        "Solid/Sheds": 94,
+        "Visual/Building": 9774,
+        "Visual/Planting": 10936,
+        "Visual/Sheds": 94,
+        "Visual/Surfaces": 69
+      },
+      "buffer_sha256": "0c1ffe52813a131e5cbc295a85bb8b512a71424d085e8de20c13b24fbb2c8403"
+    },
+    {
+      "id": "Q06_129704236",
+      "way": 129704236,
+      "address": "60 9 January Street",
+      "held": true,
+      "neighbors": [
+        "Q07"
+      ],
+      "decision": "hold complete site for border review",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_129704236/Q06_129704236.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_129704236/Q06_129704236.prefab",
+      "origin_world": [
+        -1351.9778997391422,
+        30.611112793945424,
+        -678.9568053972805
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1369.9225713700016,
+        29.045546969436757,
+        -698.7357398760403
+      ],
+      "world_max": [
+        -1317.249769398566,
+        40.71303387548839,
+        -649.6473628771389
+      ],
+      "placement": {
+        "way": 129704236,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1351.9778997391422,
+          30.611112793945424,
+          -678.9568053972805
+        ],
+        "wall_plan_world": [
+          [
+            -1366.09,
+            -689.22
+          ],
+          [
+            -1334.57,
+            -680.11
+          ],
+          [
+            -1337.87,
+            -668.69
+          ],
+          [
+            -1369.39,
+            -677.81
+          ],
+          [
+            -1366.09,
+            -689.22
+          ]
+        ],
+        "edge_review": [
+          "Q07"
+        ],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "129704236/H",
+        "record": "60 9 January. Pale weathered hipped roof, one registry entrance, location unverified."
+      },
+      "yard": {
+        "id": "129704236/Y",
+        "record": "A curving light lane wraps around the east end to a shed group in the south. Neighboring structures may share this lane.",
+        "gate": "unknown, no narrow gate resolved"
+      },
+      "vegetable_garden": {
+        "id": "129704236/G",
+        "record": "Vegetation hides the rear limits. Dark elongated forms south of the lane read as roofs rather than beds. No planting rows assigned.",
+        "beds": "hidden",
+        "greenhouse": "unknown",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/129704236/evidence.json",
+      "source": "cells/Q06/yards/working/129704236/129704236.glb",
+      "source_sha256": "8bf8769ab4ab056dbe09b10afadf6f418c6be26b6f1b48ae74aeb009f268f188",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 16400,
+      "groups": {
+        "Solid/Building": 3750,
+        "Solid/Sheds": 282,
+        "Visual/Building": 8814,
+        "Visual/Planting": 7224,
+        "Visual/Sheds": 282,
+        "Visual/Surfaces": 80
+      },
+      "buffer_sha256": "409ce6d81fbd1acd7a79d273c0f6ebde4b0ffc99f97c93e4493d2e4b0cc63f07"
+    },
+    {
+      "id": "Q06_129704237",
+      "way": 129704237,
+      "address": "60A 9 January Street",
+      "held": false,
+      "neighbors": [],
+      "decision": "isolated preview",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_129704237/Q06_129704237.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_129704237/Q06_129704237.prefab",
+      "origin_world": [
+        -1274.675,
+        29.952748358192995,
+        -653.49
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1318.7298629760742,
+        28.733802258911684,
+        -678.5540239715576
+      ],
+      "world_max": [
+        -1256.4346340179443,
+        40.409542143288206,
+        -626.0750925445557
+      ],
+      "placement": {
+        "way": 129704237,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1274.675,
+          29.952748358192995,
+          -653.49
+        ],
+        "wall_plan_world": [
+          [
+            -1281.51,
+            -663.81
+          ],
+          [
+            -1263.3,
+            -658.4
+          ],
+          [
+            -1267.84,
+            -643.17
+          ],
+          [
+            -1286.05,
+            -648.58
+          ],
+          [
+            -1281.51,
+            -663.81
+          ]
+        ],
+        "edge_review": [],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "129704237/H",
+        "record": "60A 9 January. Pale blue north and east faces, dark hip and several flues visible from the crossing."
+      },
+      "yard": {
+        "id": "129704237/Y",
+        "record": "Trees hide northern edge. Light curving lane to south. Dark roofs and timber roadside shed across that lane have uncertain ownership.",
+        "gate": "unknown, no gate visible on corner"
+      },
+      "vegetable_garden": {
+        "id": "129704237/G",
+        "record": "No garden rows on exposed corner. Hidden southwest segment beyond shed. No assignment of the shared southern roofs as food plots.",
+        "beds": "absent on corner, hidden elsewhere",
+        "greenhouse": "unknown",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/129704237/evidence.json",
+      "source": "cells/Q06/yards/working/129704237/129704237.glb",
+      "source_sha256": "88051bfe9ff15c8a8121e5320aa1c08c49eb8a4dd9fce81a0061ebd2ba0db4bf",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 20013,
+      "groups": {
+        "Solid/Building": 2958,
+        "Solid/Sheds": 282,
+        "Visual/Building": 4494,
+        "Visual/Optional": 5168,
+        "Visual/Planting": 9908,
+        "Visual/Sheds": 282,
+        "Visual/Surfaces": 161
+      },
+      "buffer_sha256": "1b4bc2f8a957b33072aee86af6fade18c8517a16898466259aab8030e212dfab"
+    },
+    {
+      "id": "Q06_134742254",
+      "way": 134742254,
+      "address": "East garage row",
+      "held": true,
+      "neighbors": [
+        "Q05"
+      ],
+      "decision": "hold complete site for border review",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_134742254/Q06_134742254.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_134742254/Q06_134742254.prefab",
+      "origin_world": [
+        -1077.662576525804,
+        24.21815863134224,
+        -769.7613508086457
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1113.6996210509506,
+        22.630044250505755,
+        -790.8507520537629
+      ],
+      "world_max": [
+        -1066.139786570665,
+        33.07512369634468,
+        -750.6646425109162
+      ],
+      "placement": {
+        "way": 134742254,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1077.662576525804,
+          24.21815863134224,
+          -769.7613508086457
+        ],
+        "wall_plan_world": [
+          [
+            -1079.58,
+            -788.77
+          ],
+          [
+            -1066.26,
+            -785.19
+          ],
+          [
+            -1075.36,
+            -750.76
+          ],
+          [
+            -1089.33,
+            -754.98
+          ],
+          [
+            -1079.58,
+            -788.77
+          ]
+        ],
+        "edge_review": [
+          "Q05"
+        ],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "134742254/H",
+        "record": "Unnumbered east garage row. North end near edge. Door sequence unknown."
+      },
+      "yard": {
+        "id": "134742254/Y",
+        "record": "Dust on west, partial lane behind. Nearby shorter roof and tall tree screen. No independent gates identified.",
+        "gate": "unknown"
+      },
+      "vegetable_garden": {
+        "id": "134742254/G",
+        "record": "No identifiable beds within visible approach. Eastern edge continues outside Q06.",
+        "beds": "absent on visible apron",
+        "greenhouse": "unknown",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/134742254/evidence.json",
+      "source": "cells/Q06/yards/working/134742254/134742254.glb",
+      "source_sha256": "47f4145a365cdf880dee7e351919ee622fef58ea6dafbbe240a79a7ef97b1ed7",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 6494,
+      "groups": {
+        "Solid/Building": 1638,
+        "Solid/Sheds": 94,
+        "Visual/Building": 1782,
+        "Visual/Planting": 4540,
+        "Visual/Sheds": 94,
+        "Visual/Surfaces": 78
+      },
+      "buffer_sha256": "b126ff79513280488b40c09229344f8285939ab67eff8211fed7229b50e5f2c0"
+    },
+    {
+      "id": "Q06_135152560",
+      "way": 135152560,
+      "address": "North garage court",
+      "held": true,
+      "neighbors": [
+        "Q19"
+      ],
+      "decision": "hold complete site for border review",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_135152560/Q06_135152560.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_135152560/Q06_135152560.prefab",
+      "origin_world": [
+        -1308.6697033711998,
+        22.05413899044001,
+        -793.3497429472751
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1350.2458561727135,
+        20.745703073539374,
+        -810.9389191252536
+      ],
+      "world_max": [
+        -1254.9030445882408,
+        33.8135612926861,
+        -763.0277329069919
+      ],
+      "placement": {
+        "way": 135152560,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1308.6697033711998,
+          22.05413899044001,
+          -793.3497429472751
+        ],
+        "wall_plan_world": [
+          [
+            -1346.2,
+            -810.72
+          ],
+          [
+            -1267.71,
+            -788.58
+          ],
+          [
+            -1271.22,
+            -775.86
+          ],
+          [
+            -1350.15,
+            -798.44
+          ],
+          [
+            -1346.2,
+            -810.72
+          ]
+        ],
+        "edge_review": [
+          "Q19"
+        ],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "135152560/H",
+        "record": "North garage court. Alternating roof tones. Building partly crosses northern limit."
+      },
+      "yard": {
+        "id": "135152560/Y",
+        "record": "Long east-west aisle against stadium. Pale earth patch and tree beside the eastern turning head. West end context clipped.",
+        "gate": "garage doors estimated, shared gate unknown"
+      },
+      "vegetable_garden": {
+        "id": "135152560/G",
+        "record": "No visible growing area on mapped vehicle aisle. Ground beyond north side is out of scope.",
+        "beds": "absent on aisle",
+        "greenhouse": "absent on aisle",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/135152560/evidence.json",
+      "source": "cells/Q06/yards/working/135152560/135152560.glb",
+      "source_sha256": "02ac5bfbe362b9c092bec181b4fdec1d69b10cd8d7bcb352e5f79ed5b46b5175",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 7614,
+      "groups": {
+        "Solid/Building": 3666,
+        "Visual/Building": 3810,
+        "Visual/Planting": 3712,
+        "Visual/Surfaces": 92
+      },
+      "buffer_sha256": "74b69c53ecd8519672c6e023bc0ae66b8add03f087db0e269adc9df6ceb77124"
+    },
+    {
+      "id": "Q06_135152561",
+      "way": 135152561,
+      "address": "South garage court",
+      "held": false,
+      "neighbors": [],
+      "decision": "isolated preview",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_135152561/Q06_135152561.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_135152561/Q06_135152561.prefab",
+      "origin_world": [
+        -1314.2167983107904,
+        23.208661371131143,
+        -770.9844489433887
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1357.5159316115717,
+        22.75973226990243,
+        -789.0256877281787
+      ],
+      "world_max": [
+        -1269.7833685927728,
+        31.0483253535225,
+        -748.1770511009814
+      ],
+      "placement": {
+        "way": 135152561,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1314.2167983107904,
+          23.208661371131143,
+          -770.9844489433887
+        ],
+        "wall_plan_world": [
+          [
+            -1354.62,
+            -785.84
+          ],
+          [
+            -1269.88,
+            -764.1
+          ],
+          [
+            -1272.69,
+            -756.2
+          ],
+          [
+            -1357.42,
+            -777.22
+          ],
+          [
+            -1354.62,
+            -785.84
+          ]
+        ],
+        "edge_review": [],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "135152561/H",
+        "record": "South garage strip. G suggests interrupted roof. OSM keeps one footprint. Bay count and gap unresolved."
+      },
+      "yard": {
+        "id": "135152561/Y",
+        "record": "Southern mixed verge and bent drive. The apparent roof break may be an access track from the inner yard.",
+        "gate": "uncertain roof gap only"
+      },
+      "vegetable_garden": {
+        "id": "135152561/G",
+        "record": "No separable cultivated beds along mapped garage frontage. Vegetation shadows obscure the southwest edge.",
+        "beds": "absent on exposed strip",
+        "greenhouse": "unknown",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/135152561/evidence.json",
+      "source": "cells/Q06/yards/working/135152561/135152561.glb",
+      "source_sha256": "0fd64feccca9679c59a052c7e8761494110ddc57ccfea8cf8211cd9b04fce01b",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 5871,
+      "groups": {
+        "Solid/Building": 2166,
+        "Visual/Building": 2310,
+        "Visual/Planting": 3512,
+        "Visual/Surfaces": 49
+      },
+      "buffer_sha256": "3dbbe4e33155e8abf44d005d749d2fac90a3be6687896453ca870a518f087a68"
+    },
+    {
+      "id": "Q06_243743668",
+      "way": 243743668,
+      "address": "10 Rabochaya Street",
+      "held": true,
+      "neighbors": [
+        "Q07"
+      ],
+      "decision": "hold complete site for border review",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_243743668/Q06_243743668.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_243743668/Q06_243743668.prefab",
+      "origin_world": [
+        -1366.3102969509787,
+        29.9995422293431,
+        -544.0944774672233
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1386.0765323025412,
+        29.349542253184957,
+        -589.8986805006706
+      ],
+      "world_max": [
+        -1300.5649279934592,
+        45.73207568423812,
+        -506.19125252215497
+      ],
+      "placement": {
+        "way": 243743668,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1366.3102969509787,
+          29.9995422293431,
+          -544.0944774672233
+        ],
+        "wall_plan_world": [
+          [
+            -1377.5,
+            -522.01
+          ],
+          [
+            -1353.06,
+            -515.43
+          ],
+          [
+            -1346.74,
+            -538.95
+          ],
+          [
+            -1357.95,
+            -541.97
+          ],
+          [
+            -1353.82,
+            -557.35
+          ],
+          [
+            -1368.92,
+            -561.42
+          ],
+          [
+            -1365.89,
+            -572.67
+          ],
+          [
+            -1380.1,
+            -576.49
+          ],
+          [
+            -1385.66,
+            -555.81
+          ],
+          [
+            -1375.38,
+            -553.05
+          ],
+          [
+            -1377.62,
+            -544.72
+          ],
+          [
+            -1371.81,
+            -543.15
+          ],
+          [
+            -1377.5,
+            -522.01
+          ]
+        ],
+        "edge_review": [
+          "Q07"
+        ],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "243743668/H",
+        "record": "Kindergarten 2. Red roof compound. Western and southern wings extend beyond the tile. Main entrance location provisional."
+      },
+      "yard": {
+        "id": "243743668/Y",
+        "record": "Eastern row of red shelters, open paved area and narrow east perimeter strip. Small play apparatus cannot be identified.",
+        "gate": "east access unknown"
+      },
+      "vegetable_garden": {
+        "id": "243743668/G",
+        "record": "No separable vegetable rows in exposed east yard. Other sides outside cell or hidden.",
+        "beds": "absent on east, unknown elsewhere",
+        "greenhouse": "unknown",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/243743668/evidence.json",
+      "source": "cells/Q06/yards/working/243743668/243743668.glb",
+      "source_sha256": "3ed51843da7be13247d310268cc7ddf3b82b4ee55b8d466c1be43851feb36269",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 27515,
+      "groups": {
+        "Solid/Building": 9856,
+        "Solid/Fences": 12198,
+        "Solid/Sheds": 470,
+        "Visual/Building": 10240,
+        "Visual/Fences": 12198,
+        "Visual/Planting": 4540,
+        "Visual/Sheds": 470,
+        "Visual/Surfaces": 67
+      },
+      "buffer_sha256": "e5f715e8a4d8b7b5603647ea38cb297e040f4919196476b9c989d463796776a4"
+    },
+    {
+      "id": "Q06_273447673",
+      "way": 273447673,
+      "address": "29 9 January Street",
+      "held": true,
+      "neighbors": [
+        "Q05"
+      ],
+      "decision": "hold complete site for border review",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_273447673/Q06_273447673.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_273447673/Q06_273447673.prefab",
+      "origin_world": [
+        -1082.417853164733,
+        28.551248321835473,
+        -661.6367495337371
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1129.0431430817252,
+        26.766646037404016,
+        -715.5663759985808
+      ],
+      "world_max": [
+        -1059.6040122986442,
+        40.219771156613305,
+        -629.5690310278777
+      ],
+      "placement": {
+        "way": 273447673,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1082.417853164733,
+          28.551248321835473,
+          -661.6367495337371
+        ],
+        "wall_plan_world": [
+          [
+            -1104.7,
+            -660.78
+          ],
+          [
+            -1100.36,
+            -674.87
+          ],
+          [
+            -1060.14,
+            -662.5
+          ],
+          [
+            -1064.48,
+            -648.4
+          ],
+          [
+            -1104.7,
+            -660.78
+          ]
+        ],
+        "edge_review": [
+          "Q05"
+        ],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "273447673/H",
+        "record": "Arts school label on G. Long dark hipped roof. East end crosses tile boundary."
+      },
+      "yard": {
+        "id": "273447673/Y",
+        "record": "West grove with thin winding walk. Forecourt and an accessory roof near west gate. East plot belongs to adjoining tile.",
+        "gate": "west opening probable, no leaf resolved"
+      },
+      "vegetable_garden": {
+        "id": "273447673/G",
+        "record": "Dense crowns obscure north and west. No vegetable bed evidence in open street-facing part.",
+        "beds": "hidden to north, absent in forecourt",
+        "greenhouse": "unknown",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/273447673/evidence.json",
+      "source": "cells/Q06/yards/working/273447673/273447673.glb",
+      "source_sha256": "9ce0bbb47e0836952e8e67bc9a38e89c8cec2762f43431ec3f0e7aad60e2ca50",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 31879,
+      "groups": {
+        "Solid/Building": 4618,
+        "Solid/Fences": 12806,
+        "Solid/Sheds": 94,
+        "Visual/Building": 6934,
+        "Visual/Fences": 12806,
+        "Visual/Planting": 11964,
+        "Visual/Sheds": 94,
+        "Visual/Surfaces": 81
+      },
+      "buffer_sha256": "eac98b320b161a8c5affb3ab606ede954ff603576193a2d9830e3cb91fc37c35"
+    },
+    {
+      "id": "Q06_274846123",
+      "way": 274846123,
+      "address": "1A Narodnaya Street",
+      "held": false,
+      "neighbors": [],
+      "decision": "isolated preview",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_274846123/Q06_274846123.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_274846123/Q06_274846123.prefab",
+      "origin_world": [
+        -1090.694709322549,
+        30.111293589073345,
+        -548.901929962897
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1099.280426523782,
+        29.349542235332652,
+        -572.7989922645328
+      ],
+      "world_max": [
+        -1069.0699992395412,
+        38.926817690330665,
+        -532.4061452033756
+      ],
+      "placement": {
+        "way": 274846123,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1090.694709322549,
+          30.111293589073345,
+          -548.901929962897
+        ],
+        "wall_plan_world": [
+          [
+            -1088.69,
+            -539.22
+          ],
+          [
+            -1098.02,
+            -542.27
+          ],
+          [
+            -1092.7,
+            -558.58
+          ],
+          [
+            -1083.37,
+            -555.54
+          ],
+          [
+            -1088.69,
+            -539.22
+          ]
+        ],
+        "edge_review": [],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "274846123/H",
+        "record": "1A Narodnaya. Blue mass with pale east projection. South and east sides partly screened."
+      },
+      "yard": {
+        "id": "274846123/Y",
+        "record": "Pale roofs to north, branching walk and repeated strips in eastern yard. Some land beyond the east limit.",
+        "gate": "unknown, western entrance screened"
+      },
+      "vegetable_garden": {
+        "id": "274846123/G",
+        "record": "Parallel strips behind blue house in G. WV remains indistinct. No crop assignment. The long light row could be a low tunnel.",
+        "beds": "possible, undated",
+        "greenhouse": "possible low cover",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/274846123/evidence.json",
+      "source": "cells/Q06/yards/working/274846123/274846123.glb",
+      "source_sha256": "c59f69cd8506165801a9adc080c521e431409e8b04eff4fe6f80094a8b133fc7",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 12028,
+      "groups": {
+        "Solid/Building": 1620,
+        "Solid/Fences": 5224,
+        "Solid/Sheds": 282,
+        "Visual/Building": 3612,
+        "Visual/Fences": 5224,
+        "Visual/Garden": 183,
+        "Visual/Planting": 2684,
+        "Visual/Sheds": 282,
+        "Visual/Surfaces": 43
+      },
+      "buffer_sha256": "06befd795420eaa0368153a97b7bc1b9b9c444b110fef2c44fba2c1e047777dd"
+    },
+    {
+      "id": "Q06_274846125",
+      "way": 274846125,
+      "address": "3 Kalinina Passage",
+      "held": false,
+      "neighbors": [],
+      "decision": "isolated preview",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_274846125/Q06_274846125.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_274846125/Q06_274846125.prefab",
+      "origin_world": [
+        -1205.861998580816,
+        29.9995422293431,
+        -535.3056112298813
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1235.1527414549614,
+        28.879771106410665,
+        -550.3297430047836
+      ],
+      "world_max": [
+        -1197.6947012175347,
+        36.329542153049154,
+        -520.447136498436
+      ],
+      "placement": {
+        "way": 274846125,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1205.861998580816,
+          29.9995422293431,
+          -535.3056112298813
+        ],
+        "wall_plan_world": [
+          [
+            -1200.63,
+            -537.7
+          ],
+          [
+            -1203.12,
+            -530.25
+          ],
+          [
+            -1211.09,
+            -532.91
+          ],
+          [
+            -1208.61,
+            -540.36
+          ],
+          [
+            -1200.63,
+            -537.7
+          ]
+        ],
+        "edge_review": [],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "274846125/H",
+        "record": "3 Kalinina Passage. The indicated dwelling is the east end of a much longer pale roof group."
+      },
+      "yard": {
+        "id": "274846125/Y",
+        "record": "Broad soil-colored west court, narrow north verge and thin outbuilding at south edge. No distinct trees across central patch.",
+        "gate": "northern boundary unclear"
+      },
+      "vegetable_garden": {
+        "id": "274846125/G",
+        "record": "Open brown area visible across providers. No separable bed rows in that area. It could be a work yard.",
+        "beds": "absent in exposed area",
+        "greenhouse": "unknown",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/274846125/evidence.json",
+      "source": "cells/Q06/yards/working/274846125/274846125.glb",
+      "source_sha256": "b951d1b93555432eaad51896995f5ba9b0a0cd6ffe04c9f89f788adebcf549dc",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 10276,
+      "groups": {
+        "Solid/Building": 1176,
+        "Solid/Fences": 6674,
+        "Solid/Sheds": 282,
+        "Visual/Building": 2400,
+        "Visual/Fences": 6674,
+        "Visual/Planting": 828,
+        "Visual/Sheds": 282,
+        "Visual/Surfaces": 92
+      },
+      "buffer_sha256": "08ca32fff826ed59bdecd0391049afdbffae4f506eabc1f32431f17698e0d8e1"
+    },
+    {
+      "id": "Q06_274846137",
+      "way": 274846137,
+      "address": "35 Kalinina Street",
+      "held": false,
+      "neighbors": [],
+      "decision": "isolated preview",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_274846137/Q06_274846137.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_274846137/Q06_274846137.prefab",
+      "origin_world": [
+        -1100.8494924581782,
+        30.99931334401465,
+        -521.2469961558419
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1106.9194764173762,
+        30.1942750110755,
+        -539.404533616169
+      ],
+      "world_max": [
+        -1069.6505617178218,
+        37.399313439382084,
+        -508.2310173426705
+      ],
+      "placement": {
+        "way": 274846137,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1100.8494924581782,
+          30.99931334401465,
+          -521.2469961558419
+        ],
+        "wall_plan_world": [
+          [
+            -1106.38,
+            -517.66
+          ],
+          [
+            -1098.51,
+            -515.08
+          ],
+          [
+            -1095.32,
+            -524.84
+          ],
+          [
+            -1103.19,
+            -527.41
+          ],
+          [
+            -1106.38,
+            -517.66
+          ]
+        ],
+        "edge_review": [],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "274846137/H",
+        "record": "35 Kalinina, broad bright roof in G extends east and north beyond mapped outline. East return modeled separately."
+      },
+      "yard": {
+        "id": "274846137/Y",
+        "record": "Brown eastern court and northern roof strip. Two narrow dark marks. East and south parcels continue across limits.",
+        "gate": "southern break visible, gate leaves unknown"
+      },
+      "vegetable_garden": {
+        "id": "274846137/G",
+        "record": "Northeast pale linear cover and three dark short strips. Possible storage. No crop type inferred.",
+        "beds": "possible strips, undated",
+        "greenhouse": "possible north cover",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/274846137/evidence.json",
+      "source": "cells/Q06/yards/working/274846137/274846137.glb",
+      "source_sha256": "5513171debb0b820bc196d90585245e160cf80b13787d7d172f222c0bf7201a2",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 8288,
+      "groups": {
+        "Solid/Building": 1374,
+        "Solid/Fences": 4116,
+        "Solid/Sheds": 282,
+        "Visual/Building": 2886,
+        "Visual/Fences": 4116,
+        "Visual/Garden": 144,
+        "Visual/Planting": 828,
+        "Visual/Sheds": 282,
+        "Visual/Surfaces": 32
+      },
+      "buffer_sha256": "3ef4af842509ad3f299ba94c6c93212177b9471032dfee0a0b09ee6a6bc176f8"
+    },
+    {
+      "id": "Q06_274846292",
+      "way": 274846292,
+      "address": "13 Rabochaya Street",
+      "held": false,
+      "neighbors": [],
+      "decision": "isolated preview",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_274846292/Q06_274846292.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_274846292/Q06_274846292.prefab",
+      "origin_world": [
+        -1258.8719723664624,
+        28.99977111467155,
+        -538.6808613428204
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1265.5920989953381,
+        28.349771138513407,
+        -560.5136574396222
+      ],
+      "world_max": [
+        -1229.0627797089917,
+        35.51977109559806,
+        -527.0443962701886
+      ],
+      "placement": {
+        "way": 274846292,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1258.8719723664624,
+          28.99977111467155,
+          -538.6808613428204
+        ],
+        "wall_plan_world": [
+          [
+            -1256.49,
+            -531.96
+          ],
+          [
+            -1264.89,
+            -534.87
+          ],
+          [
+            -1261.26,
+            -545.4
+          ],
+          [
+            -1252.85,
+            -542.49
+          ],
+          [
+            -1256.49,
+            -531.96
+          ]
+        ],
+        "edge_review": [],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "274846292/H",
+        "record": "13 Rabochaya. Light hip in Google, dark tone or shadow in WV. South contact with 15 unresolved."
+      },
+      "yard": {
+        "id": "274846292/Y",
+        "record": "Dense small roofs at north and west, mixed soil court to east with narrow dark edge.",
+        "gate": "shadowed on west"
+      },
+      "vegetable_garden": {
+        "id": "274846292/G",
+        "record": "No convincing linear beds. Vegetation and shed shadows interrupt surface interpretation.",
+        "beds": "unknown",
+        "greenhouse": "unknown",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/274846292/evidence.json",
+      "source": "cells/Q06/yards/working/274846292/274846292.glb",
+      "source_sha256": "0eace3de0159d891f8d5967a49bac3f1faf05be53f6d60ca9f90a7fd77d44976",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 10870,
+      "groups": {
+        "Solid/Building": 1300,
+        "Solid/Fences": 5096,
+        "Solid/Sheds": 282,
+        "Visual/Building": 2788,
+        "Visual/Fences": 5096,
+        "Visual/Planting": 2684,
+        "Visual/Sheds": 282,
+        "Visual/Surfaces": 20
+      },
+      "buffer_sha256": "db7a69257fa46efbd435f6fc32a003c86d1456b43bc009654e750cb1286f8108"
+    },
+    {
+      "id": "Q06_274846293",
+      "way": 274846293,
+      "address": "15 Rabochaya Street",
+      "held": false,
+      "neighbors": [],
+      "decision": "isolated preview",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_274846293/Q06_274846293.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_274846293/Q06_274846293.prefab",
+      "origin_world": [
+        -1265.625,
+        28.99977111467155,
+        -519.4499999999999
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1274.7166204452515,
+        28.349771138513407,
+        -533.7969409942626
+      ],
+      "world_max": [
+        -1241.5284023284912,
+        38.059771534288245,
+        -509.02453441619866
+      ],
+      "placement": {
+        "way": 274846293,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1265.625,
+          28.99977111467155,
+          -519.4499999999999
+        ],
+        "wall_plan_world": [
+          [
+            -1263.71,
+            -513.43
+          ],
+          [
+            -1270.8,
+            -515.82
+          ],
+          [
+            -1267.54,
+            -525.47
+          ],
+          [
+            -1260.45,
+            -523.08
+          ],
+          [
+            -1263.71,
+            -513.43
+          ]
+        ],
+        "edge_review": [],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "274846293/H",
+        "record": "15 Rabochaya. Blue roof extends north beyond plan. Outdoor elevation screened. North volume shown as hypothesis only."
+      },
+      "yard": {
+        "id": "274846293/Y",
+        "record": "Paler southeast yard. Small adjoining roofs toward rear, southern area partly out of view.",
+        "gate": "west unknown"
+      },
+      "vegetable_garden": {
+        "id": "274846293/G",
+        "record": "Banded region farther south likely belongs to another parcel. Not attributed here.",
+        "beds": "unknown",
+        "greenhouse": "unknown",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/274846293/evidence.json",
+      "source": "cells/Q06/yards/working/274846293/274846293.glb",
+      "source_sha256": "061bf7544b6a168a4893a27e4a2e0f2d0a9e9948545675fea92a392f76306bd6",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 5749,
+      "groups": {
+        "Solid/Building": 2018,
+        "Solid/Fences": 1892,
+        "Solid/Sheds": 188,
+        "Visual/Building": 2822,
+        "Visual/Fences": 1892,
+        "Visual/Planting": 828,
+        "Visual/Sheds": 188,
+        "Visual/Surfaces": 19
+      },
+      "buffer_sha256": "62ca2a7c14b15a8f31dfff144a95a0f1dd7ccfd801b7663da476d00fa33f21b2"
+    },
+    {
+      "id": "Q06_274900707",
+      "way": 274900707,
+      "address": "1 Kalinina Passage",
+      "held": false,
+      "neighbors": [],
+      "decision": "isolated preview",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_274900707/Q06_274900707.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_274900707/Q06_274900707.prefab",
+      "origin_world": [
+        -1184.3919931407772,
+        30.32719305908914,
+        -531.4260579556225
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1203.8007474895321,
+        29.3728204146647,
+        -541.4718839138744
+      ],
+      "world_max": [
+        -1171.998766517242,
+        36.621373452308134,
+        -514.4110452145336
+      ],
+      "placement": {
+        "way": 274900707,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1184.3919931407772,
+          30.32719305908914,
+          -531.4260579556225
+        ],
+        "wall_plan_world": [
+          [
+            -1182.94,
+            -526.71
+          ],
+          [
+            -1188.26,
+            -528.37
+          ],
+          [
+            -1185.85,
+            -536.14
+          ],
+          [
+            -1180.52,
+            -534.48
+          ],
+          [
+            -1182.94,
+            -526.71
+          ]
+        ],
+        "edge_review": [],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "274900707/H",
+        "record": "1 Kalinina Passage. Separate blue return extends east and to the south in all views."
+      },
+      "yard": {
+        "id": "274900707/Y",
+        "record": "Green strip between pale building and blue wing, dark rear strip beyond Q06. No definite tree crown behind roof.",
+        "gate": "unresolved"
+      },
+      "vegetable_garden": {
+        "id": "274900707/G",
+        "record": "No beds identifiable on exposed green west patch. Rear unknown across tile.",
+        "beds": "absent in visible west patch",
+        "greenhouse": "unknown",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/274900707/evidence.json",
+      "source": "cells/Q06/yards/working/274900707/274900707.glb",
+      "source_sha256": "af75bffb7f1408b5111b135a2e1a3beda25336e60f8369ffc82d5a47ac79d95c",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 5960,
+      "groups": {
+        "Solid/Building": 1236,
+        "Solid/Fences": 2576,
+        "Solid/Sheds": 188,
+        "Visual/Building": 2316,
+        "Visual/Fences": 2576,
+        "Visual/Planting": 828,
+        "Visual/Sheds": 188,
+        "Visual/Surfaces": 52
+      },
+      "buffer_sha256": "5c54a108ef749540713abca615b720f1b4f1c16c51534aee954bb45b90641858"
+    },
+    {
+      "id": "Q06_274900708",
+      "way": 274900708,
+      "address": "1A Kalinina Passage",
+      "held": false,
+      "neighbors": [],
+      "decision": "isolated preview",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_274900708/Q06_274900708.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_274900708/Q06_274900708.prefab",
+      "origin_world": [
+        -1151.535,
+        30.99931334401465,
+        -520.025
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1174.878059539795,
+        30.349313367856507,
+        -532.9835371017456
+      ],
+      "world_max": [
+        -1137.3998204803468,
+        40.211775769246586,
+        -506.192911529541
+      ],
+      "placement": {
+        "way": 274900708,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1151.535,
+          30.99931334401465,
+          -520.025
+        ],
+        "wall_plan_world": [
+          [
+            -1158.63,
+            -516.39
+          ],
+          [
+            -1155.23,
+            -527.09
+          ],
+          [
+            -1144.44,
+            -523.66
+          ],
+          [
+            -1147.84,
+            -512.96
+          ],
+          [
+            -1158.63,
+            -516.39
+          ]
+        ],
+        "edge_review": [],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "274900708/H",
+        "record": "1A Kalinina Passage. A blue roof group extends far west. The western wing is provisional."
+      },
+      "yard": {
+        "id": "274900708/Y",
+        "record": "Pale edge on the north, narrow side margin, small rear roof. East tree row by road.",
+        "gate": "hidden under east tree"
+      },
+      "vegetable_garden": {
+        "id": "274900708/G",
+        "record": "Roof obscures most of parcel. Bare visible patch cannot establish garden status.",
+        "beds": "hidden",
+        "greenhouse": "unknown",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/274900708/evidence.json",
+      "source": "cells/Q06/yards/working/274900708/274900708.glb",
+      "source_sha256": "e79d66d247edba26013ab6076780a790226e7f54c7af82d535603d55214bc1c6",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 9796,
+      "groups": {
+        "Solid/Building": 1560,
+        "Solid/Fences": 3502,
+        "Solid/Sheds": 188,
+        "Visual/Building": 3408,
+        "Visual/Fences": 3502,
+        "Visual/Planting": 2684,
+        "Visual/Sheds": 188,
+        "Visual/Surfaces": 14
+      },
+      "buffer_sha256": "769dafedcc23a187db6f652abbed1c9eb93e2a6683061b44164c7915b45321eb"
+    },
+    {
+      "id": "Q06_274900710",
+      "way": 274900710,
+      "address": "2A Narodnaya Street",
+      "held": false,
+      "neighbors": [],
+      "decision": "isolated preview",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_274900710/Q06_274900710.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_274900710/Q06_274900710.prefab",
+      "origin_world": [
+        -1142.336367097725,
+        30.394512270612534,
+        -543.1584757647483
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1161.07373472773,
+        29.489003215951737,
+        -575.0242651782005
+      ],
+      "world_max": [
+        -1128.2423700960771,
+        38.19326028696996,
+        -532.5733736834495
+      ],
+      "placement": {
+        "way": 274900710,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1142.336367097725,
+          30.394512270612534,
+          -543.1584757647483
+        ],
+        "wall_plan_world": [
+          [
+            -1145.53,
+            -548.34
+          ],
+          [
+            -1147.84,
+            -540.55
+          ],
+          [
+            -1139.14,
+            -537.97
+          ],
+          [
+            -1136.84,
+            -545.78
+          ],
+          [
+            -1145.53,
+            -548.34
+          ]
+        ],
+        "edge_review": [],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "274900710/H",
+        "record": "2A label on long blue north-south roof. The mapped house covers only its southern portion. Northern length modeled separately."
+      },
+      "yard": {
+        "id": "274900710/Y",
+        "record": "Brown north rectangle and western service strip beside the blue mass. Tree at south edge. East boundary along lane.",
+        "gate": "unresolved, omit leaf"
+      },
+      "vegetable_garden": {
+        "id": "274900710/G",
+        "record": "Possible tunnel profile in G and pale elongation on WV. Unknown use. Bare open north patch has no separable rows.",
+        "beds": "absent in visible north patch",
+        "greenhouse": "candidate cover only",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/274900710/evidence.json",
+      "source": "cells/Q06/yards/working/274900710/274900710.glb",
+      "source_sha256": "b359b886e06a9d9e27f40805ff135e899de930828b4aac0a0ff2bfff9b518569",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 12932,
+      "groups": {
+        "Solid/Building": 1336,
+        "Solid/Fences": 5424,
+        "Solid/Sheds": 282,
+        "Visual/Building": 2728,
+        "Visual/Fences": 5424,
+        "Visual/Garden": 2600,
+        "Visual/Planting": 1856,
+        "Visual/Sheds": 282,
+        "Visual/Surfaces": 42
+      },
+      "buffer_sha256": "efc627c6f04ff66baf6d19603f23d2c07bb6bd0a0dd1e50dc010f1d102d60fbd"
+    },
+    {
+      "id": "Q06_274900712",
+      "way": 274900712,
+      "address": "4 Kalinina Passage",
+      "held": false,
+      "neighbors": [],
+      "decision": "isolated preview",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_274900712/Q06_274900712.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_274900712/Q06_274900712.prefab",
+      "origin_world": [
+        -1164.8200000000002,
+        30.10103333112698,
+        -549.11
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1179.1388581466676,
+        29.349542201728635,
+        -580.4157899475098
+      ],
+      "world_max": [
+        -1152.1800530624391,
+        36.287235857219514,
+        -542.9888022994995
+      ],
+      "placement": {
+        "way": 274900712,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1164.8200000000002,
+          30.10103333112698,
+          -549.11
+        ],
+        "wall_plan_world": [
+          [
+            -1167.5,
+            -553.9
+          ],
+          [
+            -1169.84,
+            -546.89
+          ],
+          [
+            -1162.14,
+            -544.32
+          ],
+          [
+            -1159.8,
+            -551.33
+          ],
+          [
+            -1167.5,
+            -553.9
+          ]
+        ],
+        "edge_review": [],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "274900712/H",
+        "record": "Near-square dark main roof. North and west roof returns confirmed as masses only."
+      },
+      "yard": {
+        "id": "274900712/Y",
+        "record": "Large brown rear area bounded to east by a narrow linear roof. South edge nearly continuous and shaded.",
+        "gate": "hidden along south wall"
+      },
+      "vegetable_garden": {
+        "id": "274900712/G",
+        "record": "Possible worked area at north. No certain individual bed lines. Bright north object could be a cover, omitted.",
+        "beds": "unknown",
+        "greenhouse": "unknown",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/274900712/evidence.json",
+      "source": "cells/Q06/yards/working/274900712/274900712.glb",
+      "source_sha256": "1be3ee551c98d0cb33c17a42b82a919e035acb18eab4f0a5e20c9eed5c18ca6f",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 8431,
+      "groups": {
+        "Solid/Building": 1238,
+        "Solid/Fences": 4612,
+        "Solid/Sheds": 376,
+        "Visual/Building": 2510,
+        "Visual/Fences": 4612,
+        "Visual/Garden": 10,
+        "Visual/Planting": 828,
+        "Visual/Sheds": 376,
+        "Visual/Surfaces": 95
+      },
+      "buffer_sha256": "cee7da35aabc5f777e615dea287b4899cfd913d3455abe960a0f5a70d3ed1b92"
+    },
+    {
+      "id": "Q06_274900714",
+      "way": 274900714,
+      "address": "6 Kalinina Passage",
+      "held": false,
+      "neighbors": [],
+      "decision": "isolated preview",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_274900714/Q06_274900714.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_274900714/Q06_274900714.prefab",
+      "origin_world": [
+        -1185.412131089678,
+        29.9995422293431,
+        -555.2414816017263
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1197.8622224516776,
+        29.349542253184957,
+        -586.1903188819997
+      ],
+      "world_max": [
+        -1169.775098580828,
+        37.58972214953963,
+        -544.2253683204763
+      ],
+      "placement": {
+        "way": 274900714,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1185.412131089678,
+          29.9995422293431,
+          -555.2414816017263
+        ],
+        "wall_plan_world": [
+          [
+            -1179.48,
+            -557.61
+          ],
+          [
+            -1181.93,
+            -549.88
+          ],
+          [
+            -1191.35,
+            -552.88
+          ],
+          [
+            -1188.89,
+            -560.6
+          ],
+          [
+            -1179.48,
+            -557.61
+          ]
+        ],
+        "edge_review": [],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "274900714/H",
+        "record": "Light hipped roof with northwest secondary plane. East elevation unknown."
+      },
+      "yard": {
+        "id": "274900714/Y",
+        "record": "Green north rectangle, pale roofs along its west and south margins. Narrow frontage break at west, tree nearby.",
+        "gate": "unknown at open light entrance strip"
+      },
+      "vegetable_garden": {
+        "id": "274900714/G",
+        "record": "WV subdued green, G shows open turf, not enough repeated furrows for a bed model. No identifiable greenhouse in the open patch.",
+        "beds": "absent in visible green patch",
+        "greenhouse": "absent in visible patch",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/274900714/evidence.json",
+      "source": "cells/Q06/yards/working/274900714/274900714.glb",
+      "source_sha256": "f1ffbaa87b69d36bb5a979695a1e6b85749fcd40fb966fc178730dfe63a7d080",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 10157,
+      "groups": {
+        "Solid/Building": 1374,
+        "Solid/Fences": 4192,
+        "Solid/Sheds": 282,
+        "Visual/Building": 2862,
+        "Visual/Fences": 4192,
+        "Visual/Planting": 2684,
+        "Visual/Sheds": 282,
+        "Visual/Surfaces": 137
+      },
+      "buffer_sha256": "594b77b7dc710b229165bdd87a8145002a591bc617d2b561f7c41688eb5e9746"
+    },
+    {
+      "id": "Q06_274900716",
+      "way": 274900716,
+      "address": "8 Kalinina Passage",
+      "held": false,
+      "neighbors": [],
+      "decision": "isolated preview",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_274900716/Q06_274900716.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_274900716/Q06_274900716.prefab",
+      "origin_world": [
+        -1206.59,
+        29.9995422293431,
+        -564.22
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1217.4472740554809,
+        29.292533927131338,
+        -592.0826937866211
+      ],
+      "world_max": [
+        -1188.505168762207,
+        38.73059462802474,
+        -551.2423608016968
+      ],
+      "placement": {
+        "way": 274900716,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1206.59,
+          29.9995422293431,
+          -564.22
+        ],
+        "wall_plan_world": [
+          [
+            -1209.28,
+            -571.73
+          ],
+          [
+            -1200.19,
+            -568.98
+          ],
+          [
+            -1203.9,
+            -556.71
+          ],
+          [
+            -1212.99,
+            -559.46
+          ],
+          [
+            -1209.28,
+            -571.73
+          ]
+        ],
+        "edge_review": [],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "274900716/H",
+        "record": "Green roof adjoining a light return on east. West side concealed by a mature crown. Unverified street elevation."
+      },
+      "yard": {
+        "id": "274900716/Y",
+        "record": "Rear soil and a narrow pale line along the north fence. Light rectangular east roof linked to a lateral entrance strip. Crown and shadow obscure the western frontage.",
+        "gate": "unknown position, opening under tree hidden"
+      },
+      "vegetable_garden": {
+        "id": "274900716/G",
+        "record": "Dark short parallel strips on a worked patch in G. WV shows soil but cannot confirm the individual 2024 beds. Pale north strips could be shallow covers or low sheds.",
+        "beds": "possible, undated",
+        "greenhouse": "unknown use of narrow covers",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/274900716/evidence.json",
+      "source": "cells/Q06/yards/working/274900716/274900716.glb",
+      "source_sha256": "86c165c66cbce26c9ea7aad709b36b848e33de4ae990208ab67cc2ba15d125ee",
+      "adjustments": [],
+      "footway_ends": [],
+      "triangles": 14214,
+      "groups": {
+        "Solid/Building": 1560,
+        "Solid/Fences": 6614,
+        "Solid/Sheds": 376,
+        "Visual/Building": 3408,
+        "Visual/Fences": 6614,
+        "Visual/Garden": 178,
+        "Visual/Planting": 3512,
+        "Visual/Sheds": 376,
+        "Visual/Surfaces": 126
+      },
+      "buffer_sha256": "7f852efa66ec1ac93dae9eb39ea59603f48c1c84aae96ede3e1f788784ec5094"
+    },
+    {
+      "id": "Q06_291269847",
+      "way": 291269847,
+      "address": "25 9 January Street",
+      "held": false,
+      "neighbors": [],
+      "decision": "isolated preview",
+      "accepted": false,
+      "prefab": "Assets/Q06Review/Q06_291269847/Q06_291269847.prefab",
+      "unity_prefab": "Unity/Assets/Q06Review/Q06_291269847/Q06_291269847.prefab",
+      "origin_world": [
+        -1278.9216177835604,
+        26.742740450027725,
+        -718.5647984968498
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "world_min": [
+        -1346.655428208365,
+        23.508378086212417,
+        -770.9854184614494
+      ],
+      "world_max": [
+        -1231.7029326334139,
+        45.92977124226405,
+        -685.5475369917228
+      ],
+      "placement": {
+        "way": 291269847,
+        "cell": "Q06",
+        "metres_per_unit": 1,
+        "center": [
+          -1278.9216177835604,
+          26.742740450027725,
+          -718.5647984968498
+        ],
+        "wall_plan_world": [
+          [
+            -1258.64,
+            -686.8
+          ],
+          [
+            -1254.76,
+            -699.53
+          ],
+          [
+            -1253.5,
+            -699.14
+          ],
+          [
+            -1251.81,
+            -704.7
+          ],
+          [
+            -1238.73,
+            -747.58
+          ],
+          [
+            -1232.73,
+            -767.24
+          ],
+          [
+            -1244.72,
+            -770.89
+          ],
+          [
+            -1248.74,
+            -757.72
+          ],
+          [
+            -1252.97,
+            -743.85
+          ],
+          [
+            -1257.47,
+            -729.09
+          ],
+          [
+            -1261.98,
+            -714.29
+          ],
+          [
+            -1265.49,
+            -702.79
+          ],
+          [
+            -1266.92,
+            -703.24
+          ],
+          [
+            -1274.97,
+            -705.69
+          ],
+          [
+            -1283.35,
+            -708.25
+          ],
+          [
+            -1299.16,
+            -713.06
+          ],
+          [
+            -1315.2,
+            -717.96
+          ],
+          [
+            -1331.24,
+            -722.84
+          ],
+          [
+            -1342.68,
+            -726.33
+          ],
+          [
+            -1346.56,
+            -713.6
+          ],
+          [
+            -1278.53,
+            -692.86
+          ],
+          [
+            -1258.64,
+            -686.8
+          ]
+        ],
+        "edge_review": [],
+        "ownership": "Q06 complete site",
+        "replacement": "omit original proxy, site details and colliders together"
+      },
+      "house": {
+        "id": "291269847/H",
+        "record": "25 9 January. Ochre panels and light loggias on the east. Access through the south wing is retained."
+      },
+      "yard": {
+        "id": "291269847/Y",
+        "record": "Shared inner court. Two pale pads, service lane and three trees. West sports enclosure is separate. No fence across tunnel.",
+        "gate": "open mapped passage"
+      },
+      "vegetable_garden": {
+        "id": "291269847/G",
+        "record": "No distinct vegetable beds in exposed common court. Small private use unverified.",
+        "beds": "absent in visible court",
+        "greenhouse": "absent in visible court",
+        "crop": "unknown"
+      },
+      "evidence": "Evidence/291269847/evidence.json",
+      "source": "cells/Q06/yards/working/291269847/291269847.glb",
+      "source_sha256": "6c6f9f9676e2e54745a018744bbb252847a12378384807f472257409bef8502b",
+      "adjustments": [
+        {
+          "feature": "1463453312",
+          "road": 132993883,
+          "estimated_landing_depth_change_m": -0.56,
+          "overlap_m2_before": 0.78647,
+          "overlap_m2_after": 0
+        }
+      ],
+      "footway_ends": [],
+      "triangles": 56864,
+      "groups": {
+        "Solid/Building": 50294,
+        "Visual/Building": 50750,
+        "Visual/Optional": 424,
+        "Visual/Planting": 5568,
+        "Visual/Surfaces": 122
+      },
+      "buffer_sha256": "15dffa5670d1df668ae0b692554f0208543fba608ccdff98ffc0fc5566a9cc3e"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "ground_sha256": "f9036726338d88f2c66ed85016ba1aa8430ad52255a77b397ff3ff4cc5a2e810",
+  "axes": "Blender X right Y forward Z up. GLB and Unity numeric axes X right Y up -Z forward. Use numeric positions and indices unchanged. Apply listed Unity world yaw and translation once.",
+  "active": [],
+  "protected": {
+    "id": "Q02-274846205-20240611",
+    "sha256": "f8304aa5c85a37f441fe41bbfa792f2b5b2e55f74657eb72434ea6314b5615db"
+  },
+  "variants": [
+    {
+      "id": "V02-274846201-201906-M01",
+      "parent": 274846201,
+      "kind": "sidecar",
+      "date": "2019-06",
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "enabled": false,
+      "replace": [],
+      "remove_colliders": [],
+      "parent_right_inward_m": [
+        -8.49,
+        -6.57
+      ],
+      "origin_world": [
+        -1151.447263035251,
+        36.011237038820646,
+        -167.02174655353667
+      ],
+      "terrain_y_m": 35.999237060546875,
+      "yaw_y_deg": -11,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "body_lwh_m": [
+        2.32,
+        1.68,
+        1.63
+      ],
+      "radius_m": 0.344,
+      "contacts_right_forward_up_m": [
+        [
+          -0.46,
+          -0.735,
+          0.0
+        ],
+        [
+          -0.46,
+          0.745,
+          0.0019950714024901117
+        ],
+        [
+          0.76,
+          -0.405,
+          0.00045810888477859635
+        ]
+      ],
+      "grade": [
+        -0.0002673779434206244,
+        0.0009666397149115151
+      ],
+      "parent_q2p_sha256": "75d3593da392301e0c7413176709e299b965ffa966246a4538c0c696b6ba6766"
+    },
+    {
+      "id": "V02-274846208-20260708-T01",
+      "parent": 274846208,
+      "kind": "truck",
+      "date": "2026-07-08",
+      "sources": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "enabled": false,
+      "replace": [],
+      "remove_colliders": [],
+      "parent_right_inward_m": [
+        5.05,
+        -10.52
+      ],
+      "origin_world": [
+        -1102.5240863119218,
+        37.218153380442814,
+        -149.21138548322764
+      ],
+      "terrain_y_m": 37.218153380442814,
+      "yaw_y_deg": -17,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "body_lwh_m": [
+        5.78,
+        2.08,
+        2.67
+      ],
+      "radius_m": 0.357,
+      "contacts_right_forward_up_m": [
+        [
+          -0.84,
+          -1.28,
+          -0.00984574329985577
+        ],
+        [
+          0.84,
+          -1.28,
+          0.09373613993926
+        ],
+        [
+          -0.84,
+          1.83,
+          -0.11175946734226017
+        ],
+        [
+          0.84,
+          1.83,
+          -0.008177584103158608
+        ]
+      ],
+      "grade": [
+        0.06165588288042184,
+        -0.03276968618727103
+      ],
+      "parent_q2p_sha256": "6cf29908ec7f61be2f26bc9495210a8e7d2c4390a56df43a2ac7e7e49d4e6893"
+    },
+    {
+      "id": "V02-274846208-UND-A01",
+      "parent": 274846208,
+      "kind": "plan",
+      "date": null,
+      "sources": [
+        "G1",
+        "G2"
+      ],
+      "enabled": false,
+      "replace": [],
+      "remove_colliders": [],
+      "parent_right_inward_m": [
+        -7.91,
+        -10.86
+      ],
+      "origin_world": [
+        -1114.9440260447964,
+        37.011008163681026,
+        -152.92922047576866
+      ],
+      "terrain_y_m": 36.99900817871094,
+      "yaw_y_deg": -201,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "body_lwh_m": [
+        3.92,
+        1.69,
+        null
+      ],
+      "radius_m": null,
+      "contacts_right_forward_up_m": [],
+      "grade": [
+        0.0,
+        0.0
+      ],
+      "parent_q2p_sha256": "6cf29908ec7f61be2f26bc9495210a8e7d2c4390a56df43a2ac7e7e49d4e6893"
+    }
+  ]
+}

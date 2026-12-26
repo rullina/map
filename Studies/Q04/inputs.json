@@ -1,0 +1,62 @@
+{
+ "Q04": {
+  "path": "D:\\Unity\\Projects\\Tavda-District-Checks\\EastWin\\Tavda_Data\\StreamingAssets\\quarters\\q04_ground.bytes",
+  "sha256": "6cb769feeaef531bc5050e3afc19c3caf44ca2c174080bb1c8d8f7aabb32e57b",
+  "manifest": "9b01848b4bcfcedad5ba1c1a6857d6b9b6eebe0f9dbfdc607b19eaae5ff5ec69",
+  "origin": [
+   -919,
+   34,
+   -356
+  ],
+  "triangles": 2870,
+  "usable": 2870
+ },
+ "Q01": {
+  "path": "D:\\Unity\\Projects\\Tavda-District-Checks\\EastWin\\Tavda_Data\\StreamingAssets\\quarters\\q01_ground.bytes",
+  "sha256": "1f8cf889e23145a611b9f854ef207fd1d3a3878f99156c03fa82f334e53fa26a",
+  "manifest": "9b453a2f4f8e54c617b52c4985a2657e875af910b1b12918f23ac32e25b5b748",
+  "origin": [
+   -1219.0,
+   35.0,
+   -356.0
+  ],
+  "triangles": 2310,
+  "usable": 2310
+ },
+ "Q03": {
+  "path": "D:\\Unity\\Projects\\Tavda-District-Checks\\EastWin\\Tavda_Data\\StreamingAssets\\quarters\\q03_ground.bytes",
+  "sha256": "132d5c4498ab2c7a27b3d4b3d640d2db295025729985c3d9438c4cb17d715da9",
+  "manifest": "0569c185ed4040520b8d2e6625f6206e427a29a12b9f4cd60bcae080f3c1220b",
+  "origin": [
+   -919.0,
+   37.0,
+   -56.0
+  ],
+  "triangles": 4760,
+  "usable": 4760
+ },
+ "Q05": {
+  "path": "D:\\Unity\\Projects\\Tavda-Map\\Q05\\pass2\\q05_ground.bytes",
+  "sha256": "fee19c7de0a59253e0bb44930cc6e655b4e2ff2cec7afca0cf5a7c64117f9569",
+  "manifest": "29f18840decb4c3a986c2221e0a35a3830e86f139ce654c81010db17b2b41ac0",
+  "origin": [
+   -919,
+   28,
+   -656
+  ],
+  "triangles": 2948,
+  "usable": 2948
+ },
+ "Q15": {
+  "path": "D:\\Unity\\Projects\\Tavda-Map\\Q15\\pass2\\q15_ground.bytes",
+  "sha256": "76c7780b2719ef3f0de6a4b25b8dc8247e55debe57d637176de899b67170eb18",
+  "manifest": "9c390c7afad87a59e90779f2ce2202d318ee84c28a83542fe71d98c7e2033d82",
+  "origin": [
+   -619,
+   24,
+   -356
+  ],
+  "triangles": 2740,
+  "usable": 2740
+ }
+}

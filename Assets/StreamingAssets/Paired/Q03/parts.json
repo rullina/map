@@ -1,0 +1,24 @@
+{
+ "parts": [
+  {
+   "cache": "q03_houses.bytes",
+   "origin_world": [
+    -919.0,
+    37.0,
+    -56.0
+   ],
+   "vertices": 771,
+   "triangles": 257
+  },
+  {
+   "cache": "q03_estimates.bytes",
+   "origin_world": [
+    -919.0,
+    37.0,
+    -56.0
+   ],
+   "vertices": 39522,
+   "triangles": 13174
+  }
+ ]
+}

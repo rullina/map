@@ -36,6 +36,7 @@ def pos(p,dh=0):
     x,z=p
     return np.array([x,H(x,z)+dh,z])
 def line(k):return LineString(WAYS[k]['points'])
+def district_line(k):return LineString(WAYS[k].get('district_points',WAYS[k]['points']))
 def unit(v):return v/np.linalg.norm(v)
 def frame(l,s):
     p=np.array(l.interpolate(s).coords[0])
@@ -104,17 +105,17 @@ class Scene:
     def ground(self):
         groups=defaultdict(list)
         for k,w in WAYS.items():
-            if self.review and w['scope'] in ('seam only','east link'):continue
+            if self.review and w['scope'] in ('seam only','east link','district link'):continue
             m='sidewalk_grey' if k.startswith('Walk') else ('paving_asphalt' if k[0:2] in ('N1','N2','S1','S2') or k in ('N_exit','S_exit') or k.startswith('Rabochaya') else 'unpaved_estimate')
             if k=='Zavodskaya' and not self.review:
                 # Its near-parallel approach needs the full tangent before clipping the ribbon.
                 full=LineString([*w['points'][:-1],w['next_node']])
                 groups[m].append(full.buffer(w['width']/2,cap_style='round',join_style='round'))
-            elif k=='Uritskogo':
-                # The road stops on the mapped intersecting axis. No extra Zavodskaya arm.
+            elif k in ('Uritskogo','Sverdlova'):
+                # Preserve the full tangent beyond Q02 before clipping at the cell limits.
                 groups['gravel_road'].append(line(k).buffer(w['width']/2,cap_style='flat'))
             else:
-                groups[m].append(line(k).buffer(w['width']/2,cap_style='round',join_style='round'))
+                groups[m].append((line(k) if self.review else district_line(k)).buffer(w['width']/2,cap_style='round',join_style='round'))
         road=sh.union_all(groups['paving_asphalt']+groups['unpaved_estimate']+groups['gravel_road'])
         groups['road_shoulder']=[road.buffer(.65,quad_segs=2)]
         remaining=self.bounds
@@ -375,7 +376,7 @@ def profiles(scene):
         a,b=DATA['grid'][r][c:c+2]
         m,n=DATA['grid'][r+1][c:c+2]
         return a+(i-c)*(b-a)+(j-r)*(m-a)+max(0,i-c+j-r-1)*(a+n-b-m)
-    for side,edge,neighbor in [('N',[(-1369,-206),(-1069,-206)],'Q01'),('E',[(-1069,-206),(-1069,94)],'Q03'),('S',[(-1369,94),(-1069,94)],None),('W',[(-1369,-206),(-1369,94)],'Q09')]:
+    for side,edge,neighbor in [('N',[(-1369,-206),(-1069,-206)],'Q01'),('E',[(-1069,-206),(-1069,94)],'Q03'),('S',[(-1369,94),(-1069,94)],'Q11'),('W',[(-1369,-206),(-1369,94)],'Q09')]:
         L=LineString(edge)
         nodes=set(range(301))
         for p in scene.planes:
@@ -386,24 +387,25 @@ def profiles(scene):
             rows.append([side,s,round(x,7),round(z,7),round(H(x,z),7)])
             if s==int(s):dem.append([side,s,x,z,round(cop(x,z),7)])
         for key,w in WAYS.items():
-            path=line(key)
+            path=district_line(key)
             p=L.intersection(path)
             if p.is_empty:continue
             x,z=p.coords[0]
             _,d,_=frame(path,path.project(p))
             if TILE.contains(Point(np.array([x,z])+.01*d)):d=-d
             y=round(H(x,z),7)
-            exits.append([side,neighbor,w['id'],('Kirova' if key[0] in 'NS' and not key.startswith('Nar') else key),round(x,7),round(z,7),round(58.04342-z/111319.490793,9),round(65.274283+x/58918.784086,9),y,y,round(math.degrees(math.atan2(d[0],-d[1]))%360,5),w['width'],DATA['versions'][str(w['id'])][2].get('surface','unknown')])
+            exits.append([side,neighbor,w['id'],('Kirova' if key in ('N1','N2','S1','S2','N_exit','S_exit') else key),round(x,7),round(z,7),round(58.04342-z/111319.490793,9),round(65.274283+x/58918.784086,9),y,y,round(math.degrees(math.atan2(d[0],-d[1]))%360,5),w['width'],DATA['versions'][str(w['id'])][2].get('surface','unknown')])
     writecsv(DOC/'border_heights.csv',rows)
     writecsv(DOC/'copernicus_edges.csv',dem)
     writecsv(DOC/'seams.csv',exits)
     grades=[['way','section','s_m','X','Z','Y','H','grade_pct_to_here','copernicus_Y']]
     for key,w in WAYS.items():
         if w['scope']=='seam only':continue
-        l=line(key)
-        if w['scope']=='east link':l=l.intersection(TILE)
+        l=district_line(key)
+        full=w['scope'] in ('east link','district link') or 'district_points' in w
+        if full:l=l.intersection(TILE)
         cuts={0.,l.length}
-        for plane in (scene.planes if w['scope']=='east link' else planes(box(-1410,-254,-1058,-56))):
+        for plane in (scene.planes if full else planes(box(-1410,-254,-1058,-56))):
             for p in sh.get_parts(plane.intersection(l)):
                 for c in p.coords:cuts.add(l.project(Point(c)))
         prev=None

@@ -1,0 +1,242 @@
+{
+ "Pine": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "wood",
+  "metallic": 0,
+  "smoothness": 0.21,
+  "base": "8c7355"
+ },
+ "Picket": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "wood",
+  "metallic": 0,
+  "smoothness": 0.21,
+  "base": "835644"
+ },
+ "Grey": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "wood",
+  "metallic": 0,
+  "smoothness": 0.21,
+  "base": "847972"
+ },
+ "Beam": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "wood",
+  "metallic": 0,
+  "smoothness": 0.21,
+  "base": "514135"
+ },
+ "Bark": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "wood",
+  "metallic": 0,
+  "smoothness": 0.21,
+  "base": "534637"
+ },
+ "Mint": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "paint",
+  "metallic": 0,
+  "smoothness": 0.34,
+  "base": "81aa97"
+ },
+ "Blue": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "paint",
+  "metallic": 0,
+  "smoothness": 0.34,
+  "base": "43968f"
+ },
+ "Ivory": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "paint",
+  "metallic": 0,
+  "smoothness": 0.34,
+  "base": "e9e6d9"
+ },
+ "Walnut": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "paint",
+  "metallic": 0,
+  "smoothness": 0.34,
+  "base": "603c32"
+ },
+ "Zinc": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "metal",
+  "metallic": 0.62,
+  "smoothness": 0.47,
+  "base": "b1b7bc"
+ },
+ "Oxide": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "metal",
+  "metallic": 0.31,
+  "smoothness": 0.32,
+  "base": "8c483c"
+ },
+ "Ochre": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "metal",
+  "metallic": 0.32,
+  "smoothness": 0.39,
+  "base": "bc9137"
+ },
+ "Pale": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "metal",
+  "metallic": 0.32,
+  "smoothness": 0.43,
+  "base": "cad0cd"
+ },
+ "Iron": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "metal",
+  "metallic": 0.57,
+  "smoothness": 0.42,
+  "base": "433833"
+ },
+ "Slate": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "metal",
+  "metallic": 0,
+  "smoothness": 0.19,
+  "base": "615f58"
+ },
+ "Gate": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "metal",
+  "metallic": 0.29,
+  "smoothness": 0.37,
+  "base": "854d49"
+ },
+ "Crimson": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "metal",
+  "metallic": 0.24,
+  "smoothness": 0.33,
+  "base": "922e2b"
+ },
+ "ForestSheet": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "metal",
+  "metallic": 0.24,
+  "smoothness": 0.316,
+  "base": "285945"
+ },
+ "Lime": {
+  "scale_m": 2.08,
+  "source": "original procedural",
+  "type": "brick",
+  "metallic": 0,
+  "smoothness": 0.21,
+  "base": "d3cdbf"
+ },
+ "Terra": {
+  "scale_m": 2.08,
+  "source": "original procedural",
+  "type": "brick",
+  "metallic": 0,
+  "smoothness": 0.22,
+  "base": "a25c46"
+ },
+ "Loam": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "soil",
+  "metallic": 0,
+  "smoothness": 0.19,
+  "base": "796247"
+ },
+ "Meadow": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "soil",
+  "metallic": 0,
+  "smoothness": 0.19,
+  "base": "79783f"
+ },
+ "Grit": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "soil",
+  "metallic": 0,
+  "smoothness": 0.19,
+  "base": "9a8b76"
+ },
+ "Plinth": {
+  "scale_m": 2.0,
+  "source": "original procedural",
+  "type": "soil",
+  "metallic": 0,
+  "smoothness": 0.19,
+  "base": "77746c"
+ },
+ "Glass": {
+  "type": "constant",
+  "base": "253336",
+  "smoothness": 0.91,
+  "metallic": 0.15,
+  "scale_m": 1,
+  "source": "original color"
+ },
+ "Green": {
+  "type": "constant",
+  "base": "536424",
+  "smoothness": 0.21,
+  "metallic": 0,
+  "scale_m": 1,
+  "source": "original color"
+ },
+ "Amber": {
+  "type": "constant",
+  "base": "a59237",
+  "smoothness": 0.2,
+  "metallic": 0,
+  "scale_m": 1,
+  "source": "original color"
+ },
+ "Willow": {
+  "type": "constant",
+  "base": "778237",
+  "smoothness": 0.22,
+  "metallic": 0,
+  "scale_m": 1,
+  "source": "original color"
+ },
+ "Cable": {
+  "type": "constant",
+  "base": "292726",
+  "smoothness": 0.22,
+  "metallic": 0,
+  "scale_m": 1,
+  "source": "original color"
+ },
+ "Curtain": {
+  "type": "constant",
+  "base": "a49c91",
+  "smoothness": 0.23,
+  "metallic": 0,
+  "scale_m": 1,
+  "source": "original color"
+ }
+}

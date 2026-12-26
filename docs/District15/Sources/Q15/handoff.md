@@ -1,0 +1,17 @@
+# Q15 pass2 · Astra High integration
+
+Use the ground candidate in this directory. [Evidence and licensing](evidence.md) · [offline checks](qa.json) · [source and neighbor SHA-256](pins.json) · [rebuild checksums](repeat.sha256).
+
+## Integrate once
+
+1. In an isolated integration checkout, place q15_ground.bytes and q15_override.json under Assets/StreamingAssets/quarters. Place border_heights.csv and seams.csv under docs/Q15. Retain the attribution and OSM source data. The exact module key is Q15 / q15_ground.bytes, Q01M v1. Replace any earlier Q15 ground module and its walk coverage once. Building replacement IDs are empty. No lot, vehicle, plant, pole, fence or proxy is included. Keep the historical property register separate.
+2. Place the tile parent at identity. Apply origin_world [−619,24,−356] m once to the local vertices. Rotation identity, scale [1,1,1], X east, Y up, Z south. The binary uses Unity winding. The file field is the conventional OBJ name, and cache names the shipped runtime buffer. Local walk_vertices and walk_triangles reproduce the visible geometry exactly. Use one walk surface for collision.
+3. The 8c99b0e bootstrap attaches the combined walk collider at Q01. Extend the integration cell list and native grid coverage using inputs.json grid.codes at offset (30,1) from Q01. Check duplicate node codes and regenerate the unified floor from native planes across internal joins under the existing Q01 origin. Include Q15 exactly once in the district selection. Validate the resulting combined collider and cache with the district checks. Keeping an additional separate Q15 collider would duplicate that surface.
+4. Compare Q04 east ↔ Q15 west, Q14 north ↔ Q15 south and Q16 south ↔ Q15 north with the pinned versions. Retain the two provisional Kuybysheva profiles and the [logged residuals](evidence.md). Q34 is unpaired. Q16’s separate west-side Q05 sidewalk discrepancy remains outside this check. Q04 reports the 48A Kalinina eave of 274846170 extends 0.28436 m into Q15 near Z −391.56 to −390.52. Check clearance against actual fence geometry before enabling that property. Q15’s 274846260 extends west across the seam. Its 80/82 identity remains open.
+5. In the integrated Editor and Player, check daylight and oblique views, collision and both travel directions across all eleven paired exits. Inspect the steps alignment, shoulder continuity, four Q14 transitions, corner contact and the Kuybysheva junction. Verify load, unload and reload. The lead owns combined Unity, traversal and owner review.
+
+## Reproduce offline
+
+From this directory run `python -B replay.py` with the existing Windows Python 3.12 and local Tavda-Q04-draft/lib dependencies. The script uses one numerical thread. It rebuilds only local Q15 products twice and checks all 13 hashes. It needs the frozen parent border-survey.csv and the neighbor, terrain and tool files recorded in pins.json, plus the GEDTM30 block identified in grades.py. The reduced inputs are included. freeze.py is the optional source reduction step for the original hash-matched OSM XML.
+
+The checker uses district assemble.check_pair and the actual Q01M edge reader, validates the manifest and in-memory OBJ serialization, checks binary normals and indices, and reconstructs profiles from decoded edge triangles. It tests the welded topology, all native vertices and face centroids, all 2,160 stations, full surface bands, buffered road coverage and mapped building conflicts. The combined Unity scene and Q34 join remain open.

@@ -38,3 +38,19 @@ Earlier evidence is in [Q01 review](Q01/REVIEW.md) and Atlas events E-01 through
 | MAP-11 | Free flight over the school hid changes in elevation. Compare uphill and downhill travel on Narodnaya. | Add level presets, collider-following eye height and 50 m grade readings. | PASS in scripted Game checks. Manual G key pending. |
 
 Use `python tools/verify.py --final` for the geometry portion only. This tests the rebuilt Unity buffers. Compare [matching Game frames](Q01/FIELD_REVIEW.md) separately. Final acceptance remains open.
+
+## 2026-12-26 · Q01.15 · local integration from 8c99b0e · Unity 6000.3.30f1
+
+- PASS MAP-02/08/09/10/11 for Play Mode rebuilds, single school, stable collision and vegetation switches, visible rear join, six earlier shells, opaque replacement silhouettes and scripted ground controls. See [review](District15/README.md) and the [rear wall](District15/captures/RearJoin.png).
+- PASS MAP-04/05 for the regenerated Q01 road coverage and entrance alignment. Source geometry validation is distinct from visual acceptance.
+- BLOCKED MAP-01/03/07 for a new standalone launch and physical inputs. Editor rebuilds, wall and sign inspection passed. The owner stopped new processes. [Gate sign](District15/captures/GateSign.png)
+- BLOCKED MAP-06 for a full manual route. The combined district passed all 328 scripted crossover legs. The side approach to 35 Kalinina remains unresolved.
+
+| ID | Reproduction | Cause and action | Retest |
+|---|---|---|---|
+| MAP-12 | Q01.14, Kirova 57–59, eye (−1134,38.719,−145), bearing 4°, pitch +5°, VFOV 45° | Seeded Q01 crowns looked like individual surveyed trees. Pin 24 strip keys and switch their triangles and trunk collisions together. | PASS for exact mask and rollback. BLOCKED for individual photo identity and more distant proxies. |
+| MAP-13 | Q01.15 with 19 cells, way 132401373, crossing Q15/Q16 in both directions | The 12 m route extended 2.07 m past the loaded perimeter. Include Q35 and test the complete path. | PASS, zero failures among 328 legs. |
+| MAP-14 | Q14/Q33, X −469, Z 89.747 to 94 | The Srednyaya centerline missed Q14 while its corridor overlapped it. The old 4.25282 m material discontinuity required clipping the road and shoulder before the border comparison. | PASS across all 38 joins. |
+| MAP-15 | Q01.15, rear view from (−1125.6,38.53,−195.4) | T12 and T15 leaf-only studies were suspended above the surface. Isolate unsupported volumes in the explicitly labeled diagnostic state and exclude them from ordinary walking. | PASS for isolation and rollback, BLOCKED for ground supports and stem identity. |
+| MAP-16 | Q06 approaches 274846137 and 274900707 | Six hits are stair risers. Six additional hits intersect the side fence, with no evidence for cutting an opening. | BLOCKED at 35 Kalinina. PASS for reproducing all 119 diagnostic predictions, including two retained detail contacts. |
+| MAP-17 | Q01.15, Survey · Full district | Camera Y 1590 exceeded the 1500 m far range. Use Y 1400 and VFOV 54°. | PASS, [all 24 tiles visible](District15/captures/MergedDistrict.png). |

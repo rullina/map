@@ -1,4 +1,4 @@
-# Pages to check locally · Q01.14
+# Pages to check locally · Q01.15
 
 2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -77,3 +77,15 @@ Check for another view and exclude WV02 and WV03 duplicates.
 2026-12-26 · Frames 46–51 on 2026-07-09 support west rail, sign, beacon and markings. No calibrated distances.
 
 Check the opposite approach and date the installation against the 2024 target.
+
+### WEB-13 · Q01 · P1 · [Kirova 57–59 street view](https://www.google.com/maps/@58.0446907,65.2549138,3a,43y,353h,92t/data=!3m4!1e1!3m2!1spV7OTKLX2wCQG3aQ0moBWg!2e0?hl=en)
+
+2026-12-26 · The final direct request showed a black frame. Existing dated observations do not settle the rear canopy.
+
+Missing a dated unobstructed side or rear view.
+
+### WEB-14 · Q01 · P1 · [Kirova rear vegetation · Yandex](https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=1593141440&mrc%5BsegmentIndex%5D=100&z=18)
+
+2026-12-26 · The direct view was rate limited. No reliable stem identities at the rear edge.
+
+Missing a dated unobstructed side or rear view.

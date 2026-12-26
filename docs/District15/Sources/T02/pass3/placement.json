@@ -1,0 +1,24 @@
+{
+  "id": "T02-SM1",
+  "world_xyz": [
+    -1110.684904893369,
+    36.99900816357671,
+    -204.73098042048213
+  ],
+  "yaw_degrees": 0,
+  "scale": [
+    1,
+    1,
+    1
+  ],
+  "glb": "T02-SM1.glb",
+  "parent": "Q02",
+  "epoch": "2024-09-20",
+  "status": "HOLD",
+  "base": "native terrain pivot, no stem",
+  "units": "m",
+  "axes": "GLB east up south. Blender east north up",
+  "collider": false,
+  "replaces": [],
+  "suppress": []
+}

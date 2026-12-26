@@ -85,7 +85,7 @@ namespace Tavda3D
         {
             var kirova = root.Kirova;
             var old = root.ActiveGroup.Find("Q02/Previous street");
-            if (!kirova || !old || kirova.Lots.Count!=18 || kirova.MaterialCount!=30 || kirova.Triangles!=2031486 || kirova.Solids!=200)
+            if (!kirova || !old || kirova.Lots.Count!=18 || kirova.MaterialCount!=32 || kirova.Triangles!=2016586 || kirova.Solids!=200)
                 throw new Exception("Incomplete Kirova study");
             root.ShowKirova(false);
             if (!old.gameObject.activeInHierarchy || kirova.gameObject.activeInHierarchy)
@@ -104,6 +104,17 @@ namespace Tavda3D
                     foreach (var solid in solids)
                         if (!solid.sharedMesh.isReadable || solid.bounds.size.sqrMagnitude < .000001f)
                             throw new Exception("Unavailable solid "+solid.name);
+                if (pair.Key == 274846205)
+                {
+                    Physics.SyncTransforms();
+                    foreach (float x in new[]{-9.156f, -7.846f, -5.395f, 4.155f})
+                    {
+                        var gateRay = new Ray(home.TransformPoint(x,1.16f,12f),home.TransformDirection(Vector3.back));
+                        if (!Array.Exists(solids, solid => solid.Raycast(gateRay, out _, 9f)))
+                            throw new Exception("Kirova 59 missing gate collision at local x=" + x);
+                    }
+                    Debug.Log("[Kirova] 59 closed gate and metalwork 4/4 hits");
+                }
                 int hits=0;
                 foreach (var d in new[]{Vector3.right,Vector3.left,Vector3.forward,Vector3.back})
                 {
@@ -169,14 +180,36 @@ namespace Tavda3D
             return m;
         }
 
-        void ReadLot(BinaryReader f,Site site)
+        internal Transform AddHistorical(string path,Site site)
+        {
+            if (site.feature!=274846205 || !Lots.ContainsKey(site.feature))
+                throw new InvalidDataException("Missing historic 59 Kirova");
+            using var f=new BinaryReader(new MemoryStream(File.ReadAllBytes(path)));
+            return ReadLot(f,site,true);
+        }
+
+        internal Transform AddKirovaPair(string path)
+        {
+            var src=Array.Find(Sites,s=>s.feature==274469313);
+            if (src==null || src.triangles!=115524) throw new InvalidDataException("Kirova 60 changed");
+            var pair=new Site {feature=src.feature,label="60 tree pair",triangles=65140,
+                              origin_world=src.origin_world,yaw_y_deg=src.yaw_y_deg};
+            using var f=new BinaryReader(new MemoryStream(File.ReadAllBytes(path)));
+            var obj=ReadLot(f,pair,true);
+            obj.name="60 Kirova tree pair";
+            if (obj.GetComponentsInChildren<MeshCollider>(true).Length!=2)
+                throw new InvalidDataException("Expected two bole colliders");
+            return obj;
+        }
+
+        Transform ReadLot(BinaryReader f,Site site,bool historical=false)
         {
             if (f.ReadUInt32()!=0x31503251) throw new InvalidDataException("Expected Q2P1");
-            var parcel = new GameObject("Q02 "+site.feature).transform;
+            var parcel = new GameObject((historical ? "2019 Q02 " : "Q02 ")+site.feature).transform;
             parcel.SetParent(transform,false);
             parcel.SetPositionAndRotation(Point(site.origin_world),Quaternion.Euler(0,site.yaw_y_deg,0));
-            Lots.Add(site.feature,parcel);
-            int count=f.ReadInt32(), start=Triangles;
+            if (!historical) Lots.Add(site.feature,parcel);
+            int count=f.ReadInt32(), triangles=0;
             for (int j=0; j<count; j++)
             {
                 string group=Key(f), part=Key(f), surface=Key(f);
@@ -212,14 +245,16 @@ namespace Tavda3D
                 if (solid)
                 {
                     go.AddComponent<MeshCollider>().sharedMesh=mesh;
-                    Solids++;
+                    if (!historical) Solids++;
                 }
                 // In Player, PhysX cooks these meshes when the inactive district becomes active.
                 if (!solid) mesh.UploadMeshData(true);
-                Triangles+=ni/3;
+                triangles+=ni/3;
             }
-            if (f.BaseStream.Position!=f.BaseStream.Length || Triangles-start!=site.triangles)
+            if (f.BaseStream.Position!=f.BaseStream.Length || triangles!=site.triangles)
                 throw new InvalidDataException("Incomplete site "+site.feature);
+            if (!historical) Triangles+=triangles;
+            return parcel;
         }
     }
 }

@@ -1,0 +1,33 @@
+# Evidence, omissions and reuse
+
+Target dry early autumn 2024-09-20. Review date 2026-12-26. This is a six-building technical preview under tavda-map 8c99b0e. No property is signed off as photorealistic. [Prior records](prior-evidence.json) preserve viewpoints, per-site links, errors, failed coverage checks and the original decisions before correction. The new measurements supersede the older ground and door findings.
+
+## What the views support
+
+[World Imagery frame](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=65.2554,58.0448,65.2621,58.0485&bboxSR=4326&size=1184,1235&imageSR=3857&format=jpg&f=image), north up. Each center query identified Vantor Vivid WV03 3892354 on 2024-09-20, 0.31 m native, 5 m accuracy field. The 1184 × 1235 export displays about 0.333 m per pixel. Check the paired Kalinina tracks at Proletarskaya and the Zavodskaya junctions at Pushkina and Kuybysheva. Seven road controls differ from OSM by 5.31–6.88 m.
+
+[April views and metadata](historical.json) include all six direct Wayback center queries. Each returned Vivid 719867, 2021-04-15, native 0.5 m, accuracy field 5 m. North-up release 41468 at zooms 17 and 18 shows about 0.63 and 0.32 m per display pixel. Zoom 19 yielded HTTP 404. Resolution, spring cover and shadow limit comparisons. Center metadata does not establish every surrounding pixel.
+
+Google satellite provided another north-up interpretation, about 5 m per 63 display pixels at zoom 20 or 10 m per 63 pixels for the wider block. Airbus, CNES/Airbus and Maxar credits as displayed. Acquisition and source independence unknown. Two Google Street View probes per site at offsets of ±9 m along the approach, pitch 0°, field 80°, returned no imagery in the prior review. See per-ID headings. Yandex cards and the [west court map](https://yandex.com/maps/20685/tavda/?ll=65.2603207%2C58.0479376&z=19&l=mrc) provide address or entrance context. No usable Mirrors line was established here. July 2026 Kirova frames are screened from these lots. No unambiguous later alteration is dated by this evidence.
+
+| Way | Comparison and limits |
+|---|---|
+| 128848219 | The 2021 and 2024 long slab and crosswise neighbor frame a west court. East path and south end provide a second check. The 13.09 × 47.13 m roof fits the observed 12–14 × 45–49 m range. Three west entries are mapped. Their leaf designs, intercoms, railings, brick texture, window rows, rooftop fixtures and actual threshold heights remain estimates. The bright 2024 west object cannot establish vehicle identity. Spring parked objects are excluded. |
+| 274846148 | North of Kalinina between pale roof groups. Dark forms and shade in spring limit comparison with the September red mass, roughly 13–16 × 11–14 m. The 8.60 × 8.03 m prior roof was smaller. A 12.25 × 10.20 m wall study tests the low end with eaves. An annex or replacement could explain the span. No observed gate or established wall enlargement. |
+| 274846192 | North of Kuybysheva between 53 and pale blue 55A. The older view contains small forms at the tile edge. It does not date the red roof. The 2024 red group spans roughly 12–15 × 14–17 m versus a 10.44 × 8.85 m prior roof. This study tests an 11.15 × 13.22 m wall envelope. OSM start year 2024 and a 2025 edit do not settle a change date. |
+| 274846204 | South of Pushkina, west of the junction. A pale group and an open strip appear in spring. September and the undated view support a pale hip near the roadside crown. Roof tint a4a399 is a material estimate. The red west auxiliary cannot establish the house finish. |
+| 274846277 | East of Proletarskaya above Pushkina. Smaller dark forms remain near the corner in spring. The 2024 canopy and undated view conceal too much to confirm a dwelling or gable outline. Do not assign eastern garden strips across the boundary. |
+| 274846170 | South of the track between an open area and a blue-green roof. A dark roof alongside a bright roof also appears in spring. The 10–12 × 11–14 m estimate is consistent with the existing shell. Check eave and divider together. |
+
+## Individual details
+
+[Observation register](observations.csv) records 17 unresolved areas including ten cover or shadow observations. IDs label visible regions, never counts of plants. Each evidence.svg uses manual envelopes in a 493 × 360 north-up viewing panel at 2.75× the export scale. Source center projects to (287.25,210.25). The diagram alone uses (246,180) at that reference to approximate the local northwest displacement. Scale is about 0.121 m per display pixel. Irregular limits include shade and overlapping lobes. Edge and registration uncertainty reach several metres. No geometry was moved to these panels.
+
+At 58 Pushkina the crown and shadow envelope is about 12.9 × 14.4 m. At 41 Pushkina two partially overlapping canopy regions may merge. Neither spring nor the second overhead view resolves stem bases, individual heights, lean, branching or pruning. At other sites even the distinction between shadow, lawn, shrub and tree is often uncertain. No individual plant, generic crown, shrub fill, cloned yard, parked vehicle, motorcycle, gate, garden crop or outdoor utility was added. Missing evidence is not a finding of absence. Require clear dated stem and crown views before building each plant. Front details of the five houses, rear and side facades of all six, access surfaces, actual stairs and fixtures remain unverified.
+
+## Rights
+
+- Geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). [Derived selection](osm-selection.json) and map-derived factual coordinates under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Original Q04 [map window](https://api.openstreetmap.org/api/0.6/map.json?bbox=65.2554,58.0448,65.2621,58.0485). Retain credit and database obligations.
+- Ground preview from the project's [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) and USGS sources. Preserve [complete terrain notices](TERRAIN_ATTRIBUTION.md). Separate diagnostic elevation models were not used to alter the geometry.
+- [Poly Haven manifest](PBR/licenses.json) lists eight CC0 assets, authors, scales, source URLs and hashes for 24 original texture files. Blender node tint, UV metres, roughness, metal and normal strengths are per object directory. Maps contains derived URP packs made by handoff.py from those sources. These are illustrative materials. No site texture was sampled from provider imagery.
+- Esri, Vantor, Google, Airbus, CNES, Maxar and Yandex displays are visual references only. No provider photos, raster tiles, extracted textures, readable plates or personal details are included. Retain local review status. No publication clearance implied.

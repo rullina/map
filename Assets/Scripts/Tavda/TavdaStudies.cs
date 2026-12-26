@@ -1,0 +1,325 @@
+using System;
+using System.IO;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UObject = UnityEngine.Object;
+
+namespace Tavda3D
+{
+    // Reversible review of dated observations. Selecting a date only changes the
+    // named subjects. Other blocks keep the sources listed in their own registers.
+    public sealed class TavdaStudies
+    {
+        [Serializable] class Index
+        {
+            public int version;
+            public Study[] objects;
+            public Selector[] selectors;
+            public Patch[] parts;
+            public TavdaKirova.Site historical;
+        }
+        [Serializable] class Study
+        {
+            public string key,mode,parent,kind,owner,epoch;
+            public float[] origin;
+            public float yaw;
+            public bool solid;
+            public Shape mesh;
+        }
+        [Serializable] class Shape
+        {
+            public string file;
+            public int vertices,triangles;
+            public Surface[] materials;
+            public float[] low,high;
+            public NearMesh lower;
+        }
+        // Avoid recursive JsonUtility schemas.
+        [Serializable] class NearMesh
+        {
+            public string file;
+            public int vertices,triangles;
+            public Surface[] materials;
+            public float[] low,high;
+            public Shape AsShape() => new Shape { file=file,vertices=vertices,triangles=triangles,materials=materials,low=low,high=high };
+        }
+        [Serializable] class Surface
+        {
+            public string name,albedo,normal;
+            public float rough,metallic,cutoff;
+            public bool both,leaf;
+            public int indices;
+        }
+        [Serializable] class Selector
+        {
+            public int feature,triangles;
+            public bool solid;
+            public string group,part,material,mode;
+        }
+        [Serializable] class Patch
+        {
+            public string file,target,mode;
+            public int triangles,vertices;
+            public float[] origin;
+            public bool solid;
+        }
+
+        public static readonly string[] Labels={
+            "September 2024  /  Ground cover and six parking positions",
+            "June 2019  /  Kirova 57–59 and sidecar",
+            "July 2020  /  School gate tree",
+            "June 2024  /  Kirova 59 · visible shoots only",
+            "July 2026  /  Truck near Kirova 61",
+            "September 2024  /  Seventh vehicle · disputed shoulder",
+            "Aerial study only  /  Unsupported crowns and western shrub"
+        };
+        public int Current { get; private set; }
+        public bool Enabled { get; private set; }
+        public int Count => studies.Count;
+        public string Caption => Enabled ? Labels[Current] : "Earlier placeholders";
+        public int SourceTriangles { get; private set; }
+        public IReadOnlyDictionary<string,GameObject> Models => studies;
+        readonly Dictionary<string,GameObject> studies=new Dictionary<string,GameObject>();
+        readonly List<(GameObject obj,string mode)> additions=new List<(GameObject,string)>();
+        readonly List<(GameObject obj,string mode)> removals=new List<(GameObject,string)>();
+        readonly Dictionary<Transform,HashSet<string>> replacements=new Dictionary<Transform,HashSet<string>>();
+        readonly Dictionary<string,Texture2D> images=new Dictionary<string,Texture2D>();
+        readonly List<UObject> owned=new List<UObject>();
+        readonly string path=Path.Combine(Application.streamingAssetsPath,"Details");
+        Shader surface;
+        Transform original59, historical59;
+
+        T Own<T>(T item) where T:UObject { owned.Add(item); return item; }
+        public void Release()
+        {
+            foreach (var obj in owned) if (obj) UObject.Destroy(obj);
+            owned.Clear();
+            images.Clear();
+        }
+        static Vector3 Point(float[] xyz)
+        {
+            if (xyz==null || xyz.Length!=3) throw new InvalidDataException("Expected a metric triple");
+            return new Vector3(xyz[0],xyz[1],xyz[2]);
+        }
+        string FilePath(string name,bool image=false)
+        {
+            if (string.IsNullOrEmpty(name) || Path.GetFileName(name)!=name || !name.EndsWith(".bytes",StringComparison.Ordinal))
+                throw new InvalidDataException("Unexpected asset "+name);
+            return image ? Path.Combine(path,"Textures",name) : Path.Combine(path,name);
+        }
+        Texture2D Picture(string file,bool linear)
+        {
+            string key=file+"|"+linear;
+            if (images.TryGetValue(key,out var before)) return before;
+            var tex=Own(new Texture2D(2,2,TextureFormat.RGBA32,true,linear){name=file,anisoLevel=4});
+            if (!tex.LoadImage(File.ReadAllBytes(FilePath(file,true)),true))
+                throw new InvalidDataException("Cannot load "+file);
+            images.Add(key,tex);
+            return tex;
+        }
+        Material Finish(Surface s,Shape shape)
+        {
+            var m=Own(new Material(surface){name=s.name});
+            m.SetFloat("_Cull",s.both ? 0 : 2);
+            m.SetFloat("_Leaf",s.leaf ? 1 : 0);
+            m.SetFloat("_Metallic",s.metallic);
+            m.SetFloat("_Roughness",s.rough);
+            m.SetFloat("_Cutoff",s.cutoff);
+            m.SetVector("_Vertical",new Vector4(shape.low[1],1/Mathf.Max(.05f,shape.high[1]-shape.low[1]),0,0));
+            if (!string.IsNullOrEmpty(s.albedo)) m.SetTexture("_BaseMap",Picture(s.albedo,false));
+            if (!string.IsNullOrEmpty(s.normal))
+            {
+                m.SetTexture("_Normal",Picture(s.normal,true));
+                m.SetFloat("_Relief",1);
+            }
+            return m;
+        }
+        static readonly VertexAttributeDescriptor[] Layout={
+            new VertexAttributeDescriptor(VertexAttribute.Position,VertexAttributeFormat.Float32,3),
+            new VertexAttributeDescriptor(VertexAttribute.Normal,VertexAttributeFormat.Float32,3),
+            new VertexAttributeDescriptor(VertexAttribute.Color,VertexAttributeFormat.UNorm8,4),
+            new VertexAttributeDescriptor(VertexAttribute.TexCoord0,VertexAttributeFormat.Float32,2)
+        };
+        MeshRenderer Attach(Transform root,Shape s,bool solid)
+        {
+            byte[] data=File.ReadAllBytes(FilePath(s.file));
+            using var bin=new BinaryReader(new MemoryStream(data,false));
+            if (bin.ReadUInt32()!=0x31445654) throw new InvalidDataException(s.file);
+            int n=bin.ReadInt32(), ni=bin.ReadInt32(), nm=bin.ReadInt32();
+            if (n!=s.vertices || ni!=3*s.triangles || nm!=s.materials.Length ||
+                n<3 || n>3000000 || ni<3 || ni>12000000 || nm<1 || nm>1024 ||
+                data.Length!=16+36*n+4*ni) throw new InvalidDataException(s.file);
+            var mesh=Own(new Mesh { name=s.file });
+            var low=Point(s.low);
+            var high=Point(s.high);
+            var bounds=new Bounds((low+high)*.5f,high-low);
+            mesh.SetVertexBufferParams(n,Layout);
+            if (mesh.GetVertexBufferStride(0)!=36) throw new InvalidDataException("Vertex layout");
+            mesh.SetVertexBufferData(data,16,0,n*36);
+            int[] indices=new int[ni];
+            Buffer.BlockCopy(data,16+n*36,indices,0,ni*4);
+            for (int t=0;t<ni;t++)
+                if ((uint)indices[t]>=(uint)n) throw new InvalidDataException("Outside vertex buffer "+s.file);
+            mesh.SetIndexBufferParams(ni,IndexFormat.UInt32);
+            mesh.SetIndexBufferData(indices,0,0,ni);
+            mesh.subMeshCount=nm;
+            int start=0;
+            var materials=new Material[nm];
+            for (int i=0;i<nm;i++)
+            {
+                var info=s.materials[i];
+                int count=info.indices;
+                if (count<3 || count%3!=0 || count>ni-start) throw new InvalidDataException(info.name);
+                var sub=new SubMeshDescriptor(start,count){bounds=bounds,firstVertex=0,vertexCount=n};
+                mesh.SetSubMesh(i,sub,MeshUpdateFlags.DontRecalculateBounds);
+                materials[i]=Finish(info,s);
+                start+=count;
+            }
+            if (start!=ni) throw new InvalidDataException(s.file);
+            mesh.bounds=bounds;
+            var part=new GameObject(Path.GetFileNameWithoutExtension(s.file));
+            part.transform.SetParent(root,false);
+            part.AddComponent<MeshFilter>().sharedMesh=mesh;
+            var renderer=part.AddComponent<MeshRenderer>();
+            renderer.sharedMaterials=materials;
+            // Vehicle bodies and wheels are one static collision mesh. Never add a
+            // collider to the canopy of a tree whose stem has not been identified.
+            if (solid) part.AddComponent<MeshCollider>().sharedMesh=mesh;
+            else mesh.UploadMeshData(true);
+            return renderer;
+        }
+        void Model(Study s,Transform group,List<GameObject> vegetation,List<GameObject> optional)
+        {
+            var parent=group;
+            if (s.owner=="T01" || s.mode=="strip" || s.owner=="V01" || (s.mode=="outline" && s.owner!="T02"))
+                parent=group.Find(s.kind=="car" ? "Q01/q01_optional" : "Q01/q01_vegetation");
+            else if (s.owner=="Q03") parent=group.Find("Q03/Q03 studied/Retained q03_estimates.bytes");
+            else if (s.owner=="Q07") parent=group.Find("Q07/q07_yard");
+            else if (s.owner=="Q23") parent=group.Find("Q23/q23_trees");
+            else if (!string.IsNullOrEmpty(s.parent) || s.owner=="T02") parent=group.Find("Q02/Kirova mixed dates");
+            else throw new InvalidDataException(s.key);
+            if (!parent) throw new InvalidDataException("Missing parent for "+s.key);
+            if (!string.IsNullOrEmpty(s.parent) || s.owner=="T02" || s.owner=="Q03" || s.owner=="Q07")
+            {
+                var layer=new GameObject(s.key+" visibility");
+                layer.transform.SetParent(parent,false);
+                (s.kind=="car" ? optional : vegetation).Add(layer);
+                parent=layer.transform;
+            }
+            var model=new GameObject(s.key);
+            studies.Add(s.key,model);
+            model.transform.SetParent(parent,false);
+            model.transform.SetPositionAndRotation(Point(s.origin),Quaternion.Euler(0,s.yaw,0));
+            var near=Attach(model.transform,s.mesh,s.solid);
+            SourceTriangles+=s.mesh.triangles;
+            var groupLOD=model.AddComponent<LODGroup>();
+            var levels=new List<LOD>();
+            bool alternative=s.mesh.lower!=null && !string.IsNullOrEmpty(s.mesh.lower.file);
+            levels.Add(new LOD(alternative ? .027f : .003f,new Renderer[]{near}));
+            if (alternative)
+            {
+                var far=Attach(model.transform,s.mesh.lower.AsShape(),false);
+                levels.Add(new LOD(.003f,new Renderer[]{far}));
+            }
+            groupLOD.SetLODs(levels.ToArray());
+            groupLOD.RecalculateBounds();
+            additions.Add((model,s.mode));
+        }
+        public void Build(Transform group,TavdaKirova row,Shader lit,Shader tri,Dictionary<string,Material> cache,
+                          List<Mesh> meshes,List<GameObject> vegetation,List<GameObject> optional)
+        {
+            surface=Resources.Load<Shader>("FieldSurface");
+            if (!surface || !surface.isSupported) throw new InvalidOperationException("Missing field surface shader");
+            var index=JsonUtility.FromJson<Index>(File.ReadAllText(Path.Combine(path,"index.json")));
+            if (index.version!=1 || index.objects.Length==0) throw new InvalidDataException("Empty observations");
+            foreach (var p in index.parts)
+            {
+                if (!row && !p.target.StartsWith("Q01/",StringComparison.Ordinal)) continue;
+                var original=group.Find(p.target);
+                if (!original || !original.GetComponent<MeshRenderer>()) throw new InvalidDataException(p.target);
+                if (!replacements.TryGetValue(original,out var modes))
+                {
+                    modes=new HashSet<string>();
+                    replacements.Add(original,modes);
+                }
+                if (p.mode=="strip") p.mode="masked";
+                if (!modes.Add(p.mode)) throw new InvalidDataException("Duplicate replacement "+p.mode);
+                var data=TavdaQuarterMesh.Read(FilePath(p.file),p.triangles);
+                if (data.vertices.Length!=p.vertices) throw new InvalidDataException(p.file);
+                var child=TavdaQuarterMesh.InstantiatePart(data,original,Path.GetFileNameWithoutExtension(p.file),
+                    Point(p.origin),lit,tri,cache,meshes,p.solid);
+                additions.Add((child,p.mode));
+            }
+            if (row)
+            {
+                var west=group.Find("Q23/q23_trees");
+                if (!west || west.GetComponent<Collider>()) throw new InvalidDataException("Q23 tree part changed");
+                replacements.Add(west,new HashSet<string>{"district"});
+                vegetation.Add(west.gameObject);
+                var pair=row.AddKirovaPair(FilePath("kirova-60.bytes"));
+                var pairOnly=new GameObject("Kirova 60 • vegetation");
+                pairOnly.transform.SetParent(row.transform,false);
+                pair.SetParent(pairOnly.transform,true);
+                vegetation.Add(pairOnly);
+                additions.Add((pair.gameObject,"district"));
+                original59=row.Lots[274846205];
+                historical59=row.AddHistorical(FilePath("historical-59.bytes"),index.historical);
+                foreach (var item in index.selectors)
+                {
+                    var child=row.Lots[item.feature].Find(item.group+"/"+item.part);
+                    if (!child || (child.GetComponent<Collider>()!=null)!=item.solid || child.GetComponent<MeshRenderer>().sharedMaterial.name!=item.material
+                       || child.GetComponent<MeshFilter>().sharedMesh.GetIndexCount(0)!=3*item.triangles)
+                        throw new InvalidDataException("Unexpected alternate part "+item.part);
+                    removals.Add((child.gameObject,item.mode));
+                }
+            }
+            foreach (var s in index.objects)
+                if (row || s.owner=="V01" || s.owner=="T01" || s.mode=="strip" || (s.mode=="outline" && s.owner!="T02")) Model(s,group,vegetation,optional);
+            Debug.Log($"[Studies] {Count} objects, {SourceTriangles} triangles across all dates. {removals.Count} part selectors.");
+        }
+
+        bool Matches(string mode)
+        {
+            switch(mode)
+            {
+                case "masked": return Current!=2;
+                case "strip": return Current==0 || Current==5 || Current==6;
+                case "outline": return Current==6;
+                case "district": return true;
+                case "north": return Current!=6;
+                case "northExtra": return Current==6;
+                case "gate": return Current==2;
+                case "parking": return Current==0 || Current==5;
+                case "edge": return Current==5;
+                case "june19": return Current==1;
+                case "june24": return Current==3;
+                case "truck": return Current==4;
+                default: throw new InvalidDataException("Unrecognized observation "+mode);
+            }
+        }
+        public void Select(bool enabled,int frame)
+        {
+            if ((uint)frame>=Labels.Length) throw new ArgumentOutOfRangeException(nameof(frame));
+            Current=frame;
+            Enabled=enabled;
+            foreach (var pair in replacements)
+            {
+                bool visible=true;
+                if (enabled)
+                    foreach (var mode in pair.Value) if (Matches(mode)) visible=false;
+                pair.Key.GetComponent<MeshRenderer>().enabled=visible;
+                if (pair.Key.TryGetComponent<MeshCollider>(out var shell)) shell.enabled=visible;
+            }
+            foreach (var (obj,mode) in removals) obj.SetActive(!enabled || !Matches(mode));
+            if (original59)
+            {
+                bool old=enabled && Current==1;
+                historical59.gameObject.SetActive(old);
+                original59.gameObject.SetActive(!old);
+            }
+            foreach (var (obj,mode) in additions) obj.SetActive(enabled && Matches(mode));
+            Physics.SyncTransforms();
+        }
+    }
+}

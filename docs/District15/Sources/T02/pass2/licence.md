@@ -1,0 +1,7 @@
+# Private project review
+
+The T02 meshes, bark relief, folded leaf surfaces and solid-colour PBR palettes are original work created for this project. Modelled foliage detail is interpretive. No externally sourced texture, plant library, map tile, street photograph, panorama extract or proprietary image is embedded in the GLBs or Blender source. No public release or third-party redistribution permission is asserted.
+
+Location and parent records derive from the existing project and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Keep derivative position records under ODbL. Preserve attribution for [274846201](https://www.openstreetmap.org/way/274846201) and [274846205](https://www.openstreetmap.org/way/274846205). Terrain follows the project data. See TERRAIN_ATTRIBUTION.md for the provider acknowledgements.
+
+The nine PNGs are Blender renders. Buildings, fence, terrain, existing verge and original Q02 surface finishes in the context views are temporary local project references. The building sources stay in the original work areas. Map and street sources in evidence.md are private viewing references. Google Street View, Google satellite imagery credited to Airbus, CNES / Airbus and Maxar, Yandex Mirrors and Esri World Imagery with Vantor retain their respective rights. No restricted reference image is distributed. Check rights separately before publication.

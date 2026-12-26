@@ -1,0 +1,153 @@
+{
+  "K": {
+    "world_xyz": [
+      -1134,
+      38.719,
+      -145
+    ],
+    "bearing": 4,
+    "pitch_up": 5,
+    "vfov": 45,
+    "size": [
+      1344,
+      814
+    ],
+    "visible": [
+      "T12-S1",
+      "T12-S2",
+      "T12-S3",
+      "T12-W1",
+      "T12-W2",
+      "T12-N1",
+      "T12-N2"
+    ],
+    "orthographic_vertical_span": null,
+    "samples": 24
+  },
+  "South": {
+    "world_xyz": [
+      -1125.6,
+      38.53,
+      -195.4
+    ],
+    "bearing": 9.4,
+    "pitch_up": 3.5,
+    "vfov": 27.5,
+    "size": [
+      1440,
+      600
+    ],
+    "visible": [
+      "T12-S1",
+      "T12-S2",
+      "T12-S3"
+    ],
+    "orthographic_vertical_span": null,
+    "samples": 8
+  },
+  "Plan": {
+    "world_xyz": [
+      -1127.3,
+      75,
+      -221.3
+    ],
+    "bearing": 0,
+    "pitch_up": -90,
+    "vfov": null,
+    "size": [
+      860,
+      1100
+    ],
+    "visible": [
+      "T12-S1",
+      "T12-S2",
+      "T12-S3",
+      "T12-W1",
+      "T12-W2",
+      "T12-N1",
+      "T12-N2"
+    ],
+    "orthographic_vertical_span": 36.5,
+    "samples": 5
+  },
+  "West": {
+    "world_xyz": [
+      -1149,
+      38.2,
+      -219.7
+    ],
+    "bearing": 89,
+    "pitch_up": 0.6,
+    "vfov": 43,
+    "size": [
+      1250,
+      620
+    ],
+    "visible": [
+      "T12-W1",
+      "T12-W2"
+    ],
+    "orthographic_vertical_span": null,
+    "samples": 5
+  },
+  "Rear": {
+    "world_xyz": [
+      -1127.6,
+      39.6,
+      -246.2
+    ],
+    "bearing": 187,
+    "pitch_up": -10,
+    "vfov": 24,
+    "size": [
+      1250,
+      620
+    ],
+    "visible": [
+      "T12-N1",
+      "T12-N2"
+    ],
+    "orthographic_vertical_span": null,
+    "samples": 5
+  },
+  "East": {
+    "world_xyz": [
+      -1112,
+      40,
+      -212
+    ],
+    "bearing": 246,
+    "pitch_up": -2.8,
+    "vfov": 32,
+    "size": [
+      1260,
+      640
+    ],
+    "visible": [
+      "T12-S1",
+      "T12-S2",
+      "T12-S3"
+    ],
+    "orthographic_vertical_span": null,
+    "samples": 5
+  },
+  "Detail": {
+    "world_xyz": [
+      -1123.25,
+      39.6,
+      -204.55
+    ],
+    "bearing": 353,
+    "pitch_up": 6,
+    "vfov": 39,
+    "size": [
+      920,
+      700
+    ],
+    "visible": [
+      "T12-S2"
+    ],
+    "orthographic_vertical_span": null,
+    "samples": 9
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "Q23-T01",
+    "original": "T01",
+    "parent": "Q23 QC3 274254811",
+    "world_xyz": [
+      -1689.8828641882683,
+      36.01153830571923,
+      -246.8000395205722
+    ],
+    "yaw_degrees": 0,
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "glb": "assets/Q23-T01.glb",
+    "lod1": "assets/Q23-T01_LOD1.glb",
+    "status": "review",
+    "epoch": "2026-07-27",
+    "colliders": false
+  },
+  {
+    "id": "Q23-T02",
+    "original": "T02",
+    "parent": "Q23 QC3 274254811",
+    "world_xyz": [
+      -1685.1943875694456,
+      35.99923644120001,
+      -258.06994133890015
+    ],
+    "yaw_degrees": 0,
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "glb": "assets/Q23-T02.glb",
+    "lod1": "assets/Q23-T02_LOD1.glb",
+    "status": "review",
+    "epoch": "2026-07-27",
+    "colliders": false
+  }
+]

@@ -36,3 +36,9 @@ Before activating detailed lots, compare the replacement IDs with the owned set.
 For runtime meshes loaded under an inactive parent, retain CPU geometry until PhysX has cooked all collision meshes. Verify real wall hits again in the built Player after activation and visibility switches. An Editor-only ray pass can miss Player cooking failures.
 
 Report separately what passed for terrain profiles, road topology, exported geometry, Editor, Player, physical traversal and owner review. Withhold complete acceptance when any required evidence is missing.
+
+### Corner and crossing checks
+
+Test the path the controller actually walks. Intersect the full-width approach with the union of loaded cells, including corners. A centerline exit can lead into a third cell within the 6 m half-run. Check every road, shoulder and footway whose buffer enters a tile even when the axis stays outside it. Compare actual surface materials and height at the union of mesh breakpoints. Resolve the source geometry and keep the original tolerances. Inspect overview frames for clipping after extending the district.
+
+During a closeout, freeze the handoffs, distinguish dormant variants from active studies, and stop assigning work. A registration or preview never establishes owner approval.

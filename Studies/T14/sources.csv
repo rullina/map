@@ -1,0 +1,18 @@
+id,capture,view,public_url,finding
+A1,2024-09-20,north up,https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/78894/178594,"WV03, garden and verge"
+A2,2021-04-15,north up,https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/41468/17/39447/89297,"WV02, broad spring surface only"
+G15,unknown,north up,"https://www.google.com/maps/@58.043970,65.261765,115m/data=!3m1!1e3?hl=en","Google, address, pale pair, east division"
+G21,unknown,north up,"https://www.google.com/maps/@58.044080,65.261808,72m/data=!3m1!1e3?hl=en","Same imagery, label 79 and number 7 behind"
+Y1a,2026-07-08,westbound ~286 deg,https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.261820%2C58.043700&mrc%5Bid%5D=2996865466&mrc%5BsegmentIndex%5D=100&z=19,Blue panels with two higher foliage peaks behind
+Y1b,2026-07-08,westbound ~286 deg,https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.261820%2C58.043700&mrc%5Bid%5D=2996865468&mrc%5BsegmentIndex%5D=101&z=19,Green and pale foliage above screen
+Y2a,2026-07-08,westbound ~286 deg,https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.261820%2C58.043700&mrc%5Bid%5D=2996865513&mrc%5BsegmentIndex%5D=102&z=19,"Closer crown shapes, eastern edge clipped"
+Y2b,2026-07-08,westbound ~286 deg,https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.261820%2C58.043700&mrc%5Bid%5D=2996865514&mrc%5BsegmentIndex%5D=103&z=19,"Beyond corner, grassy margin and opposite lot"
+G23,2019-06,"330 deg, pitch -5, requested FOV 68","https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.0436497,65.2621444&pano=HlOvgbPHcivqaCHwCkBiZA&heading=330&pitch=-5&fov=68&hl=en","East approach, single upright crown, trucks obscure west"
+G24,2019-06,"15 deg, pitch -5, requested FOV 68","https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.04373,65.261625&pano=OUnpVgci1KrxbZ9bm3QPpQ&heading=15&pitch=-5&fov=68&hl=en","Two trucks block frontage, dense mass across Gagarina"
+G25,2018-07,"34 deg, pitch -4, requested FOV 76","https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.0437574,65.2614226&pano=gkjw4ETQnlyKuvN1szoJ1A&heading=34&pitch=-4&fov=76&hl=en","Old pickets, small growth at east, larger trees across road"
+G26,2019-06,"327 deg, pitch 0, requested FOV 60","https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.0436763,65.2619715&pano=hLtrF4UmJI0SUrUi9gJxfA&heading=327&pitch=0&fov=60&hl=en","East upright in front of corner, garage to right"
+G27,2014-09,"80 deg, pitch -5, requested FOV 74","https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.0440333,65.26159&pano=Fo_kQY350qB01zeC4NwyCw&heading=80&pitch=-5&fov=74&hl=en","Gagarina across cultivated soil, hoops and distant framed covers"
+G28,2014-09,"105 deg, pitch -6, requested FOV 76","https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.0441349,65.2616372&pano=ZzpV-t6lncfKxM27aUdzVg&heading=105&pitch=-6&fov=76&hl=en","Street tree south of green garage, partial lower trunk"
+G29,2019-06,"44 deg, pitch -5, requested FOV 51","https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.0437563,65.261452&pano=C2aIjSRdRN-zmN1U_qz6XQ&heading=44&pitch=-5&fov=51&hl=en","West corner and pole, rear line foreshortened"
+G30,2019-06,"353 deg, pitch -5, requested FOV 54","https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.043703,65.2617986&pano=LCwj7XftpthUK10QzgGwhg&heading=353&pitch=-5&fov=54&hl=en",Closest two-tipped crown against east corner
+P1,unknown,unknown,https://photogoroda.com/photo-goroda-tavda-photo-city-5146.html,"Kirova listing credited to dpsnik0757, photo not verified"

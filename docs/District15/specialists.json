@@ -1,0 +1,884 @@
+[
+ {
+  "id": "T11-N1",
+  "owner": "T11",
+  "source": "Tavda-Map/T11/assets/T11-N1/T11-N1.glb",
+  "source_sha256": "5de8a61be14e121068f08510d9f842010d0e935f02567431b188d05d281c7bf8",
+  "mode": "strip",
+  "epoch": "2024-09-20",
+  "vertices": 177432,
+  "triangles": 177432,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1142.5145337294261,
+   35.999237048905165,
+   -240.75914252205752
+  ],
+  "yaw": 0,
+  "sha256": "270b0b694cffac2ee408df768bc5170a9db84815b4489bad5e46ea986509313c"
+ },
+ {
+  "id": "T11-S1",
+  "owner": "T11",
+  "source": "Tavda-Map/T11/assets/T11-S1/T11-S1.glb",
+  "source_sha256": "ae970d26426ba963cce0ec255b1e833ce23d8a0feb3c6103255fba6d0d08d480",
+  "mode": "strip",
+  "epoch": "2024-09-20",
+  "vertices": 265288,
+  "triangles": 265288,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1142.8305987170702,
+   36.16377831453724,
+   -211.36676583527577
+  ],
+  "yaw": 0,
+  "sha256": "74be681ed745bbde7a6523a7a54fc6c43e71618689464f024e3ce3ec8c93721a"
+ },
+ {
+  "id": "T11-S2",
+  "owner": "T11",
+  "source": "Tavda-Map/T11/assets/T11-S2/T11-S2.glb",
+  "source_sha256": "79b138a8eac687bc6e2a3a9c0c6a848996e51446a18c5d6024af4ea35cf8f800",
+  "mode": "strip",
+  "epoch": "2024-09-20",
+  "vertices": 187944,
+  "triangles": 187944,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1146.3073135811537,
+   36.17929637208714,
+   -207.5741852850827
+  ],
+  "yaw": 0,
+  "sha256": "398c4942b22e697d4c7fdee5f1d9caca3e1e9205fb6fdd836a066b28935a6d0f"
+ },
+ {
+  "id": "T11-W1",
+  "owner": "T11",
+  "source": "Tavda-Map/T11/assets/T11-W1/T11-W1.glb",
+  "source_sha256": "c26b7c92976d53502474709fd4583c5681c94eb9370268d35f036634cf1bda97",
+  "mode": "strip",
+  "epoch": "2024-09-20",
+  "vertices": 245696,
+  "triangles": 245696,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1157.685653136336,
+   35.999237048905165,
+   -237.9147284619146
+  ],
+  "yaw": 0,
+  "sha256": "81f073f3deea2b6c27977711a10b5d11bf94d7cf4e94b2313b1cb108c090679c"
+ },
+ {
+  "id": "T12-S1",
+  "owner": "T12",
+  "source": "Tavda-Map/T12/assets/T12-S1.glb",
+  "source_sha256": "8e3c63f3ded837f758e00096172a3efc66f77a2266bd6e1260cce02c060275d8",
+  "mode": "outline",
+  "epoch": "2024-09-20",
+  "vertices": 81968,
+  "triangles": 81968,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1127.86471,
+   36.8578,
+   -209.36396
+  ],
+  "yaw": 0,
+  "sha256": "e984de54014decc96e795071eb72a4b418d8ab31853f27c493ffcccb7ab51459"
+ },
+ {
+  "id": "T12-S2",
+  "owner": "T12",
+  "source": "Tavda-Map/T12/assets/T12-S2.glb",
+  "source_sha256": "f7fdc55a88f2eb10b65658787a4b22c8fa0437f149d6fc5b4e557b836a408dee",
+  "mode": "outline",
+  "epoch": "2024-09-20",
+  "vertices": 68152,
+  "triangles": 68152,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1123.75586,
+   36.92793,
+   -207.94174
+  ],
+  "yaw": 0,
+  "sha256": "93a0b2c3e13e43daa232b9a645ab29d2c1e5509bd7fc1e440a467abe85d68bc7"
+ },
+ {
+  "id": "T12-S3",
+  "owner": "T12",
+  "source": "Tavda-Map/T12/assets/T12-S3.glb",
+  "source_sha256": "11f49049be5306fd2f20b691c0954c73d9f761493f7a532e9ee2ca8494e38a9b",
+  "mode": "outline",
+  "epoch": "2024-09-20",
+  "vertices": 64816,
+  "triangles": 64816,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1119.80505,
+   36.99027,
+   -206.67755
+  ],
+  "yaw": 0,
+  "sha256": "023ad378901d02a149e593441f0d33f6409e8c0626aa840a08c86ff578582bdd"
+ },
+ {
+  "id": "T12-W1",
+  "owner": "T12",
+  "source": "Tavda-Map/T12/assets/T12-W1.glb",
+  "source_sha256": "8822d1a039b3abbe08531373ef136e5ce32bad50ae827d2a29876eb11b3aa200",
+  "mode": "outline",
+  "epoch": "2024-09-20",
+  "vertices": 144504,
+  "triangles": 144504,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1134.18601,
+   36.4396,
+   -214.42073
+  ],
+  "yaw": 0,
+  "sha256": "8e67ddaeb915767ef9b1d32e664d8b434f860df45f13b3360a976d96a06bcdc1"
+ },
+ {
+  "id": "T12-W2",
+  "owner": "T12",
+  "source": "Tavda-Map/T12/assets/T12-W2.glb",
+  "source_sha256": "b0b149609ddd8cd08c6663b1a7564ec6d6257fcdba4569b20caef23dee30f5eb",
+  "mode": "outline",
+  "epoch": "2024-09-20",
+  "vertices": 188632,
+  "triangles": 188632,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1133.23781,
+   35.99924,
+   -224.8503
+  ],
+  "yaw": 0,
+  "sha256": "173b3f76bcdd73d831a815691399a2d9a075c7e19afa917ffd2f702faeca9c8c"
+ },
+ {
+  "id": "T12-N1",
+  "owner": "T12",
+  "source": "Tavda-Map/T12/assets/T12-N1.glb",
+  "source_sha256": "a4dd9151b6bb3769c4714abd229865dbd3ad609116d7e06d2a4fd59fa3a195a1",
+  "mode": "outline",
+  "epoch": "2024-09-20",
+  "vertices": 95048,
+  "triangles": 95048,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1130.39323,
+   35.99924,
+   -234.3317
+  ],
+  "yaw": 0,
+  "sha256": "a76d7e6ed4574d3035809ba41cdce37016dea50990a9214126221e91fc679b83"
+ },
+ {
+  "id": "T12-N2",
+  "owner": "T12",
+  "source": "Tavda-Map/T12/assets/T12-N2.glb",
+  "source_sha256": "10ec3e04bf5d9f79fff2dacc5b57fd900de8961a5f4c5b1b9c8e2ced704aac3f",
+  "mode": "outline",
+  "epoch": "2024-09-20",
+  "vertices": 82208,
+  "triangles": 82208,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1127.54864,
+   35.99924,
+   -230.53914
+  ],
+  "yaw": 0,
+  "sha256": "98769ed713c44140bb1889b5fc48ccecf630fb391113c4c90e124a522c899f91"
+ },
+ {
+  "id": "T13-A",
+  "owner": "T13",
+  "source": "Tavda-Map/T13/assets/T13-A.glb",
+  "source_sha256": "4b5fce363b130a1f47dfb81e62bd71d688e9121db97346884fed222666ab5344",
+  "mode": "strip",
+  "epoch": "2024-09-20",
+  "vertices": 315448,
+  "triangles": 270384,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1108.1563849922175,
+   35.88622630906743,
+   -229.06666212203947
+  ],
+  "yaw": 0,
+  "sha256": "da7ce274159b5b9237bb0bb988a45fde1e51a805a08ddc75b79f8c7b3e120faf"
+ },
+ {
+  "id": "T13-B",
+  "owner": "T13",
+  "source": "Tavda-Map/T13/assets/T13-B.glb",
+  "source_sha256": "6d89a2f4f2668708805f4dc0eb025f8d237f318f640986765a6952f7d52c45ef",
+  "mode": "strip",
+  "epoch": "2024-09-20",
+  "vertices": 107429,
+  "triangles": 92082,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1102.467215214626,
+   36.43169376646486,
+   -218.00500707472133
+  ],
+  "yaw": 0,
+  "sha256": "600f98b76e8abac5ed3801362fe4bfda3c080b3348d24027810a3bd738664ac7"
+ },
+ {
+  "id": "T15-52S",
+  "owner": "T15",
+  "source": "Tavda-Map/T15/T15-52S/T15-52S.glb",
+  "source_sha256": "c817465edff1c1aaec5e1b209364bcc4abfe6998f2b0e4dcab14e6c6a8347548",
+  "mode": "outline",
+  "epoch": "2024-09-20",
+  "vertices": 380744,
+  "triangles": 380744,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1096.55497,
+   35.869676,
+   -229.40229
+  ],
+  "yaw": 0,
+  "sha256": "2f2daa7d9cabee3e3cd6659c3155e596bacca84caab5f573a4264c0354e56c5b"
+ },
+ {
+  "id": "T01-T001",
+  "owner": "T01",
+  "source": "Tavda-Map/T01/T01-T001.glb",
+  "source_sha256": "008a1e3767f60419c80fd7402ad20cd0305a865fbb6849f0b5c10f809ce5940b",
+  "mode": "gate",
+  "epoch": "2020-07",
+  "vertices": 59124,
+  "triangles": 48052,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1194.582,
+   35.999237048905165,
+   -337.158
+  ],
+  "yaw": 0,
+  "sha256": "8b4170cb5cbedc26517c00fba49a58d20dbf061a08152bf5d34182c1fe05e802"
+ },
+ {
+  "id": "V01-06",
+  "owner": "V01",
+  "source": "Tavda-Map/V01/export/V01-06.obj",
+  "source_sha256": "c501afa65aeceb5389d6c2301423b4d2d318d9d254c8362278fff07b7b5f959a",
+  "mode": "parking",
+  "epoch": "2024-09-20",
+  "vertices": 12900,
+  "triangles": 4300,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1209.4960015522076,
+   35.999237048905165,
+   -301.6872558156722
+  ],
+  "yaw": -9.39892915764717,
+  "sha256": "6a3304e842ad3411cd1d032889fc874bc8e760caf4de2ec0176ece04b8401a1c"
+ },
+ {
+  "id": "V01-01",
+  "owner": "V01",
+  "source": "Tavda-Map/V01/export/V01-01.obj",
+  "source_sha256": "89e25120d2257ec897f5d73882e198d4a93254518416653aab03d7b992f94afc",
+  "mode": "parking",
+  "epoch": "2024-09-20",
+  "vertices": 12900,
+  "triangles": 4300,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1244.1000746967409,
+   35.999237048905165,
+   -312.4784739941865
+  ],
+  "yaw": -9.605940644737514,
+  "sha256": "2779a7343870e6f0c1c82221e7c97d7320e8e82c7e59118449f69e5434907afa"
+ },
+ {
+  "id": "V01-02",
+  "owner": "V01",
+  "source": "Tavda-Map/V01/export/V01-02.obj",
+  "source_sha256": "6d08d259bbbd3fcd8d8d7c1c2471fa5511491c3e2acea78838efac090e006f08",
+  "mode": "parking",
+  "epoch": "2024-09-20",
+  "vertices": 12900,
+  "triangles": 4300,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1239.8496200498791,
+   35.999237048905165,
+   -311.5620905662385
+  ],
+  "yaw": -9.884878811983015,
+  "sha256": "65bba62651907b6cca7ba3dc7a036213449f1664bccfa3ec1df87bba8704867c"
+ },
+ {
+  "id": "V01-03",
+  "owner": "V01",
+  "source": "Tavda-Map/V01/export/V01-03.obj",
+  "source_sha256": "c847a3cc49830253ad82c4d90f0e345e48975bb7607e37369dc5d4b158d7353a",
+  "mode": "parking",
+  "epoch": "2024-09-20",
+  "vertices": 12900,
+  "triangles": 4300,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1224.8387207410312,
+   35.999237048905165,
+   -306.4587791104081
+  ],
+  "yaw": -12.670753678322255,
+  "sha256": "be67860f370407e288ff027c4a0fc60317054317b201cc651e75916b934e68cc"
+ },
+ {
+  "id": "V01-04",
+  "owner": "V01",
+  "source": "Tavda-Map/V01/export/V01-04.obj",
+  "source_sha256": "334675c170e7b7bee7f72ddbb1be3f7199f4fe3a57e270eba0ae6c71f0ca0a21",
+  "mode": "parking",
+  "epoch": "2024-09-20",
+  "vertices": 12900,
+  "triangles": 4300,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1217.3806739260956,
+   35.999237048905165,
+   -304.420612468918
+  ],
+  "yaw": -7.316076034259448,
+  "sha256": "4f536b0ba51bcb6cb902f6d41647cd7c4cf122311203c4fd8f9f4fd725e900dc"
+ },
+ {
+  "id": "V01-05",
+  "owner": "V01",
+  "source": "Tavda-Map/V01/export/V01-05.obj",
+  "source_sha256": "b3bca40f886d3093a595af2d97626bab66825a9a7feb7f96fc185f56f07bf6cf",
+  "mode": "parking",
+  "epoch": "2024-09-20",
+  "vertices": 12900,
+  "triangles": 4300,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1212.545584253926,
+   35.999237048905165,
+   -302.9828356214471
+  ],
+  "yaw": -8.973295193905145,
+  "sha256": "2a67b56f0ce5d39ed2107941c21763be9ddf8c373d2b432102b8be36b6792c64"
+ },
+ {
+  "id": "V01-07",
+  "owner": "V01",
+  "source": "Tavda-Map/V01/export/V01-07.obj",
+  "source_sha256": "2fafb6aff2664e507aab26094ea81262d6746bc9cd3ff6cc3f26691411257399",
+  "mode": "edge",
+  "epoch": "2024-09-20",
+  "vertices": 12900,
+  "triangles": 4300,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1206.4780207437605,
+   35.999237048905165,
+   -301.73465509006445
+  ],
+  "yaw": -2.7832303562280614,
+  "sha256": "86e76133286f4c87ba87cae862eb6aec36978b769482fb0858fa013ae355f09c"
+ },
+ {
+  "id": "T02-E01",
+  "owner": "T02",
+  "source": "Tavda-Map/T02/assets/T02-E01.glb",
+  "source_sha256": "19b4622d474eb4c164c65fca80b71639cfd2fab11defdf3feeaae314ae8f954f",
+  "mode": "june19",
+  "epoch": "2019-06",
+  "vertices": 12764,
+  "triangles": 5760,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1143.182468264548,
+   36.81025094081156,
+   -157.355658027242
+  ],
+  "yaw": -19.254288293642045,
+  "sha256": "a7c8b69d9ce9f8bbf3125c6fc834e35031d58643a35de3935c7cc0b97c880e31"
+ },
+ {
+  "id": "T02-E02",
+  "owner": "T02",
+  "source": "Tavda-Map/T02/assets/T02-E02.glb",
+  "source_sha256": "dd651704d2c0ccee9a1c2652da1c1a924c3e2d07767bc71c184c7a0c48c8921b",
+  "mode": "june19",
+  "epoch": "2019-06",
+  "vertices": 698656,
+  "triangles": 299436,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1147.2711712572877,
+   36.54127077712966,
+   -158.7202853892579
+  ],
+  "yaw": -19.254288293642045,
+  "sha256": "3552bafc2c24dc22a0a96ea6200ab5927759560c3c547a7d473f379f348aed8d"
+ },
+ {
+  "id": "T02-W01",
+  "owner": "T02",
+  "source": "Tavda-Map/T02/assets/T02-W01.glb",
+  "source_sha256": "d6e5c8aa58645f94b8d6403775fd53228388f9d3a6c9fddc3d7775f494db93f5",
+  "mode": "june19",
+  "epoch": "2019-06",
+  "vertices": 214326,
+  "triangles": 91854,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1162.990965822507,
+   35.99923704890517,
+   -171.92292704188068
+  ],
+  "yaw": -18.547903871832112,
+  "sha256": "0d60620ba57abc02ee3bc7d8e0a9620827ba49e299163c1a124e51c03f7694ac"
+ },
+ {
+  "id": "T02-E03",
+  "owner": "T02",
+  "source": "Tavda-Map/T02/pass2/T02-E03.glb",
+  "source_sha256": "74b0ac1d8666f6f84b3240ec9b770eb8cc5360930b469d26f1b08b808247f3e8",
+  "mode": "june19",
+  "epoch": "2019-06",
+  "vertices": 204836,
+  "triangles": 176772,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1135.2832921662873,
+   37.679184823970935,
+   -169.39419912896983
+  ],
+  "yaw": -19.254288293642045,
+  "sha256": "83f42db22494d6cf0c6aabcdc4c7b1ccc27839e1f577a435856ced5dc5cd6028"
+ },
+ {
+  "id": "T02-N01",
+  "owner": "T02",
+  "source": "Tavda-Map/T02/pass2/T02-N01.glb",
+  "source_sha256": "d181a8e2dd0b56d6bcc284d0c533e64e8473a5755c10e34436c12065e2be727c",
+  "mode": "june24",
+  "epoch": "2024-06-11",
+  "vertices": 22152,
+  "triangles": 18588,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1123.826080812954,
+   36.99900816357672,
+   -156.0946803630813
+  ],
+  "yaw": -18.853686624078644,
+  "sha256": "e4768f074c1be320eeac015805c78c185add25be0d701ce026490f6df751e5e2"
+ },
+ {
+  "id": "T02-N02",
+  "owner": "T02",
+  "source": "Tavda-Map/T02/pass2/T02-N02.glb",
+  "source_sha256": "adba11485c37c73365f1dd856562cc5a60073cf10ce7305d28d42d95b4d0be79",
+  "mode": "june24",
+  "epoch": "2024-06-11",
+  "vertices": 34896,
+  "triangles": 29644,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1121.7154961645517,
+   36.99900816357672,
+   -155.40567205984476
+  ],
+  "yaw": -18.853686624078644,
+  "sha256": "c7ac27fe0d64fb18b13cc746e6550ddcd7b9043ea715a3a2b22788ac1a13e715"
+ },
+ {
+  "id": "V02-274846201-201906-M01",
+  "owner": "V02",
+  "source": "Tavda-Map/V02/assets/V02-274846201-201906-M01.glb",
+  "source_sha256": "804634907b6bc8f1d7cf9f098427d159dbf01e8d6700638de12a60cff6f72847",
+  "mode": "june19",
+  "epoch": "2019-06",
+  "vertices": 58328,
+  "triangles": 35864,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1151.447263035251,
+   36.011237038820646,
+   -167.02174655353667
+  ],
+  "yaw": -11,
+  "sha256": "7e5a5c9b9d12d620ec3133ba380e6af391a038322472eed1824ef4e2ceb63051"
+ },
+ {
+  "id": "V02-274846208-20260708-T01",
+  "owner": "V02",
+  "source": "Tavda-Map/V02/assets/V02-274846208-20260708-T01.glb",
+  "source_sha256": "6aef652d66f85168cf92bbf0b7ff59dec2c4db8c4fb7c4b271dbfa7bea4ee818",
+  "mode": "truck",
+  "epoch": "2026-07-08",
+  "vertices": 94504,
+  "triangles": 54388,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1102.5240863119218,
+   37.218153380442814,
+   -149.21138548322764
+  ],
+  "yaw": -17,
+  "sha256": "11dfc59389d3f17b6de8965922c0e88a0a03ef348483ff343eace82b482d8e97"
+ },
+ {
+  "id": "T01-T002",
+  "owner": "T01",
+  "source": "Tavda-Map/T01/pass2/T01-T002.glb",
+  "source_sha256": "dbd61ee07212db35efa758579be6dfb4c5109d9b6c76014fb6958deeac9e765b",
+  "mode": "gate",
+  "epoch": "2020-07",
+  "vertices": 44741,
+  "triangles": 41200,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1195.688,
+   35.99923998117447,
+   -335.104
+  ],
+  "yaw": 0,
+  "sha256": "f5ff2492b421560b5330324dedbf4daae3fa69bd0293e2bcb0105e52a2b60c8e"
+ },
+ {
+  "id": "T02-SM1",
+  "owner": "T02",
+  "source": "Tavda-Map/T02/pass3/T02-SM1.glb",
+  "source_sha256": "a31d193edb0e437a1ae78577f7496ad94ffc366446c03b8b71c4781424cc707f",
+  "mode": "outline",
+  "epoch": "2024-09-20",
+  "vertices": 177221,
+  "triangles": 193332,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1110.684904893369,
+   36.99900816357671,
+   -204.73098042048213
+  ],
+  "yaw": 0,
+  "sha256": "9b0911b583f8b3cc9792612d0b080c90d9ebb9f23011192fcba62109d6c530f2"
+ },
+ {
+  "id": "Q03-KM01",
+  "owner": "Q03",
+  "source": "Tavda-Q03/pass2/Q03-KM01.glb",
+  "source_sha256": "26963fca20dbde12856849332908cc9322c7c30c9dc093542ef5df6b0d617404",
+  "mode": "district",
+  "epoch": "2018-07",
+  "vertices": 34660,
+  "triangles": 27950,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -906.65452,
+   37.999847412109375,
+   -53.5239
+  ],
+  "yaw": 0,
+  "sha256": "f5f1314a28f8b2e2b2a6e1b847a885f333a4d695a5e4501a8bde34e81d68cef1"
+ },
+ {
+  "id": "Q03-KM02",
+  "owner": "Q03",
+  "source": "Tavda-Q03/pass2/Q03-KM02.glb",
+  "source_sha256": "40c3a8826045c41bdc5d9150ca8f4f1290449735a340b142140b1cf311f25016",
+  "mode": "district",
+  "epoch": "2018-07",
+  "vertices": 6745,
+  "triangles": 6308,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -898.60618,
+   37.999847412109375,
+   -51.43432
+  ],
+  "yaw": 0,
+  "sha256": "9cfecc069982228d56b0da0974941b3d0b133c27c1cb0481b4567f4491832b73"
+ },
+ {
+  "id": "Q03-KM03",
+  "owner": "Q03",
+  "source": "Tavda-Q03/pass2/Q03-KM03.glb",
+  "source_sha256": "c5a101a06d4864c500a7dcd87d056a2585203935101bc039f869690b8485d535",
+  "mode": "district",
+  "epoch": "2018-07",
+  "vertices": 46612,
+  "triangles": 33416,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -890.6794,
+   37.999847412109375,
+   -49.31135
+  ],
+  "yaw": 0,
+  "sha256": "c6b520cfedda7f41129571680a099b02d77a1f67909f8d5a4b9144c3e012ef7c"
+ },
+ {
+  "id": "Q03-KM04",
+  "owner": "Q03",
+  "source": "Tavda-Q03/pass2/Q03-KM04.glb",
+  "source_sha256": "8ed43e8931ec1069ede0e4f1fbd140101396bb1f67a3ee5fa17b80064f16cee3",
+  "mode": "district",
+  "epoch": "2018-07",
+  "vertices": 6736,
+  "triangles": 6308,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -885.09564,
+   37.99984741210938,
+   -48.09368
+  ],
+  "yaw": 0,
+  "sha256": "34c41b8c035bb46604b1308f6d3909984aec0fc9aa3a06e38a3ff12cc2142a41"
+ },
+ {
+  "id": "Q03-KM05",
+  "owner": "Q03",
+  "source": "Tavda-Q03/pass2/Q03-KM05.glb",
+  "source_sha256": "a0bda1b4627bf1baff16a4b9715d48085381659ab22cc3b1e2654b995fe7ee2a",
+  "mode": "district",
+  "epoch": "2018-07",
+  "vertices": 6757,
+  "triangles": 6308,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -880.39302,
+   37.999847412109375,
+   -46.64549
+  ],
+  "yaw": 0,
+  "sha256": "d4413ccd58071ec721c93b1411394cc3c306d93a8e2902db7530da35aedfe95c"
+ },
+ {
+  "id": "Q03-KM06",
+  "owner": "Q03",
+  "source": "Tavda-Q03/pass2/Q03-KM06.glb",
+  "source_sha256": "1da3b33c3ba0990f777a4714fe881f6e138b49a846dcb310fec3f44128e4cb11",
+  "mode": "district",
+  "epoch": "2018-07",
+  "vertices": 6643,
+  "triangles": 6308,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -875.03354,
+   37.999847412109375,
+   -45.54915
+  ],
+  "yaw": 0,
+  "sha256": "b2b428d6f79204958d6b40ef7ce62879cb24b9d8426b44435902b0c64669829a"
+ },
+ {
+  "id": "Q03-KM07",
+  "owner": "Q03",
+  "source": "Tavda-Q03/pass2/Q03-KM07.glb",
+  "source_sha256": "6a0a1672bdb1a06390cbb779abaebd7785155d744e85984e4ffbf19a17934b9a",
+  "mode": "district",
+  "epoch": "2018-07",
+  "vertices": 6709,
+  "triangles": 6308,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -872.51244,
+   37.999847412109375,
+   -44.75708
+  ],
+  "yaw": 0,
+  "sha256": "04bdcc7c2796390732881433423427b2b614e7283e20ddc69e7147591064ef7b"
+ },
+ {
+  "id": "Q03-KM08",
+  "owner": "Q03",
+  "source": "Tavda-Q03/pass2/Q03-KM08.glb",
+  "source_sha256": "433ae2dfb58f18ddd35a7dd5010070decb2ed4f2daf70320b5a61814a429ae68",
+  "mode": "district",
+  "epoch": "2018-07",
+  "vertices": 6754,
+  "triangles": 6308,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -870.54171,
+   37.999847412109375,
+   -44.10257
+  ],
+  "yaw": 0,
+  "sha256": "eb7f479807ec5f13b7aa4ee5c2419b725902e8a2a1da6affe4dc25f062f7e018"
+ },
+ {
+  "id": "Q03-KM09",
+  "owner": "Q03",
+  "source": "Tavda-Q03/pass2/Q03-KM09.glb",
+  "source_sha256": "243f26e4ff295a98a68cfd3c4d7978555d5b8b15e16df59944e81f825076b0cb",
+  "mode": "district",
+  "epoch": "2018-07",
+  "vertices": 6694,
+  "triangles": 6308,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -867.98238,
+   37.999847412109375,
+   -43.43755
+  ],
+  "yaw": 0,
+  "sha256": "e5aad90808f3f8bb172b18526f57cd7e17bc699b100557bda8dab26844e8321a"
+ },
+ {
+  "id": "Q03-KM10",
+  "owner": "Q03",
+  "source": "Tavda-Q03/pass2/Q03-KM10.glb",
+  "source_sha256": "6f16727c2e80e7b32dc3a9d5e3bfecc6f19ff6dd341d3ebef07f1f480a4f1f6c",
+  "mode": "district",
+  "epoch": "2018-07",
+  "vertices": 54736,
+  "triangles": 40500,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -863.19404,
+   37.999847412109375,
+   -41.73039
+  ],
+  "yaw": 0,
+  "sha256": "4f2905c83da8e83e236ae1c034c35284bec77d6cf9797d4f7e122e7128efc3dd"
+ },
+ {
+  "id": "Q07-873129326-C00",
+  "owner": "Q07",
+  "source": "Tavda-Map/Q07/pass2/Q07_873129326_C00.glb",
+  "source_sha256": "43571bb46c0266193da4c8ac42139af128c4f9254dbc139971ac72462c45345a",
+  "mode": "district",
+  "epoch": "2024-09-20",
+  "vertices": 8120,
+  "triangles": 8776,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1431.5601842503645,
+   28.224422714211507,
+   -708.8136761504153
+  ],
+  "yaw": 0,
+  "sha256": "1f034a1396af3bb27cc081aaa5c9797ace3ffb9aa865492ebe669ff420247b88"
+ },
+ {
+  "id": "Q07-873129326-C01",
+  "owner": "Q07",
+  "source": "Tavda-Map/Q07/pass2/Q07_873129326_C01.glb",
+  "source_sha256": "378ea42a35e6c42751ac2e0e1f3d44d3e7fb430236568c8ee6d5a51f49b5a607",
+  "mode": "district",
+  "epoch": "2024-09-20",
+  "vertices": 9734,
+  "triangles": 10512,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1428.4962588554888,
+   28.257193976058538,
+   -708.1491002144705
+  ],
+  "yaw": 0,
+  "sha256": "c984a31fb95ff924fc2d8b945e6a63df94ede01d32e69766d5a139341e3d5181"
+ },
+ {
+  "id": "Q07-873129326-C02",
+  "owner": "Q07",
+  "source": "Tavda-Map/Q07/pass2/Q07_873129326_C02.glb",
+  "source_sha256": "6c8578578ded5925cbf27cbd32a33af2b20b298f1bfe93a69e31a54699dc27e0",
+  "mode": "district",
+  "epoch": "2024-09-20",
+  "vertices": 11348,
+  "triangles": 12248,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1418.1269588288917,
+   28.413610515852252,
+   -704.9770950192647
+  ],
+  "yaw": 0,
+  "sha256": "c09dcfbb617f53dd12e8aa8accccd2b0b71db7962be605276fa2a993401a29d5"
+ },
+ {
+  "id": "Q07-873129326-C03",
+  "owner": "Q07",
+  "source": "Tavda-Map/Q07/pass2/Q07_873129326_C03.glb",
+  "source_sha256": "79cfb2677fda5f142fd812f9c8926dc734c4a1dc1ac231a14aa6cda916da3e12",
+  "mode": "district",
+  "epoch": "2024-09-20",
+  "vertices": 8927,
+  "triangles": 9644,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1415.9786461214446,
+   28.590446316368933,
+   -701.3910034823654
+  ],
+  "yaw": 0,
+  "sha256": "e0a684d77e773fce1a346cb4a87dc5b3d1b6d918e129d006032d10f54d9465b2"
+ },
+ {
+  "id": "Q07-873129326-C04",
+  "owner": "Q07",
+  "source": "Tavda-Map/Q07/pass2/Q07_873129326_C04.glb",
+  "source_sha256": "7be00386a0dc0ee2f7254b90464f39f9d13b7158211f393f52a0e621b431ed89",
+  "mode": "northExtra",
+  "epoch": "2024-09-20",
+  "vertices": 7303,
+  "triangles": 7888,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1436.653422920249,
+   28.404079727355175,
+   -703.295866815943
+  ],
+  "yaw": 0,
+  "sha256": "48168875a3a19d5246e658a048584352f1e085593c86a272bfc8e1835fc5241f"
+ },
+ {
+  "id": "Q23-T01",
+  "owner": "Q23",
+  "source": "Tavda-Map/Q23/pass2/assets/Q23-T01.glb",
+  "source_sha256": "49815941b1ec609fff584ff80e62a38224aa3034b70758da1084d14176f3112e",
+  "mode": "district",
+  "epoch": "2026-07-27",
+  "vertices": 22360,
+  "triangles": 19748,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1689.8828641882683,
+   36.01153830571923,
+   -246.8000395205722
+  ],
+  "yaw": 0,
+  "sha256": "ab8dc675a1b8e8216eb144c36f5ba13db28b473610de54919ae15def8da1b1b7"
+ },
+ {
+  "id": "Q23-T02",
+  "owner": "Q23",
+  "source": "Tavda-Map/Q23/pass2/assets/Q23-T02.glb",
+  "source_sha256": "5e5ea93226e227cf111b020e273e3a8e7c4dd66a3a6127b9fb32d7bb93f30a3d",
+  "mode": "district",
+  "epoch": "2026-07-27",
+  "vertices": 3483,
+  "triangles": 3668,
+  "camera": "metres, east/up/south",
+  "world_xyz": [
+   -1685.1943875694456,
+   35.99923644120001,
+   -258.06994133890015
+  ],
+  "yaw": 0,
+  "sha256": "a76c61b69a102b6d39bd545bf9bd298024e9f8f7b60584d2b795de241202b35f"
+ }
+]

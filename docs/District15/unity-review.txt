@@ -1,0 +1,28 @@
+Play Mode, Unity 6000.3.30f1, final camera revision. Selected lines from the Editor log.
+[Q01] Unity 6000.3.30f1. Starting Q01.
+[Neighborhood] Q03 36 studies, 17 holds, 2791584 triangles, 1067 colliders incl. optional
+[East] 56 sites, 3 yard only, 6 held, 4786156 prefab triangles, 565 mesh colliders
+[Neighborhood] Q06 19 studies, 6 holds, 366282 triangles, 47 colliders incl. optional
+[Studies] 49 objects, 3588394 triangles across all dates. 19 part selectors.
+[Tavda] 24 cells, 227 site IDs, 66 base modules. Kirova 18 sites, 2016586 triangles, 200 colliders.
+[Studies] 23 objects, 2464250 triangles across all dates. 0 part selectors.
+[Tavda] 1 cells, 40 site IDs, 12 base modules.
+[Neighborhood] Q03 36 studies, 17 holds, 2791584 triangles, 1067 colliders incl. optional
+[East] 56 sites, 3 yard only, 6 held, 4786156 prefab triangles, 565 mesh colliders
+[Neighborhood] Q06 19 studies, 6 holds, 366282 triangles, 47 colliders incl. optional
+[Studies] 49 objects, 3588394 triangles across all dates. 19 part selectors.
+[Tavda] 24 cells, 227 site IDs, 66 base modules. Kirova 18 sites, 2016586 triangles, 200 colliders.
+[Q01] Pass 1/2: 112406 triangles, 3688 matched collider heights.
+[Neighborhood] Q03 36 studies, 17 holds, 2791584 triangles, 1067 colliders incl. optional
+[East] 56 sites, 3 yard only, 6 held, 4786156 prefab triangles, 565 mesh colliders
+[Neighborhood] Q06 19 studies, 6 holds, 366282 triangles, 47 colliders incl. optional
+[Studies] 49 objects, 3588394 triangles across all dates. 19 part selectors.
+[Tavda] 24 cells, 227 site IDs, 66 base modules. Kirova 18 sites, 2016586 triangles, 200 colliders.
+[Q01] Pass 2/2: 112406 triangles, 3688 matched collider heights.
+[Kirova] 59 closed gate and metalwork 4/4 hits
+[Kirova] 18 sites, 2016586 tris, 200 colliders, 68/68 sides, open plot clear
+[East] 5414 clear district approaches, max height error 0,000198 m
+[East] Matched transforms and both visibility states for 56 sites
+[Neighborhood] Q03 36 study transforms, colliders and visibility passed
+[Neighborhood] Q06 19 study transforms, colliders and visibility passed
+[District] 24 cells, 6339 mesh renderers including hidden variants, 207 views, 328 legs, 78720 steps, worst XZ miss 0,0001 m, 0 failures

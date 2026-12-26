@@ -1,0 +1,36 @@
+{
+  "cell": "Q23",
+  "mode": "atomic whole module",
+  "remove": {
+    "file": "q23_trees.obj",
+    "cache": "q23_trees.bytes",
+    "origin_world": [
+      -1682.708689739135,
+      36,
+      -251.85478194461348
+    ],
+    "static": true,
+    "vertices": 11484,
+    "triangles": 3828
+  },
+  "sha256": "56c31eec1c89bf86847f6194117a12604507216a932fc65217cb0a551a74217b",
+  "includes": [
+    "T01 | stem and forks",
+    "T01 | crown estimate",
+    "T02 | stem and forks",
+    "T02 | crown estimate"
+  ],
+  "remove_collider_if_present": "q23_trees or q23_trees_collision only",
+  "expected_collider_count": 0,
+  "add": [
+    "Q23-T01",
+    "Q23-T02"
+  ],
+  "preserve": [
+    "q23_ground.bytes",
+    "q23_soil.bytes",
+    "q23_house.bytes",
+    "q23_yard.bytes"
+  ],
+  "loader": "Tavda-Stitch/Assets/Scripts/Tavda/TavdaWorldBootstrap.cs"
+}

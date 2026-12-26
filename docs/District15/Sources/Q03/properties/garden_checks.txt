@@ -1,0 +1,75 @@
+Box corner clearance m -0.003
+U71 Q03-1233246652-garden2024 b3d0e0e2a39ae21ede75b11d3f4bd5bdb84d0ba8714a1ec8ec58d1e9aa0634b0 triangles 3475 boxes 13 surface triangles 31 visible m2 202.807 max error m 5e-07
+Box corner clearance m -0.003
+P16 Q03-274469295-garden2024 b8427b25fe7679b3ec888859695fa826e5dc3e414cbd7e88b8ded2b658db2043 triangles 34629 boxes 30 surface triangles 545 visible m2 70.335 max error m 5e-07
+Box corner clearance m -0.003
+U67 Q03-274469319-garden2024 967508b2a68e7ef71ffbee5ec2028cc1e302f84cb211a2d08f0376ab64c40a94 triangles 59790 boxes 40 surface triangles 30 visible m2 185.226 max error m 4.7e-07
+Box corner clearance m -0.003
+U69 Q03-274469321-garden2024 70df7316269e63d6ab6e9e333e8e45400d5b9853647dc6114d21f551a06b6287 triangles 23502 boxes 8 surface triangles 18 visible m2 77.93 max error m 5e-07
+Box corner clearance m -0.003
+U69A Q03-274469322-garden2024 086e2f567b6c411dd59a2122fa5a192c9ce44d3b748934cd1ff332f55cf3813c triangles 939 boxes 4 surface triangles 15 visible m2 181.898 max error m 4.4e-07
+Box corner clearance m -0.003
+P15 Q03-274469994-garden2024 9df35e484b4818097273ea12df5d0bcf75fa88de3e384d62a7ac348a2060acf7 triangles 51516 boxes 25 surface triangles 24 visible m2 76.943 max error m 4.6e-07
+Box corner clearance m -0.003
+U73 Q03-274469996-garden2024 fce5be8a7dcdec8f20462a073f3466bb815913bfdf34936c3b5ff3d844b294ac triangles 3087 boxes 13 surface triangles 15 visible m2 72.304 max error m 5.1e-07
+Box corner clearance m -0.003
+U75 Q03-274469997-garden2024 1e6bdfaac5dd12d7912aaf0a1ebb40c356f0374480fb1dca24a49006c069c6b0 triangles 12948 boxes 32 surface triangles 32 visible m2 264.476 max error m 7e-08
+Box corner clearance m -0.003
+P14 Q03-274846108-garden2024 2bc78707eec2e1df5e187f40ee7223458e807e389c6258906cdb1c2eb430d0cb triangles 51691 boxes 18 surface triangles 31 visible m2 107.943 max error m 4.6e-07
+58 disjoint patches against 792 boxes
+Q03_IMPORT Q03-1233246652-garden2024 lo (-5.2249, -1.0156, -8.6664) hi (22.7132, 1.9922, 17.0591) expected (-5.2249, -1.0156, -8.6664) (22.7132, 1.9922, 17.0591) delta 0,000002 triangles 3475 expected 3475 meshes 12
+Q03_PREFAB Q03-1233246652-garden2024 (-975.46580, 38.79206, 32.58545) yaw 162,6000 hits 13/13
+Q03_IMPORT Q03-274469295-garden2024 lo (-10.6904, -0.8020, 1.8430) hi (12.8991, 3.6134, 29.2498) expected (-10.6904, -0.8020, 1.8430) (12.8991, 3.6134, 29.2498) delta 0,000004 triangles 34629 expected 34629 meshes 48
+Q03_PREFAB Q03-274469295-garden2024 (-964.11760, 37.99985, -0.25603) yaw 251,4000 hits 30/30
+Q03_IMPORT Q03-274469319-garden2024 lo (-18.3348, -0.2102, -2.6786) hi (12.5490, 4.4134, 37.8010) expected (-18.3348, -0.2102, -2.6786) (12.5490, 4.4134, 37.8010) delta 0,000004 triangles 59790 expected 59790 meshes 34
+Q03_PREFAB Q03-274469319-garden2024 (-1051.27800, 37.99985, 14.73338) yaw 162,0000 hits 40/40
+Q03_IMPORT Q03-274469321-garden2024 lo (-3.0250, -0.5675, 1.7625) hi (16.1662, 4.6266, 39.6399) expected (-3.0250, -0.5675, 1.7625) (16.1662, 4.6266, 39.6399) delta 0,000001 triangles 23502 expected 23502 meshes 16
+Q03_PREFAB Q03-274469321-garden2024 (-1015.51400, 38.35959, 23.81544) yaw 163,1000 hits 8/8
+Q03_IMPORT Q03-274469322-garden2024 lo (0.4766, -0.8132, 5.7042) hi (10.5540, 0.8568, 37.7187) expected (0.4766, -0.8132, 5.7042) (10.5540, 0.8568, 37.7187) delta 0,000001 triangles 939 expected 939 meshes 5
+Q03_PREFAB Q03-274469322-garden2024 (-1003.43400, 38.60284, 28.74826) yaw 162,6000 hits 4/4
+Q03_IMPORT Q03-274469994-garden2024 lo (-12.9525, -0.2216, 5.7690) hi (8.9488, 5.2542, 24.7699) expected (-12.9525, -0.2216, 5.7690) (8.9488, 5.2542, 24.7699) delta 0,000004 triangles 51516 expected 51516 meshes 29
+Q03_PREFAB Q03-274469994-garden2024 (-923.01280, 37.99985, 6.28955) yaw 73,0000 hits 25/25
+Q03_IMPORT Q03-274469996-garden2024 lo (-6.6228, -0.7730, 6.7765) hi (6.0286, 2.1974, 23.7298) expected (-6.6228, -0.7730, 6.7765) (6.0286, 2.1974, 23.7298) delta 0,000000 triangles 3087 expected 3087 meshes 14
+Q03_PREFAB Q03-274469996-garden2024 (-937.77440, 38.99962, 49.32836) yaw 162,6000 hits 13/13
+Q03_IMPORT Q03-274469997-garden2024 lo (-6.5822, -0.5132, 5.9850) hi (18.9001, 2.0972, 35.2700) expected (-6.5822, -0.5132, 5.9850) (18.9001, 2.0972, 35.2700) delta 0,000000 triangles 12948 expected 12948 meshes 20
+Q03_PREFAB Q03-274469997-garden2024 (-893.48570, 38.29263, 63.17938) yaw 165,2000 hits 32/32
+Q03_IMPORT Q03-274846108-garden2024 lo (-12.2629, -0.3428, -1.3419) hi (11.9587, 2.5810, 21.2896) expected (-12.2629, -0.3428, -1.3419) (11.9587, 2.5810, 21.2896) delta 0,000002 triangles 51691 expected 51691 meshes 25
+Q03_PREFAB Q03-274846108-garden2024 (-921.18930, 36.12828, -149.95850) yaw 251,0000 hits 18/18
+Q03_PASS 14 materials, 17.3.0
+Q03_GVIEW U71-before True pink 0 dark 0
+Q03_GVIEW U71-before False pink 0 dark 0
+Q03_GVIEW U71-after True pink 0 dark 0
+Q03_GVIEW U71-after False pink 0 dark 0
+Q03_GVIEW P16-before True pink 0 dark 0
+Q03_GVIEW P16-before False pink 0 dark 0
+Q03_GVIEW P16-after True pink 0 dark 0
+Q03_GVIEW P16-after False pink 0 dark 0
+Q03_GVIEW U67-before True pink 0 dark 0
+Q03_GVIEW U67-before False pink 0 dark 0
+Q03_GVIEW U67-after True pink 0 dark 0
+Q03_GVIEW U67-after False pink 0 dark 0
+Q03_GVIEW U69-before True pink 0 dark 0
+Q03_GVIEW U69-before False pink 0 dark 0
+Q03_GVIEW U69-after True pink 0 dark 0
+Q03_GVIEW U69-after False pink 0 dark 0
+Q03_GVIEW U69A-before True pink 0 dark 0
+Q03_GVIEW U69A-before False pink 0 dark 0
+Q03_GVIEW U69A-after True pink 0 dark 0
+Q03_GVIEW U69A-after False pink 0 dark 0
+Q03_GVIEW P15-before True pink 0 dark 0
+Q03_GVIEW P15-before False pink 0 dark 0
+Q03_GVIEW P15-after True pink 0 dark 0
+Q03_GVIEW P15-after False pink 0 dark 0
+Q03_GVIEW U73-before True pink 0 dark 0
+Q03_GVIEW U73-before False pink 0 dark 0
+Q03_GVIEW U73-after True pink 0 dark 0
+Q03_GVIEW U73-after False pink 0 dark 0
+Q03_GVIEW U75-before True pink 0 dark 0
+Q03_GVIEW U75-before False pink 0 dark 0
+Q03_GVIEW U75-after True pink 0 dark 0
+Q03_GVIEW U75-after False pink 0 dark 0
+Q03_GVIEW P14-before True pink 0 dark 0
+Q03_GVIEW P14-before False pink 0 dark 0
+Q03_GVIEW P14-after True pink 0 dark 0
+Q03_GVIEW P14-after False pink 0 dark 0
+Q03_GARDENS_PASS 183 boxes 850 path and door samples 973 surface points max error 0,0000039 Direct3D11

@@ -1,0 +1,84 @@
+{
+ "quarter_id": "Q23",
+ "name": "Bazhova 17 | partial study",
+ "bounds": {
+  "min_x": -1969,
+  "min_z": -506,
+  "max_x": -1669,
+  "max_z": -206
+ },
+ "seam_owner_edges": [
+  "north",
+  "west"
+ ],
+ "strictly_static": true,
+ "unity_obj_x_negated": true,
+ "mesh_version": 1,
+ "seed": 0,
+ "terrain": "q23_ground.bytes",
+ "house_ids": [
+  274254811
+ ],
+ "modules": [
+  {
+   "file": "q23_ground.obj",
+   "cache": "q23_ground.bytes",
+   "origin_world": [
+    -1819,
+    34,
+    -356
+   ],
+   "static": true,
+   "vertices": 6888,
+   "triangles": 2296
+  },
+  {
+   "file": "q23_soil.obj",
+   "cache": "q23_soil.bytes",
+   "origin_world": [
+    -1682.708689739135,
+    36,
+    -251.85478194461348
+   ],
+   "static": true,
+   "vertices": 45,
+   "triangles": 15
+  },
+  {
+   "file": "q23_house.obj",
+   "cache": "q23_house.bytes",
+   "origin_world": [
+    -1682.708689739135,
+    36,
+    -251.85478194461348
+   ],
+   "static": true,
+   "vertices": 17940,
+   "triangles": 5980
+  },
+  {
+   "file": "q23_yard.obj",
+   "cache": "q23_yard.bytes",
+   "origin_world": [
+    -1682.708689739135,
+    36,
+    -251.85478194461348
+   ],
+   "static": true,
+   "vertices": 23088,
+   "triangles": 7696
+  },
+  {
+   "file": "q23_trees.obj",
+   "cache": "q23_trees.bytes",
+   "origin_world": [
+    -1682.708689739135,
+    36,
+    -251.85478194461348
+   ],
+   "static": true,
+   "vertices": 11484,
+   "triangles": 3828
+  }
+ ]
+}

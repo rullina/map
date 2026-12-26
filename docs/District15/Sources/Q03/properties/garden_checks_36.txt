@@ -1,0 +1,112 @@
+Box corner clearance m -0.003
+U71 Q03-1233246652-garden2024 b3d0e0e2a39ae21ede75b11d3f4bd5bdb84d0ba8714a1ec8ec58d1e9aa0634b0 triangles 3475 boxes 13 surface triangles 31 visible m2 202.807 max error m 5e-07
+Box corner clearance m -0.003
+P16 Q03-274469295-garden2024 b8427b25fe7679b3ec888859695fa826e5dc3e414cbd7e88b8ded2b658db2043 triangles 34629 boxes 30 surface triangles 545 visible m2 70.335 max error m 5e-07
+Box corner clearance m -0.003
+U67 Q03-274469319-garden2024 967508b2a68e7ef71ffbee5ec2028cc1e302f84cb211a2d08f0376ab64c40a94 triangles 59790 boxes 40 surface triangles 30 visible m2 185.226 max error m 4.7e-07
+Box corner clearance m -0.003
+68 Q03-274469320-garden2024 f0287c5a6ddd848a4ea8320269efdfe4d802b330567a4911f94c5505f5ccd191 triangles 23923 boxes 10 surface triangles 19 visible m2 66.416 max error m 0
+Box corner clearance m -0.003
+U69 Q03-274469321-garden2024 70df7316269e63d6ab6e9e333e8e45400d5b9853647dc6114d21f551a06b6287 triangles 23502 boxes 8 surface triangles 18 visible m2 77.93 max error m 5e-07
+Box corner clearance m -0.003
+U69A Q03-274469322-garden2024 086e2f567b6c411dd59a2122fa5a192c9ce44d3b748934cd1ff332f55cf3813c triangles 939 boxes 4 surface triangles 15 visible m2 181.898 max error m 4.4e-07
+Box corner clearance m -0.003
+70 Q03-274469324-garden2024 50959757cc377263cf0329e312868fc29de3492571faf065a8cb2a0b92ba23db triangles 24947 boxes 15 surface triangles 11 visible m2 118.458 max error m 3.4e-07
+Box corner clearance m -0.003
+70A Q03-274469325-garden2024 bb97acd20e04bb06770afc5a625d476a2ddc8a230c75d4a02b08ab4b31bac06f triangles 24893 boxes 14 surface triangles 17 visible m2 150.535 max error m 5.2e-07
+Box corner clearance m -0.003
+72 Q03-274469326-garden2024 fcb601de9330340e6ab9d05a62fdf7676640f4e8df3c96d0c5c922ede283a7ea triangles 49537 boxes 9 surface triangles 13 visible m2 13.128 max error m 4.5e-07
+Box corner clearance m -0.003
+74 Q03-274469327-garden2024 aba4fb48d8165b03550256dbc34f5ac8d9c6b9373300ed57ed7a06eab7486eb3 triangles 24811 boxes 14 surface triangles 19 visible m2 166.015 max error m 4.6e-07
+Box corner clearance m -0.003
+P15 Q03-274469994-garden2024 9df35e484b4818097273ea12df5d0bcf75fa88de3e384d62a7ac348a2060acf7 triangles 51516 boxes 25 surface triangles 24 visible m2 76.943 max error m 4.6e-07
+Box corner clearance m -0.003
+U73 Q03-274469996-garden2024 fce5be8a7dcdec8f20462a073f3466bb815913bfdf34936c3b5ff3d844b294ac triangles 3087 boxes 13 surface triangles 15 visible m2 72.304 max error m 5.1e-07
+Box corner clearance m -0.003
+U75 Q03-274469997-garden2024 1e6bdfaac5dd12d7912aaf0a1ebb40c356f0374480fb1dca24a49006c069c6b0 triangles 12948 boxes 32 surface triangles 32 visible m2 264.476 max error m 7e-08
+Box corner clearance m -0.003
+76 Q03-274469998-garden2024 50babffc67221063cb43f708364fd9232d25978af599430f4e6d17c845f21e6b triangles 44267 boxes 5 surface triangles 11 visible m2 66.094 max error m 0
+Box corner clearance m -0.003
+78A Q03-274470000-garden2024 9b548c4750791ec1f182fba235843ed13694e729175d6916902f5966d9fcb8aa triangles 25021 boxes 15 surface triangles 13 visible m2 107.4 max error m 0
+Box corner clearance m -0.003
+80 Q03-274470002-garden2024 d74c34b1844e194477d0654334306a62c7cb3fb790f6edeccd8128997b07e591 triangles 23518 boxes 8 surface triangles 22 visible m2 86.973 max error m 0
+Box corner clearance m -0.003
+82 Q03-274470003-garden2024 4518ff53477cd735964f548f47d1a5848cb586022b90179851438dc1489be2af triangles 24671 boxes 13 surface triangles 11 visible m2 55.812 max error m 0
+Box corner clearance m 0
+U68 Q03-274483410-garden2024 b6f70c8944b6636dcc38dc31b811b54990976ab6d9722380354a2a09d36def36 triangles 9 boxes 0 surface triangles 9 visible m2 14.97 max error m 4.3e-07
+Box corner clearance m -0.003
+U62 Q03-274497690-garden2024 e84d0e9cf8ffb800ef1e72bc7f11738a494f6c348a9aabab08563b6b685f2a53 triangles 24065 boxes 11 surface triangles 17 visible m2 195.681 max error m 0
+Box corner clearance m -0.003
+U64 Q03-274497692-garden2024 b88eec256f820812edebb5b30089af5539d41eef36ebe537b394864b2d52ffc4 triangles 23481 boxes 7 surface triangles 9 visible m2 16.593 max error m 0
+Box corner clearance m -0.003
+U66 Q03-274497694-garden2024 787eb9fe538b6988d559540b207a76825cf0b3534b95c87de5199fb240a74fe0 triangles 877 boxes 4 surface triangles 13 visible m2 81.614 max error m 3.8e-07
+Box corner clearance m -0.003
+P13 Q03-274846105-garden2024 0c89485c58ca4c72dd05778ec88f33e7837aa46d1f7c02ce7c77231ce07963f3 triangles 27811 boxes 8 surface triangles 11 visible m2 57.212 max error m 4.3e-07
+Box corner clearance m -0.003
+P14 Q03-274846108-garden2024 2bc78707eec2e1df5e187f40ee7223458e807e389c6258906cdb1c2eb430d0cb triangles 51691 boxes 18 surface triangles 31 visible m2 107.943 max error m 4.6e-07
+Box corner clearance m -0.003
+Z15 Q03-274846110-garden2024 31e7a29a6180d4ffc6bf609aa0785d5ad232182b41a48970d2a6a9f51d1a97a0 triangles 23761 boxes 9 surface triangles 13 visible m2 128.358 max error m 3.3e-07
+Box corner clearance m -0.003
+K62 Q03-274846218-garden2024 c0ee46f54efea43e4f2c7457775f06e6191712e9a46a08934f9e9d37d558dc09 triangles 26603 boxes 7 surface triangles 11 visible m2 47.8 max error m 0
+Box corner clearance m 0
+63 Q03-274846219-garden2024 b05a87cb830327a038397709b36912fc24788eb73e438390c0072b12875472c5 triangles 21585 boxes 0 surface triangles 21 visible m2 49.501 max error m 4.6e-07
+Box corner clearance m -0.003
+K64 Q03-274846223-garden2024 45f53cb5263e6327a59085a010806c26e24d79c635788ed457212c327ec325a5 triangles 44649 boxes 7 surface triangles 9 visible m2 10.444 max error m 0
+Box corner clearance m -0.003
+65 Q03-274846224-garden2024 b1bd4727b9256e34287952f4215664f4f5f66f16a0ffdda8c292e49da8252411 triangles 53669 boxes 20 surface triangles 13 visible m2 153.613 max error m 0
+Box corner clearance m -0.003
+67 Q03-274846228-garden2024 004bca0a81eb4ce6f72d0d51b1d418b9281d960b58c578cdf3c1613127cc6185 triangles 48015 boxes 21 surface triangles 15 visible m2 117.426 max error m 4.1e-07
+Box corner clearance m 0
+69 Q03-274846233-garden2024 f3a54a00a9b58559212b423aedb7d88e08e499dbe09a31b65c9e5d1d8cf4722f triangles 21575 boxes 0 surface triangles 11 visible m2 37.329 max error m 0
+Box corner clearance m -0.003
+69A Q03-274846235-garden2024 20e80aa8e5684bf060d937029281ac56d7e557df193bd8ed8858fa5714693a0b triangles 45079 boxes 8 surface triangles 7 visible m2 9.906 max error m 3.1e-07
+Box corner clearance m -0.003
+71 Q03-274846242-garden2024 64746b4da4e5402e2e975fecd4ddfd74cf4f4206a05673b91b4a5c5bf2c775f2 triangles 25782 boxes 18 surface triangles 18 visible m2 271.822 max error m 5.1e-07
+Box corner clearance m -0.003
+73 Q03-274846248-garden2024 3e5b1ab6c1ac6c62a59bebc31425ab5816d549c8d91f5e91e207ce68e2ce3448 triangles 25787 boxes 19 surface triangles 23 visible m2 211.636 max error m 3.6e-07
+Box corner clearance m -0.003
+75 Q03-274846250-garden2024 78b67ad642ebff3cc351c37dc03a2d70e7b758c8dd54a04e608ea503f960f008 triangles 26451 boxes 21 surface triangles 15 visible m2 208.87 max error m 0
+Box corner clearance m -0.003
+77 Q03-274846253-garden2024 6215c6876267224695bba56c4d3c2c6b8c2aad356ada538d8fdfee8f5d49a8f0 triangles 22905 boxes 6 surface triangles 9 visible m2 68.579 max error m 0
+Box corner clearance m -0.003
+296 Q03-274846296-garden2024 507567d58edc531fc4e82c3b375c4a05c9eea57d5b35abb51afd91960ec83575 triangles 22841 boxes 6 surface triangles 17 visible m2 116.967 max error m 4.8e-07
+116 disjoint patches against 1067 boxes
+36 paired layers, 36 route fragments vs 1067 boxes, minimum horizontal clearance m 0.34
+New boxes and patches clear of 11 road buffers
+CHECK Q03-1233246652-garden2024 U71 FBX 7400 3475 triangles bounds m 6.8e-07 45 packed images
+CHECK Q03-274469295-garden2024 P16 FBX 7400 34629 triangles bounds m 2.5e-07 54 packed images
+CHECK Q03-274469319-garden2024 U67 FBX 7400 59790 triangles bounds m 1.43e-06 48 packed images
+CHECK Q03-274469320-garden2024 68 FBX 7400 23923 triangles bounds m 4.5e-07 45 packed images
+CHECK Q03-274469321-garden2024 U69 FBX 7400 23502 triangles bounds m 9.4e-07 54 packed images
+CHECK Q03-274469322-garden2024 U69A FBX 7400 939 triangles bounds m 3.3e-07 36 packed images
+CHECK Q03-274469324-garden2024 70 FBX 7400 24947 triangles bounds m 3.6e-07 51 packed images
+CHECK Q03-274469325-garden2024 70A FBX 7400 24893 triangles bounds m 1.1e-06 45 packed images
+CHECK Q03-274469326-garden2024 72 FBX 7400 49537 triangles bounds m 8.9e-07 51 packed images
+CHECK Q03-274469327-garden2024 74 FBX 7400 24811 triangles bounds m 8.8e-07 48 packed images
+CHECK Q03-274469994-garden2024 P15 FBX 7400 51516 triangles bounds m 3.7e-07 48 packed images
+CHECK Q03-274469996-garden2024 U73 FBX 7400 3087 triangles bounds m 2.7e-07 45 packed images
+CHECK Q03-274469997-garden2024 U75 FBX 7400 12948 triangles bounds m 1.6e-06 48 packed images
+CHECK Q03-274469998-garden2024 76 FBX 7400 44267 triangles bounds m 4.3e-07 42 packed images
+CHECK Q03-274470000-garden2024 78A FBX 7400 25021 triangles bounds m 1.13e-06 48 packed images
+CHECK Q03-274470002-garden2024 80 FBX 7400 23518 triangles bounds m 4.8e-07 51 packed images
+CHECK Q03-274470003-garden2024 82 FBX 7400 24671 triangles bounds m 3.3e-07 48 packed images
+CHECK Q03-274483410-garden2024 U68 FBX 7400 9 triangles bounds m 1.5e-07 48 packed images
+CHECK Q03-274497690-garden2024 U62 FBX 7400 24065 triangles bounds m 4.2e-07 51 packed images
+CHECK Q03-274497692-garden2024 U64 FBX 7400 23481 triangles bounds m 4.6e-07 48 packed images
+CHECK Q03-274497694-garden2024 U66 FBX 7400 877 triangles bounds m 3.8e-07 39 packed images
+CHECK Q03-274846105-garden2024 P13 FBX 7400 27811 triangles bounds m 2.6e-07 48 packed images
+CHECK Q03-274846108-garden2024 P14 FBX 7400 51691 triangles bounds m 4.6e-07 51 packed images
+CHECK Q03-274846110-garden2024 Z15 FBX 7400 23761 triangles bounds m 2.3e-07 51 packed images
+CHECK Q03-274846218-garden2024 K62 FBX 7400 26603 triangles bounds m 2e-07 48 packed images
+CHECK Q03-274846219-garden2024 63 FBX 7400 21585 triangles bounds m 4.6e-07 36 packed images
+CHECK Q03-274846223-garden2024 K64 FBX 7400 44649 triangles bounds m 3e-07 36 packed images
+CHECK Q03-274846224-garden2024 65 FBX 7400 53669 triangles bounds m 3.6e-07 51 packed images
+CHECK Q03-274846228-garden2024 67 FBX 7400 48015 triangles bounds m 1.72e-06 42 packed images
+CHECK Q03-274846233-garden2024 69 FBX 7400 21575 triangles bounds m 2.6e-07 57 packed images
+CHECK Q03-274846235-garden2024 69A FBX 7400 45079 triangles bounds m 2.7e-07 51 packed images
+CHECK Q03-274846242-garden2024 71 FBX 7400 25782 triangles bounds m 8.5e-07 51 packed images
+CHECK Q03-274846248-garden2024 73 FBX 7400 25787 triangles bounds m 6.3e-07 45 packed images
+CHECK Q03-274846250-garden2024 75 FBX 7400 26451 triangles bounds m 1.86e-06 45 packed images
+CHECK Q03-274846253-garden2024 77 FBX 7400 22905 triangles bounds m 6.1e-07 45 packed images
+CHECK Q03-274846296-garden2024 296 FBX 7400 22841 triangles bounds m 1.1e-07 42 packed images
+CHECK_ALL 36

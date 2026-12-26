@@ -10,7 +10,22 @@ namespace Tavda3D
     public sealed class TavdaWorldBootstrap : MonoBehaviour
     {
         public bool loadDistrict;
+        public TavdaStudies Studies { get; private set; }
+        public void SetStudy(bool enabled,int frame)
+        {
+            if (Studies==null) return;
+            if (enabled && Kirova && !Detailed) ShowKirova(true);
+            Studies.Select(enabled,frame);
+        }
         public TavdaKirova Kirova { get; private set; }
+        public IReadOnlyList<TavdaNeighborhood> Neighborhoods { get; private set; } = Array.Empty<TavdaNeighborhood>();
+        public bool NeighborhoodDetail { get; private set; } = true;
+        public void ShowNeighborhoods(bool enabled)
+        {
+            NeighborhoodDetail=enabled;
+            foreach(var area in Neighborhoods) area.Show(enabled);
+            Physics.SyncTransforms();
+        }
         public TavdaEast East { get; private set; }
         public bool EastDetailed { get; private set; } = true;
         public void ShowEast(bool detailed)
@@ -99,6 +114,9 @@ namespace Tavda3D
 
         void Update()
         {
+            if (Studies!=null && Input.GetKeyDown(KeyCode.T)) SetStudy(!Studies.Enabled,Studies.Current);
+            if (Studies!=null && Input.GetKeyDown(KeyCode.Y)) SetStudy(true,(Studies.Current+1)%TavdaStudies.Labels.Length);
+            if (Input.GetKeyDown(KeyCode.J)) ShowNeighborhoods(!NeighborhoodDetail);
             if (Input.GetKeyDown(KeyCode.U)) ShowEast(!EastDetailed);
             if (Input.GetKeyDown(KeyCode.K)) ShowKirova(!Detailed);
             if (Input.GetKeyDown(KeyCode.B)) showIllustrativeDetails = !showIllustrativeDetails;
@@ -138,9 +156,11 @@ namespace Tavda3D
             var green = new List<GameObject>();
             var props = new List<GameObject>();
             Transform school = null;
+            var blocks=new List<TavdaNeighborhood>();
             TavdaEast east = null;
             TavdaKirova row = null;
             GameObject baseline = null;
+            var studies=new TavdaStudies();
             static Vector3 Origin(Row item)
             {
                 var p = (List<object>)item["origin_world"];
@@ -164,6 +184,12 @@ namespace Tavda3D
                     var tile = new GameObject(id) { isStatic = true };
                     tile.transform.SetParent(group.transform,false);
                     if (id == "Q01") school = tile.transform;
+                    TavdaNeighborhood area=null;
+                    if (id=="Q03" || id=="Q06")
+                    {
+                        area=new TavdaNeighborhood(tile.transform,(List<object>)manifest["house_ids"],shader,tri,materials,fresh,props,NeighborhoodDetail);
+                        blocks.Add(area);
+                    }
                     if (id == "Q04")
                         east = new TavdaEast(tile.transform,(List<object>)manifest["house_ids"],shader,tri,materials,fresh,EastDetailed);
                     if (id == "Q02")
@@ -171,7 +197,7 @@ namespace Tavda3D
                         baseline = new GameObject("Previous street");
                         baseline.transform.SetParent(tile.transform,false);
                         baseline.SetActive(!Detailed);
-                        row = new GameObject("Kirova 2018-19").AddComponent<TavdaKirova>();
+                        row = new GameObject("Kirova mixed dates").AddComponent<TavdaKirova>();
                         row.transform.SetParent(tile.transform,false);
                         row.gameObject.SetActive(Detailed);
                         var sites = new HashSet<int>();
@@ -189,10 +215,13 @@ namespace Tavda3D
                             throw new InvalidDataException("Wrong vertex count in " + file);
                         var pos = Origin(item);
                         bool isGround = file == prefix + "ground.bytes";
-                        var parent = id=="Q02" && !isGround ? baseline.transform :
+                        var parent = area!=null && area.Replaces(file) ? area.Original.transform :
+                            id=="Q02" && !isGround ? baseline.transform :
                             id=="Q04" && !isGround ? east.Previous.transform : tile.transform;
                         var part = TavdaQuarterMesh.InstantiatePart(data,parent,Path.GetFileNameWithoutExtension(file),
-                            pos,shader,tri,materials,fresh,!isGround);
+                            pos,shader,tri,materials,fresh,!isGround &&
+                            file!="q08_patches.bytes" && file!="q08_garden.bytes" &&
+                            file!="q23_soil.bytes" && file!="q23_trees.bytes" && file!="q23_yard.bytes");
                         // One continuous collider covers all roads, paint and terrain in the selection.
                         if (file == "q01_ground.bytes")
                         {
@@ -215,9 +244,12 @@ namespace Tavda3D
                 foreach (string required in new [] { "floor_1", "floor_2", "vegetation", "optional", "g1_school1", "roads_seams_nw" })
                     if (!seen.Contains("q01_" + required + ".bytes"))
                         throw new InvalidDataException("Incomplete school " + required);
+                studies.Build(group.transform,row,shader,tri,materials,fresh,green,props);
+                studies.Select(Studies?.Enabled ?? true,Studies?.Current ?? 0);
             }
             catch
             {
+                studies.Release();
                 if (row) row.Release();
                 Destroy(group);
                 foreach (var mesh in fresh) Destroy(mesh);
@@ -230,6 +262,9 @@ namespace Tavda3D
                 foreach (var mesh in meshes) Destroy(mesh);
             }
             if (Kirova) Kirova.Release();
+            Studies?.Release();
+            Studies=studies;
+            Neighborhoods=blocks;
             East = east;
             Kirova = row;
             proxies = baseline;
@@ -331,7 +366,7 @@ namespace Tavda3D
                     View("57 and 59",-1134,-145,4,45,-5);
                     View("57 west · uncertain",-1164.5f,-157,16.2f,36);
                     View("57 east · candidate",-1146.8f,-152,16.7f,37);
-                    View("59 · construction study",-1133,-148,20,46,-5);
+                    View("59 · June 2024",-1133,-148,20,46,-5);
                     View("Behind 57 and 59",-1135,-192,197,55,4,2);
                     View("Roof lines",-1142,-171,0,56,81,40);
                     foreach (var site in Kirova.Sites)
@@ -368,12 +403,43 @@ namespace Tavda3D
                 Yard("43 and Rabochaya", -1340, 58, -275, 47);
                 Yard("49 and east plot", -1274, 63, -257, 52);
                 East?.AddViews(cam.teleportPoints);
+                foreach (var block in blocks) block.Views(cam.teleportPoints);
+                if(cells.Contains("Q14"))
+                {
+                    void Survey(string label,Vector3 pos,Vector3 target,float fov)
+                    {
+                        cam.teleportPoints.Add(new TavdaTeleportPoint {Name="Survey · "+label,
+                            Position=pos, LookTarget=target, VerticalFieldOfView=fov});
+                    }
+                    Survey("Full district",new Vector3(-1069,1400,-504),new Vector3(-1069,34,-506),54);
+                    Survey("60 Kirova trees",new Vector3(-1186,44,-127),new Vector3(-1166,46,-111),51);
+                    Survey("School parking",new Vector3(-1209,51,-283),new Vector3(-1223,36,-309),42);
+                    Survey("School trees · July 2020",new Vector3(-1214,42,-318),new Vector3(-1195,44.5f,-336),42);
+                    Survey("Kirova median",new Vector3(-917,43,-44),new Vector3(-894,43,-51),46);
+                    Survey("Junction across Q15, Q16 and Q35",new Vector3(-472,56,-495),new Vector3(-469,29,-510),48);
+                    Survey("57 Kirova · June 2019",new Vector3(-1158,38.95f,-160),new Vector3(-1151.44f,36.9f,-167.02f),36);
+                    Survey("Northern grade",new Vector3(-1360,102,-555),new Vector3(-1210,28,-878),49);
+                    Survey("Bazhova 17",new Vector3(-1702,52,-241),new Vector3(-1681,38,-251),50);
+                    Survey("Lenina 46",new Vector3(-717,80,-545),new Vector3(-689,27,-651),46);
+                    Survey("Kirova west",new Vector3(-1480,94,-100),new Vector3(-1381,37,-184),54);
+                    Survey("Uritskogo link",new Vector3(-1410,54,-67),new Vector3(-1343,38,-52),51);
+                    Survey("Sverdlova link",new Vector3(-1416,59,42),new Vector3(-1350,38,68),52);
+                    Survey("79 Kirova",new Vector3(-750,39,-28),new Vector3(-741,39,-52),44);
+                    Survey("79 Kirova garden",new Vector3(-727,65,-96),new Vector3(-740,37,-62),54);
+                    Survey("Northeast corner",new Vector3(-1069.69f,32.96f,-493),new Vector3(-1063.89f,33.65f,-511.13f),36);
+                    Survey("Northeast grade",new Vector3(-1028,76,-531),new Vector3(-943,25,-703),52);
+                    Survey("West of school",new Vector3(-1344,43,-344),new Vector3(-1371,36,-323),40);
+                    Survey("Western plot",new Vector3(-1410,60,-300),new Vector3(-1379,35,-318),50);
+                    Survey("Northwest corner",new Vector3(-1402,46,-676),new Vector3(-1425,28,-700),54);
+                    Survey("Northwest grade",new Vector3(-1490,92,-594),new Vector3(-1413,24,-724),52);
+                }
             }
             cam.MoveTo(cam.teleportPoints[0]);
         }
 
         void OnDestroy()
         {
+            Studies?.Release();
             if (sky && RenderSettings.skybox==sky) RenderSettings.skybox=previousSky;
             if (sky) Destroy(sky);
             foreach (var m in meshes) if(m) Destroy(m);

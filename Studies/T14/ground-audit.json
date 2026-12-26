@@ -1,0 +1,59 @@
+{
+  "ground": {
+    "yard_79_drive": {
+      "triangles": 24,
+      "area_m2": 75.56377509008962,
+      "plan_render_only": "yard_79_drive"
+    },
+    "yard_79_wheel": {
+      "triangles": 14,
+      "area_m2": 17.874452098512847,
+      "plan_render_only": "yard_79_wheel"
+    },
+    "yard_79_gardenRow": {
+      "triangles": 26,
+      "area_m2": 24.575346314316448,
+      "plan_render_only": "yard_79_strips"
+    },
+    "yard_79_strips": {
+      "triangles": 48,
+      "area_m2": 54.94150269356305,
+      "plan_render_only": "yard_79_strips"
+    },
+    "yard_79_soil": {
+      "triangles": 6,
+      "area_m2": 175.0166536064571,
+      "plan_render_only": "yard_79_soil"
+    },
+    "yard_79_yard": {
+      "triangles": 73,
+      "area_m2": 603.2612652382786,
+      "plan_render_only": "yard_79_yard"
+    },
+    "yard_79_paleBand": {
+      "triangles": 9,
+      "area_m2": 19.57951717061951,
+      "plan_render_only": "yard_79_yard"
+    },
+    "yard_79_eastPatch": {
+      "triangles": 2,
+      "area_m2": 9.889658941384369,
+      "plan_render_only": "yard_79_eastPatch"
+    },
+    "yard_79_frontBed": {
+      "triangles": 6,
+      "area_m2": 18.967479113674926,
+      "plan_render_only": "yard_79_frontBed"
+    }
+  },
+  "strip_vertices_inside_parent": {
+    "B24A": 8,
+    "B24B": 8,
+    "B24C": 8,
+    "B24D": 8,
+    "B24W": 1
+  },
+  "property_material_batches": 27,
+  "property_triangles": 21024,
+  "object_names_in_property": false
+}

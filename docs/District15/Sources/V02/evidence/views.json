@@ -1,0 +1,163 @@
+{
+  "reviewed": "2026-12-26",
+  "sources": {
+    "S1": {
+      "capture": "2019-06",
+      "url": "https://www.google.com/maps/@58.0447857,65.2547812,83a,48.9y,7.6h,83.14t/data=!3m7!1e1!3m5!1sArw_IEgFCm_UFNW4W950Vw!2e0",
+      "view": "Rear. Also 0.9 degrees at 75y",
+      "observation": "Half-open turquoise garage beside wood stack and hipped log house. Motorcycle rear left, blue sidecar at right with horizontal spare. Left mirror, tall screen and tail lights.",
+      "confidence": "High class and site, moderate pose"
+    },
+    "S2": {
+      "capture": "2019-06",
+      "url": "https://www.google.com/maps/@58.0448387,65.2544354,83a,47.3y,70.78h,86.59t/data=!3m7!1e1!3m5!1sfzlFuBTLCRtCGFlbNSlg7g!2e0",
+      "view": "Left oblique from west",
+      "observation": "Bike front towards garage. Dark slim wheels, long saddle profile and blue sidecar behind. Same stack and gable.",
+      "confidence": "Moderate, same capture run"
+    },
+    "S3": {
+      "capture": "2019-06",
+      "url": "https://www.google.com/maps/@58.0447595,65.2549522,83a,75y,358.36h,82.94t/data=!3m7!1e1!3m5!1spV7OTKLX2wCQG3aQ0moBWg!2e0",
+      "view": "Westward 286.25, north 358.36 and NE 39.82",
+      "observation": "Hedge masks garage. Brick cottage and gray gate aprons appear clear. Behind 59 fence hidden.",
+      "confidence": "High landmarks, low occupancy coverage"
+    },
+    "S4": {
+      "capture": "2019-06",
+      "url": "https://www.google.com/maps/@58.0446821,65.2554479,83a,75y,17.11h,83.39t/data=!3m7!1e1!3m5!1sZa4c1bvn1HXpVgmxTq83mA!2e0",
+      "view": "59A, also 335.83 degrees",
+      "observation": "Pale hip, west green doors and low pickets. Apron clear in this pass. Solid east panels by next entry.",
+      "confidence": "High visible strip"
+    },
+    "M1": {
+      "capture": "2026-07-08",
+      "url": "https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996865621&mrc%5BsegmentIndex%5D=99&z=18",
+      "view": "WNW about 286 degrees. Camera and lens unknown",
+      "observation": "Rear three-quarter. Short pale hood and cab, light blue side panel, dark edging, folded blue rear, pale pressed gate with two dark straps, small red rear lights. Grass under wheels.",
+      "confidence": "High sequence, moderate position, low property attribution"
+    },
+    "M2": {
+      "capture": "2026-07-08",
+      "url": "https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996865632&mrc%5BsegmentIndex%5D=98&z=18",
+      "view": "WNW about 286 degrees. Camera and lens unknown",
+      "observation": "Pole masks tail. Cab partly behind foreground pickets. White hip and sheet gate between log houses.",
+      "confidence": "High sequence, moderate position, low property attribution"
+    },
+    "M3": {
+      "capture": "2026-07-08",
+      "url": "https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996865631&mrc%5BsegmentIndex%5D=97&z=18",
+      "view": "WNW about 286 degrees. Camera and lens unknown",
+      "observation": "Same silhouette across junction, stationary relative to pale hip and sheet gate.",
+      "confidence": "High sequence, moderate position, low property attribution"
+    },
+    "M4": {
+      "capture": "2026-07-08",
+      "url": "https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996865622&mrc%5BsegmentIndex%5D=100&z=18",
+      "view": "WNW about 286 degrees. Camera and lens unknown",
+      "observation": "Truck beyond right crop. Turquoise west doors of 59A, sheet panels and 59 scallops visible. No vehicle resolved on 59 apron.",
+      "confidence": "High sequence, moderate position, low property attribution"
+    },
+    "M5": {
+      "capture": "2024-06-11",
+      "url": "https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=1593141248&mrc%5BsegmentIndex%5D=100&z=18",
+      "view": "WNW about 286 degrees",
+      "observation": "Clear grass frontage near pale hip between blue-green doors. Low material behind sheets at 59. No positive parked vehicle or motorcycle.",
+      "confidence": "Moderate visible frontage only"
+    },
+    "M6": {
+      "capture": "2026-07-08",
+      "url": "https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996821936&mrc%5BsegmentIndex%5D=102&z=18",
+      "view": "ESE, opposite carriageway",
+      "observation": "Median rows mask most target properties. Distant traffic excluded.",
+      "confidence": "Low"
+    },
+    "G1": {
+      "capture": null,
+      "url": "https://www.google.com/maps/@58.044996,65.25505,110m/data=!3m1!1e3",
+      "view": "North up, 1280 by 760, 10 m about 63 pixels",
+      "observation": "Dark vehicle-sized mark between 59A west doors and street. Open 59 outline and adjacent hipped roofs. No more assignable vehicles.",
+      "confidence": "Moderate"
+    },
+    "G2": {
+      "capture": null,
+      "url": "https://www.google.com/maps/@58.04478,65.25541,44m/data=!3m1!1e3",
+      "view": "North up, 1280 by 760, 5 m about 63 pixels",
+      "observation": "Dark outline with pale patch on 59A apron. Same view family as G1. No assignable wheel, make or front.",
+      "confidence": "Moderate axis, low form"
+    },
+    "A1": {
+      "capture": "2021-04-15",
+      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/41468/18/78893/178589",
+      "view": "North up, z18, about 0.316 m per displayed pixel",
+      "observation": "East, white hip, garage apron and 59. Surface patches and tree shadow. No separable vehicle.",
+      "confidence": "Low for parking"
+    },
+    "A2": {
+      "capture": "2021-04-15",
+      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/41468/18/78893/178588",
+      "view": "North up, z18, about 0.316 m per displayed pixel",
+      "observation": "West portion. Small high-contrast patches cannot distinguish stack, ground or vehicle. No defensible count.",
+      "confidence": "Low for parking"
+    },
+    "B1": {
+      "capture": "2024-09-20",
+      "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/78893/178589",
+      "view": "North up, z18, about 0.316 m per displayed pixel",
+      "observation": "East, white hip, garage apron and 59. Surface patches and tree shadow. No separable vehicle.",
+      "confidence": "Low for parking"
+    },
+    "B2": {
+      "capture": "2024-09-20",
+      "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/78893/178588",
+      "view": "North up, z18, about 0.316 m per displayed pixel",
+      "observation": "West portion. Small high-contrast patches cannot distinguish stack, ground or vehicle. No defensible count.",
+      "confidence": "Low for parking"
+    },
+    "AM": {
+      "capture": "2021-04-15",
+      "url": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2024_r00/MapServer/5/query?geometry=65.25505,58.04495&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json",
+      "view": "Metadata query",
+      "observation": "Maxar WV02 719867, 0.5 m source, 5 m accuracy field",
+      "confidence": "Date verified at query point"
+    },
+    "BM1": {
+      "capture": "2024-09-20",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?geometry=65.25543,58.04477&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=1&mapExtent=65.25405,58.04455,65.25595,58.04548&imageDisplay=450,415,96&returnGeometry=false&f=pjson",
+      "view": "Metadata query",
+      "observation": "Vantor WV03 3892354, 0.31 m source, 5 m accuracy field",
+      "confidence": "Date verified at query point"
+    },
+    "BM2": {
+      "capture": "2024-09-20",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?geometry=65.25454,58.04488&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=1&mapExtent=65.25405,58.04455,65.25595,58.04548&imageDisplay=450,415,96&returnGeometry=false&f=pjson",
+      "view": "Metadata query",
+      "observation": "Same WV03 block at second point",
+      "confidence": "Date verified at query point"
+    },
+    "P1": {
+      "capture": null,
+      "url": "https://tavda.info/",
+      "view": "Public portal",
+      "observation": "Park entrance photo without matching frontage clues. Excluded.",
+      "confidence": "Unlocated for scope"
+    },
+    "P2": {
+      "capture": null,
+      "url": "https://www.bing.com/images/search?q=Tavda+Kirova+59a+Sverdlovsk+street+photo",
+      "view": "Image search",
+      "observation": "No results returned.",
+      "confidence": "None"
+    }
+  },
+  "blocked_or_failed_links": {
+    "west": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Arw_IEgFCm_UFNW4W950Vw&heading=349&pitch=-7&fov=77",
+    "east": "https://www.google.com/maps/@?api=1&map_action=pano&pano=IPjZOAkCS2SNPjRmiWFHTA&heading=17&pitch=-7&fov=77",
+    "june": "https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=1593141438&mrc%5BsegmentIndex%5D=99&z=18",
+    "gate": "https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=1593141443&mrc%5BsegmentIndex%5D=104&z=18",
+    "y1593141440_100": "https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=1593141440&mrc%5BsegmentIndex%5D=100&z=18",
+    "esri": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=65.25405,58.04455,65.25595,58.04548&bboxSR=4326&size=450,415&imageSR=3857&format=jpg&f=image",
+    "truck": "https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996865621&mrc%5BsegmentIndex%5D=98&z=18",
+    "Public photo search": "https://www.google.com/search?tbm=isch&q=Tavda+Kirova+59a+57+Sverdlovsk+Tavda+street+photo",
+    "2GIS": "https://2gis.ru/tavda/geo/70030076141927765/65.2534%2C58.04485?m=65.25505%2C58.04485%2F19"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "T14_Leaf": {
+    "roughness": 0.59,
+    "metallic": 0,
+    "smoothness": 0.41000000000000003,
+    "base": "Leaf_base.png",
+    "normal": "Leaf_normal.png"
+  },
+  "T14_Olive": {
+    "roughness": 0.59,
+    "metallic": 0,
+    "smoothness": 0.41000000000000003,
+    "base": "Olive_base.png",
+    "normal": "Olive_normal.png"
+  },
+  "T14_Deep": {
+    "roughness": 0.59,
+    "metallic": 0,
+    "smoothness": 0.41000000000000003,
+    "base": "Deep_base.png",
+    "normal": "Deep_normal.png"
+  },
+  "T14_Pale": {
+    "roughness": 0.59,
+    "metallic": 0,
+    "smoothness": 0.41000000000000003,
+    "base": "Pale_base.png",
+    "normal": "Pale_normal.png"
+  },
+  "T14_Wood": {
+    "roughness": 0.81,
+    "metallic": 0,
+    "smoothness": 0.18999999999999995,
+    "base": "Wood_base.png",
+    "normal": "Wood_normal.png"
+  },
+  "T14_Band": {
+    "roughness": 0.59,
+    "metallic": 0,
+    "smoothness": 0.41000000000000003,
+    "sRGB": "bca45e"
+  },
+  "T14_West": {
+    "roughness": 0.59,
+    "metallic": 0,
+    "smoothness": 0.41000000000000003,
+    "sRGB": "a49265"
+  },
+  "T14_Merged": {
+    "roughness": 0.59,
+    "metallic": 0,
+    "smoothness": 0.41000000000000003,
+    "sRGB": "42603f"
+  },
+  "T14_Shadow": {
+    "roughness": 0.59,
+    "metallic": 0,
+    "smoothness": 0.41000000000000003,
+    "sRGB": "526260"
+  },
+  "T14_Cover": {
+    "roughness": 0.59,
+    "metallic": 0,
+    "smoothness": 0.41000000000000003,
+    "sRGB": "dfdac5"
+  }
+}

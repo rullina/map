@@ -34,6 +34,8 @@ namespace Tavda3D
                 if (root.ActiveGroup.childCount != cells.Count) throw new Exception("Cell count");
                 TavdaKirova.Check(root,cam);
                 TavdaEast.Check(root);
+                if (root.Neighborhoods.Count!=2) throw new Exception("Missing property overlays");
+                foreach (var block in root.Neighborhoods) block.Check();
                 int modules = 0;
                 foreach (string id in cells)
                 {

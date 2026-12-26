@@ -1,0 +1,66 @@
+{
+  "asset": "T01-T001",
+  "parent": "Q01/93323430",
+  "building": "291268462",
+  "address": "29 Pushkina",
+  "revision": "8c99b0e6cc8c983e0667c72e6f687e17587fa1df",
+  "source_sha256": {
+    "tools/Q01/plants.csv": "bb298cb2e7ee8f4d5089f6c976c45b4e036242c5818df9803fa7d3f7774831f1",
+    "tools/Q01/source.json": "85607879d3cbe5076e5e6f1eb9de1b1c9ccdd39a9611fb3a5825573057a75127",
+    "tools/Q01/grid.json": "d487cc1b25d9b9cc4b88ccffac4df3fbe0048db83844ce15f8709dcd743e408a",
+    "tools/Q01/height_Q01.png": "4898743250db4d54e7cd313cd635129840c32f8b5ebb028d23d400d090ddc62a",
+    "Assets/StreamingAssets/quarters/q01_override.json": "9b453a2f4f8e54c617b52c4985a2657e875af910b1b12918f23ac32e25b5b748"
+  },
+  "units": "m",
+  "unity_world_xyz": [
+    -1194.582,
+    35.999237048905165,
+    -337.158
+  ],
+  "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+  ],
+  "scale": [
+    1,
+    1,
+    1
+  ],
+  "module": "q01_vegetation.bytes",
+  "module_origin_xyz": [
+    -1219.0,
+    35.0,
+    -356.0
+  ],
+  "module_local_xyz": [
+    24.417999999999893,
+    0.9992370489051652,
+    18.841999999999985
+  ],
+  "blender_xyz": "east north up",
+  "gltf_xyz": "east up south",
+  "source": "T01-T001.blend",
+  "export": "T01-T001.glb",
+  "observation": "July 2020, P63 and P66. Crown area comparison only in 2024.",
+  "position_uncertainty": "Several metres. Crown partition and root are inferred. Do not snap to a proxy.",
+  "activation": "Study only. No confirmed one-to-one match. Hold until Q01 resolves proxy review and dates.",
+  "replace_ids": [],
+  "remove_colliders": [],
+  "review_ids": [
+    "tree--1199.230--332.526",
+    "bush--1189.957--339.854",
+    "bush--1188.805--333.896",
+    "bush--1189.114--335.224",
+    "bush--1193.238--334.072",
+    "bush--1194.442--340.429",
+    "bush--1198.108--337.281",
+    "bush--1196.704--336.065",
+    "bush--1190.019--333.100",
+    "bush--1198.863--340.670",
+    "bush--1194.605--334.422",
+    "bush--1191.487--342.663",
+    "bush--1191.805--340.482"
+  ]
+}

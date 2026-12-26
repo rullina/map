@@ -1,0 +1,11 @@
+parent,scope,target,action,asset_ids,restriction
+Q14-274846255,2026-07-08,Yard.Front_shrub,replace whole group for fenced review,T14.274846255.F26G + T14.274846255.F26P,only behind screen and retain yard_79_frontBed
+Q14-274846255,2019-06,Yard.Front_shrub,hide for historical comparison,T14.274846255.F19,partial crown only and exclude F26G F26P
+Q14-274846255,2014-09,none,add once for historical review,T14.274846255.W14,do not activate in later years without confirmation
+Q14-274846255,2024-09-20,Yard.East_canopy_uncertain,hide all three proxies in plan review,T14.274846255.E24,merged plan only and no 3D replacement
+Q14-274846255,2024-09-20,Garden.Probable_rows,hide four proxy rows in plan review,T14.274846255.B24A + B24B + B24C + B24D + B24W,plan only and no crop claim
+Q14-274846255,2024-09-20,Garden.Pale_cover_candidate,hide both forms in plan review,T14.274846255.P24A + P24B,plan only and no greenhouse claim
+Q14-274846255,2024-09-20,yard_79_gardenRow,remap to yard_79_strips for plan only,none,preserve triangles and walk mesh
+Q14-274846255,2024-09-20,yard_79_paleBand,remap to yard_79_yard for plan only,none,preserve triangles and walk mesh
+Q14-274846255,2024-09-20,none,obscuration marker,T14.274846255.N24,never plant from shadow alone
+Q14-274846255,all,yard_79_soil + yard_79_strips + yard_79_eastPatch + yard_79_frontBed,retain,none,no duplicate surface or collider

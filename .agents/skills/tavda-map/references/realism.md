@@ -23,3 +23,7 @@ Check front, rear, both sides and overhead with production culling. Isolate miss
 For "this looks unrealistic", identify the smallest testable difference in silhouette, scale, spacing, finish, wear, grade or placement. Compare a matching real view. Fix the generator or authoritative input, rebuild and replay. Check adjacent objects for unintended changes. Keep subjective preferences scoped unless the owner makes them general.
 
 Record an actionable entry in the cell review with observation, scope, expected outcome, source or pose, established cause, change, replay evidence and owner acceptance status. Route technical defects to the final checklist handoff. Do not open the historical journal here.
+
+### Camera replay
+
+Save the exact XYZ, yaw, pitch, vertical FOV, frame dimensions, switch states and asset revision. Account for the final horizontal reflection in the district camera. Isolate suspected renderers from the same eye position, then compare the silhouette against all foreground geometry. A distant crown can appear only after the nearer one is removed. Recheck the projected frame, yard-level parallax and overhead registration. A rendered outline alone cannot prove a particular tree, species, trunk or garden boundary.

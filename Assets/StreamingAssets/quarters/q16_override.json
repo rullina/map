@@ -1,0 +1,262 @@
+{
+ "quarter_id": "Q16",
+ "bounds": {
+  "min_x": -769,
+  "max_x": -469,
+  "min_z": -806,
+  "max_z": -506
+ },
+ "name": "Q16 | 46 Lenina volume study only",
+ "mesh_version": 1,
+ "terrain": "q16_ground.bytes",
+ "unity_obj_x_negated": true,
+ "strictly_static": true,
+ "seam_owner_edges": [
+  "north",
+  "west"
+ ],
+ "modules": [
+  {
+   "file": "q16_ground.obj",
+   "origin_world": [
+    -619,
+    24,
+    -656
+   ],
+   "static": true,
+   "cache": "q16_ground.bytes",
+   "triangles": 2820,
+   "vertices": 8460
+  },
+  {
+   "file": "q16_46.obj",
+   "origin_world": [
+    -619,
+    24,
+    -656
+   ],
+   "static": true,
+   "cache": "q16_46.bytes",
+   "triangles": 154,
+   "vertices": 462
+  }
+ ],
+ "house_ids": [
+  128848226,
+  175953974,
+  175953973,
+  132434601
+ ],
+ "road_profiles": [
+  {
+   "id": 46033695,
+   "width_m": 6.0,
+   "surface": "unpaved"
+  },
+  {
+   "id": 129127639,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 129127640,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 129297456,
+   "width_m": 7.5,
+   "surface": "asphalt"
+  },
+  {
+   "id": 129401812,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 129749841,
+   "width_m": 1.7,
+   "surface": "unpaved"
+  },
+  {
+   "id": 129872624,
+   "width_m": 1.7,
+   "surface": "unpaved"
+  },
+  {
+   "id": 129881381,
+   "width_m": 3.5,
+   "surface": "asphalt"
+  },
+  {
+   "id": 132401373,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 142907014,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 142907015,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 142907016,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 142907019,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 142907021,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 142907022,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 142907023,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 144905066,
+   "width_m": 3.5,
+   "surface": "asphalt"
+  },
+  {
+   "id": 145117955,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 153361123,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 153361125,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 172869995,
+   "width_m": 7.5,
+   "surface": "asphalt"
+  },
+  {
+   "id": 172869996,
+   "width_m": 7.5,
+   "surface": "asphalt"
+  },
+  {
+   "id": 182193358,
+   "width_m": 1.7,
+   "surface": "unpaved"
+  },
+  {
+   "id": 182193359,
+   "width_m": 1.7,
+   "surface": "unpaved"
+  },
+  {
+   "id": 182193360,
+   "width_m": 1.7,
+   "surface": "unpaved"
+  },
+  {
+   "id": 194231473,
+   "width_m": 3.5,
+   "surface": "unknown"
+  },
+  {
+   "id": 210239784,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 210239785,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 210239786,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 210239787,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 210239788,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 210239789,
+   "width_m": 1.7,
+   "surface": "unpaved"
+  },
+  {
+   "id": 210239790,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 219023124,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 226669313,
+   "width_m": 5.8,
+   "surface": "asphalt"
+  },
+  {
+   "id": 226669314,
+   "width_m": 3.5,
+   "surface": "asphalt"
+  },
+  {
+   "id": 231316186,
+   "width_m": 5.0,
+   "surface": "unpaved"
+  },
+  {
+   "id": 273447669,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 273447670,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 275868778,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 287215473,
+   "width_m": 3.5,
+   "surface": "unknown"
+  },
+  {
+   "id": 818120362,
+   "width_m": 3.5,
+   "surface": "unknown"
+  }
+ ]
+}

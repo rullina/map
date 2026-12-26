@@ -79,6 +79,11 @@ namespace Tavda3D
             if (name.StartsWith("yard_") || name == "terrain_grass" || name == "stadium_grass" || name == "stadium_track_clay" ||
                 name == "paving_asphalt" || name == "sidewalk_grey" || name == "gravel_road" ||
                 name == "sand_road" || name == "unpaved_estimate" || name == "road_shoulder") return false;
+            if (name.StartsWith("paint_q14_"))
+                return name=="paint_q14_Plinth" || name=="paint_q14_Siding" || name=="paint_q14_GateFrame" ||
+                       name=="paint_q14_Panel" || name=="paint_q14_Paling" || name=="paint_q14_Blue";
+            if (name.StartsWith("q07_") && (name=="q07_canopy" || name=="q07_leaves" || name=="q07_reed" || name=="q07_moss")) return false;
+            if (name=="q08_leaf" || name=="q08_hedge" || name=="q08_olive") return false;
             return !(name.StartsWith("print_") || name.StartsWith("bloom_") || name.StartsWith("foliage_") || name.StartsWith("bush_") ||
                      name.StartsWith("paint_") || name.StartsWith("trim_window") ||
                      name == "court_net" || name == "road_worn" || name == "glass_s1");

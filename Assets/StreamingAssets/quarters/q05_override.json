@@ -1,0 +1,268 @@
+{
+ "quarter_id": "Q05",
+ "bounds": {
+  "min_x": -1069,
+  "max_x": -769,
+  "min_z": -806,
+  "max_z": -506
+ },
+ "name": "Tavda northeast | Q05 preview",
+ "mesh_version": 1,
+ "terrain": "q05_ground.bytes",
+ "unity_obj_x_negated": true,
+ "strictly_static": true,
+ "seam_owner_edges": [
+  "north",
+  "west"
+ ],
+ "modules": [
+  {
+   "file": "q05_ground.obj",
+   "origin_world": [
+    -919,
+    28,
+    -656
+   ],
+   "static": true,
+   "cache": "q05_ground.bytes",
+   "triangles": 2948,
+   "vertices": 8844
+  },
+  {
+   "file": "q05_context.obj",
+   "origin_world": [
+    -919,
+    28,
+    -656
+   ],
+   "static": true,
+   "cache": "q05_context.bytes",
+   "triangles": 1610,
+   "vertices": 4830
+  },
+  {
+   "file": "q05_corner.obj",
+   "origin_world": [
+    -1063.8935383015973,
+    31.0,
+    -511.1262249635687
+   ],
+   "static": true,
+   "cache": "q05_corner.bytes",
+   "triangles": 652,
+   "vertices": 1956
+  },
+  {
+   "file": "q05_details.obj",
+   "origin_world": [
+    -1063.8935383015973,
+    31.0,
+    -511.1262249635687
+   ],
+   "static": true,
+   "cache": "q05_details.bytes",
+   "triangles": 2184,
+   "vertices": 6552
+  },
+  {
+   "file": "q05_garden.obj",
+   "origin_world": [
+    -1063.8935383015973,
+    31.0,
+    -511.1262249635687
+   ],
+   "static": true,
+   "cache": "q05_garden.bytes",
+   "triangles": 1614,
+   "vertices": 4842
+  },
+  {
+   "file": "q05_sites.obj",
+   "origin_world": [
+    -919,
+    28,
+    -656
+   ],
+   "static": true,
+   "cache": "q05_sites.bytes",
+   "triangles": 2057,
+   "vertices": 6171
+  }
+ ],
+ "house_ids": [
+  128848220,
+  128848221,
+  128969768,
+  129127641,
+  129127758,
+  129127851,
+  134742251,
+  134742252,
+  134742253,
+  134742255,
+  134742256,
+  134742257,
+  134742261,
+  134742443,
+  273447657,
+  274846084,
+  274846142,
+  274846221,
+  274846226,
+  274846230,
+  274846239
+ ],
+ "road_profiles": [
+  {
+   "id": 46033695,
+   "width_m": 6.0,
+   "surface": "unpaved"
+  },
+  {
+   "id": 129125289,
+   "width_m": 3.5,
+   "surface": "asphalt"
+  },
+  {
+   "id": 129297456,
+   "width_m": 7.5,
+   "surface": "asphalt"
+  },
+  {
+   "id": 129872624,
+   "width_m": 1.7,
+   "surface": "unpaved"
+  },
+  {
+   "id": 129881381,
+   "width_m": 3.5,
+   "surface": "asphalt"
+  },
+  {
+   "id": 129881383,
+   "width_m": 3.5,
+   "surface": "unpaved"
+  },
+  {
+   "id": 130410552,
+   "width_m": 5.8,
+   "surface": "compacted"
+  },
+  {
+   "id": 132400846,
+   "width_m": 3.5,
+   "surface": "unknown"
+  },
+  {
+   "id": 132400847,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 132400848,
+   "width_m": 3.5,
+   "surface": "unknown"
+  },
+  {
+   "id": 132400849,
+   "width_m": 3.5,
+   "surface": "unknown"
+  },
+  {
+   "id": 132400915,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 132400916,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 132644215,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 134742262,
+   "width_m": 3.5,
+   "surface": "unknown"
+  },
+  {
+   "id": 134742266,
+   "width_m": 3.5,
+   "surface": "unknown"
+  },
+  {
+   "id": 153353798,
+   "width_m": 3.5,
+   "surface": "asphalt"
+  },
+  {
+   "id": 153353799,
+   "width_m": 3.5,
+   "surface": "unknown"
+  },
+  {
+   "id": 153360710,
+   "width_m": 3.5,
+   "surface": "asphalt"
+  },
+  {
+   "id": 153361124,
+   "width_m": 3.5,
+   "surface": "unknown"
+  },
+  {
+   "id": 153361125,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 196266990,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 196266991,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 219023124,
+   "width_m": 1.7,
+   "surface": "unknown"
+  },
+  {
+   "id": 231316183,
+   "width_m": 3.5,
+   "surface": "unpaved"
+  },
+  {
+   "id": 231316184,
+   "width_m": 3.5,
+   "surface": "unknown"
+  },
+  {
+   "id": 231316186,
+   "width_m": 5.0,
+   "surface": "unpaved"
+  },
+  {
+   "id": 273447671,
+   "width_m": 3.5,
+   "surface": "unpaved"
+  },
+  {
+   "id": 274779426,
+   "width_m": 3.6,
+   "surface": "unknown"
+  },
+  {
+   "id": 400447624,
+   "width_m": 1.7,
+   "surface": "unknown"
+  }
+ ],
+ "study_only": true
+}

@@ -26,3 +26,9 @@ Record three independent reviews per feature ID: house, yard and vegetable garde
 Trace actual access paths, gates, fence runs, hard surfaces, outbuildings, cultivated or bare patches, visible rows, covered beds, greenhouses, trees and shrubs. Include small fixtures only where supported. Separate observations from provisional forms and heights. Bare soil alone cannot identify crops. Record occluded, unresolved, observed absent and inapplicable separately. Never clone garden layouts or fill missing areas with random plants.
 
 Keep each property editable in metres. Check the overhead footprint and a rear oblique against the evidence, then check paths, gate clearance, terrain contact, duplicate fences, provisional vegetation and seam continuity in Unity. Retain dated before and after views. Track the open items by ID even if the house is ready. Only the owner can close visual review.
+
+### Plants, vehicles and approaches
+
+Preserve the camera and foreground edition when replacing a reported silhouette. Identify the owning tile and exact generated components using the projected mesh, fixed generator state and stable inventory keys. A seeded tree is only an illustration. Use compatible views for each property, yard, kitchen garden, tree, shrub, fence, utility and parked vehicle. Do not infer stem count from merged foliage or vehicle identity from a roof. Keep incompatible observations mutually exclusive. Remove only verified proxy triangles and their collision geometry in the selected variant. Check the original again after switching back.
+
+Inspect at grade, below the crown, in plan and from the opposite direction. Unresolved suspended foliage belongs in a labeled diagnostic view only. Keep visible wheel and trunk contacts, clear apertures and verify each panel. Distinguish actual stair risers from obstructing fence faces before changing an entrance.

@@ -64,8 +64,8 @@ def verify(dir,review):
     roads=sh.union_all(sh.polygons(np.vstack([v for m,v in ground.items() if m in ('sidewalk_grey','paving_asphalt','gravel_road','unpaved_estimate')])[:,:,[0,2]]))
     total=gap=0
     for k,w in WAYS.items():
-        if review and w['scope'] in ('seam only','east link'):continue
-        seg=line(k).intersection(bounds)
+        if review and w['scope'] in ('seam only','east link','district link'):continue
+        seg=(line(k) if review else district_line(k)).intersection(bounds)
         missing=seg.difference(roads).length
         gap+=missing
         total+=seg.length
@@ -75,21 +75,22 @@ def verify(dir,review):
         assert 'gravel_road' not in ground
     else:
         # Check actual serialized geometry, including shoulders and floor at the boundary.
-        path=line('Uritskogo').intersection(TILE)
-        edge=LineString([(-1069,0),(-1069,60)])
-        expected=path.buffer(3,cap_style='flat').intersection(TILE)
-        for name,offset in [('gravel_road',0),('road_shoulder',.65)]:
-            actual=sh.union_all(sh.polygons(ground[name][:,:,[0,2]]))
-            full=line('Uritskogo').buffer(3,cap_style='flat')
-            design=full.buffer(offset).difference(full) if offset else full
-            section=actual.intersection(edge)
-            assert section.hausdorff_distance(design.intersection(edge))<.0001
-            if not offset:
-                assert actual.symmetric_difference(design.intersection(TILE)).area<.01
-                assert expected.difference(actual).area<.01
-            print(name,'east edge',section,'length',section.length)
-        assert len(list(csv.DictReader((DOC/'seams.csv').open())))==9
-        print('Uritskogo to Zavodskaya',path.length,'m')
+        # Both gravel streets continue past the west boundary and own the junction surface.
+        primary=sh.union_all([line(k).buffer(3,cap_style='flat') for k in ('Uritskogo','Sverdlova')])
+        design=primary.intersection(TILE)
+        gravel=sh.union_all(sh.polygons(ground['gravel_road'][:,:,[0,2]]))
+        shoulders=sh.union_all(sh.polygons(ground['road_shoulder'][:,:,[0,2]]))
+        assert gravel.symmetric_difference(design).area<.01
+        for x,lo,hi in [(-1069,0,60),(-1369,-78,-41),(-1369,43,80)]:
+            edge=LineString([(x,lo),(x,hi)])
+            for geometry,expected in [(gravel,primary),(shoulders,primary.buffer(.65).difference(primary))]:
+                cut=geometry.intersection(edge)
+                assert cut.length>1 and cut.hausdorff_distance(expected.intersection(edge))<.0001
+        rows=list(csv.DictReader((DOC/'seams.csv').open()))
+        assert len(rows)==14
+        assert {int(r['way']) for r in rows if r['neighbor']=='Q09'}=={132737938,128818929,46033688,46033689}
+        assert {int(r['way']) for r in rows if r['neighbor']=='Q11'}=={130410551,128848239,46033688}
+        print('Q09 / Q02 / Q03 gravel and shoulder cuts validated')
     for k in ['N1','N2','S1','S2']:
         w=WAYS[k]
         assert DATA['versions'][str(w['id'])][2]['oneway']=='yes'

@@ -1,5 +1,7 @@
 # Tavda 1:1 · Atlas and School No. 1
 
+[Q01.15 local merge](docs/District15/README.md) · 24 connected terrain tiles · 207 Unity views · [held studies](Studies/README.md) · [district overview](docs/District15/captures/MergedDistrict.png). The older downloads and figures below refer to previous versions.
+
 **[Q01.14 · Eastern block](docs/Q04/DISTRICT.md)** · **[Q01.13 · Satellite yard studies](docs/Q01/YARDS.md)** · **[Q01.12 · Kirova property review](docs/Q02/INTEGRATION.md)** · [Unity before and after](docs/Q01/FIELD_REVIEW.md) · School No. 1 and surroundings · 450,000 m² · **Unity 6000.3.30f1 LTS** · URP 17.3.0
 
 **[Live work map and parallel cells](docs/LIVE.md)** · **[Progress on desktop](index.html#progress)** · **[Continue on PC with one prompt](docs/NEXT.md)** · [Plan and journal](docs/ATLAS.md) · [Design](docs/IDEAS.md) · [Before and after](docs/Q01/REVIEW.md) · [Download project](https://github.com/rullina/map/archive/refs/heads/main.zip)

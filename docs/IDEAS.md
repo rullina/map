@@ -1,4 +1,4 @@
-# Design · Q01.14
+# Design · Q01.15
 
 2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -25,6 +25,12 @@ Link site, decision, evidence and code by stable IDs. Update page and data each 
 P1 · Consider · Proposal
 
 Fix viewpoint, azimuth and field of view across versions.
+
+### D-15 · Close the current set
+
+P0 · Keep · Owner
+
+Stop new assignments and combine finished work. Keep terrain coverage, individual observations and acceptance distinct.
 
 <a id="хотелки"></a>
 

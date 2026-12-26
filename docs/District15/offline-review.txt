@@ -1,0 +1,161 @@
+Q01/Q02 300 m, 57 knots, max height gap 0.0043 mm, differing material length 0.0324 mm
+Q01/Q04 300 m, 73 knots, max height gap 0.0051 mm, differing material length 0.0410 mm
+Q01/Q06 300 m, 59 knots, max height gap 0.0042 mm, differing material length 0.0000 mm
+Q01/Q08 300 m, 94 knots, max height gap 0.0071 mm, differing material length 0.4344 mm
+Q02/Q03 300 m, 76 knots, max height gap 0.0004 mm, differing material length 0.0451 mm
+Q02/Q09 300 m, 85 knots, max height gap 0.0023 mm, differing material length 0.3574 mm
+Q03/Q04 300 m, 64 knots, max height gap 0.0004 mm, differing material length 0.0134 mm
+Q03/Q14 300 m, 47 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q04/Q05 300 m, 65 knots, max height gap 0.0002 mm, differing material length 0.0140 mm
+Q04/Q15 300 m, 48 knots, max height gap 0.0004 mm, differing material length 0.0000 mm
+Q06/Q05 300 m, 45 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q06/Q07 300 m, 40 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q06/Q19 300 m, 62 knots, max height gap 0.0002 mm, differing material length 0.0000 mm
+Q05/Q16 300 m, 50 knots, max height gap 0.0002 mm, differing material length 0.0000 mm
+Q05/Q18 300 m, 43 knots, max height gap 0.0002 mm, differing material length 0.0000 mm
+Q07/Q08 300 m, 82 knots, max height gap 0.0024 mm, differing material length 0.3119 mm
+Q07/Q20 300 m, 44 knots, max height gap 0.0002 mm, differing material length 0.0000 mm
+Q07/Q22 300 m, 43 knots, max height gap 0.0002 mm, differing material length 0.0000 mm
+Q08/Q09 300 m, 44 knots, max height gap 0.0001 mm, differing material length 0.0000 mm
+Q08/Q23 300 m, 52 knots, max height gap 0.0000 mm, differing material length 0.2003 mm
+Q14/Q15 300 m, 62 knots, max height gap 0.0008 mm, differing material length 0.0305 mm
+Q14/Q33 300 m, 73 knots, max height gap 0.0008 mm, differing material length 0.0582 mm
+Q09/Q24 300 m, 39 knots, max height gap 0.0001 mm, differing material length 0.0000 mm
+Q15/Q16 300 m, 41 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q15/Q34 300 m, 50 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q16/Q17 300 m, 34 knots, max height gap 0.0002 mm, differing material length 0.0000 mm
+Q16/Q35 300 m, 41 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q17/Q18 300 m, 38 knots, max height gap 0.0001 mm, differing material length 0.0000 mm
+Q17/Q36 300 m, 34 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q18/Q19 300 m, 52 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q20/Q19 300 m, 58 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q20/Q21 300 m, 42 knots, max height gap 0.0001 mm, differing material length 0.0000 mm
+Q22/Q23 300 m, 86 knots, max height gap 0.0019 mm, differing material length 0.3510 mm
+Q22/Q21 300 m, 37 knots, max height gap 0.0001 mm, differing material length 0.0000 mm
+Q23/Q24 300 m, 40 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q33/Q34 300 m, 40 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q34/Q35 300 m, 48 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q35/Q36 300 m, 41 knots, max height gap 0.0002 mm, differing material length 0.0000 mm
+24 cells, 164 shared exits, 2.16e+06 m2, 5847 welded vertices, 11096 upward faces, zero internal open edges
+18 sites, 30 materials, 2016586 triangles, minimum road clearance 0.05498294629992406
+198 unique sites. 84 outdoor studies, six further Q04 holds. Visual acceptance remains independent.
+1181 calibrated material gains
+Q04 native prefab check: 56 sites, 3 yard only, 6 held, 2179 files verified
+Yard audit: 10 sites, 97 features, 13 separate covers, two clear approaches
+q01_g1_school1 32689 16787
+q01_g2_nw_row 5151 2601
+q01_g3_ne_row 3630 1836
+q01_g4_east_row 3288 1664
+q01_g5_sw_row 3634 1838
+q01_roads_seams_nw 3438 1768
+q01_static_details 23236 11958
+q01_vegetation 107202 37362
+q01_ground 2951 2310
+q01_optional 12126 5534
+q01_floor_1 29561 14828
+q01_floor_2 27756 13920
+Total 112406 trees 222
+Yard audit: 10 sites, 97 features, 13 separate covers, two clear approaches
+q01_g1_school1 32689 16787
+q01_g2_nw_row 5151 2601
+q01_g3_ne_row 3630 1836
+q01_g4_east_row 3288 1664
+q01_g5_sw_row 3634 1838
+q01_roads_seams_nw 3438 1768
+q01_static_details 23236 11958
+q01_vegetation 107202 37362
+q01_ground 2951 2310
+q01_optional 12126 5534
+q01_floor_1 29561 14828
+q01_floor_2 27756 13920
+Total 112406 trees 222
+Repeat build OK. Updated files: ['tools\\Q01\\plants.csv', 'docs\\Q01\\seams.csv']
+q01_g1_school1.obj 32689 vertices, 16787 triangles
+q01_g2_nw_row.obj 5151 vertices, 2601 triangles
+q01_g3_ne_row.obj 3630 vertices, 1836 triangles
+q01_g4_east_row.obj 3288 vertices, 1664 triangles
+q01_g5_sw_row.obj 3634 vertices, 1838 triangles
+q01_roads_seams_nw.obj 3438 vertices, 1768 triangles
+q01_static_details.obj 23236 vertices, 11958 triangles
+q01_vegetation.obj 107202 vertices, 37362 triangles
+q01_ground.obj 2951 vertices, 2310 triangles
+q01_optional.obj 12126 vertices, 5534 triangles
+q01_floor_1.obj 29561 vertices, 14828 triangles
+q01_floor_2.obj 27756 vertices, 13920 triangles
+PASS | outward school walls and six closed, outward vehicle bodies
+PASS | mesh faces: 112406 collision input: 64334 unique: 112406
+PASS | roads: 12 building outlines: 40 door centre error (m): 0.09
+PASS | terrain samples: 22918 max. absolute offset error (m): 5.3e-06
+PASS | entrance labels: front-facing glyphs in display order
+PASS | Q01. Ground area (m2): 89999.999 height grid (19, 19) plants (trees): 222
+PASS | continuous floor triangles: 572 visual union deficit + excess in m2: 0.001159
+PASS | assumed layout: class 11 532 m2
+PASS | assumed layout: practice 4 193 m2
+PASS | assumed layout: library 1 55 m2
+PASS | assumed layout: gym 1 280 m2
+Welded DEM | vertices 349 triangles 572 open edges strictly at perimeter 124
+H min/max: 73.228 80.999 max triangle grade % 6.982
+goal_white 336 max bottom vs ground -0.097 above by >1cm 0
+metal_fence_dark 14364 max bottom vs ground -0.2653 above by >1cm 0
+metal_pole 294 max bottom vs ground -0.2354 above by >1cm 0
+plinth_s1_grey 462 max bottom vs ground -1.25 above by >1cm 0
+porch_concrete 420 max bottom vs ground -0.63 above by >1cm 0
+plinth_s1_grey 1084 max bottom vs ground -1.0011 above by >1cm 0
+porch_concrete 1045 max bottom vs ground -0.2983 above by >1cm 0
+plinth_s1_grey 756 max bottom vs ground -1.081 above by >1cm 0
+porch_concrete 756 max bottom vs ground -0.2992 above by >1cm 0
+plinth_s1_grey 672 max bottom vs ground -1.104 above by >1cm 0
+porch_concrete 672 max bottom vs ground -0.287 above by >1cm 0
+plinth_s1_grey 756 max bottom vs ground -1.12 above by >1cm 0
+porch_concrete 504 max bottom vs ground -0.2872 above by >1cm 0
+fence_grey 6762 max bottom vs ground -0.0824 above by >1cm 0
+fence_steel 7560 max bottom vs ground -0.0842 above by >1cm 0
+fence_wood 6594 max bottom vs ground -0.0896 above by >1cm 0
+metal_fence_dark 49728 max bottom vs ground -0.2652 above by >1cm 0
+metal_pole 315 max bottom vs ground -0.22 above by >1cm 0
+bark_trunk 32634 max bottom vs ground -0.3643 above by >1cm 0
+Visible surface vs floor | samples 25816 max (mm) 0.01269
+border_heights 1324 max error (mm) 0.0095
+seams 16 max error (mm) 0.0041
+Q01/Q02 300 m, 57 knots, max height gap 0.0043 mm, differing material length 0.0324 mm
+Q01/Q04 300 m, 73 knots, max height gap 0.0051 mm, differing material length 0.0410 mm
+Q01/Q06 300 m, 59 knots, max height gap 0.0042 mm, differing material length 0.0000 mm
+Q01/Q08 300 m, 94 knots, max height gap 0.0071 mm, differing material length 0.4344 mm
+Q02/Q03 300 m, 76 knots, max height gap 0.0004 mm, differing material length 0.0451 mm
+Q02/Q09 300 m, 85 knots, max height gap 0.0023 mm, differing material length 0.3574 mm
+Q03/Q04 300 m, 64 knots, max height gap 0.0004 mm, differing material length 0.0134 mm
+Q03/Q14 300 m, 47 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q04/Q05 300 m, 65 knots, max height gap 0.0002 mm, differing material length 0.0140 mm
+Q04/Q15 300 m, 48 knots, max height gap 0.0004 mm, differing material length 0.0000 mm
+Q06/Q05 300 m, 45 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q06/Q07 300 m, 40 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q06/Q19 300 m, 62 knots, max height gap 0.0002 mm, differing material length 0.0000 mm
+Q05/Q16 300 m, 50 knots, max height gap 0.0002 mm, differing material length 0.0000 mm
+Q05/Q18 300 m, 43 knots, max height gap 0.0002 mm, differing material length 0.0000 mm
+Q07/Q08 300 m, 82 knots, max height gap 0.0024 mm, differing material length 0.3119 mm
+Q07/Q20 300 m, 44 knots, max height gap 0.0002 mm, differing material length 0.0000 mm
+Q07/Q22 300 m, 43 knots, max height gap 0.0002 mm, differing material length 0.0000 mm
+Q08/Q09 300 m, 44 knots, max height gap 0.0001 mm, differing material length 0.0000 mm
+Q08/Q23 300 m, 52 knots, max height gap 0.0000 mm, differing material length 0.2003 mm
+Q14/Q15 300 m, 62 knots, max height gap 0.0008 mm, differing material length 0.0305 mm
+Q14/Q33 300 m, 73 knots, max height gap 0.0008 mm, differing material length 0.0582 mm
+Q09/Q24 300 m, 39 knots, max height gap 0.0001 mm, differing material length 0.0000 mm
+Q15/Q16 300 m, 41 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q15/Q34 300 m, 50 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q16/Q17 300 m, 34 knots, max height gap 0.0002 mm, differing material length 0.0000 mm
+Q16/Q35 300 m, 41 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q17/Q18 300 m, 38 knots, max height gap 0.0001 mm, differing material length 0.0000 mm
+Q17/Q36 300 m, 34 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q18/Q19 300 m, 52 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q20/Q19 300 m, 58 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q20/Q21 300 m, 42 knots, max height gap 0.0001 mm, differing material length 0.0000 mm
+Q22/Q23 300 m, 86 knots, max height gap 0.0019 mm, differing material length 0.3510 mm
+Q22/Q21 300 m, 37 knots, max height gap 0.0001 mm, differing material length 0.0000 mm
+Q23/Q24 300 m, 40 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q33/Q34 300 m, 40 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q34/Q35 300 m, 48 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q35/Q36 300 m, 41 knots, max height gap 0.0002 mm, differing material length 0.0000 mm
+24 cells, 164 shared exits, 2.16e+06 m2, 5847 welded vertices, 11096 upward faces, zero internal open edges
+3124 unique Unity GUIDs
+OK Q01.15 1156 cells, 9 images, 75 records
+Offline checks passed. Unity Play Mode check is separate.

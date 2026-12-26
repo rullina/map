@@ -1,0 +1,108 @@
+{
+  "default": "disabled",
+  "actions": [
+    {
+      "parent": "274846201",
+      "object": "T02-E02",
+      "remove_only": [
+        {
+          "label": "06 Garden and hedge",
+          "part": "Roadside oval hedge twigs",
+          "material": "Log",
+          "collider": false,
+          "triangles": 3772
+        },
+        {
+          "label": "06 Garden and hedge",
+          "part": "Roadside oval hedge",
+          "material": "Grass",
+          "collider": false,
+          "triangles": 2868
+        },
+        {
+          "label": "06 Garden and hedge",
+          "part": "Roadside oval hedge.001",
+          "material": "Ochre",
+          "collider": false,
+          "triangles": 3138
+        },
+        {
+          "label": "06 Garden and hedge",
+          "part": "Roadside oval hedge.002",
+          "material": "DarkLeaf",
+          "collider": false,
+          "triangles": 5934
+        }
+      ],
+      "when": "matched 2019 preview only"
+    },
+    {
+      "parent": "274846200",
+      "object": "T02-W01",
+      "remove_only": [
+        {
+          "label": "06 Front planting and service",
+          "part": "Low shrubs twigs",
+          "material": "Log",
+          "collider": false,
+          "triangles": 11316
+        },
+        {
+          "label": "06 Front planting and service",
+          "part": "Low shrubs",
+          "material": "Grass",
+          "collider": false,
+          "triangles": 1416
+        },
+        {
+          "label": "06 Front planting and service",
+          "part": "Low shrubs.001",
+          "material": "DarkLeaf",
+          "collider": false,
+          "triangles": 2964
+        },
+        {
+          "label": "06 Front planting and service",
+          "part": "Low shrubs.002",
+          "material": "Ochre",
+          "collider": false,
+          "triangles": 1686
+        }
+      ],
+      "when": "matched 2019 preview only"
+    },
+    {
+      "parent": "274846201",
+      "object": "T02-E01",
+      "remove_only": [],
+      "when": "2019 only, new separate stem. Preserve Wicket scrub."
+    },
+    {
+      "parent": "274846205",
+      "object": "T02-N01",
+      "when": "hold for 2024 only. Do not combine with district 2019. Resolve grouped Street shrub at source before enabling. Historical YardRow pole and meter overlap the N01 plan hull. Do not enable against that parent.",
+      "remove_only": [],
+      "conflict": "Q02-274846205-20240611 / 08 Dark sheets and growth estimate / Street shrub and twigs, both calls grouped"
+    }
+  ],
+  "never_remove": "whole properties, solids, verge, rear estimates, roads, poles or adjacent plots",
+  "rear_review_only": {
+    "274846201": [
+      "Yard 06 bush estimate",
+      "Yard 07 bush estimate",
+      "Yard 08 bush estimate",
+      "Yard 09 bush estimate"
+    ],
+    "274846200": [
+      "Yard 06 bush estimate",
+      "Yard 07 bush estimate"
+    ],
+    "274846205": [
+      "Yard 08 bush estimate",
+      "Yard 09 bush estimate",
+      "Yard 10 bush estimate",
+      "Yard 11 bush estimate",
+      "Yard 12 bush estimate"
+    ]
+  }
+}

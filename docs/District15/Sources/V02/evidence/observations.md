@@ -1,0 +1,33 @@
+# V02 | Kirova field notes
+
+Reviewed 26 December 2026. Use [views.json](views.json) for capture dates, links, angles, observations and failures. Names below reference that register. Q02 retains all buildings and street surfaces. No land or vehicle ownership inferred. Coverage varies within each frame.
+
+## 274846201 · stronger candidate for 57
+
+S1 and S2 show the same dark motorcycle and blue right sidecar in June 2019. The left mirror, high curved screen, tail, spare lying flat over the tub and outboard mudguard are distinguishable. Rear aimed toward road. Two angles agree on a stationary pose at the threshold. Duration and whether arriving or leaving unknown. Stack on the left and hipped log house on the right identify the garage. Hedge blocks it in S3. Never assign this sighting to 59.
+
+At 1280 × 760 the zoomed S1 rear spans roughly 87 px against a roughly 115–125 px garage opening. Q02 has two 1.218 m leaves with centers 1.238 m apart. A direct ratio gives ~1.7–1.9 m before compensating for a closer bike. Height spans about 102 px against roughly 110 px of opening at a modeled 2.245 m. The windscreen and rear tire sit at different depths. S2 shows about 80 px of combined length and roughly 24 px wheels. Chosen 2.32 × 1.68 × 1.63 m design envelope includes the screen and bar, tire diameter 0.688 m. Estimate ±0.3 m size, ±1 m center and ±20° yaw as working allowances, not statistical errors. Front wheel aligns with the open left half in S1. Align to local door center −8.317 m with a small west offset. Parent doors stay closed. No separate stand resolved on this three-contact outfit. No proven make, model, year, wheel lock, spoke count, mount design or engine layout. Round lamp, dark seat, motor, spokes, flat cover and tubular structure are editable reconstruction estimates. No markings.
+
+## 274846200 · western 57 alias
+
+S2 and S3 identify brick cladding, log end and wood stack. No separable parked car or bike along the visible face. A2 and B2 contain unresolved bright patches. The nearby point for 55 and building identity remain open. Keep 274846200 and 274846201 distinct.
+
+## 274846205 · 59
+
+S3 and S4 show the 2019 tall construction and scalloped fence, M5 shows the 11 June 2024 low silhouette and sheet screens, M4 shows July 2026. No positive parked car, motorcycle or marked bay in the visible 59 strip. Screened yard, rear and side access remain unknown across dates. Retain Q02-274846205-Parking, -Car and -Moto as open. Resolve -West2019 to M01 as adjacent context only and -East2026 to T01 as adjacent context only. Keep Q02-274846205-20240611 and its 19 colliders untouched. No 2019 building or parking overlay for 2024.
+
+## 274846208 · 59A and the east edge
+
+S4 identifies the pale hip between the green western doors and plain eastern sheet gate. M1 through M3 show the same light truck stationary near the east end of the pickets, facing inward. M1 rear and right flank visible. Single pale cab, black trim, mirror, short hood, darker chassis, blue tarp with light central field, two dark straps on ribbed pale tailgate. No manufacturer confirmed. No view into cab or cargo. Front face blank, rear tire pairing and steering unresolved. Four outer wheel positions only. Marker shapes, seams, folds, hardware and chassis inferred. No duration claim.
+
+M1 at 1280 × 760 shows a projected axle span near 151 px, side length near 260 px, wheel diameter about 38–43 px and height about 138 px. A 0.714 m estimated tire suggests ~4.5 m apparent side length and ~2.45 m height before perspective. Rear face visible, so allow foreshortening. Working dimensions 5.78 × 2.08 × 2.67 m, excluding mirrors, based on silhouette and 3.11 m wheelbase estimate. No camera calibration. Allow ±0.8 m length, ±0.4 m width and height, ±3 m center and ±25° heading. M2 partly masks the cab with the near pickets. M4 crops the truck. M5 shows the same pale hip and open grass in June 2024. The adjacent blank sheet gate is modeled under 274846215 (61), centered near +5.8 m along 59A frontage. T01 uses +5.05 m, in front of this gap. 274846208 is a context anchor only. Block activation until Q02 confirms boundary placement. No 61 property work.
+
+G1 and G2 show another observation outside the **west** garage. North-up G2 endpoints near (630,375) and (612,421), width ~21 px. A 63 px bar spans 5 m. Length ~3.92 m, width ~1.69 m, long axis ~21° modulo 180°. Center ~44 px south of the blue door strip near (630,356). Use the parent apron axis and 3.51 m outward offset. G1 corroborates the location beside the open 59 footprint and pale hip. Same image family. Uncertainty at least several pixels including shadow, order 0.5 m in size and several metres global registration. Q02 recorded adjacent roof-span discrepancies of 1.7–2.9 m. A01 is a 2D tonal outline with 47 mm of display relief above a 10 mm offset. Unknown height, wheels, date, class, direction and identity. No association with T01. No motorcycle separable in this lot.
+
+## Source limits and rights
+
+A1/A2 and B1/B2 are paired satellite checks across the four plots. AM and BM1/BM2 establish acquisition dates at sampled points. The imagery is not accurate enough to count hidden vehicles. Shadow over the 59 approach, blur, roofs and fences preclude absence claims. No confirmed marked stalls. Unseen garages and rear areas are open for every property. Opposite pass M6 is weak through median trees. Map copyright years never assign an epoch to G1/G2.
+
+Google Street View deep links sometimes fell back to maps or black screens. Desktop Edge with Pegman on the north carriageway and a manual pan reached S1–S4. Mirrors M1 direct access returned limited or missing imagery. Stepping back from M4 produced M1–M3 with date and IDs. Direct frames 1593141438, 1593141440 and 1593141443 did not show photos here. Used M5. ArcGIS export returned HTTP 500. Paired tiles and metadata worked. Search connector unavailable, Google image search challenged and 2GIS forbidden. P1 and P2 supplied no second located public still. No access restrictions bypassed.
+
+Google Street View, Google Maps satellite (Airbus, CNES / Airbus, Maxar), Yandex Mirrors, Esri World Imagery (Vantor, Maxar) and public pages viewed privately. Source pixels excluded. No logos, plates, faces or provider textures. Geodata © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), derivative coordinates under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [Terrain attribution](TERRAIN_ATTRIBUTION.md). Parent geometry used only for local comparison. All vehicle materials and geometry original for this project.

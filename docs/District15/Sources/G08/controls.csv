@@ -1,0 +1,7 @@
+date,id,u_px,v_px,plan_x,plan_z,image_minus_plan_x_m,image_minus_plan_z_m,distance_m,note
+2024-09-20,274846136,-56,62,-1409.35646,-335.22751,-6.7,-3.42,7.53,manual center estimate
+2024-09-20,274846289,43,193,-1375.31466,-298.67019,-9.45,1.42,9.56,manual center estimate
+2024-09-20,873129313,218,155,-1329.56,-309.11,0.1,-0.15,0.18,manual center estimate
+2024-09-20,junction,149,76,-1345.43,-330.86,-5.84,-3.37,6.74,manual center estimate
+2024-09-20,crossing,180,30,-1339.27,-349.38,-2.2,0.62,2.28,manual center estimate
+2024-09-20,274846141,59,111,-1371.83,-322.755,-7.88,-0.41,7.89,held-out composite roof

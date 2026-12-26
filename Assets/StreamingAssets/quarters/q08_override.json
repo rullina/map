@@ -1,0 +1,84 @@
+{
+ "quarter_id": "Q08",
+ "name": "Pushkina corner | individual preview",
+ "bounds": {
+  "min_x": -1669,
+  "min_z": -506,
+  "max_x": -1369,
+  "max_z": -206
+ },
+ "seam_owner_edges": [
+  "north",
+  "west"
+ ],
+ "strictly_static": true,
+ "unity_obj_x_negated": true,
+ "mesh_version": 1,
+ "seed": 0,
+ "terrain": "q08_ground.bytes",
+ "house_ids": [
+  274846141
+ ],
+ "modules": [
+  {
+   "file": "q08_ground.obj",
+   "origin_world": [
+    -1519,
+    34,
+    -356
+   ],
+   "static": true,
+   "cache": "q08_ground.bytes",
+   "vertices": 5172,
+   "triangles": 2358
+  },
+  {
+   "file": "q08_house.obj",
+   "origin_world": [
+    -1371.83,
+    34,
+    -322.755
+   ],
+   "static": true,
+   "cache": "q08_house.bytes",
+   "vertices": 10213,
+   "triangles": 4612
+  },
+  {
+   "file": "q08_yard.obj",
+   "origin_world": [
+    -1371.83,
+    34,
+    -322.755
+   ],
+   "static": true,
+   "cache": "q08_yard.bytes",
+   "vertices": 44456,
+   "triangles": 17520
+  },
+  {
+   "file": "q08_patches.obj",
+   "origin_world": [
+    -1371.83,
+    34,
+    -322.755
+   ],
+   "static": true,
+   "cache": "q08_patches.bytes",
+   "vertices": 106,
+   "triangles": 75
+  },
+  {
+   "cache": "q08_garden.bytes",
+   "file": "q08_garden.obj",
+   "static": true,
+   "vertices": 521,
+   "triangles": 601,
+   "origin_world": [
+    -1371.83,
+    34,
+    -322.755
+   ]
+  }
+ ]
+}

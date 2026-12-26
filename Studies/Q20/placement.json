@@ -1,0 +1,26 @@
+{
+  "feature": "Q20-129703800",
+  "status": "hold",
+  "unit": "metre",
+  "bounds": [
+    -1669,
+    -1106,
+    -1369,
+    -806
+  ],
+  "ground_origin": [
+    -1519,
+    20,
+    -956
+  ],
+  "blender_origin": [
+    -1661.2416307574063,
+    22,
+    -815.8132372384896
+  ],
+  "conversion": "Unity world = origin + (Blender X, Blender Z, -Blender Y)",
+  "glb": "House only. Evaluate glTF node translations, then add Blender origin in world XYZ once to raw glTF XYZ. Confirm importer handedness.",
+  "Q01M": "Ground only. Local XYZ plus ground origin once.",
+  "H": "44 + Y",
+  "obstruction": "path_conflict.csv"
+}

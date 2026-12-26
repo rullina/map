@@ -1,0 +1,13 @@
+# Sources and material rights
+
+Original Q02 geometry, procedural textures, observations, code and Blender renders for the local Tavda project. No additional public license is granted here. No third-party photographs, extracted pixels, stock trees or downloaded textures are included. Blender comparison views use existing project geometry and materials. Context assets stay in the local project.
+
+Google Maps, Street View and aerial imagery credited to Google, Airbus, CNES / Airbus and Maxar as displayed. Viewed in the public interface for visual comparison only. Source links and dates are in evidence.md, lots.json and controls.json. Provider rights remain with their owners. Treat observations as private review notes. Verify applicable permissions and independent measurements before external use. No identifiable people or plates in outputs.
+
+Geodata © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Source [footprint](https://www.openstreetmap.org/way/274469313) and [south carriageway](https://www.openstreetmap.org/way/132737938). Preserve attribution and applicable database obligations. Terrain comes from the existing Q02 walk mesh and Q01-compatible [Mapzen Terrain Tiles](https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2790/1232.png). Existing tile SHA-256 7a16d7d97a5a1283d4c8b64280572edab25f9e6c89542f6fd2224e0903e0a946. Retain TERRAIN_ATTRIBUTION.md with its original provider notices. No independent terrain approval.
+
+## Original material work
+
+palette.py synthesizes both 512 × 1024 sets from deterministic noise, plate boundaries, fissures and blade venation. No image inputs. K60Bark wraps once around each stem, about 1.4–1.8 m circumference at chest height. The lower bole uses approximately 8.4 m per V unit. Limb and twig UV density varies with taper. K60Leaf has six tint columns from shaded green to early yellow. A column maps one folded blade or small spray, 0.125–0.231 m near, enlarged for distant clusters. Dimensions are rendering estimates. No botanical identification or measured leaf sizes.
+
+Each set supplies sRGB base color, linear tangent-space RGB normal and linear RGBA mask with occlusion, roughness, zero metallic and complementary smoothness. The district KirovaLit loader repacks ORM. Use its existing material path. Runtime foliage carries paired reverse faces with opposite normals for backface culling. Blender previews use single sheets with a translucent component and oblique sun. Transmission, gloss and occlusion can differ in URP. No Unity shader or performance claim.

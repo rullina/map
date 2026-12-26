@@ -173,30 +173,39 @@ namespace Tavda3D
         private void OnGUI()
         {
             bool hasKirova = Source && Source.Kirova;
-            if (hasKirova && !_showMenu && _section==0 && transform.position.z > -222 && transform.position.x < -1050)
+            if (hasKirova && !_showMenu && _section==0 && transform.position.z > -222 && transform.position.x < -1069 && transform.position.x >= -1369)
                 GUI.Box(new Rect(14,14,375,30),Source.Detailed
-                    ? "Kirova  ·  2018–19 study     K  Compare     Tab  Views"
+                    ? "Kirova  ·  Mixed dates     K  Compare     Tab  Views"
                     : "Kirova  ·  Previous street     K  Compare     Tab  Views");
             if (Source && Source.East!=null && !_showMenu && transform.position.x>=-1069 &&
                 transform.position.x< -769 && transform.position.z>=-506 && transform.position.z< -206)
                 GUI.Box(new Rect(14,14,375,30),Source.EastDetailed
                     ? "East block  ·  Study     U  Compare     Tab  Views"
                     : "East block  ·  Earlier model     U  Compare     Tab  Views");
+            if (_section==0 && Source && Source.Studies!=null && !_showMenu && !FollowingGround)
+                GUI.Box(new Rect(14,Screen.height-42,Mathf.Min(584,Screen.width-28),28),
+                    "T  Compare    Y  Cycle    |    "+Source.Studies.Caption);
             if (FollowingGround && !_showMenu) DrawTerrainReadout();
             if (_section>0 && !_showMenu)
                 GUI.Box(new Rect(12,12,354,30), RussianUI ? $"Этаж {_section} · условная планировка · I сменить · Tab меню" : $"Floor {_section} · Sketch · I change · Tab menu");
             if (!_showMenu || teleportPoints == null || teleportPoints.Count == 0) return;
-            GUILayout.BeginArea(new Rect(14, 14, 405, 422), DistrictLoaded ? "Tavda · Five cells   [Tab]" : RussianUI ? $"Тавда · Q01 · Школа № 1   [Tab]" : "Tavda · Q01 · School No. 1   [Tab]", GUI.skin.window);
+            GUILayout.BeginArea(new Rect(14, 14, 434, Mathf.Min(540,Screen.height-24)), DistrictLoaded ? "Tavda · District preview   [Tab]" : RussianUI ? $"Тавда · Q01 · Школа № 1   [Tab]" : "Tavda · Q01 · School No. 1   [Tab]", GUI.skin.window);
             GUILayout.Label(RussianUI ? "ПКМ + WASD/QE · V зелень · B детали · I этаж" : "RMB + WASD/QE · V plants · B details · I floor");
             GUILayout.Label("G  Follow terrain at 1.72 m / free flight");
             GUILayout.Label("M  Switch school / district");
             if (hasKirova) GUILayout.Label("K  Compare Kirova    /    U  Compare east block");
+            if (DistrictLoaded) GUILayout.Label("J  Compare Kirova east and north");
+            if (Source && Source.Studies!=null)
+            {
+                GUILayout.Label("T  Original / study    Y  Cycle observation");
+                GUILayout.Label(Source.Studies.Caption);
+            }
             int first=0;
             if (DistrictLoaded)
             {
-                int chosen=GUILayout.Toolbar(_viewGroup,new[]{"East","Yards","Kirova","School","Routes"});
+                int chosen=GUILayout.SelectionGrid(_viewGroup,new[]{"Survey","East","Yards","Kirova","School","Routes","Kirova east","North"},4);
                 if (_viewGroup!=chosen) { _viewGroup=chosen; _scroll=Vector2.zero; }
-                string prefix=new[]{"East ·","Yards ·","Kirova ·","","District ·"}[_viewGroup];
+                string prefix=new[]{"Survey ·","East ·","Yards ·","Kirova · 57 and 59","","District ·","Kirova east ·","North ·"}[_viewGroup];
                 first=teleportPoints.FindIndex(p=>p.Name.StartsWith(prefix));
             }
             _scroll = GUILayout.BeginScrollView(_scroll);
@@ -207,6 +216,13 @@ namespace Tavda3D
                 var tp = teleportPoints[index];
                 if (GUILayout.Button(tp.Name))
                 {
+                    if (Source && Source.Studies!=null)
+                    {
+                        if (tp.Name=="Survey · School trees · July 2020") Source.SetStudy(true,2);
+                        if (tp.Name=="Survey · 57 Kirova · June 2019") Source.SetStudy(true,1);
+                        if (tp.Name=="Survey · School parking" || tp.Name=="Kirova · 57 and 59")
+                            Source.SetStudy(true,0);
+                    }
                     MoveTo(tp);
                     _showMenu = false;
                 }

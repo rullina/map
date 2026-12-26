@@ -13,7 +13,7 @@ import assemble
 import district_edges
 
 ROOT = Path(__file__).resolve().parents[1]
-CELLS = ('Q01', 'Q02', 'Q03', 'Q04', 'Q06')
+CELLS = tuple(json.loads((ROOT/'tools/District15/bake.json').read_bytes())['cells'])
 TARGET = assemble.QUARTERS / 'district.json'
 
 
@@ -40,6 +40,8 @@ def native_nodes():
     add(east['col']-104, east['row']-163, codes(east['data']))
     add(15, 0, source('Q04/grids.json')['preview']['code'])
     add(0, -17, codes(source('Q06/source.json')['terrarium']))
+    bake = source('District15/bake.json')
+    add(*bake['offset'], bake['codes'])
     return nodes
 
 

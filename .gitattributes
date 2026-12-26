@@ -2,3 +2,11 @@ Assets/TavdaEast/**/*.asset binary
 Assets/TavdaEast/**/*.meta text eol=lf
 Assets/TavdaEast/**/*.mat text eol=lf
 Assets/TavdaEast/**/*.prefab text eol=lf
+Assets/Q06Review/**/*.asset binary
+Assets/Q06Review/**/*.meta text eol=lf
+Assets/Q03Pairs/**/*.meta text eol=lf
+Assets/StreamingAssets/**/*.bytes binary
+Assets/StreamingAssets/**/*.json text eol=lf
+*.blend binary
+*.glb binary
+*.fbx binary

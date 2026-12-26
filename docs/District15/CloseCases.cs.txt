@@ -1,0 +1,102 @@
+using System;
+using System.Linq;
+using System.IO;
+using System.Collections.Generic;
+using UnityEngine;
+using Tavda3D;
+var c=Camera.main;
+var f=c.GetComponent<TavdaFreeCameraController>();
+var world=f.Source;
+var dir=@"D:/Unity/Projects/Tavda-District-Checks/District15";
+void Snap(string name,int w=1344,int h=814){
+ var prev=RenderTexture.active;var old=c.targetTexture;float aspect=c.aspect;
+ var target=RenderTexture.GetTemporary(w,h,24,RenderTextureFormat.ARGB32);
+ var tex=new Texture2D(w,h,TextureFormat.RGB24,false);
+ try{
+  c.targetTexture=target;c.aspect=(float)w/h;
+  c.Render();RenderTexture.active=target;
+  tex.ReadPixels(new Rect(0,0,w,h),0,0);tex.Apply();
+  File.WriteAllBytes(Path.Combine(dir,name+".png"),tex.EncodeToPNG());
+ }finally{
+  c.targetTexture=old;c.ResetAspect();RenderTexture.active=prev;RenderTexture.ReleaseTemporary(target);UnityEngine.Object.Destroy(tex);
+ }
+}
+void View(string name){
+ if (!f.teleportPoints.Exists(p=>p.Name==name)) throw new Exception("Missing view "+name);
+ f.MoveTo(f.teleportPoints.Find(p=>p.Name==name));
+}
+
+void Shot(string name,Vector3 eye,Vector3 point,float angle) {
+ f.MoveTo(new TavdaTeleportPoint {Name=name,Position=eye,LookTarget=point,VerticalFieldOfView=angle});Snap(name);
+}
+void Look(string name,float x,float y,float z,float bearing,float up,float angle) {
+ var v=new Vector3(x,y,z); Shot(name,v,v+Quaternion.Euler(-up,180f-bearing,0)*Vector3.forward*20,angle);
+}
+void Select(int i){world.SetStudy(i>=0,Math.Max(i,0));}
+
+void Require(bool ok,string why){ if(!ok) throw new Exception(why); }
+var study=world.Studies;
+var school=world.ActiveTile;
+var notes=new List<string>();
+var veg=school.Find("q01_vegetation");
+var parking=school.Find("q01_optional");
+var h59=world.Kirova.Lots[274846205];
+var old59=world.Kirova.transform.Find("2019 Q02 274846205");
+var k60=world.Kirova.Lots[274469313];
+var stem=k60.Find("03 Garden/Stem");
+var west=world.ActiveGroup.Find("Q23/q23_trees");
+var shell=school.Find("q01_g1_school1");
+var median=world.ActiveGroup.Find("Q03/Q03 studied/Retained q03_estimates.bytes");
+int Visible(string owned) => study.Models.Count(a=>a.Key.StartsWith(owned,StringComparison.Ordinal) && a.Value.activeInHierarchy);
+bool Draw(Transform t) => t.GetComponent<MeshRenderer>().enabled && t.gameObject.activeInHierarchy;
+Require(study.Count==49 && f.teleportPoints.Count==207 && world.ActiveGroup.childCount==24,"Missing handoff");
+Require(school.childCount==12 && shell.gameObject.activeInHierarchy && !school.Find("q01_floor_1").gameObject.activeInHierarchy && !school.Find("q01_floor_2").gameObject.activeInHierarchy,"School ownership");
+var headers=new[]{"Original","Six parking silhouettes","June 2019","July 2020","June 2024","July 2026","Shoulder question","Canopy evidence only"};
+for(int i=-1;i<TavdaStudies.Labels.Length;i++){
+ Select(i);
+ bool on=i>=0;
+ Require(Draw(veg)==!on && veg.GetComponent<MeshCollider>().enabled==!on,"Vegetation residual");
+ Require(stem.gameObject.activeInHierarchy==!on && Draw(west)==!on && Draw(median)==!on,"Residual tree layers blended");
+ Require(Visible("Q23-")==(on?2:0) && Visible("Q03-")==(on?10:0) && Visible("Q07-")==(on?(i==6?5:4):0),"Other sites");
+ Require(Visible("V01-")==(i==0?6:i==5?7:0),"Car count");
+ Require(Draw(parking)==!(i==0||i==5) && parking.GetComponent<MeshCollider>().enabled==Draw(parking),"Old cars");
+ Require(Visible("T01-")==(i==2?2:0),"School trees");
+ Require(Visible("T12-")==(i==6?7:0) && Visible("T15-")==(i==6?1:0) && Visible("T02-SM1")==(i==6?1:0),"Suspended canopy studies");
+ Require(Visible("V02-")==(i==1||i==4?1:0),"Vehicle dates");
+ Require(Visible("T02-N")==(i==3?2:0) && Visible("T02-E")==(i==1?3:0),"Vegetation dates");
+ Require(h59.gameObject.activeInHierarchy==(i!=1) && old59.gameObject.activeInHierarchy==(i==1),"59 Kirova edition");
+ foreach(var pair in study.Models.Where(x=>x.Value.activeInHierarchy)){
+  var render=pair.Value.GetComponentsInChildren<MeshRenderer>(true);
+  var cols=pair.Value.GetComponentsInChildren<MeshCollider>(true);
+  Require(render.Length>=1 && render.All(x=>x.sharedMaterials.All(m=>m && m.shader.isSupported && m.GetFloat("_Cutoff")<=1)),"Material "+pair.Key);
+  Require(cols.Length==(pair.Key.StartsWith("V0")?1:0) && cols.All(x=>x.bounds.size.sqrMagnitude>.0001f),"Collider "+pair.Key);
+  Require(render.All(x=>x.bounds.size.sqrMagnitude>.01f),"Empty renderer "+pair.Key);
+ }
+ notes.Add(headers[i+1]+" OK, "+Visible("")+" active study roots");
+}
+Select(0);
+world.ShowNeighborhoods(false);Require(Visible("Q03-")==0,"Old median visibility");
+world.ShowNeighborhoods(true);
+world.ShowKirova(false);Require(!k60.gameObject.activeInHierarchy && Visible("T02-")==0,"Previous street");
+world.ShowKirova(true);
+parking.gameObject.SetActive(false); Require(Visible("V01-")==0 && parking.GetComponentsInChildren<Collider>().All(x=>!x.gameObject.activeInHierarchy),"Parking collision switch");parking.gameObject.SetActive(true);
+veg.gameObject.SetActive(false);Require(Visible("T11-")==0 && Visible("T13-")==0,"Vegetation switch");veg.gameObject.SetActive(true);
+notes.Add("No mixed editions, duplicate parking colliders or leaked changes into the earlier street or median.");
+Select(-1); View("Kirova · 57 and 59"); Snap("CloseBefore");
+Select(0); Snap("CloseAfter");
+Select(6); Snap("CloseOutline");
+Select(-1);Shot("RearJoin",new Vector3(-1210,43,-375),new Vector3(-1217,42,-354),38);
+f.MoveTo(f.teleportPoints[9]);Snap("CarsOld",1550,750);
+Select(0);Snap("CarsMerged",1550,750);
+Shot("GateSign",new Vector3(-1228.13f,38.49f,-329.11f),new Vector3(-1227.30f,37.97f,-331.01f),36);
+View("Survey · Full district");Snap("MergedDistrict");
+View("Survey · Northwest corner");Snap("Northwest");
+View("Survey · 60 Kirova trees");Snap("K60");
+View("Survey · Kirova median");Snap("KMedian");
+View("Survey · Bazhova 17");Snap("BZ17");
+View("Survey · Junction across Q15, Q16 and Q35");Snap("Q35Joint");
+Select(2);View("Survey · School trees · July 2020");Snap("GateTrees");
+Select(1);View("Survey · 57 Kirova · June 2019");Snap("Motorcycle");
+Select(0);View("Kirova · 57 and 59");
+File.WriteAllLines(Path.Combine(dir,"review-modes.txt"),notes);
+return string.Join("\n",notes);
