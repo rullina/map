@@ -1,0 +1,30 @@
+# Joining cells
+
+## During parallel work
+
+One writer per assigned cell. Use the current coordination directory when provided. Read its COORDINATION.md and relevant neighbor status before shared-edge work. Record the cell, bounds, source revision, scope, stage, unresolved issues and evidence in your own status. Exchange border_heights.csv and seams.csv from actual geometry. Keep draft and diagnostic variants distinct. Never copy the neighbor's profile to manufacture agreement. A partial street is not a finished cell.
+
+Use docs/WORKFLOW.md, docs/LIVE.md and map/cells.csv from the target checkout. Work in cell-owned paths only. Shared tools, loaders and Atlas integration belong to the integrator. The live claim/report commands can push. Check publication authority before using them.
+
+## Before joining
+
+Pin input revisions and save a snapshot of candidate handoffs. An integrator can check the selected full-edge neighbors without touching the live projects. From the trusted repository root run the skill's script, substituting the actual handoff directory and selected cells.
+
+```sh
+python -B .agents/skills/tavda-map/scripts/check_handoffs.py --handoffs PATH Q01 Q02 Q03 Q04 Q06
+```
+
+Use the installed skill path if the checkout lacks the script. Each PATH/Qxx must contain the two CSVs. Exit 0 means only the supplied profiles and exits passed. Exit 1 blocks joining. Missing input stays open. Compare the report against the pinned evidence and repeat after changes. The helper uses this checkout's tools/check_border_profile.py and tools/assemble.py. It never reads the bug journal.
+
+- Use meters, +X east, +Y up, +Z south, H = 44 + Y. Include minima and exclude maxima for ownership. Preserve source building IDs and the center rule. Clip crossing roads even when both original endpoints are outside. Add origin_world once. OBJ mirrors X and reverses triangle winding. Binary caches use Unity coordinates.
+- Preserve Q01's native grid and triangle diagonal for the common terrain preview. See tools/Q01/relief.py when present. Keep survey control and diagnostic surfaces separate. Compare all breakpoints, metre anchors, corner heights and both ends. Height agreement within 1 mm is digital continuity only.
+- Check reciprocal neighbor and way IDs, XZ, ground and surface Y, width, direction, material, shoulders, ditches and paths. Current assembler requires matching numeric fields within 1 mm and opposing headings within 0.1°. Preserve raw source precision. Resolve rounding at the shared source or agreed export and regenerate both sides. Never raise tolerances, erase unmatched exits or edit just the CSV to pass.
+- If a side road ends outside the neighbor's assigned strip, identify its owner and leave that connection unresolved. Do not silently expand the assignment.
+
+## Integration and proof
+
+In an isolated integration copy combine only approved cell outputs. Check source hashes, unique ownership, manifests, stable metadata, material names and payloads. Test cells alone and together. Check for single-cell assumptions such as counting every quarter cache in a Q01-only validator. Keep the original cell independently playable. Run the relevant generators twice and compare hashes.
+
+Run `python tools/assemble.py Q01 Q02 --out NEW_PATH` with the actual connected IDs and an unused path. The result tests exterior geometry only. A combined playable district requires an explicit multi-cell loader, separate manifests and real Unity checks. Use the project's pinned editor and URP versions. Load, unload and rebuild twice. Check seams at eye level in daylight and oblique views. Walk and drive where applicable in both directions across each exit, corner, slope and curb. Check height jumps, holes, duplicates, flicker, contact, shadows, shaders and performance. Use a physical controller for traversal. Ground-following cameras pass through objects.
+
+Report separately what passed for terrain profiles, road topology, exported geometry, Editor, Player, physical traversal and owner review. Withhold complete acceptance when any required evidence is missing.

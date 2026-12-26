@@ -10,6 +10,7 @@ Bundle each delivery in one ZIP, even a single file. Include reports, measuremen
 
 ## Skills
 
+- Tavda cell reconstruction, realism feedback or district integration — [tavda-map](../.agents/skills/tavda-map/SKILL.md). Use only the relevant procedure. Reserve the historical bug journal for final checklist review.
 - Bug, regression, unexpected test failure — [systematic-debugging](https://github.com/rullina/kvartal01/blob/main/.agents/skills/systematic-debugging/SKILL.md). Reproduce, isolate the cause, fix, and replay.
 - Failing PR checks — [gh-fix-ci](https://github.com/rullina/kvartal01/blob/main/.agents/skills/gh-fix-ci/SKILL.md) for GitHub Actions logs. Skip green runs.
 - Repeatable browser workflow — [playwright](https://github.com/rullina/kvartal01/blob/main/.agents/skills/playwright/SKILL.md) unless existing tests cover it.

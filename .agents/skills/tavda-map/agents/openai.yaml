@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tavda Map"
+  short_description: "Reconstruct, join and review Tavda street cells"
+  default_prompt: "Use $tavda-map to work on the assigned Tavda cells, check their shared edges and report evidence and open issues."
