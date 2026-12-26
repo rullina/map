@@ -1,4 +1,4 @@
-# Pages to check locally · Q01.15
+# Pages to check locally · Q01.16
 
 2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -89,3 +89,111 @@ Missing a dated unobstructed side or rear view.
 2026-12-26 · The direct view was rate limited. No reliable stem identities at the rear edge.
 
 Missing a dated unobstructed side or rear view.
+
+### WEB-15 · Q01 · P1 · [World Imagery · Pushkina canopy](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=65.25410,58.04538,65.25643,58.04699&bboxSR=4326&size=1050,1375&imageSR=3857&format=jpg&f=image)
+
+2026-12-26 · Desktop browser returned HTTP 500 for this extent. The wider Q01 view loaded.
+
+Check canopy positions against ground control.
+
+### WEB-16 · Q05 · P1 · [Yandex Mirrors](https://yandex.ru/maps/20685/tavda/?ll=65.25792%2C58.04939&z=17&l=mrc&lang=en_US)
+
+2026-12-26 · Map shows Lenina coverage, house 40 and no blue line along 9 Yanvarya. Limited on road view request.
+
+Check both Lenina approaches at 40.
+
+### WEB-17 · Q05 · P1 · [Yandex Mirrors](https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.258685%2C58.050950&mrc%5Bid%5D=3026252860&mrc%5BsegmentIndex%5D=100&z=18)
+
+2026-12-26 · 2026-07-22 L1 direct frame limited
+
+Inspect south side and west approach if available
+
+### WEB-18 · Q05 · P1 · [OSSdoc](https://ossdoc.ru/mkd/sverdlovskaya-oblast/tavda/ul-lenina-40)
+
+2026-12-26 · 403
+
+Check wall type and construction year
+
+### WEB-19 · Q05 · P1 · [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.04868,65.25804&heading=197&pitch=0&fov=75)
+
+2026-12-26 · No imagery returned at Zavodskaya and 9 Yanvarya
+
+Check candidate 70 separately
+
+### WEB-20 · Q05 · P1 · [Street View](https://www.google.com/maps/@58.0508128,65.2587265,83a,90y,204h,84t/data=!3m4!1e1!3m2!1spzCm_0wo9NuTXONjIKYOMQ!2e0?hl=en)
+
+2026-12-26 · Street layer confirmed. Viewer blank at 204 degrees, thumbnail HTTP 403.
+
+Check north elevation with dated frame.
+
+### WEB-21 · Q05 · P1 · [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.050822,65.25852&heading=197&pitch=0&fov=94&hl=en)
+
+2026-12-26 · Coordinate viewer blank
+
+Check both approaches to 40
+
+### WEB-22 · Q05 · P1 · [Street View](https://www.google.com/maps/@58.0506774,65.2596337,3a,75y,293.27h,90t/data=!3m4!1e1!3m2!1sd59-ueI4bpV9K2wJZdPRfA!2e0)
+
+2026-12-26 · Junction blank
+
+Check east end and balconies
+
+### WEB-23 · Q05 · P1 · [Housing index](https://dom.mingkh.ru/sverdlovskaya-oblast/tavda/)
+
+2026-12-26 · Verification challenge
+
+Confirm construction and wall type
+
+### WEB-24 · Q05 · P1 · [Yandex Mirrors](https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.259650%2C58.050694&z=19)
+
+2026-12-26 · Junction map shows route, selected viewer returned image unavailable
+
+Look for westbound sightline on left
+
+### WEB-25 · Q05 · P1 · [2GIS](https://2gis.ru/tavda/search/Lenina%2040/geo/65.25847%2C58.05049?m=65.25847%2C58.05049%2F18)
+
+2026-12-26 · Forbidden
+
+Check facade photos for 40 Lenina
+
+### WEB-26 · Q05 · P1 · [Yandex Mirrors](https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.258685%2C58.050950&z=18)
+
+2026-12-26 · Westbound map limited
+
+Check date and view to south from Lenina
+
+### WEB-27 · Q05 · P1 · [Panoramax](https://api.panoramax.xyz/api/search?bbox=65.2574,58.0501,65.2599,58.0512&limit=4)
+
+2026-12-26 · No features returned in the frontage box
+
+Check for later additions.
+
+### WEB-28 · Q05 · P1 · [KartaView](https://api.openstreetcam.org/2.0/photo/?lat=58.05075&lng=65.25868&radius=90&itemsPerPage=4)
+
+2026-12-26 · SSL connection failed
+
+Check public coverage on Lenina.
+
+### WEB-29 · Q18 · P1 · [Google Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.05094%2C65.25778&heading=17&pitch=6&fov=85)
+
+2026-12-26 · No street image at selected pin.
+
+Recheck coverage on Lenina.
+
+### WEB-30 · Q18 · P1 · [Google Maps](https://www.google.com/maps/@58.05096,65.25750,3a,80y,52h,95t/data=!3m1!1e3?hl=en)
+
+2026-12-26 · Satellite redirected to 55 instead of street imagery.
+
+Seek west facade photo.
+
+### WEB-31 · Q36 · P1 · [Google Street View](https://www.google.com/maps/@?api=1&map_action=pano&pano=yNuTTfGGf8JuqQ9sJj-ziA&heading=156&pitch=-5&fov=49&hl=en)
+
+2026-12-26 · First direct Maps link returned unavailable in headless Chrome.
+
+Recheck public coverage at the junction and along each approach.
+
+### WEB-32 · Q36 · P1 · [Google Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.05079,65.26904&heading=278&pitch=-2&fov=44&hl=en)
+
+2026-12-26 · Image stayed black in the available viewing interval.
+
+Seek a clearer corridor view if accessible.

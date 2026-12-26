@@ -1,0 +1,172 @@
+{
+  "cell": "Q36",
+  "feature": "144903977",
+  "epoch": "2018-07",
+  "revision": "6f08a3ecb2239390b780d198279c8937df56f6bd",
+  "base_manifest_sha256": "6ceb0ea987361768fc4a6e2b12abb7bdfbdfe94ded28c2669f36cd1afd78a9f2",
+  "base_mesh_sha256": "e4a6d74b6ef534701a0e2fd17cf73a9caf09bec901f046862c2397c0ea6be835",
+  "owner_center_xz": [
+    -340.6106691767145,
+    -826.5427663585702
+  ],
+  "world_xyz": [
+    -340.89672,
+    16.999,
+    -825.75685
+  ],
+  "yaw": 0,
+  "model": {
+    "sha256": "2a2ccc1f90e730410663ed388895719d175e40a36f2caf1c26da70575e7cdf38",
+    "triangles": 121588,
+    "objects": 36,
+    "materials": 21,
+    "embedded_pngs": 42,
+    "min_triangle_area_m2": 3.13771217008707e-07,
+    "min_dot": 0.41158879522293385,
+    "min_uv_determinant": 1.8123913037015882e-07,
+    "positive_signed_volume_by_primitive": true
+  },
+  "collision": {
+    "sha256": "8062b9dace8c8375691526beec3db2244e2f75767ece66ba272844bf6fef49b8",
+    "triangles": 256,
+    "objects": 4,
+    "materials": 1,
+    "embedded_pngs": 2,
+    "min_triangle_area_m2": 0.003055312619074471,
+    "min_dot": 0.9999999830165384,
+    "min_uv_determinant": 0.0016069957216586772,
+    "positive_signed_volume_by_primitive": true
+  },
+  "blend_sha256": "8c156f86cdc17d970a5d749702269a1bc20269d2e749fe6eb0725412ce516d83",
+  "old_manifest_house_ids": [],
+  "collision_to_non_grass_m": 6.23494312593163,
+  "approach_surface_to_non_grass_m": {
+    "21 Ground | apron": 0.461031,
+    "21 Ground | gravel": 0.207016,
+    "21 Ground | turf": 6.890893,
+    "21 Ground | loam": 8.514891
+  },
+  "finish_samples": 599,
+  "max_checked_top_error_m": 8.660669746640703e-08,
+  "downhill_profile": [
+    {
+      "v": -21,
+      "world": [
+        -333.7667,
+        16.48168,
+        -845.50939
+      ]
+    },
+    {
+      "v": -17,
+      "world": [
+        -335.1248,
+        16.66721,
+        -841.747
+      ]
+    },
+    {
+      "v": -15,
+      "world": [
+        -335.80385,
+        16.75998,
+        -839.86581
+      ]
+    },
+    {
+      "v": -12,
+      "world": [
+        -336.82242,
+        16.89912,
+        -837.04402
+      ]
+    },
+    {
+      "v": -10,
+      "world": [
+        -337.50147,
+        16.99189,
+        -835.16282
+      ]
+    },
+    {
+      "v": -7.495,
+      "world": [
+        -338.35198,
+        16.99931,
+        -832.80663
+      ]
+    },
+    {
+      "v": -5.34,
+      "world": [
+        -339.08366,
+        16.99931,
+        -830.77964
+      ]
+    }
+  ],
+  "step_heights_m": [
+    0.171,
+    0.323,
+    0.323
+  ],
+  "central_rises_m": [
+    0.170687,
+    0.152
+  ],
+  "collision_ray_m": {
+    "door": 6.657999941405251,
+    "main_wall": 5.818000085324646,
+    "east_screen": 5.844499899782588,
+    "west_iron": 3.968000007665097,
+    "rail": 4.368000002961393,
+    "gap_left": 6.818000113692635,
+    "gap_right": 6.818000092789904
+  },
+  "terrain_unmodified": true,
+  "editor": false,
+  "player": false,
+  "owner_approval": false,
+  "detailed_checks": {
+    "model": {
+      "welded_components": 4931,
+      "nonpositive_components": 0,
+      "unbalanced_directed_edges": 0
+    },
+    "all_visual_world_xz": [
+      [
+        -352.9268550281489,
+        -848.7356334074109
+      ],
+      [
+        -325.29799741553904,
+        -819.2281461103528
+      ]
+    ],
+    "foundation_sink_m": [
+      0.16031,
+      0.16031,
+      0.16031,
+      0.16031,
+      0.16031,
+      0.16031,
+      0.16031,
+      0.16031,
+      0.16031,
+      0.16031,
+      0.16031,
+      0.16031
+    ],
+    "all_finish_top_sample_count": 332,
+    "all_finish_top_max_error_m": 8.660669746640703e-08,
+    "collision": {
+      "welded_components": 20,
+      "nonpositive_components": 0,
+      "unbalanced_directed_edges": 0
+    },
+    "clear_post_gap_m": 3.9249999087603373,
+    "clear_rail_rays": 195,
+    "step_wall_seam_m": 2.719929348415917e-08
+  }
+}

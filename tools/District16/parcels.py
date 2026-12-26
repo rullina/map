@@ -1,0 +1,38 @@
+"""Build opt-in reviews from two verified ground-only district handoffs."""
+import argparse
+import json
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "District15"))
+from common import ROOT, STREAM, QUARTERS, checked, save
+from geometry import bake
+
+def build(folder):
+    objects = []
+    for cell, pins in json.loads((ROOT/'docs/District16/sources.json').read_bytes()).items():
+        source = folder/cell
+        if pins['placement'] not in (source/'READY.txt').read_text('utf-8-sig'):
+            raise ValueError(f'{cell} pending review')
+        record = json.loads(checked(source/'placement.json',pins['placement']).read_bytes())
+        item, = record['objects']
+        key = item['id']
+        if (record['cell'] != cell or item['replace'] or item['status'] != 'review'
+                or item['yaw'] != 0 or key != cell+'-'+item['feature']):
+            raise ValueError(key)
+        checked(QUARTERS/(cell.lower()+'_ground.bytes'),pins['terrain'])
+        files = {k:checked(source/item[k],pins[k]) for k in ('blend','glb','collision')}
+        obj = {k:item[k] for k in ('id','address','epoch','world_xyz','front_eye','target')}
+        obj['cell'] = cell
+        for k in ('glb','collision'):
+            mesh = bake(files[k],key+('-solid' if k=='collision' else ''),'building')
+            if mesh['opposed'] or mesh['degenerate'] or mesh['source'] != pins[k]:
+                raise ValueError((key,k,mesh['opposed'],mesh['degenerate']))
+            obj[k] = mesh
+            print(key,k,mesh['triangles'],mesh['low'],mesh['high'])
+        objects.append(obj)
+    save(STREAM/'Details/parcels.json',dict(objects=objects))
+
+if __name__=='__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('folder',type=Path)
+    build(parser.parse_args().folder)

@@ -1,4 +1,4 @@
-# Tavda Atlas · Q01.15
+# Tavda Atlas · Q01.16
 
 2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -297,6 +297,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Plan
 
+### T-10 · P0 · Q01 · In progress
+
+**Review new properties and terrain lighting**. Check rear walls, yard evidence and missing neighbors at 57 Lenina and 92A Maksima Gorkogo. Keep 40 Lenina on hold. Distant Kirova tree silhouettes need individual checks. [Source](../docs/District16/README.md)
+
 ### T-09 · P0 · Q01 · Needs review
 
 **Review houses, yards and gardens separately**. 49 dated study assets are selectable alongside the 60 Kirova pair. Six additional eastern sites and the Q20 building remain held. No visual approvals. [Source](../docs/District15/README.md)
@@ -327,13 +331,17 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ### T-06 · P1 · Q01 · Needs review
 
-**Check boundary seams**. 38 internal borders and 164 exits passed. Outer links remain open. No new assignments. [Source](../docs/District15/README.md)
+**Check boundary seams**. 38 internal borders and 164 exits passed. Outer links remain open. [Source](../docs/District15/README.md)
 
 ### T-07 · P1 · Q01 · Done
 
 **Isolate the first cell**. M switches to school-only mode. Play Mode verifies neighboring geometry is absent. [Source](../docs/Q01/DISTRICT.md)
 
 ## Journal
+
+### E-36 · Q01 · 2026-12-26 · Resume work on the 24 joined cells
+
+Play Mode verified continuous terrain lighting and two optional parcel views with separate collision. No changes to heights or acceptance. [Materials](../docs/District16/README.md)
 
 ### E-35 · Q01 · 2026-12-26 · Freeze incoming work
 

@@ -1,4 +1,4 @@
-# Design · Q01.15
+# Design · Q01.16
 
 2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -7,6 +7,12 @@ Owner decisions are separate from hypotheses and test results. P0 has the highes
 <a id="идеи"></a>
 
 ## Ideas
+
+### D-16 · Resume individual property work
+
+P0 · Keep · Owner
+
+Coordinate the 24 cells and specialist reviews. Use standard speed for new chats and one Blender process at a time. Verify each exit.
 
 ### I-01 · One block at a time
 
@@ -26,7 +32,7 @@ P1 · Consider · Proposal
 
 Fix viewpoint, azimuth and field of view across versions.
 
-### D-15 · Close the current set
+### D-15 · Close the Q01.15 set
 
 P0 · Keep · Owner
 

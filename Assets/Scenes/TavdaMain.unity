@@ -62,6 +62,8 @@ Camera:
   m_ClearFlags: 1
   m_BackGroundColor: {r: 0.54, g: 0.72, b: 0.92, a: 0}
   field of view: 60
+  m_AllowMSAA: 1
+  m_HDR: 1
   near clip plane: 0.075
   far clip plane: 1500
   m_TargetDisplay: 0

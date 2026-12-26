@@ -9,7 +9,7 @@ namespace Tavda3D
 {
     // Reversible review of dated observations. Selecting a date only changes the
     // named subjects. Other blocks keep the sources listed in their own registers.
-    public sealed class TavdaStudies
+    public sealed partial class TavdaStudies
     {
         [Serializable] class Index
         {
@@ -77,7 +77,7 @@ namespace Tavda3D
         public int Current { get; private set; }
         public bool Enabled { get; private set; }
         public int Count => studies.Count;
-        public string Caption => Enabled ? Labels[Current] : "Earlier placeholders";
+        public string Caption => ActiveParcel>=0 ? ParcelName(ActiveParcel) : Enabled ? Labels[Current] : "Earlier placeholders";
         public int SourceTriangles { get; private set; }
         public IReadOnlyDictionary<string,GameObject> Models => studies;
         readonly Dictionary<string,GameObject> studies=new Dictionary<string,GameObject>();
@@ -141,7 +141,7 @@ namespace Tavda3D
             new VertexAttributeDescriptor(VertexAttribute.Color,VertexAttributeFormat.UNorm8,4),
             new VertexAttributeDescriptor(VertexAttribute.TexCoord0,VertexAttributeFormat.Float32,2)
         };
-        MeshRenderer Attach(Transform root,Shape s,bool solid)
+        MeshRenderer Attach(Transform root,Shape s,bool solid,bool collisionOnly=false)
         {
             byte[] data=File.ReadAllBytes(FilePath(s.file));
             using var bin=new BinaryReader(new MemoryStream(data,false));
@@ -173,13 +173,18 @@ namespace Tavda3D
                 if (count<3 || count%3!=0 || count>ni-start) throw new InvalidDataException(info.name);
                 var sub=new SubMeshDescriptor(start,count){bounds=bounds,firstVertex=0,vertexCount=n};
                 mesh.SetSubMesh(i,sub,MeshUpdateFlags.DontRecalculateBounds);
-                materials[i]=Finish(info,s);
+                if (!collisionOnly) materials[i]=Finish(info,s);
                 start+=count;
             }
             if (start!=ni) throw new InvalidDataException(s.file);
             mesh.bounds=bounds;
             var part=new GameObject(Path.GetFileNameWithoutExtension(s.file));
             part.transform.SetParent(root,false);
+            if (collisionOnly)
+            {
+                part.AddComponent<MeshCollider>().sharedMesh=mesh;
+                return null;
+            }
             part.AddComponent<MeshFilter>().sharedMesh=mesh;
             var renderer=part.AddComponent<MeshRenderer>();
             renderer.sharedMaterials=materials;
@@ -253,6 +258,7 @@ namespace Tavda3D
             }
             if (row)
             {
+                ReadParcels(group);
                 var west=group.Find("Q23/q23_trees");
                 if (!west || west.GetComponent<Collider>()) throw new InvalidDataException("Q23 tree part changed");
                 replacements.Add(west,new HashSet<string>{"district"});
@@ -301,6 +307,7 @@ namespace Tavda3D
         public void Select(bool enabled,int frame)
         {
             if ((uint)frame>=Labels.Length) throw new ArgumentOutOfRangeException(nameof(frame));
+            HideParcel();
             Current=frame;
             Enabled=enabled;
             foreach (var pair in replacements)

@@ -199,6 +199,14 @@ namespace Tavda3D
             {
                 GUILayout.Label("T  Original / study    Y  Cycle observation");
                 GUILayout.Label(Source.Studies.Caption);
+                for (int i=0;i<Source.Studies.ParcelCount;i++)
+                    if (GUILayout.Button("Inspect  ·  "+Source.Studies.ParcelName(i)))
+                    {
+                        MoveTo(Source.Studies.InspectParcel(i));
+                        _showMenu=false;
+                    }
+                if (Source.Studies.ActiveParcel>=0 && GUILayout.Button("Return to district at this position"))
+                    Source.SetStudy(true,0);
             }
             int first=0;
             if (DistrictLoaded)
@@ -218,6 +226,7 @@ namespace Tavda3D
                 {
                     if (Source && Source.Studies!=null)
                     {
+                        if (Source.Studies.ActiveParcel>=0) Source.SetStudy(true,0);
                         if (tp.Name=="Survey · School trees · July 2020") Source.SetStudy(true,2);
                         if (tp.Name=="Survey · 57 Kirova · June 2019") Source.SetStudy(true,1);
                         if (tp.Name=="Survey · School parking" || tp.Name=="Kirova · 57 and 59")

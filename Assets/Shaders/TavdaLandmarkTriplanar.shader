@@ -6,7 +6,6 @@ Shader "Tavda3D/URP/LandmarkTriplanar"
         _BaseColor ("Base Color", Color) = (1, 1, 1, 1)
         _TileScale ("World Tile Scale (1/m)", Float) = 0.28
         _TexStrength ("Texture Blend Strength", Range(0, 1)) = 0.42
-        _GrassVariation ("Grass variation", Range(0, 1)) = 0
         _Smoothness ("Smoothness", Range(0, 1)) = 0.20
     }
     SubShader
@@ -23,7 +22,7 @@ Shader "Tavda3D/URP/LandmarkTriplanar"
             #pragma vertex vert
             #pragma fragment frag
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
-            #pragma multi_compile _ _SHADOWS_SOFT
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
@@ -49,7 +48,6 @@ Shader "Tavda3D/URP/LandmarkTriplanar"
                 float _TileScale;
                 float _TexStrength;
                 float _Smoothness;
-                float _GrassVariation;
             CBUFFER_END
 
             Varyings vert(Attributes IN)
@@ -80,14 +78,6 @@ Shader "Tavda3D/URP/LandmarkTriplanar"
                 half3 texZ = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uvZ).rgb;
                 half3 triCol = texX * w.x + texY * w.y + texZ * w.z;
 
-                // Blend a rotated repeat and a low-frequency sample in continuous world space.
-                if (_GrassVariation > 0.5)
-                {
-                    float2 offsetUV = float2(0.8 * uvY.x - 0.6 * uvY.y, 0.6 * uvY.x + 0.8 * uvY.y);
-                    half3 alt = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, offsetUV * 0.93).rgb;
-                    half field = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, offsetUV * 0.083).g;
-                    triCol = lerp(triCol, alt, saturate(field * 3)) * (0.87 + 0.62 * field);
-                }
                 half3 albedo = _BaseColor.rgb * lerp(half3(1.0, 1.0, 1.0), triCol * 1.18, _TexStrength);
 
                 float4 shadowCoord = TransformWorldToShadowCoord(IN.positionWS);
@@ -117,7 +107,11 @@ Shader "Tavda3D/URP/LandmarkTriplanar"
             HLSLPROGRAM
             #pragma vertex ShadowVert
             #pragma fragment ShadowFrag
+            #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            float3 _LightDirection;
+            float3 _LightPosition;
 
             struct ShadowAttr
             {
@@ -134,7 +128,13 @@ Shader "Tavda3D/URP/LandmarkTriplanar"
             {
                 ShadowVary OUT;
                 float3 posWS = TransformObjectToWorld(IN.positionOS.xyz);
-                OUT.positionCS = TransformWorldToHClip(posWS);
+                #if defined(_CASTING_PUNCTUAL_LIGHT_SHADOW)
+                    float3 dir=normalize(_LightPosition-posWS);
+                #else
+                    float3 dir=_LightDirection;
+                #endif
+                OUT.positionCS = TransformWorldToHClip(ApplyShadowBias(posWS,TransformObjectToWorldNormal(IN.normalOS),dir));
+                OUT.positionCS = ApplyShadowClamping(OUT.positionCS);
                 return OUT;
             }
 

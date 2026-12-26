@@ -288,7 +288,10 @@ namespace Tavda3D
             if (!sky && skyShader)
             {
                 previousSky=RenderSettings.skybox;
+                var panorama=Resources.Load<Texture2D>("TavdaDay");
+                if (!panorama) throw new InvalidDataException("Missing daylight panorama");
                 sky=new Material(skyShader);
+                sky.SetTexture("_Daylight", panorama);
                 RenderSettings.skybox=sky;
             }
             var cam=Camera.main?.GetComponent<TavdaFreeCameraController>();
@@ -444,6 +447,7 @@ namespace Tavda3D
             if (sky) Destroy(sky);
             foreach (var m in meshes) if(m) Destroy(m);
             foreach (var mat in materials.Values) if(mat) Destroy(mat);
+            TavdaGround.Clear();
             TavdaTextureLoader.ClearCache();
         }
     }

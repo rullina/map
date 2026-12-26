@@ -1,0 +1,32 @@
+{
+  "cell": "Q36",
+  "objects": [
+    {
+      "id": "Q36-144903977",
+      "feature": "144903977",
+      "address": "92A Maksima Gorkogo Street, Tavda",
+      "epoch": "2018-07",
+      "glb": "Q36-144903977.glb",
+      "blend": "Q36-144903977.blend",
+      "collision": "Q36-144903977-solid.glb",
+      "world_xyz": [
+        -340.89672,
+        16.999,
+        -825.75685
+      ],
+      "yaw": 0,
+      "replace": [],
+      "status": "review",
+      "front_eye": [
+        -334.10623,
+        18.24807,
+        -844.56879
+      ],
+      "target": [
+        -339.43676,
+        19.069,
+        -829.80142
+      ]
+    }
+  ]
+}

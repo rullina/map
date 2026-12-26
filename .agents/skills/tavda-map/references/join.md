@@ -2,6 +2,10 @@
 
 ## During parallel work
 
+For authorized new Tavda chats, explicitly select standard speed (1×) and the matching existing sidebar section. Verify the setting. Changing a running chat applies to its next turn. Distinguish allocated jobs, completion records, review candidates and accepted models.
+
+Use one shared Blender slot across cells. Run bounded background jobs. Confirm process exit before releasing the slot, including after interruption. Stop only owned jobs. Coordinate Unity windows with other projects, restore editor ticking and verify exit after each test.
+
 One writer per assigned cell. Use the current coordination directory when provided. Read its COORDINATION.md and relevant neighbor status before shared-edge work. Record the cell, bounds, source revision, scope, stage, unresolved issues and evidence in your own status. Exchange border_heights.csv and seams.csv from actual geometry. Keep draft and diagnostic variants distinct. Never copy the neighbor's profile to manufacture agreement. A partial street is not a finished cell.
 
 Use docs/WORKFLOW.md, docs/LIVE.md and map/cells.csv from the target checkout. Work in cell-owned paths only. Shared tools, loaders and Atlas integration belong to the integrator. The live claim/report commands can push. Check publication authority before using them.
@@ -24,6 +28,10 @@ Use the installed skill path if the checkout lacks the script. Each PATH/Qxx mus
 - If a side road ends outside the neighbor's assigned strip, identify its owner and leave that connection unresolved. Do not silently expand the assignment.
 
 ## Integration and proof
+
+For apparently flat terrain, compare measured elevations with actual render normals and active color space. Keep shading changes separate from heights and collision. Probe both sides of each affected seam. Warm up the camera, then repeat identical poses and sampling settings. Check both the Console and native graphics log.
+
+For optional property studies, pin the placement, visible export, collision export and terrain hashes. Resolve existing IDs before activation. Check an untouched neighbor, the active roof or wall, direct switching and return to baseline. Remove visual and collision layers together.
 
 In an isolated integration copy combine only approved cell outputs. Check source hashes, unique ownership, manifests, stable metadata, material names and payloads. Test cells alone and together. Check for single-cell assumptions such as counting every quarter cache in a Q01-only validator. Keep the original cell independently playable. Run the relevant generators twice and compare hashes.
 
