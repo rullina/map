@@ -65,6 +65,37 @@ class ProgressImport(unittest.TestCase):
         peer.get_by_role("button", name="Заметки", exact=True).click()
         return peer
 
+    def test_report_filters_views_and_round_trip(self):
+        page = self.page
+        page.locator("#reportOpen").click()
+        report = page.locator("#report")
+        expect(report).to_be_visible()
+        published = SEED["items"]["Q01"]["done"]
+        expect(report.locator(".mark.ok")).to_have_count(len(published))
+        expect(report.locator(".checks details")).to_have_count(len(SEED["tests"]))
+        atlas = json.loads((ROOT / "map/atlas.json").read_text(encoding="utf-8"))
+        tasks = [row for row in atlas["tasks"] if row[1] == "Q01"]
+        for label, rows in [
+            ("Открытые", [row for row in tasks if row[3] != "done"]),
+            ("Срочные", [row for row in tasks if row[2] == "P0" and row[3] != "done"]),
+            ("Готово", [row for row in tasks if row[3] == "done"]),
+            ("Все", tasks),
+        ]:
+            report.get_by_role("button", name=label).click()
+            self.assertEqual(report.locator(".taskid").all_text_contents(), [row[0] for row in rows])
+        page.locator("#nextView").click()
+        expect(page.locator("#reportImage")).to_have_attribute("alt", "У ворот")
+        page.keyboard.press("Escape")
+        expect(report).not_to_be_visible()
+        expect(page.locator("#note")).to_have_value("Локальная заметка")
+        self.assertEqual(self.export(), self.original)
+        page.goto((ROOT / "index.html").as_uri() + "#progress")
+        page.reload()
+        expect(report).to_be_visible()
+        page.locator("#showNeighbor").click()
+        expect(report).not_to_be_visible()
+        expect(page).to_have_url((ROOT / "index.html").as_uri() + "#Q02")
+
     def test_stale_autosave_keeps_note_and_checklist_draft(self):
         p = self.page
         peer = self.peer_with_note_visible()

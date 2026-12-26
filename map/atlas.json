@@ -13,6 +13,7 @@
   ["T-07","Q01","P1","done","Isolate the first cell","One cell remains in the project. The map background moved outside Unity.","docs/Q01/validation.txt"]
  ],
  "events":[
+  ["E-25","2026-12-26","Q01","Desktop progress report","Added a filterable Q01 report with nine Blender views. Two offline builds reproduced all twelve modules. Unity and the Q02 seam remain open.","index.html"],
   ["E-24","2026-12-26","Q01","Simpler chat setup","Removed the identity prompt and the related handoff restrictions. Assignment ownership is unchanged.","AGENTS.md"],
   ["E-23","2026-12-25","Q01","Agent reading and merge safeguards","Moved task-specific instructions behind required links. Kept assignment rules. No change to model evidence or acceptance.","AGENTS.md"],
   ["E-22","2026-12-25","Q01","Shared English guidance","Centralized the agent rule and translated technical reviews, source guidance and Atlas records. Preserved identifiers, decisions, check status and Unity evidence. No new model or acceptance claims.","AGENTS.md"],
@@ -44,6 +45,7 @@
  ["I-03","Идеи","P1","Рассмотреть","Repeatable comparisons","Fix viewpoint, azimuth and field of view across versions.","Proposal"],
  ["W-01","Хотелки","P1","Оставить","Eye-level details","Record signs, steps, yards, damage, flower beds and parked cars. Separate observations from hypotheses.","Owner"],
  ["W-02","Хотелки","P1","Оставить","School interior","Show two floor mock-ups and room views. Replace placeholders with verified details.","Owner"],
+ ["W-04","Хотелки","P1","Оставить","Realistic district","After the model transfer, connect several blocks with consistent terrain. Consider licensed landscape assets after verifying the seams.","Owner"],
  ["W-03","Хотелки","P1","Оставить","Select by address","Find a cell in Atlas and give the agent its short ID or a task listing open checks.","Owner"],
  ["C-01","Ограничения","P0","Оставить","Consistent terrain","Preserve grade and a common movement surface. Never infer pothole depth from color.","Project rule"],
  ["C-02","Ограничения","P1","Оставить","Imagery age","Prefer recent, informative, located views. Use 30 years as guidance without a strict cutoff.","Owner clarification"],

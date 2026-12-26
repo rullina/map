@@ -55,6 +55,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Journal
 
+### E-25 · Q01 · 2026-12-26 · Desktop progress report
+
+Added a filterable Q01 report with nine Blender views. Two offline builds reproduced all twelve modules. Unity and the Q02 seam remain open. [Materials](../index.html)
+
 ### E-24 · Q01 · 2026-12-26 · Simpler chat setup
 
 Removed the identity prompt and the related handoff restrictions. Assignment ownership is unchanged. [Materials](../AGENTS.md)

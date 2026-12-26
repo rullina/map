@@ -38,6 +38,12 @@ P1 · Оставить · Owner
 
 Show two floor mock-ups and room views. Replace placeholders with verified details.
 
+### W-04 · Realistic district
+
+P1 · Оставить · Owner
+
+After the model transfer, connect several blocks with consistent terrain. Consider licensed landscape assets after verifying the seams.
+
 ### W-03 · Select by address
 
 P1 · Оставить · Owner
