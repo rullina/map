@@ -88,6 +88,11 @@ jobs:
       - name: Install Chromium test dependencies
         run: |
           python -m pip install -r tools/requirements-atlas.txt
-          python -m playwright install --with-deps --only-shell chromium
+          if browser=$(command -v google-chrome); then
+            "$browser" --version
+            echo "CHROMIUM=$browser" >> "$GITHUB_ENV"
+          else
+            python -m playwright install --with-deps --only-shell chromium
+          fi
       - name: Test offline progress import in desktop Chromium
         run: python tools/test_progress_import.py -v
