@@ -87,13 +87,15 @@ namespace Tavda3D
             transform.position += move * spd;
         }
 
+        internal static bool RussianUI => Application.systemLanguage == SystemLanguage.Russian;
+
         private void OnGUI()
         {
             if (_section>0 && !_showMenu)
-                GUI.Box(new Rect(12,12,354,30), $"Этаж {_section} · условная планировка · I сменить · Tab меню");
+                GUI.Box(new Rect(12,12,354,30), RussianUI ? $"Этаж {_section} · условная планировка · I сменить · Tab меню" : $"Floor {_section} · Sketch · I change · Tab menu");
             if (!_showMenu || teleportPoints == null || teleportPoints.Count == 0) return;
-            GUILayout.BeginArea(new Rect(14, 14, 385, 372), $"Тавда · Q01 · Школа № 1   [Tab]", GUI.skin.window);
-            GUILayout.Label("ПКМ + WASD/QE · V зелень · B детали · I этаж");
+            GUILayout.BeginArea(new Rect(14, 14, 385, 372), RussianUI ? $"Тавда · Q01 · Школа № 1   [Tab]" : "Tavda · Q01 · School No. 1   [Tab]", GUI.skin.window);
+            GUILayout.Label(RussianUI ? "ПКМ + WASD/QE · V зелень · B детали · I этаж" : "RMB + WASD/QE · V plants · B details · I floor");
             _scroll = GUILayout.BeginScrollView(_scroll);
             foreach (var tp in teleportPoints)
             {

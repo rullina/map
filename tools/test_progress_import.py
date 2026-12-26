@@ -24,7 +24,7 @@ class ProgressImport(unittest.TestCase):
         context = self.browser.new_context(offline=True, viewport={"width": 1440, "height": 900})
         self.addCleanup(context.close)
         self.page = context.new_page()
-        self.page.goto((ROOT / "index.html").as_uri() + "#Q02")
+        self.page.goto((ROOT / "index.html").as_uri() + "?lang=ru#Q02")
         self.page.get_by_role("button", name="Заметки", exact=True).click()
         self.page.locator("#note").fill("Локальная заметка")
         self.original = self.export()
@@ -64,6 +64,53 @@ class ProgressImport(unittest.TestCase):
         peer.goto(self.page.url)
         peer.get_by_role("button", name="Заметки", exact=True).click()
         return peer
+
+    def test_local_agent_prompt_stays_english_in_both_languages(self):
+        p = self.page
+        prompts = []
+        for language in ("ru", "en"):
+            p.goto((ROOT / "index.html").as_uri() + f"?lang={language}#Q02")
+            p.evaluate("Object.defineProperty(navigator, 'clipboard', {value: null, configurable: true})")
+            p.locator("#sources").click()
+            p.locator("#missing").click()
+            p.locator("#giveLocal").click()
+            prompts.append(p.locator("#job").input_value())
+        self.assertEqual(prompts[0], prompts[1])
+        self.assertIn("Never publish, sign in or bypass restrictions.", prompts[0])
+        self.assertIn("Exclude children’s faces and license plates.", prompts[0])
+
+    def test_english_and_russian_share_progress_and_decision_keys(self):
+        p = self.page
+        url = (ROOT / "index.html").as_uri()
+        p.goto(url + "?lang=en#Q02")
+        expect(p.locator("#reportOpen")).to_have_text("Progress")
+        p.get_by_role("button", name="Notes", exact=True).click()
+        expect(p.locator("#note")).to_have_value(self.original["items"]["Q02"]["note"])
+        p.locator("#find").fill("Pushkina 29")
+        expect(p.locator("#hits button").first).to_contain_text("Q01")
+        p.locator("#find").fill("")
+        p.locator("#ideas").click()
+        p.locator("#addIdea").click()
+        p.locator("#newTitle").fill("Survey note")
+        p.locator("#newText").fill("Compare two views")
+        p.locator("#insert").click()
+        card = p.locator('[data-idea^="L-"]').last
+        card.locator("select").select_option(label="Keep")
+        p.locator("#close").click()
+        exported = self.export()
+        p.goto(url + "?lang=ru#Q02")
+        self.assertEqual(self.export(), exported)
+        p.goto(url + "?lang=en#Q02")
+        self.choose(exported)
+        expect(p.locator("#importSummary")).to_contain_text("Work data matches")
+        p.locator("#cancelLoad").click()
+        p.locator("#ideas").click()
+        expect(card.locator("option:checked")).to_have_text("Keep")
+        p.locator("#close").click()
+        p.locator("#reportOpen").click()
+        expect(p.locator("#reportTitle")).to_have_text("School No. 1")
+        expect(p.locator("#reportScore")).to_have_text("5 of 10")
+        expect(p.locator("#currentCell")).to_contain_text("Needs data")
 
     def test_sector_inventory_and_photo_evidence(self):
         p = self.page
@@ -165,12 +212,12 @@ class ProgressImport(unittest.TestCase):
         expect(report).not_to_be_visible()
         expect(page.locator("#note")).to_have_value("Локальная заметка")
         self.assertEqual(self.export(), self.original)
-        page.goto((ROOT / "index.html").as_uri() + "#progress")
+        page.goto((ROOT / "index.html").as_uri() + "?lang=ru#progress")
         page.reload()
         expect(report).to_be_visible()
         page.locator("#showNeighbor").click()
         expect(report).not_to_be_visible()
-        expect(page).to_have_url((ROOT / "index.html").as_uri() + "#Q02")
+        expect(page).to_have_url((ROOT / "index.html").as_uri() + "?lang=ru#Q02")
 
     def test_stale_autosave_keeps_note_and_checklist_draft(self):
         p = self.page

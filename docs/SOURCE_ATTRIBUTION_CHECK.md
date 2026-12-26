@@ -10,7 +10,7 @@ From the root, test the [synthetic CSV](examples/source-attribution.synthetic.cs
 python3 tools/check_source_attribution.py docs/examples/source-attribution.synthetic.csv
 ```
 
-Expect “Заполненность атрибуции проверена; условия источников не проверялись.” and exit `0`. The two fictional sources use inactive `example.invalid` URLs. No network required.
+Expect “Attribution fields checked. Source terms remain unverified.” and exit `0`. The two fictional sources use inactive `example.invalid` URLs. No network required.
 
 ## Check another registry
 

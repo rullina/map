@@ -1,5 +1,5 @@
 function initLive(){
- const labels={research:'Поиск',model:'Модель',verify:'Проверка',review:'На приёмке',blocked:'Нужны данные'};
+ const labels={research:ui('Research','Поиск'),model:ui('Model','Модель'),verify:ui('Verification','Проверка'),review:ui('Awaiting acceptance','На приёмке'),blocked:ui('Needs data','Нужны данные')};
  const ids=Array.from({length:12},(_,i)=>'Q'+String(i+1).padStart(2,'0'));
  const queue=ids.slice(1,11);
  const feed='https://raw.githubusercontent.com/rullina/map/atlas-live/status.json';
@@ -28,7 +28,7 @@ function initLive(){
  function choose(q){selected=q;$('manualJob').hidden=true;renderLive()}
  function renderLive(){
   const q=selected,c=cells.get(q),r=snapshot.records[q],accepted=snapshot.accepted[q]?.length||0;
-  const phase=id=>labels[snapshot.records[id]?.phase]||(snapshot.accepted[id]?.length?'Отмечен':!queue.includes(id)?'Резерв':online?'Свободен':'Нет связи');
+  const phase=id=>labels[snapshot.records[id]?.phase]||(snapshot.accepted[id]?.length?ui('Marked','Отмечен'):!queue.includes(id)?ui('Reserve','Резерв'):online?ui('Available','Свободен'):ui('Offline','Нет связи'));
   const address=id=>cells.get(id).roads.map(clean).slice(0,2).join(' · ')||id;
   $('plots').replaceChildren();$('jobs').replaceChildren();
   for(const id of ids){
@@ -43,25 +43,25 @@ function initLive(){
     row.dataset.phase=b.dataset.phase;row.onclick=()=>choose(id);$('jobs').append(row);
    }
   }
-  const evidence=r?.evidence&&r.sha?ext('Основание',repo+'/blob/'+r.sha+'/'+r.evidence):'';
-  const source=r?.sha?ext((r.branch?'Ветка ':'main ')+r.sha.slice(0,7),repo+'/commit/'+r.sha):'';
-  const date=r?.time?new Date(r.time).toLocaleString('ru-RU'):'';
-  const note=r?.message||(q==='Q02'?'Есть черновой рельеф. Разница на стыке со школой до 1,636 м.':'Справочный план. Геометрия Unity пока не подтверждена.');
-  $('currentCell').innerHTML='<div class="row spread"><h3>'+q+' · '+esc(q==='Q01'?'Школа № 1':address(q))+'</h3><em>'+phase(q)+'</em></div>'+
-    '<p>'+esc(note)+'</p><p class="muted">Подтверждено в main · '+accepted+' из '+N+' проверок. По отчёту · '+(r?.sectors.length||0)+' из 9 секторов.</p>'+
+  const evidence=r?.evidence&&r.sha?ext(ui('Evidence','Основание'),repo+'/blob/'+r.sha+'/'+r.evidence):'';
+  const source=r?.sha?ext((r.branch?ui('Branch ','Ветка '):'main ')+r.sha.slice(0,7),repo+'/commit/'+r.sha):'';
+  const date=r?.time?new Date(r.time).toLocaleString(locale):'';
+  const note=r?.message||(q==='Q02'?ui('Draft terrain. The seam with the school differs by up to 1.636 m.','Есть черновой рельеф. Разница на стыке со школой до 1,636 м.'):ui('Reference plan. Unity geometry unconfirmed.','Справочный план. Геометрия Unity пока не подтверждена.'));
+  $('currentCell').innerHTML='<div class="row spread"><h3>'+q+' · '+esc(q==='Q01'?ui('School No. 1','Школа № 1'):address(q))+'</h3><em>'+phase(q)+'</em></div>'+
+    '<p>'+esc(note)+ui('</p><p class="muted">Verified on main · ','</p><p class="muted">Подтверждено в main · ')+accepted+ui(' of ',' из ')+N+ui(' checks. Reported · ',' проверок. По отчёту · ')+(r?.sectors.length||0)+ui(' of 9 sectors.</p>',' из 9 секторов.</p>')+
     '<div class="row wrap muted">'+source+evidence+esc(date)+'</div><div class="row wrap" style="margin-top:12px">'+
-    '<button id="cellDetails">Секторы</button><button id="goToCell">На карте</button>'+
-    (q==='Q01'?'<button class="chooseJob" id="toModel">Модель и задачи</button>':'')+
-    (canAssign(q)?'<button class="chooseJob" id="copyOne">Скопировать задание</button>':'')+'</div>';
+    ui('<button id="cellDetails">Sectors</button><button id="goToCell">Show on map</button>','<button id="cellDetails">Секторы</button><button id="goToCell">На карте</button>')+
+    (q==='Q01'?ui('<button class="chooseJob" id="toModel">Model and tasks</button>','<button class="chooseJob" id="toModel">Модель и задачи</button>'):'')+
+    (canAssign(q)?ui('<button class="chooseJob" id="copyOne">Copy task</button>','<button class="chooseJob" id="copyOne">Скопировать задание</button>'):'')+'</div>';
   $('goToCell').onclick=()=>{$('report').close();select(c,true)};
   $('cellDetails').onclick=()=>{$('report').close();select(c,true);surveyPage(c)};
   if($('toModel'))$('toModel').onclick=()=>document.querySelector('#report .cover').scrollIntoView();
   if($('copyOne'))$('copyOne').onclick=async()=>{
-   try{await navigator.clipboard.writeText(job(q));if($('copyOne'))$('copyOne').textContent='Скопировано'}
+   try{await navigator.clipboard.writeText(job(q));if($('copyOne'))$('copyOne').textContent=ui('Copied','Скопировано')}
    catch{$('manualJob').hidden=false;$('manualJob').value=job(q);$('manualJob').select()}
   };
   const available=queue.filter(canAssign);
-  $('available').textContent=online?'Свободно '+available.length+' из 10':'Занятость не проверена';
+  $('available').textContent=online?ui('Available ','Свободно ')+available.length+ui(' of 10',' из 10'):ui('Availability unknown','Занятость не проверена');
   $('copyAllJobs').disabled=!available.length;
   $('copyAllJobs').onclick=()=>{
    const a=document.createElement('a');a.download='Tavda-jobs.txt';
@@ -88,15 +88,15 @@ function initLive(){
    const response=await fetch(feed+'?v='+Date.now(),{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(9500)});
    if(!response.ok)throw Error();
    snapshot=check(await response.json());online=true;
-   updated=new Date().toLocaleTimeString('ru-RU');
+   updated=new Date().toLocaleTimeString(locale);
   }catch{online=false}
   finally{busy=false;$('syncNow').disabled=false}
   $('network').dataset.mode=online?'live':'offline';
-  $('network').textContent=online?'GitHub · сверено в '+updated+' · каждые 15 с после публикации':
-   'Нет связи с GitHub · '+(updated?'последняя сверка в '+updated:'локальная копия')+'. Выдача заданий приостановлена.';
+  $('network').textContent=online?ui('GitHub · checked at ','GitHub · сверено в ')+updated+ui(' · every 15 s after publication',' · каждые 15 с после публикации'):
+   ui('GitHub offline · ','Нет связи с GitHub · ')+(updated?ui('last checked at ','последняя сверка в ')+updated:ui('local copy','локальная копия'))+ui('. Assignments paused.','. Выдача заданий приостановлена.');
   if(before!==JSON.stringify(snapshot)||wasOnline!==online)renderLive();
  }
- $('network').textContent='Локальная копия · обновить для проверки занятости';
+ $('network').textContent=ui('Local copy · refresh to check availability','Локальная копия · обновить для проверки занятости');
  $('syncNow').onclick=sync;
  renderLive();
  if(location.protocol.startsWith('http')){

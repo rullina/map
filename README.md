@@ -15,19 +15,20 @@ Use [Task Handoff](.agents/skills/task-handoff/SKILL.md) to resume one task in a
 
 Download and extract the ZIP on a PC. Open **index.html** in a desktop browser. That file alone runs the map. GitHub displays its HTML source. The map, search, terrain and views work without external tiles. External links require a network connection.
 
-- Search for Q02 or Пушкина 29, select a cell or use the arrow keys. The 1,156 cells are for planning. Only Q01 remains in Unity. Its neighbors are Q06 north, Q04 east, Q02 south and Q08 west.
+- Atlas uses English unless the browser language is Russian. **EN** or **RU** opens the other language in a new tab. Download unsaved edits before switching. To select English directly, open `index.html?lang=en#progress`. Both languages use the same v1 backup format.
+- Search for Q02, Pushkina 29 or Пушкина 29, select a cell or use the arrow keys. The 1,156 cells are for planning. Only Q01 remains in Unity. Its neighbors are Q06 north, Q04 east, Q02 south and Q08 west.
 - Click the school image for nine views. Select a point in Terrain to see its north–south profile. Q01 has 7.77 m of modeled relief. The cell record lists sectors and road exits.
-- Expand a checklist row for details. Q01 has passed 5 of 10 checks. The owner verified the Win64 Player build and PhysX routes at `0c8ed0f`. Gameplay view checks continue. [Unity results](docs/Q01/REVIEW.md#проверка-в-редакторе-и-win64-player--q016)
+- Expand a checklist row for details. Q01 has passed 5 of 10 checks. The owner verified the Win64 Player build and PhysX routes at `0c8ed0f`. Gameplay view checks continue. [Unity results](docs/Q01/REVIEW.md#editor-and-win64-player-verification--q016)
 - Bookmark a cell to add it to the plan. Design stores ideas, wishes, constraints and references. The journal combines published events with the last 200 local actions. Sources lists links for a local browser.
 - If saved progress changes after loading or last saving in this tab, autosave keeps new edits only in the open tab. Download this tab’s progress before reloading. Tabs do not merge automatically.
-- **Прогресс** opens the Q01 report. Use `index.html#progress` for direct access. Filter tasks, expand checks and browse the nine Blender views. The report shows published evidence separately from local checklist totals.
-- **Детали по секторам** opens nine 100 m sectors in any selected cell. For Q01, select a building, tree or shrub on the plan. Click empty space for a new observation. Save the photo URL, date if known, viewpoint and finding. Only **Сверено с фото** counts as a local match. [Survey method](docs/Q01/SURVEY.md)
-- **Файл** exports and loads JSON backups. Before replacement, review changes to checks, notes, queue, ideas and decisions. Download current progress to keep a copy. Import stops if stored progress changed since this tab loaded or last saved. Download this tab’s edits if needed, reload and retry. File read and storage write failures also preserve current progress. Export before moving the file or changing browsers or versions. The AI button downloads the selected cell with notes, decisions and tasks. Review it before sharing. Local edits reach GitHub only after review and commit.
+- **Progress** opens the Q01 report. Use `index.html#progress` for direct access. Filter tasks, expand checks and browse the nine Blender views. The report shows published evidence separately from local checklist totals.
+- **Sector details** opens nine 100 m sectors in any selected cell. For Q01, select a building, tree or shrub on the plan. Click empty space for a new observation. Save the photo URL, date if known, viewpoint and finding. Only **Matched to photo** counts as a local match. [Survey method](docs/Q01/SURVEY.md)
+- **File** exports and loads JSON backups. Before replacement, review changes to checks, notes, queue, ideas and decisions. Download current progress to keep a copy. Import stops if stored progress changed since this tab loaded or last saved. Download this tab’s edits if needed, reload and retry. File read and storage write failures also preserve current progress. Export before moving the file or changing browsers or versions. The AI button downloads the selected cell with notes, decisions and tasks. Review it before sharing. Local edits reach GitHub only after review and commit.
 - **Add missing** imports only new cell, survey, queue, decision and idea records. Existing records, even empty ones, remain unchanged. New cells go to the end of the queue. Current history and version stay intact. A decision for a matching idea ID with different content does not transfer.
 
 ## Open the model
 
-Install Unity 6000.3.30f1 LTS in Unity Hub. Choose Add and select the folder containing `Assets`. Open `Assets/Scenes/TavdaMain.unity` and press Play. Check the running editor or Player version in the `[Q01] Unity …` log line. Data loads from StreamingAssets. The first launch requires no Python generation. [Unity release](https://unity.com/releases/editor/whats-new/6000.3.30f1)
+Install Unity 6000.3.30f1 LTS in Unity Hub. Choose Add and select the folder containing `Assets`. Open `Assets/Scenes/TavdaMain.unity` and press Play. Check the running editor or Player version in the `[Q01] Unity …` log line. The camera menu uses Russian on Russian systems and English elsewhere. Data loads from StreamingAssets. The first launch requires no Python generation. [Unity release](https://unity.com/releases/editor/whats-new/6000.3.30f1)
 
 | Key | Action |
 |---|---|
@@ -51,4 +52,4 @@ For Kvartal 01, use existing assets from `Assets` and `rullina/assets` within th
 
 [Cell CSV](map/cells.csv) · [Events, tasks and decisions](map/atlas.json) · [Checks](map/progress.json) · [Atlas build](map/build.py) · [Unity generator](tools/Q01/generate.py)
 
-Геоданные © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [Атрибуция высот](docs/Q01/TERRAIN_ATTRIBUTION.md). Шрифт Manrope, SIL OFL 1.1. Для остальных материалов сохраняются соответствующие права.
+Geodata © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [Elevation attribution](docs/Q01/TERRAIN_ATTRIBUTION.md). Manrope font, SIL OFL 1.1. All other materials retain their respective rights.

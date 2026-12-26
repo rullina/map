@@ -140,13 +140,14 @@ for i,q,p,s,t,desc,r in atlas['tasks']:
 plan+='## Journal\n\n'
 for i,d,q,t,desc,r in atlas['events']:
     plan+=f"### {i} · {q} · {d} · {t}\n\n{desc} [Materials]({ref(r)})\n\n"
+idea_labels={"Идеи": "Ideas", "Хотелки": "Wishes", "Ограничения": "Constraints", "Референсы": "References", "Рассмотреть": "Consider", "Оставить": "Keep", "Отложить": "Defer", "Убрать": "Remove"}
 ideas=header('Design')+'Owner decisions are separate from hypotheses and test results. P0 has the highest priority.\n'
 for k in dict.fromkeys(row[1] for row in atlas['ideas']):
-    ideas+='\n## '+k+'\n'
+    ideas+=f'\n<a id="{k.lower()}"></a>\n\n## {idea_labels[k]}\n'
     for i,kind,p,s,t,desc,r in atlas['ideas']:
         if kind==k:
             source=f"[Source]({ref(r)})" if r.startswith(('docs/','https://')) else r
-            ideas+=f"\n### {i} · {t}\n\n{p} · {s} · {source}\n\n{desc}\n"
+            ideas+=f"\n### {i} · {t}\n\n{p} · {idea_labels[s]} · {source}\n\n{desc}\n"
 web=header('Pages to check locally')+'[Agent task](LOCAL_AGENT.md) · [Source log](Q01/SOURCES.md)\n\nNo entry below proves an image exists. Keep each ID until closure.\n'
 for i,q,p,t,url,err,w in atlas['blocked']:
     need(i in atlas['attempts'],i)

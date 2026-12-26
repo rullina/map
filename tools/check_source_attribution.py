@@ -53,7 +53,7 @@ def valid_terms_url(value):
 
 def validate(rows, today):
     if next(rows, None) != HEADER:
-        print("Строка 1: неверный заголовок CSV.", file=sys.stderr)
+        print("Row 1: invalid CSV header.", file=sys.stderr)
         return False
     seen = set()
     valid = True
@@ -62,36 +62,36 @@ def validate(rows, today):
         count += 1
         errors = []
         if len(row) != len(HEADER):
-            errors.append("ожидалось 5 полей")
+            errors.append("expected 5 fields")
         else:
             source_id, provider, terms, checked_on, credit = row
             if not SOURCE_ID.fullmatch(source_id):
-                errors.append("неверный source_id")
+                errors.append("invalid source_id")
             elif source_id.lower() in seen:
-                errors.append("повторяющийся source_id")
+                errors.append("duplicate source_id")
             else:
                 seen.add(source_id.lower())
             for label, value in (("provider", provider), ("credit", credit)):
                 if not value.strip() or has_control(value):
-                    errors.append(f"{label}: требуется непустая строка без управляющих символов")
+                    errors.append(f"{label}: enter nonempty text without control characters")
             if not valid_terms_url(terms):
-                errors.append("terms_url: проверьте HTTPS, имя хоста и порт; данные для входа недопустимы")
+                errors.append("terms_url: check HTTPS, hostname and port. Credentials are forbidden")
             try:
                 if not ISO_DATE.fullmatch(checked_on) or date.fromisoformat(checked_on) > today:
                     raise ValueError
             except ValueError:
-                errors.append("checked_on: нужна существующая дата ГГГГ-ММ-ДД, не в будущем")
+                errors.append("checked_on: use a valid YYYY-MM-DD date no later than today")
         if errors:
             valid = False
-            print(f"Строка {rows.line_num}: {'; '.join(errors)}.", file=sys.stderr)
+            print(f"Row {rows.line_num}: {'; '.join(errors)}.", file=sys.stderr)
     if not count:
-        print("CSV не содержит ни одного источника.", file=sys.stderr)
+        print("CSV contains no sources.", file=sys.stderr)
         return False
     return valid
 
 
 def main():
-    usage = "Запуск: python3 tools/check_source_attribution.py SOURCES.csv"
+    usage = "Usage: python3 tools/check_source_attribution.py SOURCES.csv"
     if sys.argv[1:] in (["-h"], ["--help"]):
         print(usage)
         return 0
@@ -102,17 +102,16 @@ def main():
         with open(sys.argv[1], encoding="utf-8-sig", newline="") as source:
             valid = validate(csv.reader(source, strict=True), datetime.now(timezone.utc).date())
     except (OSError, UnicodeError, csv.Error, ValueError):
-        print("Не удалось прочитать корректный CSV в UTF-8.", file=sys.stderr)
+        print("Cannot read a valid UTF-8 CSV.", file=sys.stderr)
         return 2
     if valid:
-        print("Заполненность атрибуции проверена; условия источников не проверялись.")
+        print("Attribution fields checked. Source terms remain unverified.")
         return 0
     return 1
 
 
 if __name__ == "__main__":
-    # Keep Russian diagnostics readable even when a redirected stream defaults
-    # to a legacy encoding that cannot represent them.
+    # Keep redirected diagnostics in UTF-8 on legacy systems.
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
     sys.exit(main())

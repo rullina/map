@@ -1,10 +1,10 @@
-﻿ячейка,minX,minZ,maxX,maxZ,центры домов,линии дорог и троп,улицы,H min,H max,вид сверху,высота,уровень глаз,покрытие
-QA1,-1369,-506,-1269,-406,4,4,"Рабочая улица, улица Куйбышева",73.23,78.75,OSM и World Imagery,PNG + GLO-30,нет,"Рабочая, северо-запад спортзоны, грунтовый узел Куйбышева"
-QB1,-1269,-506,-1169,-406,4,1,улица Куйбышева,73.23,78.16,OSM и World Imagery,PNG + GLO-30,нет,"светлые кровли, граница спортзоны и жилых участков"
-QC1,-1169,-506,-1069,-406,4,3,"Народная улица, улица Калинина",75.0,78.16,OSM и World Imagery,PNG + GLO-30,нет,"две оси Калинина и Народная, редкая застройка"
-QA2,-1369,-406,-1269,-306,1,6,"Рабочая улица, улица Пушкина",78.0,80.0,OSM и World Imagery,PNG + GLO-30,"снимок карточки №27 поблизости, привязка фасада спорна","переход и тропа на Рабочей, западный двор, красная площадка"
-QB2,-1269,-406,-1169,-306,1,5,"Народная улица, улица Куйбышева, улица Пушкина",78.16,80.0,OSM и World Imagery,PNG + GLO-30,фрагменты входа и спортзоны с сайта школы. Дата неизвестна,"корпуса, поле, вход и дорожка от ворот"
-QC2,-1169,-406,-1069,-306,5,2,"Народная улица, улица Куйбышева",78.0,80.0,OSM и World Imagery,PNG + GLO-30,нет,"восточный край спортзала, Народная, красная и синяя кровли"
-QA3,-1369,-306,-1269,-206,8,3,"Рабочая улица, улица Кирова",78.0,79.91,OSM и World Imagery,PNG + GLO-30,нет,"Рабочая × Пушкина, дворы к бульвару Кирова"
-QB3,-1269,-306,-1169,-206,6,3,"Народная улица, улица Пушкина",79.0,80.0,OSM и World Imagery,PNG + GLO-30,нет,"дома по чётной стороне Пушкина, грунтовые подходы"
-QC3,-1169,-306,-1069,-206,7,1,улица Пушкина,78.0,81.0,OSM и World Imagery,PNG + GLO-30,нет,разреженная застройка и хозяйственные крыши по Пушкина
+﻿cell,minX,minZ,maxX,maxZ,building centers,road and path lines,streets,H min,H max,overhead,elevation,eye level,coverage
+QA1,-1369,-506,-1269,-406,4,4,"Рабочая улица, улица Куйбышева",73.23,78.75,OSM and World Imagery,PNG + GLO-30,None,"Rabochaya, northwest sports grounds, unpaved Kuybysheva junction"
+QB1,-1269,-506,-1169,-406,4,1,улица Куйбышева,73.23,78.16,OSM and World Imagery,PNG + GLO-30,None,"Pale roofs, boundary between sports grounds and residential lots"
+QC1,-1169,-506,-1069,-406,4,3,"Народная улица, улица Калинина",75.0,78.16,OSM and World Imagery,PNG + GLO-30,None,"Kalinina and Narodnaya centerlines, sparse development"
+QA2,-1369,-406,-1269,-306,1,6,"Рабочая улица, улица Пушкина",78.0,80.0,OSM and World Imagery,PNG + GLO-30,Nearby listing photo for No. 27. Facade identity disputed,"Rabochaya crossing and path, west yard, red court"
+QB2,-1269,-406,-1169,-306,1,5,"Народная улица, улица Куйбышева, улица Пушкина",78.16,80.0,OSM and World Imagery,PNG + GLO-30,Partial entrance and sports views from the school website. Date unknown,"School buildings, field, entrance and gate path"
+QC2,-1169,-406,-1069,-306,5,2,"Народная улица, улица Куйбышева",78.0,80.0,OSM and World Imagery,PNG + GLO-30,None,"East gym edge, Narodnaya, red and blue roofs"
+QA3,-1369,-306,-1269,-206,8,3,"Рабочая улица, улица Кирова",78.0,79.91,OSM and World Imagery,PNG + GLO-30,None,"Rabochaya × Pushkina, yards toward Kirova Boulevard"
+QB3,-1269,-306,-1169,-206,6,3,"Народная улица, улица Пушкина",79.0,80.0,OSM and World Imagery,PNG + GLO-30,None,"Even-numbered side of Pushkina, unpaved approaches"
+QC3,-1169,-306,-1069,-206,7,1,улица Пушкина,78.0,81.0,OSM and World Imagery,PNG + GLO-30,None,Sparse buildings and outbuilding roofs along Pushkina

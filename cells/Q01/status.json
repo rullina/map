@@ -1,7 +1,7 @@
 {
   "cell": "Q01",
   "phase": "blocked",
-  "message": "Стадион уточнён по фото. Нужны уличные ракурсы, контроль перекрёстка, запуск Unity и соседние квадраты.",
+  "message": "Updated the stadium from a photo. Street views, intersection control, Unity verification and neighboring cells remain open.",
   "sectors": [],
   "evidence": "docs/Q01/REVIEW.md"
 }
