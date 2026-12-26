@@ -1,0 +1,585 @@
+{
+  "schema": "tavda-observations-v1",
+  "items": [
+    {
+      "id": "OSM",
+      "cell": "Q02",
+      "sector": null,
+      "status": "verified",
+      "checked_at": "2026-12-26T14:12:00+03:00",
+      "requested_url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=65.2494,58.0434,65.2574,58.0461",
+      "source_url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=65.2494,58.0434,65.2574,58.0461",
+      "author": "OpenStreetMap contributors",
+      "captured_at": null,
+      "published_at": null,
+      "address": "Kirova, Tavda",
+      "landmarks": [
+        "six shared road nodes",
+        "footway shared at three intermediate nodes"
+      ],
+      "camera": "vector",
+      "visible": [
+        "two one-way axes",
+        "four tree rows",
+        "fence rings",
+        "signal nodes on Rabochaya",
+        "two 57 fixmes",
+        "55 point 2471716694"
+      ],
+      "occluded": [
+        "turn permissions beyond signed directions",
+        "legal addresses",
+        "widths"
+      ],
+      "uncertainty_m": null,
+      "confidence": "high",
+      "suggested_check": "Check against dated 2024 ground measurements and located photographs.",
+      "rights": "ODbL 1.0",
+      "error": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "G1",
+      "cell": "Q02",
+      "sector": null,
+      "status": "verified",
+      "checked_at": "2026-12-26T14:14:00+03:00",
+      "requested_url": "https://www.google.com/maps/@58.04485,65.2534,420m/data=!3m1!1e3",
+      "source_url": "https://www.google.com/maps/@58.04485,65.2534,455m/data=!3m1!1e3",
+      "author": "Google, Airbus, CNES/Airbus, Maxar",
+      "captured_at": null,
+      "published_at": null,
+      "address": "Kirova, Tavda",
+      "landmarks": [
+        "Rabochaya near school field",
+        "Narodnaya and Zavodskaya parallel junctions"
+      ],
+      "camera": "north up",
+      "visible": [
+        "grassed boulevard with walkway and interrupted parallel tree rows",
+        "red roof near Narodnaya",
+        "six road junctions"
+      ],
+      "occluded": [
+        "capture year and horizontal accuracy",
+        "small gates and paint"
+      ],
+      "uncertainty_m": null,
+      "confidence": "medium",
+      "suggested_check": "Check against dated 2024 ground measurements and located photographs.",
+      "rights": "Provider retains rights. Visual review only. No pixels retained.",
+      "error": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "G2",
+      "cell": "Q02",
+      "sector": "C1",
+      "status": "ambiguous",
+      "checked_at": "2026-12-26T14:15:00+03:00",
+      "requested_url": "https://www.google.com/maps/@58.0446907,65.2549138,3a,75y,93.84h,90t/data=!3m5!1e1!3m3!1spV7OTKLX2wCQG3aQ0moBWg!2e0",
+      "source_url": "https://www.google.com/maps/@58.0446907,65.2549138,3a,75y,93.84h,90t/data=!3m5!1e1!3m3!1spV7OTKLX2wCQG3aQ0moBWg!2e0",
+      "author": "Google Street View",
+      "captured_at": "2019-06",
+      "published_at": null,
+      "address": "57 Ulitsa Kirova (viewer label)",
+      "landmarks": [
+        "north of paired median",
+        "brick structure beside low hipped house west of Zavodskaya"
+      ],
+      "camera": "93.84 deg true, level, 75 deg field",
+      "visible": [
+        "partially open brick upper storey",
+        "pale balustrade",
+        "green gate",
+        "birch",
+        "overhead service",
+        "patches"
+      ],
+      "occluded": [
+        "correspondence to either 57",
+        "2024 condition"
+      ],
+      "uncertainty_m": null,
+      "confidence": "medium",
+      "suggested_check": "Check against dated 2024 ground measurements and located photographs.",
+      "rights": "Provider retains rights. Visual review only. No pixels retained.",
+      "error": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "Y1",
+      "cell": "Q02",
+      "sector": null,
+      "status": "verified",
+      "checked_at": "2026-12-26T14:13:00+03:00",
+      "requested_url": "https://yandex.ru/maps/20685/tavda/?ll=65.2534%2C58.04485&z=18&l=map%2Cstv%2Csta",
+      "source_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&z=18",
+      "author": "Yandex Maps",
+      "captured_at": null,
+      "published_at": null,
+      "address": "Kirova, Tavda",
+      "landmarks": [
+        "two Rabochaya signals",
+        "53 and 56 either side of Narodnaya"
+      ],
+      "camera": "north up",
+      "visible": [
+        "opposing arrows",
+        "central path",
+        "53A, 55, 57, 59, 59A, 61 on north",
+        "62 and 62A on south"
+      ],
+      "occluded": [
+        "number to footprint correspondence",
+        "map epoch"
+      ],
+      "uncertainty_m": null,
+      "confidence": "medium",
+      "suggested_check": "Check against dated 2024 ground measurements and located photographs.",
+      "rights": "Provider retains rights. Visual review only. No pixels retained.",
+      "error": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "D1",
+      "cell": "Q02",
+      "sector": null,
+      "status": "verified",
+      "checked_at": "2026-12-26T14:14:00+03:00",
+      "requested_url": "https://2gis.ru/tavda/geo/65.2534,58.04485?m=65.2534%2C58.04485%2F18",
+      "source_url": "https://2gis.ru/tavda/geo/70030076141927765/65.2534%2C58.04485?m=65.2534%2C58.04485%2F18",
+      "author": "2GIS",
+      "captured_at": null,
+      "published_at": null,
+      "address": "Kirova, Tavda",
+      "landmarks": [
+        "central dotted path",
+        "Narodnaya between 51 and 53"
+      ],
+      "camera": "north up, panned east",
+      "visible": [
+        "opposing arrows",
+        "one 57 between 55 and 59",
+        "56A east of Narodnaya",
+        "62 between 60 and 64"
+      ],
+      "occluded": [
+        "unlabeled extensions and date"
+      ],
+      "uncertainty_m": null,
+      "confidence": "medium",
+      "suggested_check": "Check against dated 2024 ground measurements and located photographs.",
+      "rights": "Provider retains rights. Visual review only. No pixels retained.",
+      "error": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "M2998971870",
+      "cell": "Q02",
+      "sector": null,
+      "status": "verified",
+      "checked_at": "2026-12-26T14:13:00+03:00",
+      "requested_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2998971870&mrc%5BsegmentIndex%5D=1&z=18",
+      "source_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2998971870&mrc%5BsegmentIndex%5D=1&z=18",
+      "author": "Yandex Mirrors",
+      "captured_at": "2026-07-09",
+      "published_at": null,
+      "address": "Rabochaya at Kirova",
+      "landmarks": [
+        "inset between Kirova roads",
+        "signal and boulevard nose"
+      ],
+      "camera": "approximately north vehicle frame, height unknown",
+      "visible": [
+        "left arrow and stop sign facing Rabochaya",
+        "traffic lights and pedestrian display",
+        "yellow/white stripes",
+        "low rail, trimmed crowns"
+      ],
+      "occluded": [
+        "depth, exact station and 2024 state",
+        "hidden entrances and turn restrictions"
+      ],
+      "uncertainty_m": null,
+      "confidence": "medium",
+      "suggested_check": "Check against dated 2024 ground measurements and located photographs.",
+      "rights": "Provider retains rights. Visual review only. No pixels retained.",
+      "error": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "M2996865708",
+      "cell": "Q02",
+      "sector": null,
+      "status": "verified",
+      "checked_at": "2026-12-26T14:13:00+03:00",
+      "requested_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996865708&mrc%5BsegmentIndex%5D=100&z=18",
+      "source_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996865708&mrc%5BsegmentIndex%5D=100&z=18",
+      "author": "Yandex Mirrors",
+      "captured_at": "2026-07-08",
+      "published_at": null,
+      "address": "north west block",
+      "landmarks": [
+        "Rabochaya lights ahead",
+        "inset near 49"
+      ],
+      "camera": "WNW vehicle frame, height unknown",
+      "visible": [
+        "red sliding gate and dark timber",
+        "two lanes, patchwork, twin arm lamps",
+        "grassy double track shoulder and rail"
+      ],
+      "occluded": [
+        "depth, exact station and 2024 state",
+        "hidden entrances and turn restrictions"
+      ],
+      "uncertainty_m": null,
+      "confidence": "medium",
+      "suggested_check": "Check against dated 2024 ground measurements and located photographs.",
+      "rights": "Provider retains rights. Visual review only. No pixels retained.",
+      "error": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "M2996865680",
+      "cell": "Q02",
+      "sector": null,
+      "status": "verified",
+      "checked_at": "2026-12-26T14:13:00+03:00",
+      "requested_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996865680&mrc%5BsegmentIndex%5D=100&z=18",
+      "source_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996865680&mrc%5BsegmentIndex%5D=100&z=18",
+      "author": "Yandex Mirrors",
+      "captured_at": "2026-07-08",
+      "published_at": null,
+      "address": "north near Narodnaya",
+      "landmarks": [
+        "Narodnaya inset junction",
+        "Rabochaya lights ahead"
+      ],
+      "camera": "WNW vehicle frame, height unknown",
+      "visible": [
+        "white gable, dark red roof",
+        "birch and low pale fence",
+        "dashed separation and broken surface"
+      ],
+      "occluded": [
+        "depth, exact station and 2024 state",
+        "hidden entrances and turn restrictions"
+      ],
+      "uncertainty_m": null,
+      "confidence": "medium",
+      "suggested_check": "Check against dated 2024 ground measurements and located photographs.",
+      "rights": "Provider retains rights. Visual review only. No pixels retained.",
+      "error": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "M2996865653",
+      "cell": "Q02",
+      "sector": null,
+      "status": "verified",
+      "checked_at": "2026-12-26T14:13:00+03:00",
+      "requested_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996865653&mrc%5BsegmentIndex%5D=100&z=18",
+      "source_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996865653&mrc%5BsegmentIndex%5D=100&z=18",
+      "author": "Yandex Mirrors",
+      "captured_at": "2026-07-08",
+      "published_at": null,
+      "address": "north east block",
+      "landmarks": [
+        "Zavodskaya behind on inset",
+        "median trees to left"
+      ],
+      "camera": "WNW vehicle frame, height unknown",
+      "visible": [
+        "dark gable and light trim",
+        "brick edge",
+        "rough verge and overhead wire"
+      ],
+      "occluded": [
+        "depth, exact station and 2024 state",
+        "hidden entrances and turn restrictions"
+      ],
+      "uncertainty_m": null,
+      "confidence": "medium",
+      "suggested_check": "Check against dated 2024 ground measurements and located photographs.",
+      "rights": "Provider retains rights. Visual review only. No pixels retained.",
+      "error": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "M2996821816",
+      "cell": "Q02",
+      "sector": null,
+      "status": "verified",
+      "checked_at": "2026-12-26T14:13:00+03:00",
+      "requested_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996821816&mrc%5BsegmentIndex%5D=100&z=18",
+      "source_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996821816&mrc%5BsegmentIndex%5D=100&z=18",
+      "author": "Yandex Mirrors",
+      "captured_at": "2026-07-08",
+      "published_at": null,
+      "address": "south west block",
+      "landmarks": [
+        "inset between 48 and 50",
+        "twin lamp median on left"
+      ],
+      "camera": "ESE vehicle frame, height unknown",
+      "visible": [
+        "brick posts, gate, twin utility supports",
+        "white edge and broken divider"
+      ],
+      "occluded": [
+        "depth, exact station and 2024 state",
+        "hidden entrances and turn restrictions"
+      ],
+      "uncertainty_m": null,
+      "confidence": "medium",
+      "suggested_check": "Check against dated 2024 ground measurements and located photographs.",
+      "rights": "Provider retains rights. Visual review only. No pixels retained.",
+      "error": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "M2996821851",
+      "cell": "Q02",
+      "sector": null,
+      "status": "verified",
+      "checked_at": "2026-12-26T14:14:00+03:00",
+      "requested_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996821851&mrc%5BsegmentIndex%5D=100&z=18",
+      "source_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996821851&mrc%5BsegmentIndex%5D=100&z=18",
+      "author": "Yandex Mirrors",
+      "captured_at": "2026-07-08",
+      "published_at": null,
+      "address": "south at Narodnaya",
+      "landmarks": [
+        "inset before Narodnaya",
+        "opening in clipped tree rows"
+      ],
+      "camera": "ESE vehicle frame, height unknown",
+      "visible": [
+        "blue timber front and pickets",
+        "priority diamond and solid approach paint"
+      ],
+      "occluded": [
+        "depth, exact station and 2024 state",
+        "hidden entrances and turn restrictions"
+      ],
+      "uncertainty_m": null,
+      "confidence": "medium",
+      "suggested_check": "Check against dated 2024 ground measurements and located photographs.",
+      "rights": "Provider retains rights. Visual review only. No pixels retained.",
+      "error": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "M2996821891",
+      "cell": "Q02",
+      "sector": null,
+      "status": "verified",
+      "checked_at": "2026-12-26T14:14:00+03:00",
+      "requested_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996821891&mrc%5BsegmentIndex%5D=105&z=18",
+      "source_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996821891&mrc%5BsegmentIndex%5D=105&z=18",
+      "author": "Yandex Mirrors",
+      "captured_at": "2026-07-08",
+      "published_at": null,
+      "address": "south past Narodnaya",
+      "landmarks": [
+        "junction behind",
+        "birches ahead near eastern row"
+      ],
+      "camera": "ESE vehicle frame, height unknown",
+      "visible": [
+        "bright blue roof and attached gate",
+        "gable, brown pickets and gravel apron"
+      ],
+      "occluded": [
+        "depth, exact station and 2024 state",
+        "hidden entrances and turn restrictions"
+      ],
+      "uncertainty_m": null,
+      "confidence": "medium",
+      "suggested_check": "Check against dated 2024 ground measurements and located photographs.",
+      "rights": "Provider retains rights. Visual review only. No pixels retained.",
+      "error": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "M2996821893",
+      "cell": "Q02",
+      "sector": null,
+      "status": "verified",
+      "checked_at": "2026-12-26T14:14:00+03:00",
+      "requested_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996821893&mrc%5BsegmentIndex%5D=107&z=18",
+      "source_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996821893&mrc%5BsegmentIndex%5D=107&z=18",
+      "author": "Yandex Mirrors",
+      "captured_at": "2026-07-08",
+      "published_at": null,
+      "address": "south east block",
+      "landmarks": [
+        "same blue frontage behind",
+        "paired birches by timber house"
+      ],
+      "camera": "ESE vehicle frame, height unknown",
+      "visible": [
+        "irregular asphalt patches and blue garage"
+      ],
+      "occluded": [
+        "depth, exact station and 2024 state",
+        "hidden entrances and turn restrictions"
+      ],
+      "uncertainty_m": null,
+      "confidence": "medium",
+      "suggested_check": "Check against dated 2024 ground measurements and located photographs.",
+      "rights": "Provider retains rights. Visual review only. No pixels retained.",
+      "error": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "M2996821935",
+      "cell": "Q02",
+      "sector": null,
+      "status": "verified",
+      "checked_at": "2026-12-26T14:14:00+03:00",
+      "requested_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996821935&mrc%5BsegmentIndex%5D=108&z=18",
+      "source_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996821935&mrc%5BsegmentIndex%5D=108&z=18",
+      "author": "Yandex Mirrors",
+      "captured_at": "2026-07-08",
+      "published_at": null,
+      "address": "south east block",
+      "landmarks": [
+        "paired birches",
+        "blue gate of previous frame"
+      ],
+      "camera": "ESE vehicle frame, height unknown",
+      "visible": [
+        "dark horizontal logs with pale blue window trim",
+        "solid edge, patched asphalt"
+      ],
+      "occluded": [
+        "depth, exact station and 2024 state",
+        "hidden entrances and turn restrictions"
+      ],
+      "uncertainty_m": null,
+      "confidence": "medium",
+      "suggested_check": "Check against dated 2024 ground measurements and located photographs.",
+      "rights": "Provider retains rights. Visual review only. No pixels retained.",
+      "error": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "M2996821941",
+      "cell": "Q02",
+      "sector": null,
+      "status": "verified",
+      "checked_at": "2026-12-26T14:15:00+03:00",
+      "requested_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996821941&mrc%5BsegmentIndex%5D=111&z=18",
+      "source_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996821941&mrc%5BsegmentIndex%5D=111&z=18",
+      "author": "Yandex Mirrors",
+      "captured_at": "2026-07-08",
+      "published_at": null,
+      "address": "south toward Zavodskaya",
+      "landmarks": [
+        "cross street ahead",
+        "spruce by red roof"
+      ],
+      "camera": "ESE vehicle frame, height unknown",
+      "visible": [
+        "weathered boards, slatted timber gate",
+        "gabled timber facade and low concrete edge"
+      ],
+      "occluded": [
+        "depth, exact station and 2024 state",
+        "hidden entrances and turn restrictions"
+      ],
+      "uncertainty_m": null,
+      "confidence": "medium",
+      "suggested_check": "Check against dated 2024 ground measurements and located photographs.",
+      "rights": "Provider retains rights. Visual review only. No pixels retained.",
+      "error": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "M2996821975",
+      "cell": "Q02",
+      "sector": null,
+      "status": "verified",
+      "checked_at": "2026-12-26T14:15:00+03:00",
+      "requested_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996821975&mrc%5BsegmentIndex%5D=115&z=18",
+      "source_url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=2996821975&mrc%5BsegmentIndex%5D=115&z=18",
+      "author": "Yandex Mirrors",
+      "captured_at": "2026-07-08",
+      "published_at": null,
+      "address": "south at Zavodskaya",
+      "landmarks": [
+        "inset Zavodskaya intersection",
+        "blue roof on far corner"
+      ],
+      "camera": "ESE vehicle frame, height unknown",
+      "visible": [
+        "priority diamond",
+        "unpaved cross street",
+        "blue far corner outside scope"
+      ],
+      "occluded": [
+        "depth, exact station and 2024 state",
+        "hidden entrances and turn restrictions"
+      ],
+      "uncertainty_m": null,
+      "confidence": "medium",
+      "suggested_check": "Check against dated 2024 ground measurements and located photographs.",
+      "rights": "Provider retains rights. Visual review only. No pixels retained.",
+      "error": null,
+      "duplicate_of": null
+    },
+    {
+      "id": "WEB-Q02-A",
+      "cell": "Q02",
+      "sector": null,
+      "status": "unavailable",
+      "checked_at": "2026-12-26T14:12:00+03:00",
+      "requested_url": "https://www.openstreetmap.org/way/245779802",
+      "source_url": "https://www.openstreetmap.org/way/245779802",
+      "author": "OpenStreetMap",
+      "captured_at": null,
+      "published_at": null,
+      "address": "Kirova",
+      "landmarks": [],
+      "camera": "vector page",
+      "visible": [],
+      "occluded": [
+        "web search viewer unavailable, OSM API succeeded"
+      ],
+      "uncertainty_m": null,
+      "confidence": "unknown",
+      "suggested_check": "Check against dated 2024 ground measurements and located photographs.",
+      "rights": "Provider retains rights. Visual review only. No pixels retained.",
+      "error": "Viewer unavailable via search tool. API review completed under OSM.",
+      "duplicate_of": null
+    },
+    {
+      "id": "WEB-Q02-B",
+      "cell": "Q02",
+      "sector": null,
+      "status": "unavailable",
+      "checked_at": "2026-12-26T14:12:00+03:00",
+      "requested_url": "https://photogoroda.com/photo-goroda-tavda-photo-city-5146.html",
+      "source_url": "https://photogoroda.com/photo-goroda-tavda-photo-city-5146.html",
+      "author": "PhotoGoroda",
+      "captured_at": null,
+      "published_at": null,
+      "address": "Tavda",
+      "landmarks": [],
+      "camera": "search result only",
+      "visible": [],
+      "occluded": [
+        "no dated frontage assigned to this strip"
+      ],
+      "uncertainty_m": null,
+      "confidence": "unknown",
+      "suggested_check": "Check against dated 2024 ground measurements and located photographs.",
+      "rights": "Provider retains rights. Visual review only. No pixels retained.",
+      "error": "No verified street-specific match",
+      "duplicate_of": null
+    }
+  ]
+}

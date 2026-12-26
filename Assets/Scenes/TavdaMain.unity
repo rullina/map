@@ -63,7 +63,7 @@ Camera:
   m_BackGroundColor: {r: 0.54, g: 0.72, b: 0.92, a: 0}
   field of view: 60
   near clip plane: 0.075
-  far clip plane: 750
+  far clip plane: 1500
   m_TargetDisplay: 0
 --- !u!114 &103
 MonoBehaviour:
@@ -135,3 +135,4 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 2014b8eecf01895961aad9c756431d23, type: 3}
   buildOnStart: 1
+  loadDistrict: 1

@@ -2,6 +2,8 @@
 
 Open the hosted Atlas or use the progress tab in the desktop copy. The joint map reads a small public JSON snapshot from the `atlas-live` branch every 15 seconds while visible over HTTP. Each push to `main` or `work/Qxx` triggers GitHub Actions. Allow time for Actions and the CDN. Unsaved work, private notes, photos and local browser checkmarks stay off the feed. Offline snapshots cannot reserve a cell. The detailed Q01 gallery follows the deployed version. Project checks in the joint map come from main. Sector reports come from the working branch and cannot grant acceptance.
 
+The [local district preview](Q01/DISTRICT.md) joins Q01, Q02, Q03, Q04 and Q06. These cells have existing owners. Check their status before assigning any property.
+
 ## One cell per chat
 
 Use Sol High or equivalent. Start from current main in an isolated clean clone. Use the corresponding Atlas prompt. Q02–Q11 are proposed parallel slots. Q12 is a reserve. Check assignments before claiming. The branch creation uses an empty expected remote ref so only one claimant can win. Stop on a rejected claim. Do not take over an existing branch. No chat starts when a prompt is copied.

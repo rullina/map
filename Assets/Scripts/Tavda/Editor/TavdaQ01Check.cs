@@ -40,7 +40,7 @@ namespace Tavda3D
                         throw new Exception("Conflicting floor visibility");
                 }
                 int terrainViews=0;
-                foreach (var pose in cam.teleportPoints)
+                foreach (var pose in cam.teleportPoints.GetRange(0,14))
                 {
                     if (!pose.FollowGround) continue;
                     cam.MoveTo(pose);
@@ -56,7 +56,7 @@ namespace Tavda3D
                 if (terrainViews != 3 || cam.FollowingGround) throw new Exception("Terrain preset regression");
                 int active=0;
                 foreach (Transform child in root.transform) if(child.gameObject.activeSelf) active++;
-                if(active!=1) throw new Exception("Expected one active tile");
+                if(active!=1) throw new Exception("Expected one active group");
                 int faces = 0;
                 foreach (Transform t in q)
                 {

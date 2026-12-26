@@ -3655,8 +3655,8 @@
       ],
       "static": true,
       "cache": "q01_roads_seams_nw.bytes",
-      "triangles": 1694,
-      "vertices": 3326
+      "triangles": 1768,
+      "vertices": 3438
     },
     {
       "file": "q01_static_details.obj",
@@ -3668,7 +3668,7 @@
       "static": true,
       "cache": "q01_static_details.bytes",
       "triangles": 11408,
-      "vertices": 22046
+      "vertices": 22114
     },
     {
       "file": "q01_vegetation.obj",
@@ -3691,8 +3691,8 @@
       ],
       "static": true,
       "cache": "q01_ground.bytes",
-      "triangles": 1106,
-      "vertices": 1854
+      "triangles": 1116,
+      "vertices": 1880
     },
     {
       "file": "q01_optional.obj",
@@ -3731,6 +3731,6 @@
       "vertices": 27756
     }
   ],
-  "total_triangles": 109408,
+  "total_triangles": 109492,
   "illustrative_trees": 251
 }

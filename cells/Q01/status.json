@@ -1,7 +1,7 @@
 {
   "cell": "Q01",
-  "phase": "blocked",
-  "message": "School and vehicle shells fixed. Unity rebuilds and crossing passed. Player review, survey control and neighboring routes remain open.",
+  "phase": "review",
+  "message": "District joins and 36 traversal legs passed. School materials and individual property reviews remain open.",
   "sectors": [],
-  "evidence": "docs/Q01/FIELD_REVIEW.md"
+  "evidence": "docs/Q01/DISTRICT.md"
 }

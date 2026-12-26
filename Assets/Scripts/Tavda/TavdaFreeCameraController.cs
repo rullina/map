@@ -9,6 +9,7 @@ namespace Tavda3D
         public string Name;
         public int StudyFloor;
         public bool FollowGround;
+        public bool FitDistrict;
         public Vector3 Position;
         public Vector3 LookTarget;
         public float VerticalFieldOfView;
@@ -36,6 +37,7 @@ namespace Tavda3D
         private Vector2 _scroll;
 
         // Sample only the continuous walk surface, ignoring tree crowns and roofs.
+        public bool DistrictLoaded { get; set; }
         public MeshCollider Ground { get; set; }
         public bool FollowingGround { get; private set; }
         const float EyeHeight = 1.72f;
@@ -81,7 +83,7 @@ namespace Tavda3D
             Vector3 p = transform.position;
             Vector3 forward = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
             float y = p.y - EyeHeight;
-            string drop = "Q01 edge within 50 m";
+            string drop = "Map edge within 50 m";
             if (GroundAt(p + forward * 50f, out float ahead))
             {
                 float diff = ahead - y;
@@ -110,6 +112,9 @@ namespace Tavda3D
             if (tp.FollowGround) target.y = transform.position.y;
             transform.LookAt(target);
             _camera.fieldOfView = tp.VerticalFieldOfView > 0 ? tp.VerticalFieldOfView : _defaultFieldOfView;
+            if (tp.FitDistrict)
+                _camera.fieldOfView = Mathf.Max(_camera.fieldOfView,
+                    Camera.HorizontalToVerticalFieldOfView(81f, _camera.aspect));
             SyncRotation();
         }
 
@@ -169,14 +174,21 @@ namespace Tavda3D
             if (_section>0 && !_showMenu)
                 GUI.Box(new Rect(12,12,354,30), RussianUI ? $"Этаж {_section} · условная планировка · I сменить · Tab меню" : $"Floor {_section} · Sketch · I change · Tab menu");
             if (!_showMenu || teleportPoints == null || teleportPoints.Count == 0) return;
-            GUILayout.BeginArea(new Rect(14, 14, 385, 372), RussianUI ? $"Тавда · Q01 · Школа № 1   [Tab]" : "Tavda · Q01 · School No. 1   [Tab]", GUI.skin.window);
+            GUILayout.BeginArea(new Rect(14, 14, 385, 372), DistrictLoaded ? "Tavda · Five cells   [Tab]" : RussianUI ? $"Тавда · Q01 · Школа № 1   [Tab]" : "Tavda · Q01 · School No. 1   [Tab]", GUI.skin.window);
             GUILayout.Label(RussianUI ? "ПКМ + WASD/QE · V зелень · B детали · I этаж" : "RMB + WASD/QE · V plants · B details · I floor");
             GUILayout.Label("G  Follow terrain at 1.72 m / free flight");
+            GUILayout.Label("M  Switch school / district");
             _scroll = GUILayout.BeginScrollView(_scroll);
-            foreach (var tp in teleportPoints)
+            for (int row = 0; row < teleportPoints.Count; row++)
             {
+                // Keep school shortcut indices stable while showing the district routes first.
+                int index = DistrictLoaded ? (row + 14) % teleportPoints.Count : row;
+                var tp = teleportPoints[index];
                 if (GUILayout.Button(tp.Name))
+                {
                     MoveTo(tp);
+                    _showMenu = false;
+                }
             }
             GUILayout.EndScrollView();
             GUILayout.EndArea();

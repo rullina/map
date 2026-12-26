@@ -25,6 +25,8 @@ Use the installed skill path if the checkout lacks the script. Each PATH/Qxx mus
 
 In an isolated integration copy combine only approved cell outputs. Check source hashes, unique ownership, manifests, stable metadata, material names and payloads. Test cells alone and together. Check for single-cell assumptions such as counting every quarter cache in a Q01-only validator. Keep the original cell independently playable. Run the relevant generators twice and compare hashes.
 
+For the five-cell preview run `python tools/district.py --check`. Compare actual base-layer mesh heights, materials and RGB over every shared interval, including oblique shoulders. A matching centerline and a grounded controller can both miss a visible strip. Check paint, decals and props separately.
+
 Run `python tools/assemble.py Q01 Q02 --out NEW_PATH` with the actual connected IDs and an unused path. The result tests exterior geometry only. A combined playable district requires an explicit multi-cell loader, separate manifests and real Unity checks. Use the project's pinned editor and URP versions. Load, unload and rebuild twice. Check seams at eye level in daylight and oblique views. Walk and drive where applicable in both directions across each exit, corner, slope and curb. Check height jumps, holes, duplicates, flicker, contact, shadows, shaders and performance. Use a physical controller for traversal. Ground-following cameras pass through objects.
 
 Report separately what passed for terrain profiles, road topology, exported geometry, Editor, Player, physical traversal and owner review. Withhold complete acceptance when any required evidence is missing.

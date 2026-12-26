@@ -31,7 +31,7 @@ def check_entrance_labels(triangles, normals):
 
 cfg=json.loads((S/'quarters/q01_override.json').read_text(encoding='utf-8'))
 assert not (S/'chunks').exists() and max(raw.shape)<=20
-assert len(list((S/'quarters').glob('*.bytes')))==12
+assert len(list((S/'quarters').glob('q01_*.bytes')))==12
 assert len(list(O.glob('*.obj')))==12
 ground=[]
 assert set(cfg['house_ids'])==set(buildings)
@@ -138,8 +138,8 @@ print('PASS | entrance labels: front-facing glyphs in display order')
 foot=unary_union(ground)
 assert abs(sum(piece.area for piece in ground)-90000)<0.05
 assert Q.symmetric_difference(foot).area<0.05
-assert set(m['cache'] for m in cfg['modules'])=={p.name for p in (S/'quarters').glob('*.bytes')}
-print('PASS | Q01 only. Ground area (m2):',round(foot.area,3),'height grid',raw.shape,'plants (trees):',cfg['illustrative_trees'])
+assert set(m['cache'] for m in cfg['modules'])=={p.name for p in (S/'quarters').glob('q01_*.bytes')}
+print('PASS | Q01. Ground area (m2):',round(foot.area,3),'height grid',raw.shape,'plants (trees):',cfg['illustrative_trees'])
 
 walk=np.array(cfg['walk_vertices'])[np.array(cfg['walk_triangles']).reshape(-1,3)]+[-1219,35,-356]
 assert len(walk)>0 and np.isfinite(walk).all()

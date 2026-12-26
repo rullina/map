@@ -10,6 +10,7 @@ Identify the assigned cells or street interval, role, base SHA and actual workin
 Use only the relevant procedure.
 
 - For modeling or a complaint about realism, use [Street evidence and corrections](references/realism.md).
+- For any building, lot or street detail, follow [Photorealistic 1:1 reconstruction](references/properties.md). Every property needs individual Blender work and sourced textures. Generic geometry is a preview only.
 - For parallel work, a boundary or assembly, use [Joining cells](references/join.md). Check both source profiles and road exits before merging.
 - For a final checklist or explicit final regression review only, use [Final review](references/final.md). Never read the regression journal at startup, during ordinary edits, at every build or as a CI input.
 - When a correction changes future decisions, apply the feedback process below. Do not wait for a final review to correct the current deliverable.

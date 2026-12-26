@@ -1,0 +1,150 @@
+module,source,role,x,z,height_m,status
+houses,274469299,"OSM outline, estimated pitched roof",-1334.8301,-152.7303,5.049,mapped outline
+houses,274469301,"OSM outline, estimated pitched roof",-1304.6269,-143.6578,4.967,mapped outline
+houses,274469304,"OSM outline, estimated pitched roof",-1261.9431,-130.0379,5.49,mapped outline
+houses,274469306,"OSM outline, estimated pitched roof",-1199.9871,-113.2731,5.523,mapped outline
+houses,274469307,"OSM outline, estimated pitched roof",-1223.3572,-119.9189,5.457,mapped outline
+houses,274469310,"OSM outline, estimated pitched roof",-1184.9333,-109.5746,5.24,mapped outline
+houses,274469313,"OSM outline, estimated pitched roof",-1170.4732,-97.3489,5.728,mapped outline
+houses,274469316,"OSM outline, estimated pitched roof",-1107.028,-85.8607,5.54,mapped outline
+houses,274469330,"OSM outline, estimated pitched roof",-1350.1475,-155.9697,5.83,mapped outline
+houses,274469331,"OSM outline, estimated pitched roof",-1122.7711,-90.063,5.983,mapped outline
+houses,274469332,"OSM outline, estimated pitched roof",-1141.9285,-96.2357,5.064,mapped outline
+houses,274846179,"OSM outline, estimated pitched roof",-1241.1345,-200.7981,4.583,mapped outline
+houses,274846187,"OSM outline, estimated pitched roof",-1202.7946,-191.1217,6.136,mapped outline
+houses,274846200,"OSM outline, estimated pitched roof",-1159.1358,-175.3338,4.919,mapped outline
+houses,274846201,"OSM outline, estimated pitched roof",-1141.2657,-170.4246,5.607,mapped outline
+houses,274846205,"OSM outline, estimated pitched roof",-1125.8614,-166.6592,5.7,mapped outline
+houses,274846208,"OSM outline, estimated pitched roof",-1104.0423,-160.7815,5.831,mapped outline
+houses,274846215,"OSM outline, estimated pitched roof",-1085.7671,-154.3834,5.608,mapped outline
+green,170179924,pollard,-1362.9062,-202.5071,5.454,illustrative
+green,170179924,pollard,-1356.5811,-200.6206,5.211,illustrative
+green,170179924,pollard,-1350.256,-198.734,6.122,illustrative
+green,170179924,pollard,-1343.931,-196.8474,5.041,illustrative
+green,170179924,pollard,-1337.6059,-194.9609,6.213,illustrative
+green,170179924,pollard,-1331.2808,-193.0743,6.344,illustrative
+green,170179924,pollard,-1324.9557,-191.1877,6.117,illustrative
+green,170179924,pollard,-1318.6306,-189.3011,5.838,illustrative
+green,170179924,pollard,-1312.3055,-187.4146,5.456,illustrative
+green,170179924,pollard,-1305.9804,-185.528,6.14,illustrative
+green,170179924,pollard,-1299.6553,-183.6414,5.493,illustrative
+green,170179924,pollard,-1293.3303,-181.7548,6.582,illustrative
+green,170179924,pollard,-1287.0052,-179.8683,5.901,illustrative
+green,170179924,pollard,-1280.6801,-177.9817,6.426,illustrative
+green,170179924,pollard,-1274.355,-176.0951,5.492,illustrative
+green,170179924,pollard,-1268.0299,-174.2086,5.495,illustrative
+green,170179924,pollard,-1261.7048,-172.322,6.659,illustrative
+green,170179924,pollard,-1255.3797,-170.4354,5.086,illustrative
+green,170179924,pollard,-1249.0547,-168.5488,6.257,illustrative
+green,170179931,pollard,-1215.2824,-146.0957,6.224,illustrative
+green,170179931,pollard,-1208.957,-144.1535,6.67,illustrative
+green,170179931,pollard,-1202.6316,-142.2112,6.695,illustrative
+green,170179931,pollard,-1196.3062,-140.269,5.942,illustrative
+green,170179931,pollard,-1189.9808,-138.3268,5.771,illustrative
+green,170179931,pollard,-1183.6554,-136.3845,6.785,illustrative
+green,170179931,pollard,-1177.33,-134.4423,5.957,illustrative
+green,170179931,pollard,-1171.0046,-132.5001,5.409,illustrative
+green,170179931,pollard,-1164.6792,-130.5578,6.281,illustrative
+green,170179931,pollard,-1158.3538,-128.6156,6.514,illustrative
+green,170179931,pollard,-1152.0284,-126.6734,5.728,illustrative
+green,170179931,pollard,-1145.703,-124.7311,6.364,illustrative
+green,170179931,pollard,-1139.3776,-122.7889,5.584,illustrative
+green,170179931,pollard,-1133.0523,-120.8467,5.116,illustrative
+green,170179931,pollard,-1126.7269,-118.9044,6.097,illustrative
+green,170179931,pollard,-1120.4015,-116.9622,5.836,illustrative
+green,170179931,pollard,-1114.0761,-115.02,5.101,illustrative
+green,170179931,pollard,-1107.7507,-113.0778,5.411,illustrative
+green,170179931,pollard,-1101.4253,-111.1355,5.627,illustrative
+green,170179931,pollard,-1095.0999,-109.1933,5.891,illustrative
+green,170179945,pollard,-1211.6059,-157.0161,6.631,illustrative
+green,170179945,pollard,-1205.2901,-155.1114,5.549,illustrative
+green,170179945,pollard,-1198.9743,-153.2067,6.022,illustrative
+green,170179945,pollard,-1192.6585,-151.3019,6.097,illustrative
+green,170179945,pollard,-1186.3427,-149.3972,5.844,illustrative
+green,170179945,pollard,-1180.027,-147.4925,6.622,illustrative
+green,170179945,pollard,-1173.7112,-145.5877,5.364,illustrative
+green,170179945,pollard,-1167.3954,-143.683,6.374,illustrative
+green,170179945,pollard,-1161.0796,-141.7783,5.044,illustrative
+green,170179945,pollard,-1154.7638,-139.8735,6.255,illustrative
+green,170179945,pollard,-1148.448,-137.9688,5.707,illustrative
+green,170179945,pollard,-1142.1323,-136.0641,6.231,illustrative
+green,170179945,pollard,-1135.8165,-134.1593,6.15,illustrative
+green,170179945,pollard,-1129.5007,-132.2546,6.694,illustrative
+green,170179945,pollard,-1123.1849,-130.3499,6.599,illustrative
+green,170179945,pollard,-1116.8691,-128.4451,6.741,illustrative
+green,170179945,pollard,-1110.5533,-126.5404,5.982,illustrative
+green,170179945,pollard,-1104.2376,-124.6356,6.083,illustrative
+green,170179945,pollard,-1097.9218,-122.7309,6.15,illustrative
+green,170179945,pollard,-1091.606,-120.8262,5.05,illustrative
+green,170179948,pollard,-1365.818,-191.3395,5.012,illustrative
+green,170179948,pollard,-1359.3057,-189.406,6.486,illustrative
+green,170179948,pollard,-1352.7933,-187.4726,5.644,illustrative
+green,170179948,pollard,-1346.2809,-185.5391,5.321,illustrative
+green,170179948,pollard,-1339.7685,-183.6057,5.887,illustrative
+green,170179948,pollard,-1333.2561,-181.6722,5.772,illustrative
+green,170179948,pollard,-1326.7437,-179.7388,6.197,illustrative
+green,170179948,pollard,-1320.2313,-177.8053,6.332,illustrative
+green,170179948,pollard,-1313.719,-175.8719,6.679,illustrative
+green,170179948,pollard,-1307.2066,-173.9385,6.451,illustrative
+green,170179948,pollard,-1300.6942,-172.005,6.011,illustrative
+green,170179948,pollard,-1294.1818,-170.0716,5.034,illustrative
+green,170179948,pollard,-1287.6694,-168.1381,6.444,illustrative
+green,170179948,pollard,-1281.157,-166.2047,6.193,illustrative
+green,170179948,pollard,-1274.6446,-164.2712,5.279,illustrative
+green,170179948,pollard,-1268.1322,-162.3378,5.009,illustrative
+green,170179948,pollard,-1261.6199,-160.4044,6.42,illustrative
+green,170179948,pollard,-1255.1075,-158.4709,5.084,illustrative
+green,170179948,pollard,-1248.5951,-156.5375,5.725,illustrative
+green,S2,birch,-1187.3011,-119.2032,10,illustrative
+green,N1,birch,-1252.0062,-187.183,10,illustrative
+green,N2,birch,-1142.2763,-155.0515,10,illustrative
+green,S1,birch,-1282.3379,-147.2119,10,illustrative
+furniture,S1,utility,-1346.8233,-165.4129,6.4,illustrative
+furniture,S1,utility,-1317.0916,-156.6365,6.4,illustrative
+furniture,S1,utility,-1287.3599,-147.8602,6.4,illustrative
+furniture,S1,utility,-1257.6281,-139.0838,6.4,illustrative
+furniture,S2,utility,-1223.0217,-128.8821,6.4,illustrative
+furniture,S2,utility,-1193.2829,-120.1298,6.4,illustrative
+furniture,S2,utility,-1163.5441,-111.3775,6.4,illustrative
+furniture,S2,utility,-1133.8052,-102.6252,6.4,illustrative
+furniture,S2,utility,-1104.0664,-93.873,6.4,illustrative
+furniture,N1,utility,-1241.2448,-184.7679,6.4,illustrative
+furniture,N1,utility,-1270.9204,-193.7323,6.4,illustrative
+furniture,N1,utility,-1300.596,-202.6966,6.4,illustrative
+furniture,N2,utility,-1086.3483,-139.6667,6.4,illustrative
+furniture,N2,utility,-1116.1218,-148.3003,6.4,illustrative
+furniture,N2,utility,-1145.8953,-156.9339,6.4,illustrative
+furniture,N2,utility,-1175.6688,-165.5675,6.4,illustrative
+furniture,N2,utility,-1205.4423,-174.2011,6.4,illustrative
+furniture,Walk,lamp,-1093.8041,-118.4446,9,illustrative
+furniture,Walk,lamp,-1123.5098,-127.3089,9,illustrative
+furniture,Walk,lamp,-1153.2154,-136.1732,9,illustrative
+furniture,Walk,lamp,-1182.921,-145.0375,9,illustrative
+furniture,Walk,lamp,-1210.7101,-153.33,9,illustrative
+furniture,Walk,lamp,-1248.1058,-164.4269,9,illustrative
+furniture,Walk,lamp,-1277.8414,-173.1901,9,illustrative
+furniture,Walk,lamp,-1308.5362,-182.236,9,illustrative
+furniture,Walk,lamp,-1337.3126,-190.7165,9,illustrative
+furniture,Walk,lamp,-1365.1298,-198.9143,9,illustrative
+furniture,S1,priority face against travel,-1246.6395,-137.1956,2.37,illustrative
+furniture,S2,priority face against travel,-1094.091,-92.2923,2.37,illustrative
+optional,93257865,gate proxy,-1213.6605,-124.553,1.67,illustrative
+optional,93257865,gate proxy,-1193.5637,-118.4603,1.67,illustrative
+optional,93257865,gate proxy,-1173.467,-112.3676,1.67,illustrative
+optional,93257865,gate proxy,-1153.3702,-106.2749,1.67,illustrative
+optional,93257865,gate proxy,-1133.2735,-100.1822,1.67,illustrative
+optional,93257865,gate proxy,-1113.1768,-94.0895,1.67,illustrative
+optional,93257884,gate proxy,-1347.6724,-161.1666,1.67,illustrative
+optional,93257884,gate proxy,-1327.596,-155.0071,1.67,illustrative
+optional,93257884,gate proxy,-1307.5197,-148.8477,1.67,illustrative
+optional,93257884,gate proxy,-1287.4433,-142.6882,1.67,illustrative
+optional,93257884,gate proxy,-1267.3669,-136.5287,1.67,illustrative
+optional,93323537,gate proxy,-1201.3321,-177.5744,1.67,illustrative
+optional,93323537,gate proxy,-1181.3391,-171.1497,1.67,illustrative
+optional,93323537,gate proxy,-1161.346,-164.725,1.67,illustrative
+optional,93323537,gate proxy,-1141.3529,-158.3003,1.67,illustrative
+optional,93323537,gate proxy,-1121.3598,-151.8756,1.67,illustrative
+optional,93323537,gate proxy,-1101.3667,-145.451,1.67,illustrative
+optional,93323537,gate proxy,-1081.3736,-139.0263,1.67,illustrative
+optional,93323553,gate proxy,-1270.0491,-203.927,1.67,illustrative
+optional,93323553,gate proxy,-1249.8847,-198.0619,1.67,illustrative

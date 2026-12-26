@@ -1,0 +1,229 @@
+// Copy as Assets/KirovaReview.cs only in the separate preview clone.
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
+using Row=System.Collections.Generic.Dictionary<string,object>;
+namespace Tavda3D {
+public sealed class KirovaReview:MonoBehaviour {
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    static void Boot(){
+        if(SceneManager.GetActiveScene().name=="KirovaReview")
+            new GameObject("Kirova").AddComponent<KirovaReview>();
+    }
+    Camera eye;
+    Transform tile;
+    MeshCollider floor;
+    readonly List<Mesh> meshes=new List<Mesh>();
+    readonly Dictionary<string,Material> mats=new Dictionary<string,Material>();
+    int index;
+    float yaw,pitch;
+    bool hud=true, follow;
+    string mode;
+    // X, Z, height above surface, true bearing, downward pitch.
+    readonly (string,float,float,float,float,float)[] views={
+        ("01 East from Rabochaya",-1381,-182,1.65f,106.5f,4),
+        ("02 West to Rabochaya",-1251,-181,1.65f,286.8f,5),
+        ("03 Narodnaya",-1233,-148,5,15,22),
+        ("04 Uphill east",-1195,-127.3f,1.65f,106.4f,2),
+        ("05 West from Zavodskaya",-1080,-131,1.65f,286.2f,4),
+        ("06 North fronts",-1154,-150,1.65f,8,0),
+        ("07 South fronts",-1207,-134,1.65f,151,1),
+        ("08 Boulevard",-1322,-184,1.65f,106.4f,3),
+        ("09 Zavodskaya",-1103,-103,12,52,25),
+        ("10 Signals",-1370,-203,6,288,19),
+        ("11 Two blocks",-1234,-156,210,0,90),
+        ("12 Gradient",-1156,-151,9,265,13)
+    };
+    void Awake(){
+        mode=Environment.GetCommandLineArgs().Contains("-tile")?"tile":"both";
+        var dir=Path.Combine(Application.streamingAssetsPath,mode);
+        var manifest=(Row)TavdaMiniJson.Deserialize(File.ReadAllText(Path.Combine(dir,"q02_override.json")));
+        tile=new GameObject(mode).transform;
+        var lit=Resources.Load<Material>("Q01_Lit").shader;
+        var tri=Shader.Find("Tavda3D/URP/LandmarkTriplanar");
+        if(!lit||!tri||!lit.isSupported||!tri.isSupported||!GraphicsSettings.currentRenderPipeline)throw new Exception("URP shader unavailable");
+        foreach(Row item in (List<object>)manifest["modules"]){
+            var a=(List<object>)item["origin_world"];
+            var o=new Vector3(Convert.ToSingle(a[0]),Convert.ToSingle(a[1]),Convert.ToSingle(a[2]));
+            string f=(string)item["cache"];
+            bool ground=f=="q02_ground.bytes";
+            var data=TavdaQuarterMesh.Read(Path.Combine(dir,f),Convert.ToInt32(item["triangles"]));
+            var go=TavdaQuarterMesh.InstantiatePart(data,tile,Path.GetFileNameWithoutExtension(f),o,lit,tri,mats,meshes,!ground&&f!="q02_optional.bytes");
+            if(ground){
+                TavdaQuarterMesh.ReadFloor(manifest,out var points,out var ids);
+                var m=new Mesh{name="Welded native surface",vertices=points,triangles=ids};
+                meshes.Add(m);
+                floor=go.AddComponent<MeshCollider>();
+                floor.sharedMesh=m;
+            }
+        }
+        RenderSettings.ambientMode=AmbientMode.Trilight;
+        RenderSettings.ambientSkyColor=new Color(.68f,.76f,.87f);
+        RenderSettings.ambientEquatorColor=new Color(.53f,.54f,.55f);
+        RenderSettings.ambientGroundColor=new Color(.37f,.32f,.29f);
+        var sun=new GameObject("September").AddComponent<Light>();
+        sun.type=LightType.Directional;sun.shadows=LightShadows.Soft;
+        sun.color=new Color(1,.94f,.82f);sun.intensity=1.12f;
+        sun.transform.rotation=Quaternion.LookRotation(new Vector3(-.46f,-.71f,-.82f));
+        RenderSettings.sun=sun;
+        RenderSettings.fog=true;RenderSettings.fogMode=FogMode.ExponentialSquared;
+        RenderSettings.fogColor=new Color(.75f,.83f,.88f);RenderSettings.fogDensity=.0038f;
+        eye=new GameObject("Survey").AddComponent<Camera>();
+        eye.gameObject.AddComponent<TavdaFreeCameraController>().enabled=false; // Enable the existing URP map reflection pass only.
+        eye.tag="MainCamera";eye.nearClipPlane=.055f;eye.farClipPlane=640;
+        eye.clearFlags=CameraClearFlags.SolidColor;eye.backgroundColor=RenderSettings.fogColor;
+        Physics.SyncTransforms();
+        Pose(mode=="tile"?3:0);
+        Debug.Log($"KIROVA {mode} Unity {Application.unityVersion} {GraphicsSettings.currentRenderPipeline.name} {SystemInfo.graphicsDeviceName} {mats.Count} opaque materials");
+    }
+    float Ground(float x,float z){
+        if(!floor.Raycast(new Ray(new Vector3(x,100,z),Vector3.down),out var hit,150))throw new Exception($"Ground missing {x} {z}");
+        return hit.point.y;
+    }
+    void Pose(int i){
+        index=i;var (name,x,z,h,b,p)=views[i];
+        if(mode=="tile"&&(i==0||i==9)){x=-1354;z=-174;}
+        yaw=180-b;pitch=p;follow=h<2;
+        eye.transform.SetPositionAndRotation(new Vector3(x,Ground(x,z)+h,z),Quaternion.Euler(pitch,yaw,0));
+        eye.fieldOfView=i==10?59:61;
+        RenderSettings.fog=i!=10;
+    }
+    Vector3 Move(float axis,float forward,float rise){
+        return -eye.transform.right*axis+eye.transform.forward*forward+Vector3.up*rise;
+    }
+    void Update(){
+        if(capturing)return;
+        if(Input.GetKeyDown(KeyCode.Tab))Pose((index+1)%views.Length);
+        if(Input.GetKeyDown(KeyCode.R))follow=!follow;
+        if(Input.GetKeyDown(KeyCode.H))hud=!hud;
+        foreach(var pair in new[]{(KeyCode.V,"green"),(KeyCode.B,"optional"),(KeyCode.F,"furniture"),(KeyCode.G,"houses")}){
+            if(!Input.GetKeyDown(pair.Item1))continue;
+            var obj=tile.Find("q02_"+pair.Item2).gameObject;
+            obj.SetActive(!obj.activeSelf);
+        }
+        if(Input.GetMouseButton(1)){
+            yaw-=Input.GetAxis("Mouse X")*2;
+            pitch=Mathf.Clamp(pitch-Input.GetAxis("Mouse Y")*2,-89,90);
+            eye.transform.rotation=Quaternion.Euler(pitch,yaw,0);
+        }
+        float Key(KeyCode k)=>Input.GetKey(k)?1:0;
+        var v=Move(Key(KeyCode.D)-Key(KeyCode.A),Key(KeyCode.W)-Key(KeyCode.S),Key(KeyCode.E)-Key(KeyCode.Q));
+        if(Key(KeyCode.E)+Key(KeyCode.Q)>0)follow=false;
+        var dest=eye.transform.position+v*(Input.GetKey(KeyCode.LeftShift)?24:5)*Time.unscaledDeltaTime;
+        if(follow){
+            if(!floor.Raycast(new Ray(new Vector3(dest.x,100,dest.z),Vector3.down),out var hit,150))dest=eye.transform.position;
+            else dest.y=hit.point.y+1.65f;
+        }
+        eye.transform.position=dest;
+        if(Input.GetKeyDown(KeyCode.Escape))Application.Quit();
+    }
+    void OnGUI(){
+        if(!hud||capturing)return;
+        var start=eye.transform.position;
+        var end=start+Quaternion.Euler(0,yaw,0)*Vector3.forward*50;
+        string grade="50 m beyond preview";
+        if(floor.Raycast(new Ray(new Vector3(start.x,100,start.z),Vector3.down),out var a,150)
+        &&floor.Raycast(new Ray(new Vector3(end.x,100,end.z),Vector3.down),out var b,150)){
+            grade=$"Draft H {44+a.point.y:F2} m     50 m ahead {(b.point.y-a.point.y)*2:+0.00;-0.00;0.00}%";
+        }
+        GUI.Box(new Rect(12,65,680,29),(follow?"Ground +1.65 m":"Free flight")+"     R toggle     |     "+grade+"     |     DEM estimate");
+        GUI.Box(new Rect(12,12,680,51),"KIROVA   /   "+views[index].Item1+"    |    Tab views    RMB look    WASD move    Q/E height    Shift fast\nB detail    V trees    F street furniture    G houses    H hide    Esc quit    |    © OpenStreetMap contributors · Mapzen");
+    }
+    bool capturing;
+    void Start(){
+        var args=Environment.GetCommandLineArgs();
+        int i=Array.IndexOf(args,"-survey");
+        if(i>=0)Survey(args[i+1]);
+    }
+    public void Survey(string path){StartCoroutine(Capture(path));}
+    IEnumerator Capture(string path){
+        capturing=true;
+        Directory.CreateDirectory(path);
+        string poses="view,x,y,z,true_bearing,pitch_down,vfov,width,height\n";
+        int rays=0,blocked=0,legs=0,stalls=0;
+        var test=new GameObject("Capsule");
+        var cc=test.AddComponent<CharacterController>();
+        cc.radius=.29f;cc.height=1.82f;cc.center=Vector3.up*.91f;cc.skinWidth=.012f;cc.stepOffset=.15f;cc.minMoveDistance=0;
+        void Traverse(Vector3 a,Vector3 b){
+            cc.enabled=false;
+            a.y=Ground(a.x,a.z)+.025f;
+            test.transform.position=a;
+            cc.enabled=true;
+            Physics.SyncTransforms();
+            a.y=0;
+            int count=Mathf.CeilToInt(Vector3.Distance(a,b)*5);
+            for(int i=1;i<=count;i++){
+                var dest=Vector3.Lerp(a,b,(float)i/count);
+                var step=dest-test.transform.position;
+                step.y=-.08f;
+                cc.Move(step);
+                var error=dest-test.transform.position;
+                if(new Vector2(error.x,error.z).magnitude>.04f||Mathf.Abs(test.transform.position.y-Ground(dest.x,dest.z))>.055f){
+                    Debug.LogWarning($"Capsule missed leg {legs} near {dest}, delta {error}");
+                    stalls++;break;
+                }
+            }
+            legs++;
+        }
+        float maxStep=0;
+        Vector3 P(float x,float z)=>new Vector3(x,0,z);
+        void Section(Vector3 a,Vector3 b){
+            Traverse(a,b);Traverse(b,a);
+            cc.enabled=false;
+            int n=Mathf.CeilToInt(Vector3.Distance(a,b)*4);
+            float prev=0;
+            for(int i=0;i<=n;i++){
+                var p=Vector3.Lerp(a,b,(float)i/n);
+                p.y=Ground(p.x,p.z);
+                if(i>0)maxStep=Mathf.Max(maxStep,Mathf.Abs(prev-p.y));
+                prev=p.y;rays++;
+                if(Physics.CheckCapsule(p+Vector3.up*.4f,p+Vector3.up*1.53f,.29f))blocked++;
+            }
+        }
+        Section(P(-1072.764f,-129.064f),P(-1227.779f,-174.015f));
+        Section(P(-1227.779f,-174.015f),mode=="tile"?P(-1333.62f,-205.987f):P(-1379.901f,-219.967f));
+        Section(mode=="tile"?P(-1368.98f,-178.63f):P(-1390.089f,-184.857f),P(-1236.564f,-139.539f));
+        Section(P(-1236.564f,-139.539f),P(-1084.017f,-94.644f));
+        Section(P(-1227.779f,-174.015f),P(-1236.564f,-139.539f));
+        Section(P(-1072.764f,-129.064f),P(-1084.017f,-94.644f));
+        Section(mode=="tile"?P(-1368.98f,-197.75f):P(-1385.122f,-202.512f),P(-1231.951f,-157.372f));
+        Section(P(-1231.951f,-157.372f),P(-1078.143f,-111.475f));
+        Section(P(-1187,-131),P(-1190,-120));
+        Section(P(-1150,-157),P(-1153,-146));
+        Destroy(test);
+        foreach(Transform child in tile){
+            if(child.name=="q02_ground")continue;
+            child.gameObject.SetActive(false);
+            if(child.gameObject.activeInHierarchy)throw new Exception("Hide failed");
+            child.gameObject.SetActive(true);
+        }
+        var rt=new RenderTexture(1600,900,24);
+        var image=new Texture2D(1600,900,TextureFormat.RGB24,false);
+        for(int i=0;i<views.Length;i++){
+            Pose(i);
+            yield return null;
+            var t=eye.transform;
+            if(Vector3.Dot(Move(1,0,0),-t.right)<.999f||Vector3.Dot(Move(-1,0,0),-t.right)>-.999f)throw new Exception("Strafe");
+            var a=t.position;
+            poses+=FormattableString.Invariant($"{views[i].Item1},{a.x:R},{a.y:R},{a.z:R},{views[i].Item5},{pitch},{eye.fieldOfView},1600,900\n");
+            var old=RenderTexture.active;
+            eye.targetTexture=rt;eye.Render();RenderTexture.active=rt;
+            image.ReadPixels(new Rect(0,0,1600,900),0,0);image.Apply();
+            eye.targetTexture=null;RenderTexture.active=old;
+            File.WriteAllBytes(Path.Combine(path,views[i].Item1+".png"),image.EncodeToPNG());
+        }
+        rt.Release();Destroy(rt);Destroy(image);
+        File.WriteAllText(Path.Combine(path,"poses.csv"),poses);
+        int bad=mats.Values.Count(m=>!m.shader.isSupported||m.shader.name.Contains("Error")||m.renderQueue>=3000);
+        string result=FormattableString.Invariant($"{mode} Unity {Application.unityVersion} {GraphicsSettings.currentRenderPipeline.name} {SystemInfo.graphicsDeviceName} materials={mats.Count} bad={bad} groundRays={rays} blocked={blocked} maxStepAt25cm={maxStep:R} strafeMath=pass layers=pass capsuleLegs={legs} stalls={stalls}");
+        Debug.Log(result);File.WriteAllText(Path.Combine(path,"result.txt"),result);
+        capturing=false;Pose(mode=="tile"?3:0);
+        if(!Application.isEditor)Application.Quit(bad+blocked+stalls==0?0:1);
+    }
+}
+}

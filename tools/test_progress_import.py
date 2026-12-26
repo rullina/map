@@ -110,7 +110,7 @@ class ProgressImport(unittest.TestCase):
         p.locator("#reportOpen").click()
         expect(p.locator("#reportTitle")).to_have_text("School No. 1")
         expect(p.locator("#reportScore")).to_have_text("5 of 10")
-        expect(p.locator("#currentCell")).to_contain_text("Needs data")
+        expect(p.locator("#currentCell")).to_contain_text("Awaiting acceptance")
 
     def test_sector_inventory_and_photo_evidence(self):
         p = self.page
@@ -388,6 +388,7 @@ class ProgressImport(unittest.TestCase):
 
         current = deepcopy(self.original)
         current["base"] = "current-version"
+        current["items"].pop("Q04", None)  # Missing locally even when included in the published preview.
         current["items"]["Q03"] = {"done": [], "started": False, "note": ""}
         current["queue"] = ["Q02", "Q04"]
         current["newIdeas"] = [idea("L-1", "Старая идея"), idea("L-2", "Та же идея")]
@@ -512,7 +513,7 @@ class ProgressImport(unittest.TestCase):
         self.choose(incoming)
         summary = self.page.locator("#importSummary")
         expect(summary).to_contain_text("Рабочие данные отличаются")
-        for key, counts in [("items", "2 → 2"), ("queue", "2 → 2"), ("newIdeas", "1 → 1"), ("decisions", "1 → 1")]:
+        for key, counts in [("items", "5 → 5"), ("queue", "2 → 2"), ("newIdeas", "1 → 1"), ("decisions", "1 → 1")]:
             with self.subTest(key=key):
                 expect(summary.locator(f'[data-summary="{key}"]')).to_contain_text(counts + " · есть изменения")
         expect(self.page.locator("#content")).not_to_contain_text("Скрыт")
@@ -522,13 +523,13 @@ class ProgressImport(unittest.TestCase):
         # Checklist order, record insertion order, and default records are not progress.
         incoming["items"]["Q01"]["done"].reverse()
         incoming["items"] = dict(reversed(list(incoming["items"].items())))
-        incoming["items"]["Q03"] = {"done": [], "started": False, "note": ""}
+        incoming["items"]["Q07"] = {"done": [], "started": False, "note": ""}
         incoming["log"] = []
         incoming["base"] = "older-version"
         self.choose(incoming)
         summary = self.page.locator("#importSummary")
         expect(summary).to_contain_text("Рабочие данные совпадают")
-        expect(summary.locator('[data-summary="items"]')).to_contain_text("2 → 2 · без изменений")
+        expect(summary.locator('[data-summary="items"]')).to_contain_text("5 → 5 · без изменений")
         expect(summary.locator("li")).to_have_count(4)
         for row in summary.locator("li").all():
             expect(row).to_contain_text("без изменений")

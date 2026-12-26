@@ -10,9 +10,9 @@ def run(*args):
     env.pop('PYTHONOPTIMIZE',None)
     subprocess.run([sys.executable,'-B','-X','utf8',*args],check=True,cwd=root,env=env)
 def snapshot():
-    files=list((root/'Assets/StreamingAssets/quarters').glob('*'))+list((root/'tools/Q01/models').glob('*'))+[root/'tools/Q01/rooms.json',root/'tools/Q01/plants.csv']
+    files=list((root/'Assets/StreamingAssets/quarters').glob('*'))+list((root/'tools/Q01/models').glob('*'))+[root/'tools/Q01/rooms.json',root/'tools/Q01/plants.csv',root/'docs/Q01/seams.csv']
     return {p.relative_to(root):hashlib.sha256(p.read_bytes()).hexdigest() for p in files if p.is_file()}
-run('tools/check_border_profile.py','--neighbor','Q02')
+run('tools/district.py','--check')
 before=snapshot()
 run('tools/Q01/generate.py')
 first=snapshot()
@@ -23,6 +23,7 @@ changes=[str(k) for k,v in second.items() if k.parts[:3]!=('tools','Q01','models
 print('Repeat build OK. Updated files:',changes,flush=True)
 run('tools/Q01/validate.py', *(['--final'] if args.final else []))
 run('tools/Q01/terrain_check.py')
+run('tools/district.py','--check')
 guids={}
 for p in (root/'Assets').rglob('*'):
     if p.name.startswith('.'):continue

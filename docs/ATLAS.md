@@ -1,4 +1,4 @@
-# Tavda Atlas · Q01.10
+# Tavda Atlas · Q01.11
 
 2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -12,18 +12,66 @@ Unity **6000.3.30f1** · URP 17.3.0
 - [x] **Building footprints**. Verified 40 footprints. Two adjacent outlines inform seam checks. Their models are unloaded.
 - [x] **Roads and paths**. All 12 centerlines are covered. No plan-view gaps found along 1,841.45 m of source lines. Widths are estimates.
 - [x] **Terrain and collider**. 17,010 samples on one surface. Q01.10 capsule crossed Rabochaya both ways. Remaining routes last tested at 0c8ed0f. Ditches and subsidence need ground data.
-- [x] **Rebuild and files**. Q01.10 reproduced twice. Unity 6000.3.30f1 completed both passes in two sessions. Win64 built with zero errors and warnings and initialized Q01.
+- [x] **Rebuild and files**. Q01.11 Unity rebuilt twice. Win64 compiled with no warnings or errors and launched all five cells.
 - [ ] **Georeferencing**. At Pushkina and Narodnaya, separate captures gave offsets of 13.1 m in 2024 and 2.1 m in 2021. Both list 5 m accuracy. Obtain independent ground control or orthophoto alignment.
 - [ ] **Facades and rooms**. Official facade photos and area figures are available. Verify window axes, finish color, roof and room layout. Distinguish numbers 27 and 29.
 - [ ] **Yards and street details**. WEB-12 supports the crossing, west rail and sign in QA2. Six illustrative cars now have closed bodies. Potholes and remaining street details need evidence.
-- [ ] **Neighbor seams**. 16 exits and 1,324 profile values are available. Detailed models of Q02, Q04, Q06 and Q08 are unavailable for traversal tests.
-- [ ] **Unity checks**. Q01.10 Game wall, cars, lettering and 14 scripted presets checked. Player started. Recheck Player views, physical input, full capsule routes and performance.
+- [ ] **Neighbor seams**. Five loaded borders passed both mesh and traversal checks. Q08, property boundaries and detailed streetscape continuity remain open.
+- [ ] **Unity checks**. Q01.11 switched modes, visited 23 presets and passed 36 crossing legs in Play Mode. Check physical controls, Player views, full routes and performance.
+### Q02 · 0 of 10
+
+- [ ] **Bounds and scale**. Check ID and shared grid bounds. Verify 1 m per Unity unit.
+- [ ] **Building footprints**. Compare footprints with OSM and imagery. Account for centers on boundaries.
+- [ ] **Roads and paths**. Check every centerline intersection against actual triangles.
+- [ ] **Terrain and collider**. Compare the movement surface and mesh after export. Check foundations.
+- [ ] **Rebuild and files**. Rebuild twice from source. Compare hashes and check compilation and caches.
+- [ ] **Georeferencing**. Check intersections against independent imagery and report error.
+- [ ] **Facades and rooms**. Check entrances, windows and levels. Distinguish photos by address.
+- [ ] **Yards and street details**. Review all nine sectors in photos. Record signs, parking, flower beds, road condition and fences.
+- [ ] **Neighbor seams**. Compare boundary profiles, surfaces and shared objects with adjacent models.
+- [ ] **Unity checks**. Verify import, rebuild, Play Mode, PhysX, shaders, routes and Profiler.
+### Q03 · 0 of 10
+
+- [ ] **Bounds and scale**. Check ID and shared grid bounds. Verify 1 m per Unity unit.
+- [ ] **Building footprints**. Compare footprints with OSM and imagery. Account for centers on boundaries.
+- [ ] **Roads and paths**. Check every centerline intersection against actual triangles.
+- [ ] **Terrain and collider**. Compare the movement surface and mesh after export. Check foundations.
+- [ ] **Rebuild and files**. Rebuild twice from source. Compare hashes and check compilation and caches.
+- [ ] **Georeferencing**. Check intersections against independent imagery and report error.
+- [ ] **Facades and rooms**. Check entrances, windows and levels. Distinguish photos by address.
+- [ ] **Yards and street details**. Review all nine sectors in photos. Record signs, parking, flower beds, road condition and fences.
+- [ ] **Neighbor seams**. Compare boundary profiles, surfaces and shared objects with adjacent models.
+- [ ] **Unity checks**. Verify import, rebuild, Play Mode, PhysX, shaders, routes and Profiler.
+### Q04 · 0 of 10
+
+- [ ] **Bounds and scale**. Check ID and shared grid bounds. Verify 1 m per Unity unit.
+- [ ] **Building footprints**. Compare footprints with OSM and imagery. Account for centers on boundaries.
+- [ ] **Roads and paths**. Check every centerline intersection against actual triangles.
+- [ ] **Terrain and collider**. Compare the movement surface and mesh after export. Check foundations.
+- [ ] **Rebuild and files**. Rebuild twice from source. Compare hashes and check compilation and caches.
+- [ ] **Georeferencing**. Check intersections against independent imagery and report error.
+- [ ] **Facades and rooms**. Check entrances, windows and levels. Distinguish photos by address.
+- [ ] **Yards and street details**. Review all nine sectors in photos. Record signs, parking, flower beds, road condition and fences.
+- [ ] **Neighbor seams**. Compare boundary profiles, surfaces and shared objects with adjacent models.
+- [ ] **Unity checks**. Verify import, rebuild, Play Mode, PhysX, shaders, routes and Profiler.
+### Q06 · 0 of 10
+
+- [ ] **Bounds and scale**. Check ID and shared grid bounds. Verify 1 m per Unity unit.
+- [ ] **Building footprints**. Compare footprints with OSM and imagery. Account for centers on boundaries.
+- [ ] **Roads and paths**. Check every centerline intersection against actual triangles.
+- [ ] **Terrain and collider**. Compare the movement surface and mesh after export. Check foundations.
+- [ ] **Rebuild and files**. Rebuild twice from source. Compare hashes and check compilation and caches.
+- [ ] **Georeferencing**. Check intersections against independent imagery and report error.
+- [ ] **Facades and rooms**. Check entrances, windows and levels. Distinguish photos by address.
+- [ ] **Yards and street details**. Review all nine sectors in photos. Record signs, parking, flower beds, road condition and fences.
+- [ ] **Neighbor seams**. Compare boundary profiles, surfaces and shared objects with adjacent models.
+- [ ] **Unity checks**. Verify import, rebuild, Play Mode, PhysX, shaders, routes and Profiler.
 
 ## Plan
 
 ### T-01 · P0 · Q01 · In progress
 
-**Verify in Unity**. Q01.10 passed two Play sessions and built Win64 without warnings or errors. Check physical controls, remaining capsule routes and Profiler. [Source](../docs/Q01/FIELD_REVIEW.md)
+**Verify in Unity**. District Play checks and Win64 startup passed. Test physical controls, remaining routes and Profiler. [Source](../docs/Q01/DISTRICT.md)
 
 ### T-08 · P0 · Q01 · In progress
 
@@ -45,15 +93,19 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 **Sloped surfaces**. At 0c8ed0f a temporary capsule crossed the porch, crossing, road edges, field and open slope. [Source](../docs/Q01/REVIEW.md)
 
-### T-06 · P1 · Q01 · Later
+### T-06 · P1 · Q01 · In progress
 
-**Check boundary seams**. Once a neighbor is selected, check all exits, elevations, building ownership and fences. [Source](../docs/Q01/seams.csv)
+**Check boundary seams**. Five borders and 18 shared exits passed. Check western Q08, unmodeled lots, fences, paint and utility spans. [Source](../docs/Q01/DISTRICT.md)
 
 ### T-07 · P1 · Q01 · Done
 
-**Isolate the first cell**. One cell remains in the project. The map background moved outside Unity. [Source](../docs/Q01/validation.txt)
+**Isolate the first cell**. M switches to school-only mode. Play Mode verifies neighboring geometry is absent. [Source](../docs/Q01/DISTRICT.md)
 
 ## Journal
+
+### E-30 · Q01 · 2026-12-26 · Five-cell Unity preview
+
+Joined 450,000 m² with a common walk surface. Repaired three road axes, Kirova shoulders and the Uritskogo connection. All 36 crossing legs passed. Individual buildings still need photographic and material review. [Materials](../docs/Q01/DISTRICT.md)
 
 ### E-29 · Q01 · 2026-12-26 · School wall, six cars and street grades
 

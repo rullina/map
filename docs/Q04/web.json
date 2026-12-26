@@ -1,0 +1,197 @@
+{
+  "checked_window": "2026-12-26 14:18–14:40 UTC+03:00, approximate",
+  "blocked": [
+    [
+      "WEB-Q04-01",
+      "Q04",
+      "P1",
+      "Yandex Panorama",
+      "https://yandex.ru/maps/20685/tavda/?ll=65.258685%2C58.046618&z=17&l=map%2Cstv%2Csta",
+      "Limited response",
+      "Inspect the two Kalinina tracks"
+    ],
+    [
+      "WEB-Q04-02",
+      "Q04",
+      "P1",
+      "Yandex map",
+      "https://yandex.ru/maps/20685/tavda/?ll=65.25869%2C58.04662&z=17",
+      "Limited response",
+      "Check public house card"
+    ],
+    [
+      "WEB-Q04-03",
+      "Q04",
+      "P1",
+      "2GIS",
+      "https://2gis.ru/tavda/geo/geo?m=65.25868%2C58.04662%2F17",
+      "Forbidden",
+      "Review Tavda street names and address photographs"
+    ],
+    [
+      "WEB-Q04-04",
+      "Q04",
+      "P1",
+      "2GIS",
+      "https://2gis.ru/tavda?m=65.25868%2C58.04662%2F17",
+      "Forbidden, city web search returned a shell",
+      "Check Proletarskaya 6"
+    ],
+    [
+      "WEB-Q04-05",
+      "Q04",
+      "P1",
+      "Mapillary",
+      "https://www.mapillary.com/app/?lat=58.046618&lng=65.258685&z=17",
+      "Map stayed blank",
+      "Check for dated sequences"
+    ],
+    [
+      "WEB-Q04-06",
+      "Q04",
+      "P1",
+      "Yandex Mirrors",
+      "https://yandex.com/maps/20685/tavda/mirrors/?ll=65.258685%2C58.046618&z=17",
+      "404 on guessed path. Map toolbar worked, driving and walking layers gray in Q04",
+      "Check later coverage using toolbar"
+    ],
+    [
+      "WEB-Q04-07",
+      "Q04",
+      "P1",
+      "Yandex route",
+      "https://yandex.com/maps/20685/tavda/?ll=65.258685%2C58.046618&z=17&rtext=58.04558%2C65.25668~58.0475%2C65.2578~58.0471%2C65.26036~58.04618%2C65.2599&rtt=auto",
+      "Limited response",
+      "Check route snapshots"
+    ],
+    [
+      "WEB-Q04-08",
+      "Q04",
+      "P1",
+      "Yandex house",
+      "https://yandex.com/maps/20685/tavda/?ll=65.258685%2C58.046618&z=17",
+      "Address labels visible. Card did not open",
+      "Check entrances at Proletarskaya 6"
+    ],
+    [
+      "WEB-Q04-09",
+      "Q04",
+      "P1",
+      "Yandex photos",
+      "https://yandex.com/maps/20685/tavda/photo/?ll=65.258685%2C58.046618&z=17",
+      "Thumbnail by eastern edge lacks reliable date or two landmarks",
+      "Identify location before use"
+    ],
+    [
+      "WEB-Q04-10",
+      "Q04",
+      "P1",
+      "2GIS",
+      "https://2gis.ru/tavda",
+      "Search service city shell only",
+      "Inspect public street cards"
+    ],
+    [
+      "WEB-Q04-11",
+      "Q04",
+      "P1",
+      "Google Street View",
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.04658,65.25726&heading=107&pitch=0",
+      "No panorama returned at requested point",
+      "Check nearest dated sequence manually"
+    ],
+    [
+      "WEB-Q04-12",
+      "Q04",
+      "P1",
+      "Google Street View",
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.04558,65.25668&heading=17",
+      "No panorama returned at requested point",
+      "Check nearest dated sequence manually"
+    ],
+    [
+      "WEB-Q04-13",
+      "Q04",
+      "P1",
+      "Google Street View",
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.04618,65.2599&heading=16",
+      "No panorama returned at requested point",
+      "Check nearest dated sequence manually"
+    ],
+    [
+      "WEB-Q04-14",
+      "Q04",
+      "P1",
+      "Google Street View",
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.0475,65.2578&heading=107",
+      "No panorama returned at requested point",
+      "Check nearest dated sequence manually"
+    ],
+    [
+      "WEB-Q04-15",
+      "Q04",
+      "P1",
+      "Google Street View",
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.04442,65.25603&heading=17",
+      "No panorama returned at requested point",
+      "Check nearest dated sequence manually"
+    ],
+    [
+      "WEB-Q04-16",
+      "Q04",
+      "P1",
+      "Google Street View",
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.04516,65.25932&heading=17",
+      "No panorama returned at requested point",
+      "Check nearest dated sequence manually"
+    ],
+    [
+      "WEB-Q04-17",
+      "Q04",
+      "P1",
+      "Google Street View",
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.04711,65.26036&heading=286",
+      "No panorama returned at requested point",
+      "Check nearest dated sequence manually"
+    ],
+    [
+      "WEB-Q04-18",
+      "Q04",
+      "P1",
+      "Google Street View",
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.04818,65.25832&heading=196",
+      "No panorama returned at requested point",
+      "Check nearest dated sequence manually"
+    ],
+    [
+      "WEB-Q04-19",
+      "Q04",
+      "P1",
+      "Google Street View",
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.04398,65.25867&heading=17",
+      "No panorama returned at requested point",
+      "Check nearest dated sequence manually"
+    ]
+  ],
+  "attempts": {
+    "WEB-Q04-01": "2026-12-26",
+    "WEB-Q04-02": "2026-12-26",
+    "WEB-Q04-03": "2026-12-26",
+    "WEB-Q04-04": "2026-12-26",
+    "WEB-Q04-05": "2026-12-26",
+    "WEB-Q04-06": "2026-12-26",
+    "WEB-Q04-07": "2026-12-26",
+    "WEB-Q04-08": "2026-12-26",
+    "WEB-Q04-09": "2026-12-26",
+    "WEB-Q04-10": "2026-12-26",
+    "WEB-Q04-11": "2026-12-26",
+    "WEB-Q04-12": "2026-12-26",
+    "WEB-Q04-13": "2026-12-26",
+    "WEB-Q04-14": "2026-12-26",
+    "WEB-Q04-15": "2026-12-26",
+    "WEB-Q04-16": "2026-12-26",
+    "WEB-Q04-17": "2026-12-26",
+    "WEB-Q04-18": "2026-12-26",
+    "WEB-Q04-19": "2026-12-26"
+  }
+}

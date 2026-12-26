@@ -6,16 +6,24 @@ using Row = System.Collections.Generic.Dictionary<string,object>;
 
 namespace Tavda3D
 {
-    // One local tile. No city manager and no implicit fallback to a background map.
+    // Load the explicit district or the independently playable school.
     public sealed class TavdaWorldBootstrap : MonoBehaviour
     {
+        public bool loadDistrict;
+        public Transform ActiveGroup { get; private set; }
         public bool buildOnStart = true;
         public bool showVegetation = true;
         public bool showIllustrativeDetails = true;
         public Transform ActiveTile {get; private set;}
         readonly Dictionary<string,Material> materials = new Dictionary<string,Material>();
         List<Mesh> meshes = new List<Mesh>();
-        GameObject vegetation, optional;
+        List<GameObject> vegetation = new List<GameObject>(), optional = new List<GameObject>();
+
+        static void SetVisible(List<GameObject> parts, bool visible)
+        {
+            foreach (var part in parts)
+                if (part && part.activeSelf != visible) part.SetActive(visible);
+        }
         Material sky, previousSky;
 
         void Start()
@@ -29,81 +37,127 @@ namespace Tavda3D
         void Update()
         {
             if (Input.GetKeyDown(KeyCode.B)) showIllustrativeDetails = !showIllustrativeDetails;
-            if (optional && optional.activeSelf!=showIllustrativeDetails) optional.SetActive(showIllustrativeDetails);
+            SetVisible(optional, showIllustrativeDetails);
             if (Input.GetKeyDown(KeyCode.V)) showVegetation = !showVegetation;
-            if (vegetation && vegetation.activeSelf != showVegetation) vegetation.SetActive(showVegetation);
+            SetVisible(vegetation, showVegetation);
+            if (Input.GetKeyDown(KeyCode.M))
+            {
+                loadDistrict = !loadDistrict;
+                try { Rebuild(); }
+                catch { loadDistrict = !loadDistrict; throw; }
+            }
         }
 
         public void Rebuild()
         {
-            if (!Application.isPlaying) throw new InvalidOperationException("Run Q01 in Play Mode.");
+            if (!Application.isPlaying) throw new InvalidOperationException("Enter Play Mode first.");
             string dir = Path.Combine(Application.streamingAssetsPath, "quarters");
-            var manifest = (Row)TavdaMiniJson.Deserialize(File.ReadAllText(Path.Combine(dir,"q01_override.json")));
-            var items = (List<object>)manifest["modules"];
-            if ((string)manifest["quarter_id"] != "Q01" || items.Count != 12)
-                throw new InvalidDataException("Expected twelve Q01 modules including ground and vegetation.");
+            Row Read(string file) => (Row)TavdaMiniJson.Deserialize(File.ReadAllText(Path.Combine(dir, file)));
+            var district = loadDistrict ? Read("district.json") : null;
+            var ids = loadDistrict ? (List<object>)district["cells"] : new List<object> { "Q01" };
+            if (ids.Count == 0 || (string)ids[0] != "Q01")
+                throw new InvalidDataException("The school must anchor the district.");
             var shader = Resources.Load<Material>("Q01_Lit")?.shader;
             var tri = Shader.Find("Tavda3D/URP/LandmarkTriplanar");
             if (!shader || !shader.isSupported || !tri || !tri.isSupported)
                 throw new InvalidOperationException("Check Q01_Lit and LandmarkTriplanar in URP.");
-            var tile = new GameObject("Q01") { isStatic = true };
-            tile.SetActive(false);
-            tile.transform.SetParent(transform,false);
+
+            // Construct the replacement while inactive. An incomplete read leaves the old district intact.
+            var group = new GameObject(loadDistrict ? "School District" : "School Only");
+            group.SetActive(false);
+            group.transform.SetParent(transform,false);
             var fresh = new List<Mesh>();
             var seen = new HashSet<string>();
-            GameObject green = null, props = null;
+            var owners = new HashSet<long>();
+            var cells = new HashSet<string>();
+            var green = new List<GameObject>();
+            var props = new List<GameObject>();
+            Transform school = null;
+            static Vector3 Origin(Row item)
+            {
+                var p = (List<object>)item["origin_world"];
+                return new Vector3(Convert.ToSingle(p[0]), Convert.ToSingle(p[1]), Convert.ToSingle(p[2]));
+            }
             try
             {
-                foreach (Row item in items)
+                foreach (string id in ids)
                 {
-                    var a = (List<object>)item["origin_world"];
-                    var pos = new Vector3(Convert.ToSingle(a[0]), Convert.ToSingle(a[1]), Convert.ToSingle(a[2]));
-                    var file = (string)item["cache"];
-                    if (Path.GetFileName(file) != file || !file.StartsWith("q01_") || !file.EndsWith(".bytes") || !seen.Add(file))
-                        throw new InvalidDataException("Invalid Q01 part " + file);
-                    var data = TavdaQuarterMesh.Read(Path.Combine(dir,file),Convert.ToInt32(item["triangles"]));
-                    var part = TavdaQuarterMesh.InstantiatePart(data,tile.transform,Path.GetFileNameWithoutExtension(file),pos,
-                        shader,tri,materials,fresh,true);
-                    if (file=="q01_ground.bytes")
+                    if (!System.Text.RegularExpressions.Regex.IsMatch(id, @"^Q[0-9]{2,}$") || !cells.Add(id))
+                        throw new InvalidDataException("Invalid or duplicate cell " + id);
+                    string prefix = id.ToLowerInvariant() + "_";
+                    var manifest = Read(prefix + "override.json");
+                    var items = (List<object>)manifest["modules"];
+                    if ((string)manifest["quarter_id"] != id || Convert.ToInt32(manifest["mesh_version"]) != 1 ||
+                        items.Count == 0 || (id == "Q01" && items.Count != 12))
+                        throw new InvalidDataException("Invalid cell manifest " + id);
+                    foreach (object house in (List<object>)manifest["house_ids"])
+                        if (!owners.Add(Convert.ToInt64(house)))
+                            throw new InvalidDataException("Duplicate building " + house);
+                    var tile = new GameObject(id) { isStatic = true };
+                    tile.transform.SetParent(group.transform,false);
+                    if (id == "Q01") school = tile.transform;
+                    foreach (Row item in items)
                     {
-                        TavdaQuarterMesh.ReadFloor(manifest,out var points,out var ids);
-                        var floor=new Mesh { name="Q01_continuous_floor" };
-                        fresh.Add(floor);
-                        floor.vertices=points;
-                        floor.triangles=ids;
-                        floor.RecalculateBounds();
-                        part.AddComponent<MeshCollider>().sharedMesh=floor;
+                        string file = (string)item["cache"];
+                        if (Path.GetFileName(file) != file || !file.StartsWith(prefix,StringComparison.Ordinal)
+                            || !file.EndsWith(".bytes",StringComparison.Ordinal) || !seen.Add(file))
+                            throw new InvalidDataException("Invalid part " + file);
+                        var data = TavdaQuarterMesh.Read(Path.Combine(dir,file),Convert.ToInt32(item["triangles"]));
+                        if (data.vertices.Length != Convert.ToInt32(item["vertices"]))
+                            throw new InvalidDataException("Wrong vertex count in " + file);
+                        var pos = Origin(item);
+                        bool isGround = file == prefix + "ground.bytes";
+                        var part = TavdaQuarterMesh.InstantiatePart(data,tile.transform,Path.GetFileNameWithoutExtension(file),
+                            pos,shader,tri,materials,fresh,!isGround);
+                        // One continuous collider covers all roads, paint and terrain in the selection.
+                        if (file == "q01_ground.bytes")
+                        {
+                            if (district != null && Origin(district) != pos)
+                                throw new InvalidDataException("District ground origin mismatch.");
+                            TavdaQuarterMesh.ReadFloor(district ?? manifest,out var points,out var indices);
+                            var floor = new Mesh { name = group.name + " walk surface" };
+                            fresh.Add(floor);
+                            floor.vertices = points;
+                            floor.triangles = indices;
+                            floor.RecalculateBounds();
+                            part.AddComponent<MeshCollider>().sharedMesh = floor;
+                        }
+                        if (file == prefix + "optional.bytes" || file == prefix + "estimates.bytes") props.Add(part);
+                        if (file == prefix + "vegetation.bytes" || file == prefix + "green.bytes") green.Add(part);
                     }
-                    if (file=="q01_optional.bytes") props = part;
-                    if (file=="q01_vegetation.bytes") green = part;
+                    if (!seen.Contains(prefix+"ground.bytes"))
+                        throw new InvalidDataException("Missing ground in " + id);
                 }
-                if (!seen.Contains("q01_floor_1.bytes") || !seen.Contains("q01_floor_2.bytes") || !green || !props || !seen.Contains("q01_ground.bytes") || !seen.Contains("q01_g1_school1.bytes") ||
-                    !seen.Contains("q01_roads_seams_nw.bytes")) throw new InvalidDataException("Incomplete Q01.");
+                foreach (string required in new [] { "floor_1", "floor_2", "vegetation", "optional", "g1_school1", "roads_seams_nw" })
+                    if (!seen.Contains("q01_" + required + ".bytes"))
+                        throw new InvalidDataException("Incomplete school " + required);
             }
             catch
             {
-                Destroy(tile);
-                foreach(var m in fresh) Destroy(m);
+                Destroy(group);
+                foreach (var mesh in fresh) Destroy(mesh);
                 throw;
             }
-            if (ActiveTile)
+            if (ActiveGroup)
             {
-                ActiveTile.gameObject.SetActive(false);
-                Destroy(ActiveTile.gameObject);
-                foreach (var m in meshes) Destroy(m);
+                ActiveGroup.gameObject.SetActive(false);
+                Destroy(ActiveGroup.gameObject);
+                foreach (var mesh in meshes) Destroy(mesh);
             }
-            ActiveTile=tile.transform;
-            meshes=fresh;
-            optional=props;
-            props.SetActive(showIllustrativeDetails);
-            vegetation=green;
-            green.SetActive(showVegetation);
+            ActiveGroup = group.transform;
+            ActiveTile = school;
+            meshes = fresh;
+            optional = props;
+            vegetation = green;
+            SetVisible(optional,showIllustrativeDetails);
+            SetVisible(vegetation,showVegetation);
             var first=ActiveTile.Find("q01_floor_1").gameObject;
             var second=ActiveTile.Find("q01_floor_2").gameObject;
             var shell=ActiveTile.Find("q01_g1_school1").gameObject;
             first.SetActive(false);
             second.SetActive(false);
-            tile.SetActive(true);
+            group.SetActive(true);
+            Debug.Log($"[Tavda] {cells.Count} cells, {owners.Count} buildings, {seen.Count} modules.");
             Physics.SyncTransforms();
             var skyShader=Shader.Find("Tavda3D/URP/SkyDayStatic");
             if (!sky && skyShader)
@@ -153,6 +207,27 @@ namespace Tavda3D
                 new TavdaTeleportPoint {Name="Narodnaya · Uphill", FollowGround=true, Position=Eye(-1136.2f,-502.8f), LookTarget=Eye(-1165.3f,-404.8f), VerticalFieldOfView=42f},
                 new TavdaTeleportPoint {Name="Rabochaya · Uphill", FollowGround=true, Position=Eye(-1296.2f,-501f), LookTarget=Eye(-1337.6f,-357.8f), VerticalFieldOfView=42f}
             };
+            cam.DistrictLoaded = loadDistrict;
+            if (loadDistrict)
+            {
+                cam.teleportPoints.Add(new TavdaTeleportPoint {
+                    Name="District · Overview", FitDistrict=true, Position=new Vector3(-1660,540,-240),
+                    LookTarget=new Vector3(-1140,34,-325), VerticalFieldOfView=54f });
+                void Street(string label,float x,float z,float tx,float tz)
+                {
+                    cam.teleportPoints.Add(new TavdaTeleportPoint {
+                        Name=label, FollowGround=true, Position=Eye(x,z),
+                        LookTarget=new Vector3(tx,0,tz), VerticalFieldOfView=50f });
+                }
+                Street("Kirova · Q01 to Q02", -1357f,-213.05f,-1230f,-174.7f);
+                Street("Kirova · Q02 to Q03", -1124f,-143.95f,-929f,-85.9f);
+                Street("Uritskogo · Q02 to Q03", -1090f,23.23f,-976f,58.05f);
+                Street("Pushkina · Q01 to Q04", -1112f,-263.38f,-988f,-225.7f);
+                Street("Kalinina · Q04 to Q01", -1028f,-487.7f,-1080f,-504.1f);
+                Street("Rabochaya · Q01 to Q06", -1310f,-454.4f,-1247f,-665f);
+                Street("Q06 · Northern descent", -1352.005f,-713.552f,-1345.41f,-737.666f);
+                Street("Proletarskaya · Q03 to Q04", -889f,-168.2f,-857f,-286f);
+            }
             cam.MoveTo(cam.teleportPoints[0]);
         }
 

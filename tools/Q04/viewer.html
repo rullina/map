@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Q04 · East of School No. 1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff0ea;font:15px Arial,sans-serif;color:#173e3d;min-width:1050px}
+header,footer,nav,.line{display:flex;align-items:center;gap:12px}header{padding:19px 26px;background:#143d3d;color:#fff}
+header span{margin-left:auto;color:#cbdad6}h1{font-size:23px;letter-spacing:-.5px;margin:0}b.tag{border:1px solid #7aaba0;padding:6px 10px;color:#bce8d7}
+main{display:grid;grid-template-columns:1fr 355px;gap:18px;padding:18px 24px 10px}section,aside{background:white;border:1px solid #d6dfd9;border-radius:9px;overflow:hidden}
+section{display:flex;flex-direction:column}nav{padding:12px;gap:7px;flex-wrap:wrap}button,select{border:1px solid #c6d2cf;background:#fff;color:inherit;font:600 13px Arial;border-radius:5px;padding:8px;cursor:pointer}button.on,button:hover{background:#165f58;color:white}
+#scene{width:100%;height:100%;display:block;cursor:grab;touch-action:none;background:linear-gradient(#aacbd8,#f7f3da 55%,#dee2d8)}.view{flex:1;position:relative;min-height:460px}.view canvas{position:absolute;inset:0}
+#pose{position:absolute;bottom:12px;left:14px;background:#143d3de8;color:white;padding:9px 12px;font:12px monospace;pointer-events:none}aside{padding:19px}h2{font-size:18px;margin:0 0 12px}#street{width:100%;font-size:16px}p{line-height:1.45;color:#4a605c;margin:9px 0 14px}strong{font-size:30px;letter-spacing:-1px}
+small,footer{font-size:12px;color:#486663;line-height:1.5}#traces{width:100%;height:174px}label{font-size:13px}#legend{display:grid;grid-template-columns:1fr auto;gap:8px;margin:6px 0 16px;font-size:13px}i{display:inline-block;width:17px;height:3px;vertical-align:middle;margin-right:7px}
+footer{padding:1px 24px 12px;justify-content:space-between}a{color:#165f58}input[type=range]{width:100%;accent-color:#155b54}hr{border:0;border-top:1px solid #d8e0dc;margin:15px 0}#read{font:13px monospace;color:#375954;margin-top:7px}
+</style><header><b class="tag">Q04</b><h1>Tavda &nbsp; / &nbsp; East of School No. 1</h1><span>300 × 300 m &nbsp; · &nbsp; 20 Sep 2024 reference &nbsp; · &nbsp; Draft</span></header>
+<main><section><nav><button id="oblique">Overview</button><button id="plan">Plan</button><button id="eye">Street level</button><select id="sector"><option value="">All sectors</option></select><button id="reverse">Turn around</button>
+<label><input type="checkbox" id="extras" checked> Estimates</label><label><input type="checkbox" id="bare"> Ground only</label></nav>
+<div class="view"><canvas id="scene"></canvas><div id="pose"></div></div>
+<nav><small>Drag to look around &nbsp; · &nbsp; Scroll to zoom or travel &nbsp; · &nbsp; Eye height 1.72 m &nbsp; · &nbsp; 1:1 geometry</small></nav></section>
+<aside><h2>Street profile</h2><select id="street"></select><p id="direction"></p><strong id="rise"></strong> &nbsp; preview change
+<canvas width="620" height="348" id="traces"></canvas><div id="legend"></div>
+<small>Vertical scale enlarged in this chart only. Heights use separate source datums. No survey control.</small><hr>
+<label for="station">Distance along street</label><input type="range" id="station" min="0" value="0"><div id="read"></div><p id="finding"></p>
+<small>Walls, roofs, planting and fences are estimates. The ground mesh uses the same source grid as Q01.</small></aside></main>
+<footer><span>Geometry © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL 1.0 &nbsp; | &nbsp; USGS / Mapzen Terrain Tiles · GEDTM30 · Copernicus</span><span>See docs/Q04/SOURCES.md for credits and limits</span></footer>
+<script>
+const meshes=DATA_MESH,roads=DATA_PROFILE,views=DATA_VIEWS,$=id=>document.getElementById(id);
+const gl=$('scene').getContext('webgl',{antialias:true,alpha:true,preserveDrawingBuffer:true});
+if(!gl)throw Error('Desktop WebGL required');
+let program=gl.createProgram();
+for(const [type,src] of [[gl.VERTEX_SHADER,`
+attribute vec3 a,b;varying vec3 world; varying vec3 color; uniform vec3 camera,right,up,front; uniform float scale,aspect;
+uniform float building;
+void main(){
+ world=a;
+ if(building>0.){gl_Position=vec4((a.xz+a.y*vec2(.62,-.44))/180.,-a.y/30.,1.);color=vec3(0.);return;}
+  vec3 d=a-camera;float z=dot(d,front);vec2 pos=vec2(dot(d,right)/aspect,dot(d,up));
+ if(scale>0.0)gl_Position=vec4(pos*2.0/scale,z/600.-1.,1.);
+ else gl_Position=vec4(pos*1.804,1.00016*z-.16,z);
+ color=mix(b,vec3(.85,.91,.89),scale>0.?0.:min(.36,z*.00091));}`],
+[gl.FRAGMENT_SHADER,`precision highp float;
+varying vec3 world,color;
+uniform sampler2D depthMap;uniform float isGround;
+uniform float building;
+void main(){
+ vec3 d=world-vec3(0.,0.,0.);
+ vec2 uv=(d.xz+d.y*vec2(.62,-.44))/360.+.5;
+ float h=.5-d.y/60.;
+ if(building>0.){gl_FragColor=vec4(floor(h*255.)/255.,fract(h*255.),0.,1.);return;}
+ float lit=0.;
+ for(int j=-1;j<=1;j++)for(int k=-1;k<=1;k++){
+ vec2 z=texture2D(depthMap,uv+vec2(float(j),float(k))/2048.).xy;
+ lit+=step(h-.004,z.x+z.y/255.)/9.;
+ }
+ float grain=fract(sin(dot(floor(world.xz*10.),vec2(35.2,78.7)))*1774.);
+ gl_FragColor=vec4(color*mix(1.,.76+.24*lit,isGround)*(.983+.034*grain),1.);
+}`]]){
+ let shader=gl.createShader(type);gl.shaderSource(shader,src);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));gl.attachShader(program,shader)}
+gl.linkProgram(program);gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);
+let buffers=meshes.map(str=>{let a=new Float32Array(Uint8Array.from(atob(str),c=>c.charCodeAt(0)).buffer),b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);return [b,a.length/6]});
+const tex=gl.createTexture(),fb=gl.createFramebuffer(),db=gl.createRenderbuffer();
+gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,2048,2048,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+for(let param of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,param,gl.NEAREST);
+gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+gl.bindRenderbuffer(gl.RENDERBUFFER,db);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,2048,2048);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,db);
+let shadowKey='',angle=0,pitch=0,range=0,eye=[0,0,0],mode='oblique',back=false,r,rad=Math.PI/180;
+function draw(){
+ const c=$('scene'),w=c.width=c.clientWidth*1.35|0,h=c.height=c.clientHeight*1.35|0;
+ gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ let a=angle*rad,b=pitch*rad,sa=Math.sin(a),ca=Math.cos(a),sb=Math.sin(b),cb=Math.cos(b);
+ let front=[sa*cb,sb,-ca*cb],camera=range?eye.map((v,i)=>v-460*front[i]):eye;
+ for(let [name,v] of Object.entries({front,camera,right:[ca,0,sa],up:[-sa*sb,cb,ca*sb]}))gl.uniform3fv(gl.getUniformLocation(program,name),v);
+ gl.uniform1f(gl.getUniformLocation(program,'aspect'),w/h);gl.uniform1f(gl.getUniformLocation(program,'scale'),range);
+ function paint(){buffers.forEach(([buf,n],i)=>{if(i&&$('bare').checked||i>=2&&!$('extras').checked)return;gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+ ['a','b'].forEach((name,j)=>{let k=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,3,gl.FLOAT,false,24,12*j)});
+ gl.uniform1f(gl.getUniformLocation(program,'isGround'),i===0?1:0);gl.drawArrays(gl.TRIANGLES,0,n)});}
+ const key=String($('extras').checked)+String($('bare').checked);
+ if(key!==shadowKey){
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.bindTexture(gl.TEXTURE_2D,null);
+ gl.uniform1f(gl.getUniformLocation(program,'building'),1);gl.viewport(0,0,2048,2048);
+ gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);paint();shadowKey=key;}
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1f(gl.getUniformLocation(program,'building'),0);gl.viewport(0,0,w,h);paint();
+ $('pose').textContent=(range?'Orthographic · '+range.toFixed(0)+' m high':'Eye · H '+(eye[1]+78).toFixed(2)+' m')+'   /   '+((angle%360+360)%360).toFixed(1)+'°   /   '+(pitch.toFixed(1))+'°';
+}
+const palette=['#116657','#b85821','#7e6fa8','#799397'],notes=['Preview','GEDTM30','Copernicus DSM','Skadi'];
+function delta(h){return (h>0?'+':'')+h.toFixed(2)+' m'}
+function graph(){
+ let ctx=$('traces').getContext('2d'),i=+$('station').value,low=Math.floor(Math.min(...r.curves.flat())),high=Math.ceil(Math.max(...r.curves.flat())),x=j=>67+524*j/(r.pos.length-1),y=h=>302-276*(h-low)/(high-low);
+ ctx.clearRect(0,0,620,348);ctx.font='22px Arial';ctx.fillStyle='#506765';
+ for(let h=low;h<=high;h+=Math.ceil((high-low)/5)){ctx.fillText(h+'',12,y(h)+7);ctx.fillStyle='#dae1db';ctx.fillRect(64,y(h),535,2);ctx.fillStyle='#506765'}
+ ctx.fillText('0 m',60,337);ctx.fillText(r.length.toFixed(0)+' m',523,337);
+ for(let k=3;k>=0;k--){ctx.strokeStyle=palette[k];ctx.lineWidth=k===0?5:3;ctx.beginPath();r.curves[k].forEach((h,j)=>ctx.lineTo(x(j),y(h)));ctx.stroke()}
+ ctx.fillStyle='#102f37';ctx.fillRect(x(i),19,2,286);
+ $('legend').innerHTML=notes.map((n,k)=>'<span><i style="background:'+palette[k]+'"></i>'+n+'</span><b>'+delta(r.curves[k].at(-1)-r.curves[k][0])+'</b>').join('');
+ $('read').textContent=Math.min(i,r.length).toFixed(1)+' m   ·   H '+r.curves[0][i].toFixed(2)+' m';
+ $('rise').textContent=delta(r.curves[0].at(-1)-r.curves[0][0]);
+ let d=$('street').value;
+ $('direction').textContent=(/Proletarskaya|Zavodskaya/.test(d)?'North to south':'West to east')+' · '+r.length.toFixed(1)+' m';
+ $('finding').textContent=d==='Proletarskaya'?'The preview rises about 2.1 m less than GEDTM30. The steepest stretches also differ.':d.includes('Kalinina')?'All four profiles fall overall to the east. Local changes differ.':'Short slopes vary by source. A road survey would resolve the differences.';
+}
+function switchView(m){
+ mode=m;for(let id of ['oblique','plan','eye'])$(id).className=m===id?'on':'';
+ let v=views[$('sector').value];
+ if(m==='eye'&&!v){
+ let i=+$('station').value,p=r.pos[i],q=r.pos[Math.min(i+4,r.pos.length-1)],t=r.pos[Math.max(0,i-1)];
+ eye=[p[0],p[1]+1.72,p[2]];angle=Math.atan2(q[0]-t[0],t[2]-q[2])/rad;pitch=0;range=0;
+ }else if(m==='eye'){eye=v[1].slice(0,3);angle=v[1][3];pitch=0;range=0}
+ else {eye=v?[v[0][0],0,v[0][2]]:[0,0,0];angle=m==='plan'?0:23;pitch=m==='plan'?-90:-42;range=(v?116:322)*(m==='plan'?1:1.04)}
+ if(back&&m==='eye')angle+=180;draw();
+}
+for(let name of Object.keys(roads))$('street').add(new Option(name,name));
+for(let id of Object.keys(views))$('sector').add(new Option('Sector '+id,id));
+for(let id of ['plan','oblique','eye'])$(id).onclick=()=>switchView(id);
+$('street').onchange=()=>{r=roads[$('street').value];$('sector').value='';$('station').max=r.pos.length-1;$('station').value=12;graph();switchView('eye')};
+$('sector').onchange=()=>{
+ let v=views[$('sector').value];if(v){let best=Infinity;
+ for(let [label,road] of Object.entries(roads))road.pos.forEach(([x,y,z],i)=>{let d=Math.hypot(x-v[1][0],z-v[1][2]);if(d<best){best=d;r=road;$('street').value=label;$('station').max=r.pos.length-1;$('station').value=i}});
+ graph()}switchView(mode)};
+$('reverse').onclick=()=>{back=!back;angle+=180;draw()};
+$('extras').onchange=$('bare').onchange=draw;
+$('station').oninput=()=>{$('sector').value='';graph();switchView('eye')};
+$('scene').onpointerdown=e=>$('scene').setPointerCapture(e.pointerId);
+$('scene').onpointermove=e=>{if(e.buttons){angle+=e.movementX*.32;pitch=Math.max(-90,Math.min(85,pitch-e.movementY*.25));draw()}};
+$('scene').onwheel=e=>{e.preventDefault();if(range){range=Math.max(40,Math.min(600,range*Math.exp(e.deltaY*.001)));draw()}else{$('station').value=+$('station').value-Math.sign(e.deltaY)*(back?-5:5);$('station').oninput()}};
+window.onresize=draw;r=Object.values(roads)[0];$('station').max=r.pos.length-1;$('station').value=40;graph();switchView('oblique');
+</script></html>

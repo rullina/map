@@ -337,7 +337,9 @@ for sign in (-1,1):
     drape('paint_crossing',axis.intersection(segment.buffer(1.6,cap_style=2)).buffer(.052,cap_style=2))
 # Light shoulder bands follow soft roads and stop at every other surface.
 soft=unary_union(roadLayers['gravel_road']+roadLayers['sand_road']+roadLayers['unpaved_estimate'])
-apron=soft.buffer(.65,join_style=2).difference(area).intersection(Q).difference(allBuildings)
+# Match Q02 shoulders on the Kirova approach before clipping the skew crossing.
+kirova=roads[245779802].buffer(D['roadways']['245779802']['width_m']/2,cap_style=2,join_style=2)
+apron=soft.union(kirova).buffer(.65,join_style=2).difference(area).intersection(Q).difference(allBuildings)
 drape('road_shoulder',apron)
 # Two wheel paths, tonal variation only. No invented potholes, depths or ditch lines.
 for i in (46033690,129834803,93323493,129876268,168349910):
@@ -565,4 +567,40 @@ def bake():
             inventory.write(f'{kind},{x:.3f},{z:.3f},{y:.3f},{size:.3f}\n')
     print('Total',cfg['total_triangles'],'trees',len(trees))
     (out/'q01_override.json').write_text(json.dumps(cfg,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
-if __name__=='__main__':bake()
+def write_exits():
+    """Measure exits on the same source axes and terrain used to bake the meshes."""
+    import csv
+    path=here.parents[1]/'docs/Q01/seams.csv'
+    with path.open(encoding='utf-8-sig',newline='') as stream:
+        rows=list(csv.reader(stream))
+    lo,top,hi,bottom=Q.bounds
+    sides={'N':[(lo,top),(hi,top)],'S':[(lo,bottom),(hi,bottom)],
+           'W':[(lo,top),(lo,bottom)],'E':[(hi,top),(hi,bottom)]}
+    seen=set()
+    for row in rows[1:]:
+        side,_,way=row[:3]
+        line=roads[int(way)]
+        point=line.intersection(LineString(sides[side]))
+        if point.geom_type!='Point' or point.is_empty:
+            raise ValueError(f'Expected one {side} exit for {way}')
+        seen.add((side,int(way)))
+        distance=line.project(point)
+        tangent=np.array(line.interpolate(distance+.01).coords[0])-np.array(line.interpolate(distance-.01).coords[0])
+        if Q.contains(line.interpolate(distance+.01)):
+            tangent=-tangent
+        x,z=point.coords[0]
+        ground=round(H([x,z]),7)
+        road=D['roadways'][way]
+        row[4:]=[round(x,7),round(z,7),round(58.04342-z/111319.490793,9),round(65.274283+x/58918.784086,9),
+                 ground,ground,round(math.degrees(math.atan2(tangent[0],-tangent[1]))%360,6),
+                 road['width_m'],road['surface']]
+    if len(seen)!=len(rows)-1 or seen!={(side,i) for side,segment in sides.items()
+            for i,line in roads.items() if line.intersects(LineString(segment))}:
+        raise ValueError('Review missing or duplicate exit IDs before baking')
+    with path.open('w',encoding='utf-8-sig',newline='') as stream:
+        csv.writer(stream,lineterminator='\n').writerows(rows)
+
+
+if __name__=='__main__':
+    bake()
+    write_exits()

@@ -2,6 +2,8 @@
 
 Start with the owner's view. Match world position, heading, vertical FOV, resolution, lighting, active layers, build and date. If the pose is unknown, use the closest reproducible preset and label it approximate. Distinguish Editor, Player, Blender and source photographs.
 
+For buildings and street details apply the [per-property requirements](properties.md) before modeling and on review.
+
 ## Locate the place
 
 - For street-level work, Google Street View and Yandex Maps road photos (Mirrors) are sufficient when they cover the question. A missing 2GIS panorama is no blocker. Check imagery direction, dates and two location clues. Mirrors frames are directional. A satellite copyright date is not a capture date. One loaded page does not establish street coverage.

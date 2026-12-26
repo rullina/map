@@ -35,7 +35,7 @@ Check at least four widely spaced control points and an independent fifth. Recor
 
 Use `tools/Q01/grid.json` and `height_Q01.png` for terrain. Rows start in the north. Y = U16 × 70 / 65535. Both triangles share the diagonal u + v = 1. Use H from `generate.py`. Clip surfaces to both triangles, avoid double coverage and maintain one ground surface. Offset markings visually only. For depressions, verify actual depth and update surface, collider and profiles together.
 
-Compare [boundary heights](Q01/border_heights.csv) from both sides, including breakpoints, profiles between nodes and [16 exits](Q01/seams.csv). Match width, direction, material, Y, sidewalk, shoulder and any ditches. Cross both ways and check for duplicates and flicker. The loader currently supports Q01 alone. When adding Q02, create a separate manifest, list the selected areas and test both neighbors together. Keep Q01 independently loadable.
+Compare [boundary heights](Q01/border_heights.csv) from both sides, including breakpoints, profiles between nodes and [16 exits](Q01/seams.csv). Match width, direction, material, Y, sidewalk, shoulder and any ditches. Cross both ways and check for duplicates and flicker. Use the [district manifest and joint tests](Q01/DISTRICT.md). Keep Q01 independently loadable. Every building requires [per-property reconstruction](../.agents/skills/tavda-map/references/properties.md), including original or licensed textures and dated street details. A footprint proxy cannot pass visual review.
 
 Boundary files use `side,m from west or north edge,X,Z,ground Y`. The reader also accepts the original Russian header. Keep column order and units unchanged.
 

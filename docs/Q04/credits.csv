@@ -1,0 +1,5 @@
+source_id,provider,terms_url,checked_on,credit
+Q04-OSM,OpenStreetMap,https://www.openstreetmap.org/copyright,2026-12-26,© OpenStreetMap contributors ODbL 1.0
+Q04-Tiles,Mapzen,https://registry.opendata.aws/terrain-tiles/,2026-12-26,Terrain Tiles and USGS with notices in TERRAIN_ATTRIBUTION.md
+Q04-GED,OpenGeoHub,https://zenodo.org/records/18887460,2026-12-26,Ho and Hengl GEDTM30 v1.2.0 CC BY 4.0
+Q04-COP,Copernicus,https://registry.opendata.aws/copernicus-dem/,2026-12-26,Copernicus WorldDEM-30 DLR Airbus EU ESA full credit in SOURCES.md

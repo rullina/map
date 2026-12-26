@@ -1,0 +1,5 @@
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
+var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+return EditorSceneManager.SaveScene(scene,"Assets/KirovaReview.unity");
