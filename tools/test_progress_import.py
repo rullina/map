@@ -10,6 +10,8 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = json.loads((ROOT / "map/progress.json").read_text(encoding="utf-8"))
+# Keep a Cyrillic place name in exports, imports and cross-language handoffs.
+LOCAL_NOTE = "Local note about Пушкина 29"
 
 
 class ProgressImport(unittest.TestCase):
@@ -26,7 +28,7 @@ class ProgressImport(unittest.TestCase):
         self.page = context.new_page()
         self.page.goto((ROOT / "index.html").as_uri() + "?lang=ru#Q02")
         self.page.get_by_role("button", name="Заметки", exact=True).click()
-        self.page.locator("#note").fill("Локальная заметка")
+        self.page.locator("#note").fill(LOCAL_NOTE)
         self.original = self.export()
 
     def download(self, selector):
@@ -126,13 +128,13 @@ class ProgressImport(unittest.TestCase):
         expect(p.locator("#recordStatus")).to_contain_text("HTTPS")
         p.locator("#sourceUrl").fill("https://example.org/photo.jpg")
         p.locator("#photoDate").fill("2026-09-05")
-        p.locator("#finding").fill("Справа от входа")
+        p.locator("#finding").fill("Right of the entrance")
         p.locator("#evidence button[type=submit]").click()
         expect(p.locator("#plot .confirmed")).to_have_count(1)
         p.reload()
         p.locator("#detailButton").click()
         p.locator('[data-group="bush"]').click()
-        expect(p.locator("#finding")).to_have_value("Справа от входа")
+        expect(p.locator("#finding")).to_have_value("Right of the entrance")
         p.locator("#close").click()
         changed = self.export()
         self.assertEqual(changed["items"]["Q01"]["done"], SEED["items"]["Q01"]["done"])
@@ -150,13 +152,13 @@ class ProgressImport(unittest.TestCase):
         p.locator("#detailButton").click()
         p.locator('[data-area="C3"]').click()
         p.locator("#sectorMap").click(position={"x": 80, "y": 100})
-        p.locator("#finding").fill("Тропа к воротам")
+        p.locator("#finding").fill("Path to the gate")
         p.locator("#evidence button[type=submit]").click()
         p.locator("#close").click()
         snapshot = self.export()
         point = next(iter(snapshot["survey"]))
         self.assertTrue(point.startswith("Q02:C3:point-"))
-        self.assertEqual(snapshot["survey"][point]["note"], "Тропа к воротам")
+        self.assertEqual(snapshot["survey"][point]["note"], "Path to the gate")
         invalid = deepcopy(snapshot)
         invalid["survey"][point]["source"] = "javascript:alert(1)"
         self.choose(invalid)
@@ -210,7 +212,7 @@ class ProgressImport(unittest.TestCase):
         expect(page.locator("#reportImage")).to_have_attribute("alt", "У ворот")
         page.keyboard.press("Escape")
         expect(report).not_to_be_visible()
-        expect(page.locator("#note")).to_have_value("Локальная заметка")
+        expect(page.locator("#note")).to_have_value(LOCAL_NOTE)
         self.assertEqual(self.export(), self.original)
         page.goto((ROOT / "index.html").as_uri() + "?lang=ru#progress")
         page.reload()
@@ -222,10 +224,10 @@ class ProgressImport(unittest.TestCase):
     def test_stale_autosave_keeps_note_and_checklist_draft(self):
         p = self.page
         peer = self.peer_with_note_visible()
-        peer.locator("#note").fill("Сохранено в соседней вкладке")
+        peer.locator("#note").fill("Saved in the other tab")
 
         note = p.locator("#note")
-        note.fill("Черновик этой вкладки")
+        note.fill("Draft in this tab")
         expect(note).to_be_focused()
         expect(p.locator("#saveWarningText")).to_contain_text("прогресс в хранилище изменился")
         expect(p.locator("#saveWarningText")).to_contain_text("обновите страницу")
@@ -237,11 +239,11 @@ class ProgressImport(unittest.TestCase):
         expect(p.locator("#test5")).to_be_checked()
 
         draft = self.download("#exportUnsaved")
-        self.assertEqual(draft["items"]["Q02"]["note"], "Черновик этой вкладки")
+        self.assertEqual(draft["items"]["Q02"]["note"], "Draft in this tab")
         self.assertEqual(draft["items"]["Q02"]["done"], [5])
         p.reload()
         saved = self.export()
-        self.assertEqual(saved["items"]["Q02"]["note"], "Сохранено в соседней вкладке")
+        self.assertEqual(saved["items"]["Q02"]["note"], "Saved in the other tab")
         self.assertEqual(saved["items"]["Q02"]["done"], [])
         expect(warning).not_to_be_visible()
 
@@ -251,19 +253,19 @@ class ProgressImport(unittest.TestCase):
         idea = p.locator("[data-idea]").first
         identifier = idea.get_attribute("data-idea")
         peer = self.peer_with_note_visible()
-        peer.locator("#note").fill("Сохранено в соседней вкладке")
+        peer.locator("#note").fill("Saved in the other tab")
 
         note = idea.locator("textarea")
-        note.fill("Черновик решения")
+        note.fill("Draft decision")
         expect(note).to_be_focused()
         expect(p.locator("#modalSaveWarningText")).to_contain_text("прогресс в хранилище изменился")
         draft = self.download("#exportUnsavedModal")
-        self.assertEqual(draft["decisions"][identifier]["note"], "Черновик решения")
+        self.assertEqual(draft["decisions"][identifier]["note"], "Draft decision")
         expect(p.get_by_role("dialog", name="Замысел")).to_be_visible()
 
         p.reload()
         saved = self.export()
-        self.assertEqual(saved["items"]["Q02"]["note"], "Сохранено в соседней вкладке")
+        self.assertEqual(saved["items"]["Q02"]["note"], "Saved in the other tab")
         self.assertNotIn(identifier, saved["decisions"])
 
     def test_autosave_reports_denied_write_and_recovers(self):
@@ -274,26 +276,26 @@ class ProgressImport(unittest.TestCase):
             window.enableProgressWrites = () => { Storage.prototype.setItem = write; };
         }""")
         note = p.locator("#note")
-        note.fill("Не сохранённая запись")
+        note.fill("Unsaved entry")
         expect(p.locator("#saveWarningText")).to_contain_text("Не удалось записать прогресс")
-        self.assertEqual(self.download("#exportUnsaved")["items"]["Q02"]["note"], "Не сохранённая запись")
+        self.assertEqual(self.download("#exportUnsaved")["items"]["Q02"]["note"], "Unsaved entry")
         peer = self.peer_with_note_visible()
-        expect(peer.locator("#note")).to_have_value("Локальная заметка")
+        expect(peer.locator("#note")).to_have_value(LOCAL_NOTE)
 
         p.evaluate("window.enableProgressWrites()")
-        note.fill("Сохранённая запись")
+        note.fill("Saved entry")
         expect(p.locator("#saveWarning")).not_to_be_visible()
         p.reload()
-        self.assertEqual(self.export()["items"]["Q02"]["note"], "Сохранённая запись")
+        self.assertEqual(self.export()["items"]["Q02"]["note"], "Saved entry")
 
     def test_autosave_refuses_unavailable_storage_read(self):
         p = self.page
         p.evaluate("""() => {
             Storage.prototype.getItem = () => { throw new DOMException('Blocked', 'SecurityError'); };
         }""")
-        p.locator("#note").fill("Черновик при закрытом доступе")
+        p.locator("#note").fill("Draft with storage blocked")
         expect(p.locator("#saveWarningText")).to_contain_text("Не удалось прочитать хранилище браузера")
-        self.assertEqual(self.download("#exportUnsaved")["items"]["Q02"]["note"], "Черновик при закрытом доступе")
+        self.assertEqual(self.download("#exportUnsaved")["items"]["Q02"]["note"], "Draft with storage blocked")
         p.reload()
         self.assertEqual(self.export(), self.original)
 
@@ -309,33 +311,33 @@ class ProgressImport(unittest.TestCase):
         p.evaluate("""() => {
             Storage.prototype.setItem = () => { throw new DOMException('Full', 'QuotaExceededError'); };
         }""")
-        p.locator("#note").fill("Несохранённая запись в первой вкладке")
+        p.locator("#note").fill("Unsaved entry in the first tab")
         peer = self.peer_with_note_visible()
-        expect(peer.locator("#note")).to_have_value("Локальная заметка")
-        peer.locator("#note").fill("Запись из второй вкладки")
+        expect(peer.locator("#note")).to_have_value(LOCAL_NOTE)
+        peer.locator("#note").fill("Entry from the second tab")
 
         self.choose(SEED)
         self.assert_import_stopped("Прогресс в хранилище браузера изменился")
         expect(p.locator("#content")).to_contain_text("обновите страницу")
         snapshot = self.download("#exportAfterConflict")
-        self.assertEqual(snapshot["items"]["Q02"]["note"], "Несохранённая запись в первой вкладке")
+        self.assertEqual(snapshot["items"]["Q02"]["note"], "Unsaved entry in the first tab")
         dialog = p.get_by_role("dialog", name="Импорт остановлен")
         expect(dialog).to_be_visible()
         self.assertTrue(dialog.evaluate("(node) => node.scrollWidth <= node.clientWidth"))
         p.locator("#cancelConflict").click()
-        expect(p.locator("#note")).to_have_value("Несохранённая запись в первой вкладке")
+        expect(p.locator("#note")).to_have_value("Unsaved entry in the first tab")
         p.reload()
-        self.assertEqual(self.export()["items"]["Q02"]["note"], "Запись из второй вкладки")
+        self.assertEqual(self.export()["items"]["Q02"]["note"], "Entry from the second tab")
 
     def test_peer_changes_after_preview_stop_import(self):
         self.choose(SEED)
         peer = self.peer_with_note_visible()
-        peer.locator("#note").fill("Новая запись, пока открыт предпросмотр")
+        peer.locator("#note").fill("New entry while preview is open")
         self.assert_import_stopped("Прогресс в хранилище браузера изменился")
         self.assertEqual(self.download("#exportAfterConflict"), self.original)
         self.page.locator("#cancelConflict").click()
         self.page.reload()
-        self.assertEqual(self.export()["items"]["Q02"]["note"], "Новая запись, пока открыт предпросмотр")
+        self.assertEqual(self.export()["items"]["Q02"]["note"], "New entry while preview is open")
 
     def test_import_stops_if_storage_cannot_be_read(self):
         self.choose(SEED)
@@ -357,12 +359,12 @@ class ProgressImport(unittest.TestCase):
         p.reload()
         p.evaluate("window.enableStorageReads()")
         p.get_by_role("button", name="Заметки", exact=True).click()
-        p.locator("#note").fill("Правка без исходного снимка")
+        p.locator("#note").fill("Edit without an initial snapshot")
         expect(p.locator("#saveWarningText")).to_contain_text("Не удалось прочитать хранилище браузера")
         self.choose(SEED)
         self.assert_import_stopped("Не удалось сверить прогресс с хранилищем браузера")
         persisted = p.evaluate("JSON.parse(localStorage.getItem('tavda-q01-tracker-v1'))")
-        self.assertEqual(persisted["items"]["Q02"]["note"], "Локальная заметка")
+        self.assertEqual(persisted["items"]["Q02"]["note"], LOCAL_NOTE)
 
     def test_import_works_after_reading_empty_or_malformed_storage(self):
         for raw in (None, "{malformed"):
@@ -384,14 +386,15 @@ class ProgressImport(unittest.TestCase):
         p.set_viewport_size({"width": 320, "height": 720})
 
         def idea(identifier, title):
+            # Preserve the v1 group, decision and source keys in both locales.
             return [identifier, "Идеи", "P2", "Рассмотреть", title, "", "Локальная запись"]
 
         current = deepcopy(self.original)
         current["base"] = "current-version"
         current["items"]["Q03"] = {"done": [], "started": False, "note": ""}
         current["queue"] = ["Q02", "Q04"]
-        current["newIdeas"] = [idea("L-1", "Старая идея"), idea("L-2", "Та же идея")]
-        current["decisions"] = {"I-01": {"decision": "Оставить", "note": "Старое решение"}}
+        current["newIdeas"] = [idea("L-1", "Old idea"), idea("L-2", "Same idea")]
+        current["decisions"] = {"I-01": {"decision": "Оставить", "note": "Old decision"}}
         self.choose(current)
         p.locator("#confirmLoad").click()
         before = self.export()
@@ -399,27 +402,27 @@ class ProgressImport(unittest.TestCase):
         incoming = deepcopy(current)
         incoming["base"] = "incoming-version"
         incoming["log"] = []
-        incoming["items"]["Q02"]["note"] = "Чужая закрытая заметка"
-        incoming["items"]["Q03"] = {"done": [1], "started": True, "note": "Не дополнять пустую запись"}
-        incoming["items"]["Q04"] = {"done": [2], "started": True, "note": "Новая закрытая заметка"}
+        incoming["items"]["Q02"]["note"] = "Someone else’s private note"
+        incoming["items"]["Q03"] = {"done": [1], "started": True, "note": "Leave the empty record alone"}
+        incoming["items"]["Q04"] = {"done": [2], "started": True, "note": "New private note"}
         incoming["queue"] = ["Q04", "Q06", "Q02", "Q05", "Q06"]
         incoming["newIdeas"] = [
-            idea("L-1", "Другая идея"), idea("L-2", "Та же идея"),
-            idea("L-3", "Первая новая идея"), idea("L-3", "Дубликат"), idea("L-4", "Однозначная идея"),
+            idea("L-1", "Different idea"), idea("L-2", "Same idea"),
+            idea("L-3", "First new idea"), idea("L-3", "Duplicate"), idea("L-4", "Unambiguous idea"),
         ]
         incoming["decisions"] = {
-            "I-01": {"decision": "Убрать", "note": "Не заменять решение"},
-            "L-1": {"decision": "Убрать", "note": "Для другой идеи"},
-            "L-2": {"decision": "Оставить", "note": "Для той же идеи"},
-            "L-3": {"decision": "Оставить", "note": "Для неоднозначной идеи"},
-            "L-4": {"decision": "Оставить", "note": "Для новой идеи"},
+            "I-01": {"decision": "Убрать", "note": "Do not replace this decision"},
+            "L-1": {"decision": "Убрать", "note": "For a different idea"},
+            "L-2": {"decision": "Оставить", "note": "For the same idea"},
+            "L-3": {"decision": "Оставить", "note": "For an ambiguous idea"},
+            "L-4": {"decision": "Оставить", "note": "For a new idea"},
         }
         self.choose(incoming)
         dialog = p.get_by_role("dialog", name="Импорт прогресса")
         expect(p.locator("#cancelLoad")).to_be_focused()
         expect(p.locator("#additivePreview")).to_contain_text("Квадраты: 1 · В очередь: 2 · Решения: 2 · Идеи: 2")
         expect(p.locator("#additivePreview")).to_contain_text("Пропущено решений для разных идей с одинаковым ID: 2")
-        expect(dialog).not_to_contain_text("закрытая заметка")
+        expect(dialog).not_to_contain_text("private note")
         self.assertTrue(dialog.evaluate("(node) => node.scrollWidth <= node.clientWidth"))
         self.assertEqual(self.download("#exportBeforeLoad"), before)
 
@@ -428,7 +431,7 @@ class ProgressImport(unittest.TestCase):
         expected = deepcopy(before)
         expected["items"]["Q04"] = incoming["items"]["Q04"]
         expected["queue"] += ["Q06", "Q05"]
-        expected["newIdeas"] += [idea("L-3", "Первая новая идея"), idea("L-4", "Однозначная идея")]
+        expected["newIdeas"] += [idea("L-3", "First new idea"), idea("L-4", "Unambiguous idea")]
         expected["decisions"].update({key: incoming["decisions"][key] for key in ("L-2", "L-4")})
         p.reload()
         self.assertEqual(self.export(), expected)
@@ -456,7 +459,7 @@ class ProgressImport(unittest.TestCase):
         p = self.page
         self.choose({**SEED, "queue": ["Q06"]})
         peer = self.peer_with_note_visible()
-        peer.locator("#note").fill("Сохранено в соседней вкладке")
+        peer.locator("#note").fill("Saved in the other tab")
         p.locator("#addMissing").click()
         expect(p.locator("#dialogName")).to_have_text("Импорт остановлен")
         expect(p.locator("#content")).to_contain_text("Прогресс в хранилище браузера изменился")
@@ -464,7 +467,7 @@ class ProgressImport(unittest.TestCase):
         p.locator("#cancelConflict").click()
         p.reload()
         progress = self.export()
-        self.assertEqual(progress["items"]["Q02"]["note"], "Сохранено в соседней вкладке")
+        self.assertEqual(progress["items"]["Q02"]["note"], "Saved in the other tab")
         self.assertEqual(progress["queue"], self.original["queue"])
 
     def test_additive_import_is_atomic_on_write_failure(self):
@@ -497,25 +500,25 @@ class ProgressImport(unittest.TestCase):
         before = deepcopy(self.original)
         before["queue"] = ["Q02", "Q01"]
         before["newIdeas"] = [
-            ["L-1", "Идеи", "P2", "Рассмотреть", "Старая идея", "", "Локальная запись"],
+            ["L-1", "Идеи", "P2", "Рассмотреть", "Old idea", "", "Локальная запись"],
         ]
-        before["decisions"] = {"L-1": {"decision": "Оставить", "note": "Старый комментарий"}}
+        before["decisions"] = {"L-1": {"decision": "Оставить", "note": "Old comment"}}
         self.choose(before)
         self.page.locator("#confirmLoad").click()
 
         incoming = deepcopy(before)
         incoming["items"]["Q01"]["done"] = [0, 1, 2, 3, 5]
-        incoming["items"]["Q02"]["note"] = "<b>Скрытая заметка</b>"
+        incoming["items"]["Q02"]["note"] = "<b>Hidden note</b>"
         incoming["queue"].reverse()
-        incoming["newIdeas"][0][4] = "Скрытая идея"
-        incoming["decisions"]["L-1"]["note"] = "Скрытое решение"
+        incoming["newIdeas"][0][4] = "Hidden idea"
+        incoming["decisions"]["L-1"]["note"] = "Hidden decision"
         self.choose(incoming)
         summary = self.page.locator("#importSummary")
         expect(summary).to_contain_text("Рабочие данные отличаются")
         for key, counts in [("items", "2 → 2"), ("queue", "2 → 2"), ("newIdeas", "1 → 1"), ("decisions", "1 → 1")]:
             with self.subTest(key=key):
                 expect(summary.locator(f'[data-summary="{key}"]')).to_contain_text(counts + " · есть изменения")
-        expect(self.page.locator("#content")).not_to_contain_text("Скрыт")
+        expect(self.page.locator("#content")).not_to_contain_text("Hidden")
 
     def test_preview_ignores_history_and_insignificant_item_changes(self):
         incoming = deepcopy(self.original)
@@ -541,9 +544,9 @@ class ProgressImport(unittest.TestCase):
         p.evaluate("""() => {
             Storage.prototype.setItem = () => { throw new DOMException('Full', 'QuotaExceededError'); };
         }""")
-        p.locator("#note").fill("Несохранённая заметка")
+        p.locator("#note").fill("Unsaved note")
         expected = self.export()
-        self.assertEqual(expected["items"]["Q02"]["note"], "Несохранённая заметка")
+        self.assertEqual(expected["items"]["Q02"]["note"], "Unsaved note")
         self.choose(SEED)
         expect(p.locator("#cancelLoad")).to_be_focused()
         dialog = p.get_by_role("dialog", name="Импорт прогресса")
@@ -553,7 +556,7 @@ class ProgressImport(unittest.TestCase):
         p.locator("#cancelLoad").focus()
         p.keyboard.press("Enter")
         expect(dialog).to_have_count(0)
-        expect(p.locator("#note")).to_have_value("Несохранённая заметка")
+        expect(p.locator("#note")).to_have_value("Unsaved note")
         p.reload()
         self.assertEqual(self.export(), self.original)
 
@@ -597,11 +600,11 @@ class ProgressImport(unittest.TestCase):
         p.locator("#mark").click()
         p.locator("#ideas").click()
         p.locator("#addIdea").click()
-        p.locator("#newTitle").fill("Тестовая идея")
+        p.locator("#newTitle").fill("Test idea")
         p.locator("#insert").click()
         idea = p.locator('[data-idea^="L-"]')
         idea.locator("select").select_option(label="Оставить")
-        idea.locator("textarea").fill("Решение владельца")
+        idea.locator("textarea").fill("Owner’s decision")
         p.locator("#close").click()
         snapshot = self.export()
         self.assertTrue(snapshot["newIdeas"] and snapshot["decisions"] and snapshot["queue"])
