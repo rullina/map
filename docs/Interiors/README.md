@@ -1,12 +1,28 @@
 # Tavda interior studies
 
-105 partial views at 62 venues, 34,343 modeled parts, 325 venue records. 66 records cite visual references. Four have insufficient attribution or visibility for a model. Of 325 records, 209 have candidate footprints. The 62 modeled venues span 55 address strings. Of these venues, 39 match 36 candidate footprints and 23 lack a unique match. Venue counts include distinct tenants at a shared address. None is a measured floor plan or an accepted 1:1 building.
+105 partial views at 62 venues across 55 addresses. The models contain 34,343 parts. The full catalogue lists 325 venues, including distinct tenants at shared addresses. Of those records, 209 have a candidate footprint.
+
+## Readiness on 27 December 2026
+
+**Playable prototype.** The offline tour and Unity Play Mode catalogue are ready for desktop review. City integration remains at the research stage. Work stopped after the review pass. No new venues or registrations are in progress.
+
+| Check | Result | Interpretation |
+|---|---:|---|
+| Catalogue records with a 3D study | 62 / 325 (19%) | The catalogue includes tenants, historical listings and unresolved leads. It does not count all Tavda buildings. |
+| Records with visual references modeled | 62 / 66 (94%) | Four have unclear attribution, reused photos or insufficient visibility. |
+| Modeled venues with a candidate building | 39 / 62 (63%) | 36 distinct candidate outlines. The other 23 venues remain unplaced. |
+| Views checked in Chrome and Unity Play Mode | 105 / 105 | Start, collision and movement checks cover each partial view. They do not test an entire indoor route. |
+| Verified street entrances and complete measured interiors | 0 / 62 | No venue meets the 1:1 acceptance criteria. |
+
+The 105 views have independent origins. A detail such as a shelf can count as a view. No citywide completion percentage is available. The four withheld records are Domovoy, Invitro, Magnit at Kirova 109 and Monetka at Pavlika Morozova 6. The access log preserves 245 follow-ups. Of 32 specialist chats, 26 completed and six ended with an interruption. Only saved evidence and checked models count here.
+
+If work resumes, first verify one continuous public route from a signed street entrance to an existing view. Record two measured spans, floor height and orientation, then test both directions in a desktop Player. Keep the venue provisional until the owner compares the matched photographs and accepts the result.
 
 ## Visit a view
 
 Use Unity 6000.3.30f1, scene Assets/Scenes/TavdaMain.unity, Play, then **F6**. Choose an entry. Hold the right mouse button to look and use WASD to move. Home resets the view. Page Up and Page Down switch views. Esc returns to the same district camera. The original school study remains on I.
 
-In the loaded 24-cell district, **F** opens a nearby study within 45 horizontal metres of an address-matched footprint centre. The closest match wins. The prompt identifies the candidate venue. The shortcut does not imply a surveyed entrance. Buildings outside the district and uncertain matches stay in the F6 catalogue. Q01 is the coordination cell for citywide records in the legacy Atlas. Actual candidate cells appear below.
+In the loaded 24-cell district, **F** opens a nearby study within 45 horizontal metres of an address-matched footprint centre. The closest match wins. The current catalogue provides 11 distinct lookup points in this district. The prompt identifies the candidate venue. The shortcut does not imply a surveyed entrance. Buildings outside the district and uncertain matches stay in the F6 catalogue. Q01 is the coordination cell for citywide records in the legacy Atlas. Actual candidate cells appear below.
 
 Open **Tavda.html** in desktop Chrome for the standalone tour. Select a view, drag to look and use WASD. Switch to Overview to orbit or City map to inspect candidate locations. Search All venues for records that lack a reconstruction. Open Sources to compare observations, scale assumptions and gaps. No network is needed until a source is opened.
 

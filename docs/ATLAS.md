@@ -297,7 +297,7 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Plan
 
-### T-10 · P0 · Q01 · In progress
+### T-10 · P0 · Q01 · Later
 
 **Register interior views with the district**. Confirm each entrance, floor level, orientation, room scale and walkable route before connecting it to the street. [Source](../docs/Interiors/README.md)
 
@@ -341,7 +341,7 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ### E-36 · Q01 · 2026-12-27 · Citywide interior studies
 
-105 partial views at 62 venues, 34,343 modeled parts, 325 venue records. Use F6. Estimates only. No new acceptance marks. [Materials](../docs/Interiors/README.md)
+Playable prototype. 105 partial views at 62 of 325 listed venues. 39 candidate building matches. No verified street connections or complete 1:1 interiors. Use F6. Work paused. [Materials](../docs/Interiors/README.md)
 
 ### E-35 · Q01 · 2026-12-26 · Freeze incoming work
 
