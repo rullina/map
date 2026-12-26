@@ -121,6 +121,7 @@ namespace Tavda3D
         }
 
         private void Start() => SyncRotation();
+        private void OnEnable() => _mouse = Input.mousePosition;
 
         private void SyncRotation()
         {

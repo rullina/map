@@ -1,6 +1,6 @@
-# Tavda Atlas · Q01.15
+# Tavda Atlas · Q01.15-interiors.1
 
-2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
+2026-12-27 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 Unity **6000.3.30f1** · URP 17.3.0
 
@@ -297,6 +297,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Plan
 
+### T-10 · P0 · Q01 · In progress
+
+**Register interior views with the district**. Confirm each entrance, floor level, orientation, room scale and walkable route before connecting it to the street. [Source](../docs/Interiors/README.md)
+
 ### T-09 · P0 · Q01 · Needs review
 
 **Review houses, yards and gardens separately**. 49 dated study assets are selectable alongside the 60 Kirova pair. Six additional eastern sites and the Q20 building remain held. No visual approvals. [Source](../docs/District15/README.md)
@@ -334,6 +338,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 **Isolate the first cell**. M switches to school-only mode. Play Mode verifies neighboring geometry is absent. [Source](../docs/Q01/DISTRICT.md)
 
 ## Journal
+
+### E-36 · Q01 · 2026-12-27 · Citywide interior studies
+
+105 partial views at 62 venues, 34,343 modeled parts, 325 venue records. Use F6. Estimates only. No new acceptance marks. [Materials](../docs/Interiors/README.md)
 
 ### E-35 · Q01 · 2026-12-26 · Freeze incoming work
 

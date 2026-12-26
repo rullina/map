@@ -68,6 +68,7 @@ namespace Tavda3D
 
             Debug.Log($"[Q01] Unity {Application.unityVersion}. Starting Q01.");
             Rebuild();
+            if (!GetComponent<TavdaInteriors>()) gameObject.AddComponent<TavdaInteriors>();
             // Match the fixed sky for inspection lighting. No capture time is implied.
             var sun = RenderSettings.sun ? RenderSettings.sun : FindFirstObjectByType<Light>();
             if (sun && sun.type==LightType.Directional && sky)
