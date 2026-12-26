@@ -2,7 +2,7 @@
 
 **Current release Q01.8** · 29 Pushkina Street · 300 × 300 m · **Unity 6000.3.30f1 LTS** · URP 17.3.0
 
-**[Continue on PC with one prompt](docs/NEXT.md)** · [Plan and journal](docs/ATLAS.md) · [Design](docs/IDEAS.md) · [Before and after](docs/Q01/REVIEW.md) · [Download project](https://github.com/rullina/map/archive/refs/heads/main.zip)
+**[Progress on desktop](index.html#progress)** · **[Continue on PC with one prompt](docs/NEXT.md)** · [Plan and journal](docs/ATLAS.md) · [Design](docs/IDEAS.md) · [Before and after](docs/Q01/REVIEW.md) · [Download project](https://github.com/rullina/map/archive/refs/heads/main.zip)
 
 Tavda Atlas tracks geometry and terrain checks. Use `rullina/kvartal01` for game implementation and design, and `rullina/assets` for material selection and test rigs. Both links appear in the offline Atlas Sources menu. [Game Atlas and Design](https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md) · [Assets](https://github.com/rullina/assets/blob/main/README.md)
 
@@ -20,8 +20,10 @@ Download and extract the ZIP on a PC. Open **index.html** in a desktop browser. 
 - Expand a checklist row for details. Q01 has passed 5 of 10 checks. The owner verified the Win64 Player build and PhysX routes at `0c8ed0f`. Gameplay view checks continue. [Unity results](docs/Q01/REVIEW.md#проверка-в-редакторе-и-win64-player--q016)
 - Bookmark a cell to add it to the plan. Design stores ideas, wishes, constraints and references. The journal combines published events with the last 200 local actions. Sources lists links for a local browser.
 - If saved progress changes after loading or last saving in this tab, autosave keeps new edits only in the open tab. Download this tab’s progress before reloading. Tabs do not merge automatically.
-- Progress exports and loads JSON backups. Before replacement, review changes to checks, notes, queue, ideas and decisions. Download current progress to keep a copy. Import stops if stored progress changed since this tab loaded or last saved. Download this tab’s edits if needed, reload and retry. File read and storage write failures also preserve current progress. Export before moving the file or changing browsers or versions. The AI button downloads the selected cell with notes, decisions and tasks. Review it before sharing. Local edits reach GitHub only after review and commit.
-- **Add missing** imports only new cell, queue, decision and idea records. Existing records, even empty ones, remain unchanged. New cells go to the end of the queue. Current history and version stay intact. A decision for a matching idea ID with different content does not transfer.
+- **Прогресс** opens the Q01 report. Use `index.html#progress` for direct access. Filter tasks, expand checks and browse the nine Blender views. The report shows published evidence separately from local checklist totals.
+- **Детали по секторам** opens nine 100 m sectors in any selected cell. For Q01, select a building, tree or shrub on the plan. Click empty space for a new observation. Save the photo URL, date if known, viewpoint and finding. Only **Сверено с фото** counts as a local match. [Survey method](docs/Q01/SURVEY.md)
+- **Файл** exports and loads JSON backups. Before replacement, review changes to checks, notes, queue, ideas and decisions. Download current progress to keep a copy. Import stops if stored progress changed since this tab loaded or last saved. Download this tab’s edits if needed, reload and retry. File read and storage write failures also preserve current progress. Export before moving the file or changing browsers or versions. The AI button downloads the selected cell with notes, decisions and tasks. Review it before sharing. Local edits reach GitHub only after review and commit.
+- **Add missing** imports only new cell, survey, queue, decision and idea records. Existing records, even empty ones, remain unchanged. New cells go to the end of the queue. Current history and version stay intact. A decision for a matching idea ID with different content does not transfer.
 
 ## Open the model
 

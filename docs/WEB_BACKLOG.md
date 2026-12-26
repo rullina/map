@@ -1,6 +1,6 @@
 # Pages to check locally · Q01.8
 
-2026-12-19 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
+2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 [Agent task](LOCAL_AGENT.md) · [Source log](Q01/SOURCES.md)
 

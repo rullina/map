@@ -65,6 +65,89 @@ class ProgressImport(unittest.TestCase):
         peer.get_by_role("button", name="Заметки", exact=True).click()
         return peer
 
+    def test_sector_inventory_and_photo_evidence(self):
+        p = self.page
+        p.locator("#reportOpen").click()
+        expect(p.locator("#coverageGrid button")).to_have_count(9)
+        p.locator("#coverageGrid button").nth(4).click()
+        expect(p.locator("#surveyRows button")).to_have_count(14)
+        expect(p.locator("#plot .tree")).to_have_count(37)
+        expect(p.locator("#plot .bush")).to_have_count(41)
+        p.locator('[data-group="bush"]').click()
+        p.locator("#stage").select_option("match")
+        p.locator("#evidence button[type=submit]").click()
+        expect(p.locator("#recordStatus")).to_contain_text("HTTPS")
+        p.locator("#sourceUrl").fill("https://example.org/photo.jpg")
+        p.locator("#photoDate").fill("2026-09-05")
+        p.locator("#finding").fill("Справа от входа")
+        p.locator("#evidence button[type=submit]").click()
+        expect(p.locator("#plot .confirmed")).to_have_count(1)
+        p.reload()
+        p.locator("#detailButton").click()
+        p.locator('[data-group="bush"]').click()
+        expect(p.locator("#finding")).to_have_value("Справа от входа")
+        p.locator("#close").click()
+        changed = self.export()
+        self.assertEqual(changed["items"]["Q01"]["done"], SEED["items"]["Q01"]["done"])
+        self.assertTrue(next(iter(changed["survey"])).startswith("Q01:B2:bush-"))
+        self.choose(self.original)
+        expect(p.locator('[data-summary="survey"]')).to_contain_text("1 → 0")
+        p.locator("#confirmLoad").click()
+        self.choose(changed)
+        p.locator("#addMissing").click()
+        self.assertEqual(self.export()["survey"], changed["survey"])
+
+    def test_new_sector_point_and_unsafe_url(self):
+        p = self.page
+        p.get_by_role("button", name="Чек-лист", exact=True).click()
+        p.locator("#detailButton").click()
+        p.locator('[data-area="C3"]').click()
+        p.locator("#sectorMap").click(position={"x": 80, "y": 100})
+        p.locator("#finding").fill("Тропа к воротам")
+        p.locator("#evidence button[type=submit]").click()
+        p.locator("#close").click()
+        snapshot = self.export()
+        point = next(iter(snapshot["survey"]))
+        self.assertTrue(point.startswith("Q02:C3:point-"))
+        self.assertEqual(snapshot["survey"][point]["note"], "Тропа к воротам")
+        invalid = deepcopy(snapshot)
+        invalid["survey"][point]["source"] = "javascript:alert(1)"
+        self.choose(invalid)
+        expect(p.locator("#content")).to_contain_text("Неподходящий файл")
+        p.locator("#close").click()
+        self.assertEqual(self.export(), snapshot)
+
+    def test_report_filters_views_and_round_trip(self):
+        page = self.page
+        page.locator("#reportOpen").click()
+        report = page.locator("#report")
+        expect(report).to_be_visible()
+        published = SEED["items"]["Q01"]["done"]
+        expect(report.locator(".mark.ok")).to_have_count(len(published))
+        expect(report.locator(".checks details")).to_have_count(len(SEED["tests"]))
+        atlas = json.loads((ROOT / "map/atlas.json").read_text(encoding="utf-8"))
+        tasks = [row for row in atlas["tasks"] if row[1] == "Q01"]
+        for label, rows in [
+            ("Открытые", [row for row in tasks if row[3] != "done"]),
+            ("Срочные", [row for row in tasks if row[2] == "P0" and row[3] != "done"]),
+            ("Готово", [row for row in tasks if row[3] == "done"]),
+            ("Все", tasks),
+        ]:
+            report.get_by_role("button", name=label).click()
+            self.assertEqual(report.locator(".taskid").all_text_contents(), [row[0] for row in rows])
+        page.locator("#nextView").click()
+        expect(page.locator("#reportImage")).to_have_attribute("alt", "У ворот")
+        page.keyboard.press("Escape")
+        expect(report).not_to_be_visible()
+        expect(page.locator("#note")).to_have_value("Локальная заметка")
+        self.assertEqual(self.export(), self.original)
+        page.goto((ROOT / "index.html").as_uri() + "#progress")
+        page.reload()
+        expect(report).to_be_visible()
+        page.locator("#showNeighbor").click()
+        expect(report).not_to_be_visible()
+        expect(page).to_have_url((ROOT / "index.html").as_uri() + "#Q02")
+
     def test_stale_autosave_keeps_note_and_checklist_draft(self):
         p = self.page
         peer = self.peer_with_note_visible()

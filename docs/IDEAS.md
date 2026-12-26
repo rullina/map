@@ -1,6 +1,6 @@
 # Design · Q01.8
 
-2026-12-19 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
+2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 Owner decisions are separate from hypotheses and test results. P0 has the highest priority.
 
@@ -37,6 +37,12 @@ Record signs, steps, yards, damage, flower beds and parked cars. Separate observ
 P1 · Оставить · Owner
 
 Show two floor mock-ups and room views. Replace placeholders with verified details.
+
+### W-04 · Realistic district
+
+P1 · Оставить · Owner
+
+Keep the map in Unity. After checking Q01 against real photos, connect several blocks with consistent terrain. Consider licensed landscape assets after verifying the seams.
 
 ### W-03 · Select by address
 

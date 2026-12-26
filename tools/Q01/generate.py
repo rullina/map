@@ -406,11 +406,14 @@ def ellipsoid(c,y,r,ht,mat,n=7):
         face(mat,rings[-1][j],P(c,y+ht),rings[-1][k])
         face(mat,rings[0][k],P(c,y-ht),rings[0][j])
 trees=[]
+# Record accepted placements only. No random draws or changes to the mesh.
+plant_inventory=[]
 def plant(c,size,shrub=False):
     if not Q.buffer(-size*.65).contains(Point(c)) or area.distance(Point(c))<.99:return
     if allBuildings.distance(Point(c))<size*.72 or sport.distance(Point(c))<size*.45:return
     if min([math.dist(c,p) for p in trees]+[200])<size*.75:return
     y=H(c)
+    plant_inventory.append(('bush' if shrub else 'tree',*c,y,size))
     if shrub:ellipsoid(c,y+size*.40,size,size*.68,'bush_green',5)
     else:
         trees.append(c)
@@ -516,6 +519,10 @@ def bake():
     (here/'rooms.json').write_text(json.dumps(dict(status='hypothesis',units='m',rooms=studyRooms),indent=2)+'\n')
     cfg['total_triangles']=sum(s['triangles'] for s in cfg['modules'])
     cfg['illustrative_trees']=len(trees)
+    with (here/'plants.csv').open('w',encoding='utf8',newline='') as inventory:
+        inventory.write('kind,x,z,y,size_parameter_m\n')
+        for kind,x,z,y,size in plant_inventory:
+            inventory.write(f'{kind},{x:.3f},{z:.3f},{y:.3f},{size:.3f}\n')
     print('Total',cfg['total_triangles'],'trees',len(trees))
     (out/'q01_override.json').write_text(json.dumps(cfg,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 if __name__=='__main__':bake()

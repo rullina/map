@@ -1,6 +1,6 @@
 # Tavda Atlas · Q01.8
 
-2026-12-19 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
+2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 Unity **6000.3.30f1** · URP 17.3.0
 
@@ -35,7 +35,7 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ### T-03 · P1 · Q01 · In progress
 
-**Survey all nine sectors**. Capture and verify shoulders, paths, damage, flower beds, house numbers and poles. Locate each observation. [Source](../docs/Q01/sectors.csv)
+**Survey all nine sectors**. Use the sector checklist for each 100 m square. Verify ground, facades, paths, street furniture and individual plants against located photos. Record gaps separately. [Source](../docs/Q01/SURVEY.md)
 
 ### T-04 · P1 · Q01 · Needs review
 
@@ -55,9 +55,21 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Journal
 
+### E-26 · Q01 · 2026-12-26 · Photo review by sector
+
+Added 14 topics per sector and linked 40 buildings, 251 illustrative trees and 195 illustrative shrubs to the plan. No new field observations or acceptance marks. [Materials](../docs/Q01/SURVEY.md)
+
+### E-25 · Q01 · 2026-12-26 · Desktop progress report
+
+Added a filterable Q01 report with nine Blender views. Two offline builds reproduced all twelve modules. Unity and the Q02 seam remain open. [Materials](../index.html)
+
+### E-24 · Q01 · 2026-12-26 · Simpler chat setup
+
+Removed the identity prompt and the related handoff restrictions. Assignment ownership is unchanged. [Materials](../AGENTS.md)
+
 ### E-23 · Q01 · 2026-12-25 · Agent reading and merge safeguards
 
-Moved task-specific instructions behind required links. Kept name and assignment rules. No change to model evidence or acceptance. [Materials](../AGENTS.md)
+Moved task-specific instructions behind required links. Kept assignment rules. No change to model evidence or acceptance. [Materials](../AGENTS.md)
 
 ### E-22 · Q01 · 2026-12-25 · Shared English guidance
 
@@ -71,9 +83,9 @@ Translated agent prompts and checklist guidance. Kept checklist indices and revi
 
 Only explicit owner permission allows taking over or duplicating assigned work, even in part or before ВЗЯЛ. When blocked, await reassignment and continue independent work. [Materials](../AGENTS.md)
 
-### E-19 · Q01 · 2026-12-21 · Consistent name request
+### E-19 · Q01 · 2026-12-21 · Chat setup (retired)
 
-The owner names the worker directly in the receiving chat. Without a name open the K01_CHAT_NAME_REQUIRED_V1 input. [Materials](../AGENTS.md)
+Superseded by E-24. [Materials](../AGENTS.md)
 
 ### E-18 · Q01 · 2026-12-20 · Handoff model and effort
 

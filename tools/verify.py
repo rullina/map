@@ -7,7 +7,7 @@ def run(*args):
     env.pop('PYTHONOPTIMIZE',None)
     subprocess.run([sys.executable,'-B','-X','utf8',*args],check=True,cwd=root,env=env)
 def snapshot():
-    files=list((root/'Assets/StreamingAssets/quarters').glob('*'))+list((root/'tools/Q01/models').glob('*'))+[root/'tools/Q01/rooms.json']
+    files=list((root/'Assets/StreamingAssets/quarters').glob('*'))+list((root/'tools/Q01/models').glob('*'))+[root/'tools/Q01/rooms.json',root/'tools/Q01/plants.csv']
     return {p.relative_to(root):hashlib.sha256(p.read_bytes()).hexdigest() for p in files if p.is_file()}
 run('tools/check_border_profile.py','--neighbor','Q02')
 before=snapshot()
