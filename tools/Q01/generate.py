@@ -3,11 +3,16 @@ from pathlib import Path
 from collections import defaultdict
 import json,math,struct,random,hashlib
 import numpy as np
+import yards,sys
 from PIL import Image
 from shapely import constrained_delaunay_triangles, get_parts, intersection
 from shapely.geometry import box,LineString,Polygon,Point
 from shapely.ops import unary_union
 from shapely.geometry.polygon import orient
+
+review=[]
+def record(owner,name,kind,before):
+    review.append(yards.capture(sys.modules[__name__],owner,name,kind,before))
 
 here=Path(__file__).resolve().parent
 A=here.parents[1]/'Assets'
@@ -349,7 +354,6 @@ for i in (46033690,129834803,93323493,129876268,168349910):
         drape('road_worn',mark.difference(rest))
 g=6
 import crossing
-import sys
 crossing.build(sys.modules[__name__],cross,d)
 p=nodes[1558035944]+left(d)*4.95
 trunk('metal_pole',p,.063,H(p)-.32,H(p)+2.88)
@@ -362,8 +366,9 @@ solid('metal_fence_dark',p,.31,.135,H(p)+2.47,H(p)+2.68,left(d),True)
 roofChoices=['roof_slate_dark','roof_galvanized','roof_brown','roof_steel','roof_weathered']
 roofVariants={274846285:'roof_red',274846174:'roof_blue',274846130:'roof_blue',873129314:'roof_steel',
               274846134:'roof_red',873129315:'roof_galvanized',873129316:'roof_galvanized',
-              1451553070:'roof_galvanized',274846211:'roof_red',274846161:'roof_green',
-              274846157:'roof_green',873129262:'roof_steel'}
+              1451553070:'roof_galvanized',274846211:'roof_red',274846161:'roof_weathered',
+              274846157:'roof_slate_dark',274846165:'roof_red',274846171:'roof_red',
+              334456645:'roof_weathered',274846283:'roof_green',873129313:'roof_brown',873129262:'roof_steel'}
 def house(i,r,poly):
     industrial=i in (873129315,873129316,1451553070)
     mat=r['material'] if not industrial else 'wall_industrial'
@@ -378,9 +383,12 @@ def house(i,r,poly):
     a,b=max(spans,key=lambda pair: math.dist(*pair));ax=unit(b-a);w=math.dist(a,b);d=poly.area/w
     # One timber or metal roof per house, with raised ridge and fascia.
     rm=roofVariants.get(i,rng.choice(roofChoices))
-    solid('fascia',c,w+.39,d+.39,z1-.10,z1+.06,ax,True)
+    if i==274846165:
+        rng.uniform(.21,.31)  # Keep the existing random stream for unrelated properties.
+        yards.roof_47(sys.modules[__name__],z1+.06)
+    else:solid('fascia',c,w+.39,d+.39,z1-.10,z1+.06,ax,True)
     if industrial or i%3==0:hip(rm,c,ax,w+.55,d+.55,z1+.06,d*(.11 if industrial else .195))
-    else:
+    elif i!=274846165:
         dep=left(ax)*(d+.51)*.5;run=ax*(w+.51)*.5;y=z1+.06
         peak=y+min(2.64,d*rng.uniform(.21,.31))
         for sign in [-1,1]:
@@ -389,7 +397,7 @@ def house(i,r,poly):
             end=c+run*sign
             face(mat,P(end+dep*sign,y),P(end-dep*sign,y),P(end,peak))
         beam('roof_ridge',c-run,c+run,.15,peak-.05,peak+.045)
-    if not industrial:
+    if not industrial and i!=274846165:
         pt=c+ax*w*.24+left(ax)*d*.24
         solid('brick_rooftop_vent',pt,.48,.54,z1,z1+min(d*.23,2.36)+.62,ax)
     near=min(range(len(spans)),key=lambda j:area.distance(Point(sum(spans[j])*.5)))
@@ -408,7 +416,10 @@ def house(i,r,poly):
 for i,r in D['buildings'].items():
     i=int(i)
     if i==sid:continue
-    g=r['module'];house(i,r,buildings[i])
+    g=r['module']
+    start=yards.mark(sys.modules[__name__])
+    house(i,r,buildings[i])
+    if any(owner==i for owner,*_ in yards.records):record(i,str(i)+'_house','proxy',start)
 
 # Keep mapped perimeters only. Do not draw a box around every house across alleys.
 g=6
@@ -426,7 +437,10 @@ for i in (93323443,93323520,93323527,93323537,93323553,93323567,93323468):
                 for j in range(n):
                     u0=a+(b-a)*j/n;u1=a+(b-a)*(j+1)/n
                     if math.dist(u0,u1)>9: u1=u1-delta*3.15
-                    fence(u0,u1,rng.choice(['fence_wood','fence_steel','fence_grey']),rng.uniform(1.18,1.59),False)
+                    mat=rng.choice(['fence_wood','fence_steel','fence_grey'])
+                    height=rng.uniform(1.18,1.59)
+                    for segment in get_parts(LineString([u0,u1]).difference(yards.access)):
+                        for start,end in loops(segment):fence(start,end,mat,height,False)
             fenceLines.append(LineString([a,b]))
 # No synthetic outbuildings. Vegetation is a separately switchable reconstruction.
 g=7
@@ -450,7 +464,22 @@ def ellipsoid(c,y,r,ht,mat,n=7):
 trees=[]
 # Record accepted placements only. No random draws or changes to the mesh.
 plant_inventory=[]
+# Advance the original random stream and spacing checks even for suppressed previews.
+suppressed=0
 def plant(c,size,shrub=False):
+    global suppressed
+    if not yards.survey.intersects(Point(c).buffer(size)):
+        return preview_plant(c,size,shrub)
+    tmp=groups[7]
+    groups[7]=defaultdict(list)
+    n=len(plant_inventory)
+    try:
+        preview_plant(c,size,shrub)
+        if len(plant_inventory)>n:
+            suppressed+=int(plant_inventory.pop()[0]=='tree')
+    finally:groups[7]=tmp
+
+def preview_plant(c,size,shrub):
     if not Q.buffer(-size*.65).contains(Point(c)) or area.distance(Point(c))<.99:return
     if allBuildings.distance(Point(c))<size*.72 or sport.distance(Point(c))<size*.45:return
     if min([math.dist(c,p) for p in trees]+[200])<size*.75:return
@@ -491,6 +520,7 @@ for g,materials in [(5,['paving_asphalt','sand_road','gravel_road','unpaved_esti
         poly=unary_union(covers[mat]).intersection(Q).difference(occupied)
         triangulate_ground(mat,poly)
         occupied=occupied.union(poly)
+occupied=yards.build(sys.modules[__name__],occupied,record)
 g=8
 triangulate_ground('terrain_grass',Q.difference(occupied))
 # The decals are visual only. Merge intersecting paint to avoid coplanar overlap.
@@ -560,12 +590,12 @@ def bake():
         print(name,spec['vertices'],spec['triangles'])
     (here/'rooms.json').write_text(json.dumps(dict(status='hypothesis',units='m',rooms=studyRooms),indent=2)+'\n')
     cfg['total_triangles']=sum(s['triangles'] for s in cfg['modules'])
-    cfg['illustrative_trees']=len(trees)
+    cfg['illustrative_trees']=len(trees)-suppressed
     with (here/'plants.csv').open('w',encoding='utf8',newline='') as inventory:
         inventory.write('kind,x,z,y,size_parameter_m\n')
         for kind,x,z,y,size in plant_inventory:
             inventory.write(f'{kind},{x:.3f},{z:.3f},{y:.3f},{size:.3f}\n')
-    print('Total',cfg['total_triangles'],'trees',len(trees))
+    print('Total',cfg['total_triangles'],'trees',len(trees)-suppressed)
     (out/'q01_override.json').write_text(json.dumps(cfg,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 def write_exits():
     """Measure exits on the same source axes and terrain used to bake the meshes."""
@@ -602,5 +632,9 @@ def write_exits():
 
 
 if __name__=='__main__':
+    yards.audit(sys.modules[__name__])
     bake()
     write_exits()
+    if '--yards' in sys.argv:
+        dest=Path(sys.argv[sys.argv.index('--yards')+1])
+        dest.write_text(json.dumps(dict(reviews=review,colors=colors)),encoding='utf8')

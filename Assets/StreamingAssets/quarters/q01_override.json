@@ -3607,8 +3607,8 @@
       ],
       "static": true,
       "cache": "q01_g2_nw_row.bytes",
-      "triangles": 2572,
-      "vertices": 5092
+      "triangles": 2601,
+      "vertices": 5151
     },
     {
       "file": "q01_g3_ne_row.obj",
@@ -3667,8 +3667,8 @@
       ],
       "static": true,
       "cache": "q01_static_details.bytes",
-      "triangles": 11408,
-      "vertices": 22114
+      "triangles": 11958,
+      "vertices": 23236
     },
     {
       "file": "q01_vegetation.obj",
@@ -3679,8 +3679,8 @@
       ],
       "static": true,
       "cache": "q01_vegetation.bytes",
-      "triangles": 36221,
-      "vertices": 103141
+      "triangles": 37362,
+      "vertices": 107202
     },
     {
       "file": "q01_ground.obj",
@@ -3691,8 +3691,8 @@
       ],
       "static": true,
       "cache": "q01_ground.bytes",
-      "triangles": 1116,
-      "vertices": 1880
+      "triangles": 2310,
+      "vertices": 2951
     },
     {
       "file": "q01_optional.obj",
@@ -3731,6 +3731,6 @@
       "vertices": 27756
     }
   ],
-  "total_triangles": 109492,
-  "illustrative_trees": 251
+  "total_triangles": 112406,
+  "illustrative_trees": 222
 }

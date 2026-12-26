@@ -15,7 +15,7 @@ namespace Tavda3D
         [Serializable] public class Site
         {
             public int feature, triangles;
-            public float[] origin_world, front;
+            public float[] origin_world, front, yard;
             public float yaw_y_deg;
             public string label;
         }
@@ -85,7 +85,7 @@ namespace Tavda3D
         {
             var kirova = root.Kirova;
             var old = root.ActiveGroup.Find("Q02/Previous street");
-            if (!kirova || !old || kirova.Lots.Count!=18 || kirova.MaterialCount!=25 || kirova.Triangles!=1545142 || kirova.Solids!=200)
+            if (!kirova || !old || kirova.Lots.Count!=18 || kirova.MaterialCount!=30 || kirova.Triangles!=2031486 || kirova.Solids!=200)
                 throw new Exception("Incomplete Kirova study");
             root.ShowKirova(false);
             if (!old.gameObject.activeInHierarchy || kirova.gameObject.activeInHierarchy)

@@ -3,7 +3,7 @@
 Copy this block for a local agent with Unity access.
 
 ```text
-Use Astra High or equivalent. Continue the supplied local Q01.12 project in an isolated copy. Record its revision. Follow AGENTS.md, docs/Q01/DISTRICT.md and docs/Q02/INTEGRATION.md. Check both Kirova states with K. Respect all active property owners. Test both loading modes, replay the district crossings and check the new property against its sources. Continue T-01, T-06 and T-08 with the criteria below. Preserve the school baseline. Report open evidence and physical-input gaps. Keep this work local. Do not publish.
+Use Astra High or equivalent. Continue the supplied local Q01.13 project in an isolated copy. Record its revision. Follow AGENTS.md, docs/Q01/DISTRICT.md and docs/Q02/INTEGRATION.md. Review docs/Q01/YARDS.md. Use Tab to inspect the latest yards. Check both Kirova states with K. Respect all active property owners. Test both loading modes, replay the district crossings and check the new property against its sources. Continue T-01, T-06 and T-08 with the criteria below. Preserve the school baseline. Report open evidence and physical-input gaps. Keep this work local. Do not publish.
 ```
 
 Apply the [delegation rule](../AGENTS.md#assigned-work) from assignment, even before the `ВЗЯЛ` claim. If blocked, tell the owner and wait for a reassignment decision. Continue independent steps.

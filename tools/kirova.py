@@ -1,4 +1,4 @@
-"""Build or verify the separate 2018–19 Kirova property preview. Run from the project root."""
+"""Build or verify the Kirova street and satellite yard studies. Run from the project root."""
 import argparse, csv, hashlib, json, math, sys, tempfile, uuid, zipfile
 from pathlib import Path
 
@@ -33,7 +33,7 @@ def bake(src):
     folder = Path(str(DEST)+'.meta')
     if not folder.exists():
         folder.write_bytes((META.format('c05d2276de8042ed9f0c8964eea5a45c')+'folderAsset: yes\n').encode())
-    sites, materials, checks = [], set(), {}
+    sites, materials, checks, yards = [], set(), {}, {}
     poses = {r['view']:r for r in csv.DictReader((src/'Unity/poses.csv').open(encoding='utf-8-sig'))}
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
@@ -49,10 +49,16 @@ def bake(src):
                         and sha(data)==qa['hashes']['property.q2p']
                         and sha((root/'placement.json').read_bytes())==qa['hashes']['placement.json']):
                     raise ValueError(f'Invalid property {i}')
+                yard=poses[f'Yard-{i}']
+                yards[str(i)]=p['yard']
+                if not p['yard']['features'] or sha((root/'property.blend').read_bytes())!=qa['hashes']['property.blend']:
+                    raise ValueError(f'Missing yard or stale Blender source {i}')
                 pose=poses[f'Front-{i}']
                 label={274846200:'57 west?',274846201:'57 east?',OPEN:'Open plot'}.get(i,p['alias'] or f'Site {i}')
                 sites.append(dict(feature=i, label=label, triangles=p['triangles'], origin_world=p['origin_world'],
-                                  yaw_y_deg=p['yaw_y_deg'],front=[float(pose[k]) for k in ('x','z','true_bearing')]))
+                                  yaw_y_deg=p['yaw_y_deg'],
+                                  yard=[float(yard[k]) for k in ('x','y','z','true_bearing','pitch_down','vfov')],
+                                  front=[float(pose[k]) for k in ('x','z','true_bearing')]))
                 materials.update(qa['materials'])
                 checks[str(i)]={k:qa[k] for k in ('colliders','road_clearance_m','hashes')}
                 archive.writestr(zipfile.ZipInfo(str(i)),data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=2)
@@ -75,7 +81,8 @@ def bake(src):
             save(DEST/file,(src/'Surfaces'/file).read_bytes())
     save(DEST/'sites.json',(json.dumps(dict(sites=sites,modules=parts),indent=1)+'\n').encode())
     files={f.name:sha(f.read_bytes()) for f in sorted(DEST.iterdir()) if f.suffix!='.meta'}
-    REG.write_bytes((json.dumps(dict(worker=BUILD,sites=checks,materials=rights,files=files),indent=2)+'\n').encode())
+    (REG.parent/'yards.json').write_bytes((json.dumps(yards,indent=1)+'\n').encode())
+    REG.write_bytes((json.dumps(dict(worker_base=BUILD,sites=checks,materials=rights,files=files),indent=2)+'\n').encode())
 
 
 def check():
@@ -91,6 +98,9 @@ def check():
     manifest=json.loads((street.ASSETS/'q02_override.json').read_bytes())
     if ids!=sorted(map(str,manifest['house_ids'])) or ids!=sorted(reg['sites']):
         raise ValueError('Inconsistent ownership')
+    yards=json.loads((REG.parent/'yards.json').read_bytes())
+    if sorted(yards)!=ids or any(len(s['yard'])!=6 for s in info['sites']):
+        raise ValueError('Yard record or camera missing')
     with zipfile.ZipFile(DEST/'row.bytes') as z:
         if sorted(z.namelist())!=ids:
             raise ValueError('Duplicate or missing property')
@@ -103,7 +113,7 @@ def check():
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--source',type=Path,help='Frozen worker Row directory. Omit for verification only.')
+    ap.add_argument('--source',type=Path,help='Frozen worker yard export. Omit for verification only.')
     args=ap.parse_args()
     if args.source:
         bake(args.source)

@@ -1,4 +1,4 @@
-# Tavda Atlas · Q01.12
+# Tavda Atlas · Q01.13
 
 2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -11,13 +11,13 @@ Unity **6000.3.30f1** · URP 17.3.0
 - [x] **Bounds and scale**. Verified 300 × 300 m. X runs from −1369 to −1069, Z from −506 to −206. North is −Z. Check absolute alignment separately.
 - [x] **Building footprints**. Verified 40 footprints. Two adjacent outlines inform seam checks. Their models are unloaded.
 - [x] **Roads and paths**. All 12 centerlines are covered. No plan-view gaps found along 1,841.45 m of source lines. Widths are estimates.
-- [x] **Terrain and collider**. 17,010 samples on one surface. Q01.10 capsule crossed Rabochaya both ways. Remaining routes last tested at 0c8ed0f. Ditches and subsidence need ground data.
+- [x] **Terrain and collider**. 22,918 samples on one surface. Q01.10 capsule crossed Rabochaya both ways. Remaining routes last tested at 0c8ed0f. Ditches and subsidence need ground data.
 - [x] **Rebuild and files**. Q01.11 Unity rebuilt twice. Win64 compiled with no warnings or errors and launched all five cells.
 - [ ] **Georeferencing**. At Pushkina and Narodnaya, separate captures gave offsets of 13.1 m in 2024 and 2.1 m in 2021. Both list 5 m accuracy. Obtain independent ground control or orthophoto alignment.
 - [ ] **Facades and rooms**. Official facade photos and area figures are available. Verify window axes, finish color, roof and room layout. Distinguish numbers 27 and 29.
-- [ ] **Yards and street details**. WEB-12 supports the crossing, west rail and sign in QA2. Six illustrative cars now have closed bodies. Potholes and remaining street details need evidence.
+- [ ] **Yards and street details**. WEB-12 supports the crossing, west rail and sign in QA2. Six illustrative cars now have closed bodies. Q01.13 adds satellite studies of 10 Q01 yards and 18 Q02 sites. Boundaries, crops and remaining street details need evidence.
 - [ ] **Neighbor seams**. Five loaded borders passed both mesh and traversal checks. Q08, property boundaries and detailed streetscape continuity remain open.
-- [ ] **Unity checks**. Q01.12 visited 47 presets, compared Kirova layers and passed 36 crossing legs and 68 wall probes in Play Mode. Check physical controls, Player views, full routes and performance.
+- [ ] **Unity checks**. Q01.13 visited 71 presets, compared Kirova layers and passed 36 crossing legs and 68 wall probes in Play Mode. Check physical controls, Player views, full routes and performance.
 ### Q02 · 0 of 10
 
 - [ ] **Bounds and scale**. Check ID and shared grid bounds. Verify 1 m per Unity unit.
@@ -69,6 +69,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Plan
 
+### T-09 · P0 · Q01 · In progress
+
+**Review houses, yards and gardens separately**. Check photographed boundaries, access, garden use and hidden sides. Keep disputed 57 labels separate. Complete the remaining site records. [Source](../docs/Q01/YARDS.md)
+
 ### T-01 · P0 · Q01 · In progress
 
 **Verify in Unity**. District Play checks and Win64 startup passed. Test physical controls, remaining routes and Profiler. [Source](../docs/Q01/DISTRICT.md)
@@ -95,13 +99,17 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ### T-06 · P1 · Q01 · In progress
 
-**Check boundary seams**. Five shared borders and 18 exits passed again with Kirova enabled. Check Q08, side yards, paint and utilities. [Source](../docs/Q01/DISTRICT.md)
+**Check boundary seams**. Five shared borders and 18 exits passed again with Kirova enabled. Check Q08, rear gardens beyond the Q02 north edge, paint and utilities. [Source](../docs/Q01/DISTRICT.md)
 
 ### T-07 · P1 · Q01 · Done
 
 **Isolate the first cell**. M switches to school-only mode. Play Mode verifies neighboring geometry is absent. [Source](../docs/Q01/DISTRICT.md)
 
 ## Journal
+
+### E-32 · Q01 · 2026-12-26 · Satellite yard studies
+
+Ten Q01 plots and 18 Q02 sites carry separate yard and garden records. The Kirova 47 roof study follows two dated images. Garden ownership, crops, walls and heights remain open. [Materials](../docs/Q01/YARDS.md)
 
 ### E-31 · Q02 · 2026-12-26 · Kirova in the district
 

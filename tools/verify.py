@@ -14,6 +14,7 @@ def snapshot():
     return {p.relative_to(root):hashlib.sha256(p.read_bytes()).hexdigest() for p in files if p.is_file()}
 run('tools/district.py','--check')
 run('tools/kirova.py')
+run('tools/yard_register.py')
 before=snapshot()
 run('tools/Q01/generate.py')
 first=snapshot()

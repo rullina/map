@@ -316,6 +316,36 @@ namespace Tavda3D
                     foreach (var site in Kirova.Sites)
                         View(site.label,site.front[0],site.front[1],site.front[2],40,-3);
                 }
+                void Yard(string label, float x, float y, float z, float pitch)
+                {
+                    var pos = new Vector3(x, y, z);
+                    cam.teleportPoints.Add(new TavdaTeleportPoint {
+                        Name = "Yards · " + label, Position = pos, VerticalFieldOfView = 44,
+                        LookTarget = pos + Quaternion.Euler(pitch, 0, 0) * Vector3.forward * 16
+                    });
+                }
+                if (Kirova)
+                {
+                    void Plot(string label,float x,float y,float z,float bearing,float pitch,float fov)
+                    {
+                        var pos = new Vector3(x,y,z);
+                        cam.teleportPoints.Add(new TavdaTeleportPoint {
+                            Name = "Yards · " + label, Position = pos, VerticalFieldOfView = fov,
+                            LookTarget = pos + Quaternion.Euler(pitch,180f-bearing,0)*Vector3.forward*16
+                        });
+                    }
+                    Plot("Behind 59",-1126,40.69901f,-193,142,7,54);
+                    Plot("South block",-1209,40.235695f,-91,24,17,59);
+                    foreach (var site in Kirova.Sites)
+                    {
+                        float[] v=site.yard;
+                        Plot("Kirova " + site.label,v[0],v[1],v[2],v[3],v[4],v[5]);
+                    }
+                }
+                Yard("Kirova and Pushkina", -1308, 130, -247, 89.95f);
+                Yard("Behind 45 and 47", -1296, 63, -266, 46);
+                Yard("43 and Rabochaya", -1340, 58, -275, 47);
+                Yard("49 and east plot", -1274, 63, -257, 52);
             }
             cam.MoveTo(cam.teleportPoints[0]);
         }

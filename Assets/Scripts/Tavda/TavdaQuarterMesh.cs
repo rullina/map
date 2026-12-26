@@ -76,7 +76,7 @@ namespace Tavda3D
         static bool Solid(string name)
         {
             // The welded walk surface already covers all terrain, courts, paths and roads.
-            if (name == "terrain_grass" || name == "stadium_grass" || name == "stadium_track_clay" ||
+            if (name.StartsWith("yard_") || name == "terrain_grass" || name == "stadium_grass" || name == "stadium_track_clay" ||
                 name == "paving_asphalt" || name == "sidewalk_grey" || name == "gravel_road" ||
                 name == "sand_road" || name == "unpaved_estimate" || name == "road_shoulder") return false;
             return !(name.StartsWith("print_") || name.StartsWith("bloom_") || name.StartsWith("foliage_") || name.StartsWith("bush_") ||
@@ -110,6 +110,8 @@ namespace Tavda3D
                         key == "paving_asphalt" || key == "sidewalk_grey" || key.Contains("concrete") ? "asphalt_albedo.png" :
                         key.Contains("road") || key == "unpaved_estimate" ? "soil_rock_albedo.png" :
                         key == "wall_brick_red" ? "wall_brick_albedo.png" :
+                        key == "yard_green" || key == "yard_olive" || key == "yard_edge" ? "grass_ground_diff_1k.jpg" :
+                        key.StartsWith("yard_") ? "soil_rock_albedo.png" :
                         key == "terrain_grass" ? "grass_ground_diff_1k.jpg" :
                         key == "stadium_grass" ? "grass_albedo.png" : null;
                     Texture2D albedo = file != null && tri != null ? TavdaTextureLoader.LoadTexture(file) : null;

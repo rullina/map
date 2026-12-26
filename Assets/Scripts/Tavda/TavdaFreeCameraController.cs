@@ -186,10 +186,11 @@ namespace Tavda3D
             GUILayout.Label("M  Switch school / district");
             if (hasKirova) GUILayout.Label("K  Compare Kirova with the previous street");
             _scroll = GUILayout.BeginScrollView(_scroll);
+            int first = DistrictLoaded ? teleportPoints.FindIndex(p => p.Name.StartsWith("Yards ·")) : 0;
             for (int row = 0; row < teleportPoints.Count; row++)
             {
-                // Keep school shortcut indices stable while showing the district routes first.
-                int index = DistrictLoaded ? (row + (Source && Source.Kirova ? 23 : 14)) % teleportPoints.Count : row;
+                // Keep school shortcut indices stable while showing yard views first.
+                int index = (row + Mathf.Max(0, first)) % teleportPoints.Count;
                 var tp = teleportPoints[index];
                 if (GUILayout.Button(tp.Name))
                 {

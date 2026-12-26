@@ -1,0 +1,1590 @@
+{
+ "274469299": {
+  "station": "W",
+  "date": null,
+  "house": "50. White masonry, large transverse sheet roof. Satellite point is east of the projected center.",
+  "yard": "Dark tree or shadow cover over most of garden. Long pale west roof and narrow darker yard structure. South fence divides a distinct plot with a regular grid.",
+  "vegetable_garden": "Hidden beneath dark cover. No individual bed shapes confirmed. Tree spacing south of the rear fence excluded.",
+  "status": "Optional footprint-relative interpretation. Unknown date and parcel ownership. No crop assigned.",
+  "coordinate_frame": "Blender local metres. X facade right, Y rear. See YARDS.md.",
+  "features": [
+   [
+    "plot",
+    -2.632,
+    17.738,
+    16.049,
+    26.488,
+    "Lawn"
+   ],
+   [
+    "store",
+    3.86,
+    8.791,
+    3.601,
+    7.841,
+    2.296,
+    "Ash",
+    "Fibre"
+   ],
+   [
+    "rail",
+    6.923,
+    7.421,
+    7.019,
+    31.61,
+    1.73,
+    "Coal"
+   ],
+   [
+    "rail",
+    7.019,
+    31.61,
+    -11.138,
+    31.67,
+    1.667,
+    "Coal"
+   ],
+   [
+    "crown",
+    -1.263,
+    10.822,
+    3.267,
+    7.494
+   ],
+   [
+    "crown",
+    -6.17,
+    13.496,
+    2.177,
+    5.873
+   ],
+   [
+    "crown",
+    -5.875,
+    25.086,
+    3.884,
+    7.293
+   ],
+   [
+    "crown",
+    0.873,
+    23.07,
+    3.008,
+    6.306
+   ],
+   [
+    "bush",
+    4.255,
+    19.96,
+    1.812,
+    1.667
+   ],
+   [
+    "bush",
+    -9.44,
+    17.794,
+    1.051,
+    1.454
+   ],
+   [
+    "trail",
+    0.314,
+    4.127,
+    1.271,
+    14.304,
+    0.79
+   ]
+  ]
+ },
+ "274469301": {
+  "station": "W2",
+  "date": null,
+  "house": "52. Red compound and blue roof patch east of the pale house. Several roofs confound the extent of the main volume.",
+  "yard": "Open inner ground, small dark rectangular roof near the back, elongated pale feature toward west and bushes on back fence. Aerial and source centers differ. Ownership approximate.",
+  "vegetable_garden": "Distinct lighter strip, several short transverse dark bands and larger bare patch. Modeled three possible soil strips. Long narrow cap might be a greenhouse. No planting type inferred.",
+  "status": "Optional footprint-relative interpretation. Unknown date and parcel ownership. No crop assigned.",
+  "coordinate_frame": "Blender local metres. X facade right, Y rear. See YARDS.md.",
+  "features": [
+   [
+    "plot",
+    1.171,
+    18.86,
+    25.772,
+    28.766,
+    "Lawn"
+   ],
+   [
+    "plot",
+    5.963,
+    14.72,
+    12.402,
+    11.887,
+    "Fallow"
+   ],
+   [
+    "plot",
+    -6.23,
+    12.03,
+    9.278,
+    12.316,
+    "Fallow"
+   ],
+   [
+    "store",
+    -0.55,
+    25.504,
+    4.426,
+    4.991,
+    2.171,
+    "Log",
+    "Coal"
+   ],
+   [
+    "cover",
+    7.75,
+    22.583,
+    3.019,
+    6.981
+   ],
+   [
+    "bed",
+    3.127,
+    6.823,
+    0.57,
+    5.129,
+    90
+   ],
+   [
+    "bed",
+    3.127,
+    8.08,
+    0.623,
+    5.129,
+    90
+   ],
+   [
+    "bed",
+    3.005,
+    9.271,
+    0.669,
+    5.352,
+    90
+   ],
+   [
+    "trail",
+    -0.192,
+    6.731,
+    0.234,
+    16.823,
+    0.836
+   ],
+   [
+    "trail",
+    0.234,
+    16.823,
+    3.867,
+    27.201,
+    0.751
+   ],
+   [
+    "rail",
+    14.445,
+    6.22,
+    14.392,
+    33.665,
+    1.617,
+    "Log"
+   ],
+   [
+    "rail",
+    14.392,
+    33.665,
+    -12.454,
+    33.837,
+    1.409,
+    "Log"
+   ],
+   [
+    "bush",
+    -10.424,
+    30.221,
+    1.61,
+    1.86
+   ],
+   [
+    "bush",
+    10.773,
+    28.551,
+    1.116,
+    1.838
+   ],
+   [
+    "bush",
+    -3.218,
+    29.658,
+    0.819,
+    1.156
+   ]
+  ]
+ },
+ "274469304": {
+  "station": "W2",
+  "date": null,
+  "house": "54. Last green-shuttered hip west of Narodnaya. A broad yard lies west of the hip.",
+  "yard": "Dark rear boundary before the building labeled 6A. Two distinct narrow pale strips dark along one side and a darker long building along Narodnaya. West association uncertain.",
+  "vegetable_garden": "At least two differently toned bare strips in the western patch. Possible covered structures. Narrow bands may also be roof ridges. Interpretation optional.",
+  "status": "Optional footprint-relative interpretation. Unknown date and parcel ownership. No crop assigned.",
+  "coordinate_frame": "Blender local metres. X facade right, Y rear. See YARDS.md.",
+  "features": [
+   [
+    "plot",
+    8.164,
+    12.31,
+    26.878,
+    14.36,
+    "Fallow"
+   ],
+   [
+    "plot",
+    2.194,
+    12.221,
+    8.241,
+    13.421,
+    "Loam"
+   ],
+   [
+    "plot",
+    17.13,
+    10.777,
+    6.163,
+    10.475,
+    "Lawn"
+   ],
+   [
+    "cover",
+    -3.817,
+    12.529,
+    2.281,
+    6.749
+   ],
+   [
+    "cover",
+    19.864,
+    12.044,
+    2.688,
+    6.557
+   ],
+   [
+    "plot",
+    13.842,
+    13.055,
+    3.26,
+    10.394,
+    "Loam"
+   ],
+   [
+    "trail",
+    6.415,
+    3.371,
+    7.282,
+    18.172,
+    0.681
+   ],
+   [
+    "rail",
+    -6.512,
+    3.121,
+    -6.671,
+    19.999,
+    1.43,
+    "Log"
+   ],
+   [
+    "rail",
+    -6.671,
+    19.999,
+    22.687,
+    20.61,
+    1.747,
+    "Coal"
+   ],
+   [
+    "rail",
+    22.687,
+    20.61,
+    22.575,
+    2.682,
+    1.612,
+    "Log"
+   ],
+   [
+    "bush",
+    10.166,
+    18.891,
+    1.231,
+    1.426
+   ],
+   [
+    "bush",
+    15.724,
+    17.293,
+    0.913,
+    1.261
+   ]
+  ]
+ },
+ "274469306": {
+  "station": "E",
+  "date": null,
+  "house": "56. Blue gable and attached garage. Pale rear extension between blue roof and garden.",
+  "yard": "Light cross path bends west alongside the parallel dark bands. Narrow pale cap near west back edge. Small dark rear cap and two green patches. Back fence slopes slightly across plot.",
+  "vegetable_garden": "About seven strong parallel bands, five shorter and two longer. Individual widths estimated. Greenhouse interpretation of the long cover unconfirmed. No crops assigned.",
+  "status": "Optional footprint-relative interpretation. Unknown date and parcel ownership. No crop assigned.",
+  "coordinate_frame": "Blender local metres. X facade right, Y rear. See YARDS.md.",
+  "features": [
+   [
+    "plot",
+    2.411,
+    16.42,
+    16.128,
+    20.134,
+    "Lawn"
+   ],
+   [
+    "store",
+    0.733,
+    6.147,
+    8.941,
+    3.588,
+    2.14,
+    "Ash",
+    "Tin"
+   ],
+   [
+    "plot",
+    0.348,
+    11.754,
+    9.628,
+    5.699,
+    "Fallow"
+   ],
+   [
+    "bed",
+    -3.406,
+    11.771,
+    0.712,
+    3.616
+   ],
+   [
+    "bed",
+    -2.248,
+    11.723,
+    0.687,
+    3.538
+   ],
+   [
+    "bed",
+    -1.071,
+    11.699,
+    0.64,
+    3.531
+   ],
+   [
+    "bed",
+    0.016,
+    11.748,
+    0.764,
+    3.572
+   ],
+   [
+    "bed",
+    1.205,
+    11.78,
+    0.739,
+    3.512
+   ],
+   [
+    "bed",
+    2.394,
+    11.877,
+    0.693,
+    3.753
+   ],
+   [
+    "bed",
+    3.59,
+    11.925,
+    0.685,
+    3.844
+   ],
+   [
+    "trail",
+    -4.591,
+    9.284,
+    4.879,
+    9.279,
+    0.826
+   ],
+   [
+    "trail",
+    4.879,
+    9.279,
+    4.832,
+    14.846,
+    0.923
+   ],
+   [
+    "trail",
+    4.832,
+    14.846,
+    6.887,
+    17.929,
+    0.781
+   ],
+   [
+    "trail",
+    4.832,
+    14.524,
+    -4.284,
+    14.487,
+    0.795
+   ],
+   [
+    "cover",
+    7.532,
+    21.737,
+    2.86,
+    6.848
+   ],
+   [
+    "store",
+    -3.847,
+    22.82,
+    3.185,
+    6.116,
+    2.158,
+    "Log",
+    "Coal"
+   ],
+   [
+    "rail",
+    11.024,
+    4.252,
+    10.713,
+    26.976,
+    1.379,
+    "Pine"
+   ],
+   [
+    "rail",
+    10.713,
+    26.976,
+    -5.792,
+    27.235,
+    1.721,
+    "Coal"
+   ],
+   [
+    "bush",
+    3.059,
+    17.906,
+    1.749,
+    2.148
+   ],
+   [
+    "bush",
+    2.028,
+    23.688,
+    1.254,
+    1.598
+   ],
+   [
+    "bush",
+    -0.823,
+    20.391,
+    1.11,
+    1.197
+   ]
+  ]
+ },
+ "274469307": {
+  "station": "E",
+  "date": null,
+  "house": "56A. Small dark hip by Narodnaya with a galvanized annex on its east.",
+  "yard": "Rectangular enclosure between Narodnaya and blue compound. Back boundary just before No. 9 on the side road. One elongated narrow dark object with bright side edge.",
+  "vegetable_garden": "Long strip might be covered. Bare brown areas toward back with two weak parallel tones. No discrete row count assigned.",
+  "status": "Optional footprint-relative interpretation. Unknown date and parcel ownership. No crop assigned.",
+  "coordinate_frame": "Blender local metres. X facade right, Y rear. See YARDS.md.",
+  "features": [
+   [
+    "plot",
+    -1.09,
+    14.279,
+    12.22,
+    18.19,
+    "Fallow"
+   ],
+   [
+    "cover",
+    2.124,
+    12.515,
+    2.694,
+    7.061
+   ],
+   [
+    "plot",
+    -2.118,
+    14.224,
+    2.174,
+    8.199,
+    "Loam"
+   ],
+   [
+    "trail",
+    -4.806,
+    4.88,
+    -4.428,
+    19.536,
+    0.934
+   ],
+   [
+    "bush",
+    -0.617,
+    16.809,
+    1.053,
+    1.42
+   ],
+   [
+    "rail",
+    5.358,
+    4.669,
+    5.497,
+    23.682,
+    1.564,
+    "Log"
+   ],
+   [
+    "rail",
+    5.497,
+    23.682,
+    -7.831,
+    23.878,
+    1.539,
+    "Coal"
+   ],
+   [
+    "rail",
+    -7.831,
+    23.878,
+    -8.139,
+    8.429,
+    1.767,
+    "Log"
+   ]
+  ]
+ },
+ "274469310": {
+  "station": "E",
+  "date": null,
+  "house": "58. Gray roof with upper glazing and narrow east return.",
+  "yard": "Broad green center and several pale edge sheds. Two parallel long marks at the rear. Small darker canopy against the east edge. Ground interrupted by faint bare bands.",
+  "vegetable_garden": "One narrow dark bed-like strip and a wider bright-edged cover beside it. Similar structure to the west could be a roof. Only one cover represented.",
+  "status": "Optional footprint-relative interpretation. Unknown date and parcel ownership. No crop assigned.",
+  "coordinate_frame": "Blender local metres. X facade right, Y rear. See YARDS.md.",
+  "features": [
+   [
+    "plot",
+    -1.031,
+    20.137,
+    17.544,
+    31.632,
+    "Lawn"
+   ],
+   [
+    "plot",
+    1.684,
+    25.64,
+    7.195,
+    7.763,
+    "Fallow"
+   ],
+   [
+    "bed",
+    -3.323,
+    29.515,
+    1.153,
+    6.025
+   ],
+   [
+    "cover",
+    -6.243,
+    29.753,
+    2.486,
+    7.474
+   ],
+   [
+    "store",
+    6.32,
+    11.616,
+    3.647,
+    8.364,
+    2.264,
+    "Pine",
+    "Tin"
+   ],
+   [
+    "store",
+    6.771,
+    20.258,
+    3.129,
+    5.336,
+    1.941,
+    "Ash",
+    "Tin"
+   ],
+   [
+    "store",
+    -8.361,
+    19.021,
+    2.233,
+    4.441,
+    2.049,
+    "Gable",
+    "Tin"
+   ],
+   [
+    "rail",
+    8.203,
+    5.08,
+    8.441,
+    35.844,
+    1.403,
+    "Log"
+   ],
+   [
+    "rail",
+    8.441,
+    35.844,
+    -10.222,
+    36.544,
+    1.66,
+    "Coal"
+   ],
+   [
+    "rail",
+    -10.222,
+    36.544,
+    -9.872,
+    6.317,
+    1.852,
+    "Pine"
+   ],
+   [
+    "bush",
+    -5.81,
+    15.718,
+    1.656,
+    2.17
+   ],
+   [
+    "bush",
+    -6.341,
+    12.233,
+    0.873,
+    1.293
+   ],
+   [
+    "bush",
+    4.497,
+    30.165,
+    0.985,
+    1.46
+   ]
+  ]
+ },
+ "274469313": {
+  "station": "E2",
+  "date": null,
+  "house": "60. Hip behind birches with a west gate.",
+  "yard": "Narrow ground between light annex caps and dark tree cover. Parallel marks on west half. Small cap at the inner end. East boundary disappears into trees.",
+  "vegetable_garden": "Two short dark linear features on pale ground. Garden interpretation possible. Darker eastern area hidden. No verified greenhouse.",
+  "status": "Optional footprint-relative interpretation. Unknown date and parcel ownership. No crop assigned.",
+  "coordinate_frame": "Blender local metres. X facade right, Y rear. See YARDS.md.",
+  "features": [
+   [
+    "plot",
+    1.887,
+    14.886,
+    10.343,
+    18.64,
+    "Fallow"
+   ],
+   [
+    "plot",
+    2.126,
+    28.391,
+    11.026,
+    7.968,
+    "Loam"
+   ],
+   [
+    "store",
+    0.141,
+    7.969,
+    4.372,
+    3.644,
+    2.37,
+    "Ash",
+    "Fibre"
+   ],
+   [
+    "bed",
+    4.355,
+    18.887,
+    0.79,
+    3.483
+   ],
+   [
+    "bed",
+    5.888,
+    18.982,
+    0.86,
+    3.764
+   ],
+   [
+    "rail",
+    4.715,
+    32.471,
+    -3.668,
+    32.419,
+    1.397,
+    "Pine"
+   ],
+   [
+    "crown",
+    -4.114,
+    19.111,
+    3.038,
+    6.943
+   ],
+   [
+    "bush",
+    -4.161,
+    12.622,
+    1.372,
+    1.973
+   ],
+   [
+    "bush",
+    -1.841,
+    28.577,
+    1.748,
+    2.049
+   ]
+  ]
+ },
+ "274469316": {
+  "station": "E2",
+  "date": null,
+  "house": "64 in source. Red hip carries a nearby 62A map label while 64 sits behind it. Number unconfirmed.",
+  "yard": "Broad brown rear area to dark divider before a different street compound. Eastern boundary along Zavodskaya. No defensible internal division with the west garden.",
+  "vegetable_garden": "Soil-like surface without visible individual beds. White-sided linear feature toward the west recorded only with 274469331. No greenhouse added here.",
+  "status": "Optional footprint-relative interpretation. Unknown date and parcel ownership. No crop assigned.",
+  "coordinate_frame": "Blender local metres. X facade right, Y rear. See YARDS.md.",
+  "features": [
+   [
+    "plot",
+    0.66,
+    14.186,
+    14.518,
+    18.354,
+    "Fallow"
+   ],
+   [
+    "plot",
+    -3.497,
+    16.029,
+    5.302,
+    12.973,
+    "Loam"
+   ],
+   [
+    "rail",
+    -7.094,
+    4.193,
+    -7.032,
+    23.833,
+    1.376,
+    "Log"
+   ],
+   [
+    "rail",
+    -7.032,
+    23.833,
+    7.873,
+    24.071,
+    1.603,
+    "Coal"
+   ],
+   [
+    "trail",
+    4.876,
+    1.94,
+    4.776,
+    8.357,
+    1.045
+   ]
+  ]
+ },
+ "274469330": {
+  "station": "W",
+  "date": null,
+  "house": "48A. Long transverse gray roof and projecting entrance in July 2018.",
+  "yard": "Pale paved or worn area with irregular edge, narrowing beyond a line of light caps. Tight fit to western cell. Label spacing differs from footprints. Side access in shadow.",
+  "vegetable_garden": "Light tan rectangular surface behind the annex. No visible ridges. The orderly dots beyond the western step may belong to a side-street address. Do not assign.",
+  "status": "Optional footprint-relative interpretation. Unknown date and parcel ownership. No crop assigned.",
+  "coordinate_frame": "Blender local metres. X facade right, Y rear. See YARDS.md.",
+  "features": [
+   [
+    "plot",
+    0.2,
+    10.912,
+    13.62,
+    10.385,
+    "Gravel"
+   ],
+   [
+    "plot",
+    -1.78,
+    25.87,
+    8.413,
+    16.69,
+    "Fallow"
+   ],
+   [
+    "store",
+    -3.875,
+    15.98,
+    4.785,
+    2.844,
+    2.108,
+    "Gable",
+    "Tin"
+   ],
+   [
+    "trail",
+    0.067,
+    6.622,
+    0.783,
+    22.811,
+    1.192
+   ],
+   [
+    "rail",
+    7.709,
+    5.489,
+    7.668,
+    16.776,
+    1.963,
+    "Coal"
+   ],
+   [
+    "rail",
+    7.668,
+    16.776,
+    2.871,
+    17.216,
+    1.612,
+    "Pine"
+   ],
+   [
+    "rail",
+    2.871,
+    17.216,
+    2.936,
+    34.631,
+    1.831,
+    "Log"
+   ],
+   [
+    "rail",
+    2.936,
+    34.631,
+    -6.602,
+    34.158,
+    1.536,
+    "Log"
+   ],
+   [
+    "bush",
+    -6.373,
+    7.94,
+    1.21,
+    1.659
+   ],
+   [
+    "bush",
+    3.564,
+    14.817,
+    0.986,
+    1.267
+   ]
+  ]
+ },
+ "274469331": {
+  "station": "E2",
+  "date": null,
+  "house": "Old log gable directly west of red hip. Keep blank house number.",
+  "yard": "Dark transverse roof behind main gray gable, white-sided narrow feature farther back and a pale path beside east return. Rear field appears continuous toward No. 64.",
+  "vegetable_garden": "Possible covered strip straddles the visual subdivision. Listed once here. No definite plot line through the brown area and no crop rows discernible.",
+  "status": "Optional footprint-relative interpretation. Unknown date and parcel ownership. No crop assigned.",
+  "coordinate_frame": "Blender local metres. X facade right, Y rear. See YARDS.md.",
+  "features": [
+   [
+    "plot",
+    -0.917,
+    16.844,
+    13.453,
+    21.393,
+    "Fallow"
+   ],
+   [
+    "store",
+    0.37,
+    7.765,
+    6.864,
+    4.842,
+    2.497,
+    "Coal",
+    "Maroon"
+   ],
+   [
+    "cover",
+    -5.538,
+    16.093,
+    2.676,
+    6.357
+   ],
+   [
+    "trail",
+    -3.717,
+    2.883,
+    -3.438,
+    19.182,
+    0.777
+   ],
+   [
+    "rail",
+    6.754,
+    5.457,
+    6.916,
+    27.161,
+    1.538,
+    "Log"
+   ],
+   [
+    "bush",
+    5.399,
+    22.071,
+    1.434,
+    1.27
+   ]
+  ]
+ },
+ "274469332": {
+  "station": "E2",
+  "date": null,
+  "house": "Overgrown foreground between No. 60 and the old gable. No building confirmed.",
+  "yard": "Large irregular green enclosure with dense tree shapes and a dark inner band. Rear vegetation ends before opposite homes. Label 62 displaced toward the road.",
+  "vegetable_garden": "Partly hidden in shadow and tree cover. No assignable beds. Avoid clearing the center or restoring a house.",
+  "status": "Optional footprint-relative interpretation. Unknown date and parcel ownership. No crop assigned.",
+  "coordinate_frame": "Blender local metres. X facade right, Y rear. See YARDS.md.",
+  "features": [
+   [
+    "plot",
+    0.571,
+    18.394,
+    18.361,
+    28.516,
+    "Lawn"
+   ],
+   [
+    "crown",
+    6.779,
+    6.955,
+    2.59,
+    6.834
+   ],
+   [
+    "crown",
+    -1.473,
+    13.151,
+    3.196,
+    6.621
+   ],
+   [
+    "crown",
+    3.852,
+    12.355,
+    2.247,
+    5.977
+   ],
+   [
+    "crown",
+    7.343,
+    26.776,
+    2.636,
+    6.11
+   ],
+   [
+    "bush",
+    -6.771,
+    9.473,
+    1.856,
+    2.364
+   ],
+   [
+    "bush",
+    -4.421,
+    22.613,
+    1.98,
+    2.497
+   ],
+   [
+    "bush",
+    2.655,
+    30.833,
+    1.847,
+    1.954
+   ],
+   [
+    "rail",
+    -8.853,
+    32.847,
+    6.393,
+    32.472,
+    1.511,
+    "Log"
+   ]
+  ]
+ },
+ "274846179": {
+  "station": "NW",
+  "date": null,
+  "house": "51. Timber cottage beside the crossing. Camera and map numbering uncertain.",
+  "yard": "Light area behind west garage, pale roof and cross-lot divider farther north. A few metres at most in cell. Access from side road uncertain.",
+  "vegetable_garden": "Several light linear bands behind the west half, north of Z \u2212206. Unknown whether part of this parcel. Bed geometry deferred to Q01 review.",
+  "status": "Optional footprint-relative interpretation. Unknown date and parcel ownership. No crop assigned.",
+  "coordinate_frame": "Blender local metres. X facade right, Y rear. See YARDS.md.",
+  "features": [
+   [
+    "plot",
+    1.71,
+    4.054,
+    5.231,
+    1.773,
+    "Gravel"
+   ],
+   [
+    "rail",
+    5.727,
+    0.66,
+    5.77,
+    6.249,
+    1.42,
+    "Log"
+   ],
+   [
+    "plot",
+    -4.782,
+    1.37,
+    3.632,
+    1.411,
+    "Fallow"
+   ]
+  ]
+ },
+ "274846187": {
+  "station": "NW",
+  "date": null,
+  "house": "53. Large red compound at crossing. Overhead roof span exceeds mapped core.",
+  "yard": "Pale rear surface inside clear boundary at Narodnaya. A small dark cap near the line lies close to the cell edge. Farther roof return uncertain.",
+  "vegetable_garden": "Pale rectangular patch could be worn earth. No resolved beds. Additional vegetation beyond north edge withheld.",
+  "status": "Optional footprint-relative interpretation. Unknown date and parcel ownership. No crop assigned.",
+  "coordinate_frame": "Blender local metres. X facade right, Y rear. See YARDS.md.",
+  "features": [
+   [
+    "plot",
+    4.242,
+    9.39,
+    18.937,
+    6.796,
+    "Fallow"
+   ],
+   [
+    "plot",
+    10.26,
+    4.17,
+    7.238,
+    3.37,
+    "Lawn"
+   ],
+   [
+    "trail",
+    6.149,
+    -2.221,
+    6.091,
+    10.895,
+    1.251
+   ],
+   [
+    "rail",
+    -6.42,
+    -2.157,
+    -6.865,
+    12.314,
+    1.68,
+    "Log"
+   ],
+   [
+    "rail",
+    14.27,
+    -4.81,
+    14.02,
+    13.859,
+    1.84,
+    "Maroon"
+   ],
+   [
+    "bush",
+    12.6,
+    8.563,
+    1.056,
+    1.21
+   ]
+  ]
+ },
+ "274846200": {
+  "station": "N",
+  "date": null,
+  "house": "57 west. Pale transverse roof between the 55 label and the neighboring garage.",
+  "yard": "Very narrow enclosed recess behind the roof. A pale long strip across its back. Distinct rear building labeled 53A prevents assignment of the next field.",
+  "vegetable_garden": "Hidden or uncertain. The short covered strip could be a lean-to. No vegetable beds assigned across the 53A boundary.",
+  "status": "Optional footprint-relative interpretation. Unknown date and parcel ownership. No crop assigned.",
+  "coordinate_frame": "Blender local metres. X facade right, Y rear. See YARDS.md.",
+  "features": [
+   [
+    "plot",
+    -0.81,
+    6.16,
+    7.9,
+    4.9,
+    "Lawn"
+   ],
+   [
+    "rail",
+    4.698,
+    0.12,
+    4.98,
+    9.314,
+    1.65,
+    "Coal"
+   ],
+   [
+    "rail",
+    -5.386,
+    2.06,
+    -5.571,
+    8.835,
+    1.39,
+    "Log"
+   ],
+   [
+    "trail",
+    -4.532,
+    2.389,
+    -3.83,
+    7.459,
+    0.744
+   ],
+   [
+    "store",
+    -0.108,
+    8.95,
+    7.075,
+    1.828,
+    1.99,
+    "Log",
+    "Tin"
+   ],
+   [
+    "bush",
+    1.02,
+    5.754,
+    0.827,
+    1.006
+   ],
+   [
+    "bush",
+    -2.18,
+    5.274,
+    0.591,
+    0.846
+   ]
+  ]
+ },
+ "274846201": {
+  "station": "N",
+  "date": null,
+  "house": "57 east. Gray hip by the turquoise garage, June 2019.",
+  "yard": "Brown patch to rear west, narrow green division to east. Three light shapes at far end are indistinct. Partial narrow track through soil.",
+  "vegetable_garden": "Possible cultivation. Two broad soil bands. Number of planted beds and type of pale structures unknown. Far northern end reaches Q01.",
+  "status": "Optional footprint-relative interpretation. Unknown date and parcel ownership. No crop assigned.",
+  "coordinate_frame": "Blender local metres. X facade right, Y rear. See YARDS.md.",
+  "features": [
+   [
+    "plot",
+    -4.86,
+    18.1,
+    12.33,
+    20.9,
+    "Fallow"
+   ],
+   [
+    "plot",
+    -8.44,
+    19.41,
+    4.51,
+    16.6,
+    "Loam"
+   ],
+   [
+    "trail",
+    -3.36,
+    8.1,
+    -3.75,
+    28.11,
+    0.537
+   ],
+   [
+    "trail",
+    -7.481,
+    1.151,
+    -6.404,
+    7.763,
+    1.293
+   ],
+   [
+    "rail",
+    -12.34,
+    5.032,
+    -12.06,
+    27.941,
+    1.442,
+    "Log"
+   ],
+   [
+    "bush",
+    -9.14,
+    6.127,
+    1.26,
+    1.8
+   ],
+   [
+    "bush",
+    1.28,
+    7.6,
+    0.754,
+    1.26
+   ],
+   [
+    "bush",
+    -11.014,
+    19.675,
+    0.843,
+    1.417
+   ],
+   [
+    "bush",
+    -10.313,
+    24.759,
+    1.081,
+    1.678
+   ]
+  ]
+ },
+ "274846205": {
+  "station": "N",
+  "date": null,
+  "house": "59. Surviving gambrel and east garage. Open upper structure in the 2019 elevation.",
+  "yard": "Open court behind the frame, green diagonal trace toward a dark rectangular roof against the far edge. West line meets a broad brown patch. Small pale scraps east unresolved.",
+  "vegetable_garden": "Unknown use. Green interior and dark patches. No repeated vegetable rows or distinct glasshouse visible. Rear roof use unknown.",
+  "status": "Optional footprint-relative interpretation. Unknown date and parcel ownership. No crop assigned.",
+  "coordinate_frame": "Blender local metres. X facade right, Y rear. See YARDS.md.",
+  "features": [
+   [
+    "plot",
+    -1.35,
+    19.7,
+    13.5,
+    28.9,
+    "Lawn"
+   ],
+   [
+    "plot",
+    1.6,
+    8.38,
+    11.4,
+    6.51,
+    "Gravel"
+   ],
+   [
+    "trail",
+    -7.81,
+    1.21,
+    -6.59,
+    9.41,
+    1.46
+   ],
+   [
+    "trail",
+    -6.59,
+    9.41,
+    3.77,
+    31.6,
+    1.05
+   ],
+   [
+    "rail",
+    9.15,
+    4.13,
+    9.27,
+    36.94,
+    1.79,
+    "Coal"
+   ],
+   [
+    "rail",
+    9.27,
+    36.94,
+    -7.18,
+    36.84,
+    1.42,
+    "Log"
+   ],
+   [
+    "store",
+    5.01,
+    33.52,
+    6.14,
+    5.03,
+    2.49,
+    "Coal",
+    "Maroon"
+   ],
+   [
+    "bush",
+    -5.71,
+    31.52,
+    1.26,
+    2.07
+   ],
+   [
+    "bush",
+    6.14,
+    16.02,
+    2.08,
+    1.48
+   ],
+   [
+    "bush",
+    1.21,
+    22.4,
+    0.93,
+    1.61
+   ],
+   [
+    "bush",
+    -6.2,
+    12.38,
+    0.98,
+    1.23
+   ],
+   [
+    "bush",
+    -2.4,
+    34.87,
+    1.11,
+    1.8
+   ]
+  ]
+ },
+ "274846208": {
+  "station": "NE",
+  "date": null,
+  "house": "59A. Gray hip with west annex and pale elevation east of No. 59.",
+  "yard": "Long gray cap directly behind west annex. Open brown interior. Several short dark strips at far boundary. No further land assigned beyond cross fence.",
+  "vegetable_garden": "Parallel short strips support a small garden interpretation. A pale longer strip might be a cover. Individual crops unknown.",
+  "status": "Optional footprint-relative interpretation. Unknown date and parcel ownership. No crop assigned.",
+  "coordinate_frame": "Blender local metres. X facade right, Y rear. See YARDS.md.",
+  "features": [
+   [
+    "plot",
+    -1.462,
+    11.865,
+    11.851,
+    12.174,
+    "Fallow"
+   ],
+   [
+    "store",
+    -6.014,
+    8.467,
+    4.187,
+    6.717,
+    2.149,
+    "Ash",
+    "Fibre"
+   ],
+   [
+    "bed",
+    -0.486,
+    15.81,
+    0.794,
+    3.343
+   ],
+   [
+    "bed",
+    0.907,
+    15.784,
+    0.715,
+    3.118
+   ],
+   [
+    "cover",
+    3.11,
+    15.19,
+    2.065,
+    4.16
+   ],
+   [
+    "trail",
+    -2.991,
+    5.743,
+    -2.212,
+    17.625,
+    0.641
+   ],
+   [
+    "rail",
+    -8.919,
+    4.512,
+    -8.83,
+    18.464,
+    1.682,
+    "Coal"
+   ],
+   [
+    "rail",
+    -8.83,
+    18.464,
+    5.893,
+    18.683,
+    1.493,
+    "Log"
+   ],
+   [
+    "bush",
+    4.823,
+    7.529,
+    1.208,
+    1.74
+   ]
+  ]
+ },
+ "274846215": {
+  "station": "NE",
+  "date": null,
+  "house": "61. Corner hip with west wing, pickets along Zavodskaya.",
+  "yard": "Light blue cap behind east corner, another white rectangle farther west. Open green area and rounded dark patch with cross fence.",
+  "vegetable_garden": "Unknown cultivation. Farther bare field lies across a clear divider. No reliable count or greenhouse type here.",
+  "status": "Optional footprint-relative interpretation. Unknown date and parcel ownership. No crop assigned.",
+  "coordinate_frame": "Blender local metres. X facade right, Y rear. See YARDS.md.",
+  "features": [
+   [
+    "plot",
+    -3.364,
+    12.793,
+    17.318,
+    15.287,
+    "Lawn"
+   ],
+   [
+    "store",
+    1.334,
+    6.837,
+    5.158,
+    3.524,
+    2.32,
+    "Ash",
+    "Tin"
+   ],
+   [
+    "rail",
+    5.68,
+    2.772,
+    5.363,
+    20.788,
+    1.393,
+    "Log"
+   ],
+   [
+    "rail",
+    5.363,
+    20.788,
+    -11.883,
+    20.985,
+    1.58,
+    "Log"
+   ],
+   [
+    "rail",
+    -11.883,
+    20.985,
+    -12.3,
+    4.02,
+    1.51,
+    "Pine"
+   ],
+   [
+    "bush",
+    -3.417,
+    12.313,
+    1.835,
+    1.512
+   ],
+   [
+    "bush",
+    3.267,
+    18.721,
+    1.194,
+    1.583
+   ],
+   [
+    "bush",
+    -10.183,
+    14.831,
+    1.062,
+    1.859
+   ],
+   [
+    "plot",
+    -6.486,
+    12.158,
+    1.473,
+    2.04,
+    "Gravel"
+   ]
+  ]
+ }
+}

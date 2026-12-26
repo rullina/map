@@ -1,0 +1,199 @@
+cell,feature,house_review,yard_review,garden_review,evidence,owner_accepted
+Q01,274846124,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846124,no
+Q01,274846129,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846129,no
+Q01,274846130,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846130,no
+Q01,274846131,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846131,no
+Q01,274846134,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846134,no
+Q01,274846135,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846135,no
+Q01,274846151,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846151,no
+Q01,274846157,preview,"Satellite study, boundaries open",Soil use unknown,YARDS.md / K43,no
+Q01,274846161,preview,"Satellite study, boundaries open",Soil use unknown,YARDS.md / K45,no
+Q01,274846165,"L-shaped roof study, walls open","Satellite study, boundaries open",Soil use unknown,YARDS.md / K47,no
+Q01,274846169,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846169,no
+Q01,274846171,preview,"Satellite study, boundaries open",Soil use unknown,YARDS.md / K49,no
+Q01,274846173,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846173,no
+Q01,274846174,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846174,no
+Q01,274846178,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846178,no
+Q01,274846180,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846180,no
+Q01,274846184,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846184,no
+Q01,274846203,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846203,no
+Q01,274846211,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846211,no
+Q01,274846213,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846213,no
+Q01,274846236,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846236,no
+Q01,274846279,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846279,no
+Q01,274846283,preview,"Satellite study, boundaries open",Soil use unknown,YARDS.md / R21,no
+Q01,274846285,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846285,no
+Q01,291268462,School study,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/291268462,no
+Q01,334456645,preview,"Satellite study, boundaries open",Soil use unknown,YARDS.md / K43-east,no
+Q01,873129262,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/873129262,no
+Q01,873129309,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/873129309,no
+Q01,873129310,preview,"Satellite study, boundaries open",Soil use unknown,YARDS.md / P44,no
+Q01,873129311,preview,"Satellite study, boundaries open","Obscured, rows unresolved",YARDS.md / P40A,no
+Q01,873129312,preview,"Satellite study, boundaries open",Soil use unknown,YARDS.md / P40,no
+Q01,873129313,preview,"Satellite study, boundaries open",Soil use unknown,YARDS.md / P38,no
+Q01,873129314,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/873129314,no
+Q01,873129315,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/873129315,no
+Q01,873129316,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/873129316,no
+Q01,873129317,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/873129317,no
+Q01,873129318,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/873129318,no
+Q01,873129319,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/873129319,no
+Q01,873129320,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/873129320,no
+Q01,1451553070,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/1451553070,no
+Q02,274469299,"50. White masonry, large transverse sheet roof. Satellite point is east of the projected center.",Dark tree or shadow cover over most of garden. Long pale west roof and narrow darker yard structure. South fence divides a distinct plot with a regular grid.,Hidden beneath dark cover. No individual bed shapes confirmed. Tree spacing south of the rear fence excluded.,../Q02/yards.json#274469299,no
+Q02,274469301,52. Red compound and blue roof patch east of the pale house. Several roofs confound the extent of the main volume.,"Open inner ground, small dark rectangular roof near the back, elongated pale feature toward west and bushes on back fence. Aerial and source centers differ. Ownership approximate.","Distinct lighter strip, several short transverse dark bands and larger bare patch. Modeled three possible soil strips. Long narrow cap might be a greenhouse. No planting type inferred.",../Q02/yards.json#274469301,no
+Q02,274469304,54. Last green-shuttered hip west of Narodnaya. A broad yard lies west of the hip.,Dark rear boundary before the building labeled 6A. Two distinct narrow pale strips dark along one side and a darker long building along Narodnaya. West association uncertain.,At least two differently toned bare strips in the western patch. Possible covered structures. Narrow bands may also be roof ridges. Interpretation optional.,../Q02/yards.json#274469304,no
+Q02,274469306,56. Blue gable and attached garage. Pale rear extension between blue roof and garden.,Light cross path bends west alongside the parallel dark bands. Narrow pale cap near west back edge. Small dark rear cap and two green patches. Back fence slopes slightly across plot.,"About seven strong parallel bands, five shorter and two longer. Individual widths estimated. Greenhouse interpretation of the long cover unconfirmed. No crops assigned.",../Q02/yards.json#274469306,no
+Q02,274469307,56A. Small dark hip by Narodnaya with a galvanized annex on its east.,Rectangular enclosure between Narodnaya and blue compound. Back boundary just before No. 9 on the side road. One elongated narrow dark object with bright side edge.,Long strip might be covered. Bare brown areas toward back with two weak parallel tones. No discrete row count assigned.,../Q02/yards.json#274469307,no
+Q02,274469310,58. Gray roof with upper glazing and narrow east return.,Broad green center and several pale edge sheds. Two parallel long marks at the rear. Small darker canopy against the east edge. Ground interrupted by faint bare bands.,One narrow dark bed-like strip and a wider bright-edged cover beside it. Similar structure to the west could be a roof. Only one cover represented.,../Q02/yards.json#274469310,no
+Q02,274469313,60. Hip behind birches with a west gate.,Narrow ground between light annex caps and dark tree cover. Parallel marks on west half. Small cap at the inner end. East boundary disappears into trees.,Two short dark linear features on pale ground. Garden interpretation possible. Darker eastern area hidden. No verified greenhouse.,../Q02/yards.json#274469313,no
+Q02,274469316,64 in source. Red hip carries a nearby 62A map label while 64 sits behind it. Number unconfirmed.,Broad brown rear area to dark divider before a different street compound. Eastern boundary along Zavodskaya. No defensible internal division with the west garden.,Soil-like surface without visible individual beds. White-sided linear feature toward the west recorded only with 274469331. No greenhouse added here.,../Q02/yards.json#274469316,no
+Q02,274469330,48A. Long transverse gray roof and projecting entrance in July 2018.,"Pale paved or worn area with irregular edge, narrowing beyond a line of light caps. Tight fit to western cell. Label spacing differs from footprints. Side access in shadow.",Light tan rectangular surface behind the annex. No visible ridges. The orderly dots beyond the western step may belong to a side-street address. Do not assign.,../Q02/yards.json#274469330,no
+Q02,274469331,Old log gable directly west of red hip. Keep blank house number.,"Dark transverse roof behind main gray gable, white-sided narrow feature farther back and a pale path beside east return. Rear field appears continuous toward No. 64.",Possible covered strip straddles the visual subdivision. Listed once here. No definite plot line through the brown area and no crop rows discernible.,../Q02/yards.json#274469331,no
+Q02,274469332,Open plot study,Large irregular green enclosure with dense tree shapes and a dark inner band. Rear vegetation ends before opposite homes. Label 62 displaced toward the road.,Partly hidden in shadow and tree cover. No assignable beds. Avoid clearing the center or restoring a house.,../Q02/yards.json#274469332,no
+Q02,274846179,51. Timber cottage beside the crossing. Camera and map numbering uncertain.,"Light area behind west garage, pale roof and cross-lot divider farther north. A few metres at most in cell. Access from side road uncertain.","Several light linear bands behind the west half, north of Z −206. Unknown whether part of this parcel. Bed geometry deferred to Q01 review.",../Q02/yards.json#274846179,no
+Q02,274846187,53. Large red compound at crossing. Overhead roof span exceeds mapped core.,Pale rear surface inside clear boundary at Narodnaya. A small dark cap near the line lies close to the cell edge. Farther roof return uncertain.,Pale rectangular patch could be worn earth. No resolved beds. Additional vegetation beyond north edge withheld.,../Q02/yards.json#274846187,no
+Q02,274846200,57 west. Pale transverse roof between the 55 label and the neighboring garage.,Very narrow enclosed recess behind the roof. A pale long strip across its back. Distinct rear building labeled 53A prevents assignment of the next field.,Hidden or uncertain. The short covered strip could be a lean-to. No vegetable beds assigned across the 53A boundary.,../Q02/yards.json#274846200,no
+Q02,274846201,"57 east. Gray hip by the turquoise garage, June 2019.","Brown patch to rear west, narrow green division to east. Three light shapes at far end are indistinct. Partial narrow track through soil.",Possible cultivation. Two broad soil bands. Number of planted beds and type of pale structures unknown. Far northern end reaches Q01.,../Q02/yards.json#274846201,no
+Q02,274846205,59. Surviving gambrel and east garage. Open upper structure in the 2019 elevation.,"Open court behind the frame, green diagonal trace toward a dark rectangular roof against the far edge. West line meets a broad brown patch. Small pale scraps east unresolved.",Unknown use. Green interior and dark patches. No repeated vegetable rows or distinct glasshouse visible. Rear roof use unknown.,../Q02/yards.json#274846205,no
+Q02,274846208,59A. Gray hip with west annex and pale elevation east of No. 59.,Long gray cap directly behind west annex. Open brown interior. Several short dark strips at far boundary. No further land assigned beyond cross fence.,Parallel short strips support a small garden interpretation. A pale longer strip might be a cover. Individual crops unknown.,../Q02/yards.json#274846208,no
+Q02,274846215,"61. Corner hip with west wing, pickets along Zavodskaya.","Light blue cap behind east corner, another white rectangle farther west. Open green area and rounded dark patch with cross fence.",Unknown cultivation. Farther bare field lies across a clear divider. No reliable count or greenhouse type here.,../Q02/yards.json#274846215,no
+Q03,274469295,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274469295,no
+Q03,274469318,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274469318,no
+Q03,274469319,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274469319,no
+Q03,274469320,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274469320,no
+Q03,274469321,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274469321,no
+Q03,274469322,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274469322,no
+Q03,274469324,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274469324,no
+Q03,274469325,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274469325,no
+Q03,274469326,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274469326,no
+Q03,274469327,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274469327,no
+Q03,274469994,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274469994,no
+Q03,274469996,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274469996,no
+Q03,274469997,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274469997,no
+Q03,274469998,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274469998,no
+Q03,274469999,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274469999,no
+Q03,274470000,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274470000,no
+Q03,274470001,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274470001,no
+Q03,274470002,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274470002,no
+Q03,274470003,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274470003,no
+Q03,274470006,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274470006,no
+Q03,274470007,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274470007,no
+Q03,274483410,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274483410,no
+Q03,274483426,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274483426,no
+Q03,274483444,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274483444,no
+Q03,274497690,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274497690,no
+Q03,274497692,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274497692,no
+Q03,274497694,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274497694,no
+Q03,274846094,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846094,no
+Q03,274846105,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846105,no
+Q03,274846108,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846108,no
+Q03,274846109,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846109,no
+Q03,274846110,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846110,no
+Q03,274846158,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846158,no
+Q03,274846162,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846162,no
+Q03,274846214,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846214,no
+Q03,274846218,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846218,no
+Q03,274846219,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846219,no
+Q03,274846223,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846223,no
+Q03,274846224,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846224,no
+Q03,274846228,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846228,no
+Q03,274846232,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846232,no
+Q03,274846233,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846233,no
+Q03,274846235,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846235,no
+Q03,274846242,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846242,no
+Q03,274846248,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846248,no
+Q03,274846250,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846250,no
+Q03,274846253,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846253,no
+Q03,274846296,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846296,no
+Q03,334456662,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/334456662,no
+Q03,873129263,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/873129263,no
+Q03,873129280,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/873129280,no
+Q03,1233246651,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/1233246651,no
+Q03,1233246652,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/1233246652,no
+Q04,128848219,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/128848219,no
+Q04,272552389,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/272552389,no
+Q04,272552390,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/272552390,no
+Q04,272552392,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/272552392,no
+Q04,272552393,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/272552393,no
+Q04,272552394,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/272552394,no
+Q04,272552395,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/272552395,no
+Q04,273447645,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/273447645,no
+Q04,273447646,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/273447646,no
+Q04,274846087,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846087,no
+Q04,274846092,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846092,no
+Q04,274846101,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846101,no
+Q04,274846102,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846102,no
+Q04,274846104,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846104,no
+Q04,274846107,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846107,no
+Q04,274846112,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846112,no
+Q04,274846117,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846117,no
+Q04,274846119,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846119,no
+Q04,274846138,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846138,no
+Q04,274846139,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846139,no
+Q04,274846144,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846144,no
+Q04,274846145,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846145,no
+Q04,274846146,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846146,no
+Q04,274846148,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846148,no
+Q04,274846150,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846150,no
+Q04,274846152,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846152,no
+Q04,274846154,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846154,no
+Q04,274846156,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846156,no
+Q04,274846159,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846159,no
+Q04,274846163,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846163,no
+Q04,274846167,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846167,no
+Q04,274846170,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846170,no
+Q04,274846192,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846192,no
+Q04,274846196,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846196,no
+Q04,274846198,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846198,no
+Q04,274846202,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846202,no
+Q04,274846204,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846204,no
+Q04,274846206,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846206,no
+Q04,274846209,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846209,no
+Q04,274846216,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846216,no
+Q04,274846220,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846220,no
+Q04,274846222,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846222,no
+Q04,274846225,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846225,no
+Q04,274846227,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846227,no
+Q04,274846229,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846229,no
+Q04,274846231,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846231,no
+Q04,274846237,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846237,no
+Q04,274846240,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846240,no
+Q04,274846244,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846244,no
+Q04,274846249,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846249,no
+Q04,274846251,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846251,no
+Q04,274846254,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846254,no
+Q04,274846257,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846257,no
+Q04,274846265,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846265,no
+Q04,274846272,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846272,no
+Q04,274846275,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846275,no
+Q04,274846276,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846276,no
+Q04,274846277,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846277,no
+Q04,274846284,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846284,no
+Q04,274846286,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846286,no
+Q04,283605764,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/283605764,no
+Q04,283605765,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/283605765,no
+Q06,129126615,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/129126615,no
+Q06,129126619,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/129126619,no
+Q06,129126930,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/129126930,no
+Q06,129127032,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/129127032,no
+Q06,129286225,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/129286225,no
+Q06,129704235,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/129704235,no
+Q06,129704236,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/129704236,no
+Q06,129704237,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/129704237,no
+Q06,134742254,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/134742254,no
+Q06,135152560,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/135152560,no
+Q06,135152561,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/135152561,no
+Q06,243743668,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/243743668,no
+Q06,273447673,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/273447673,no
+Q06,274846123,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846123,no
+Q06,274846125,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846125,no
+Q06,274846137,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846137,no
+Q06,274846292,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846292,no
+Q06,274846293,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274846293,no
+Q06,274900707,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274900707,no
+Q06,274900708,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274900708,no
+Q06,274900710,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274900710,no
+Q06,274900712,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274900712,no
+Q06,274900714,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274900714,no
+Q06,274900716,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/274900716,no
+Q06,291269847,preview,awaiting district review,awaiting district review,https://www.openstreetmap.org/way/291269847,no
