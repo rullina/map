@@ -37,6 +37,7 @@ namespace Tavda3D
         private Vector2 _scroll;
 
         // Sample only the continuous walk surface, ignoring tree crowns and roofs.
+        public TavdaWorldBootstrap Source { get; set; }
         public bool DistrictLoaded { get; set; }
         public MeshCollider Ground { get; set; }
         public bool FollowingGround { get; private set; }
@@ -170,6 +171,11 @@ namespace Tavda3D
 
         private void OnGUI()
         {
+            bool hasKirova = Source && Source.Kirova;
+            if (hasKirova && !_showMenu && _section==0 && transform.position.z > -222 && transform.position.x < -1050)
+                GUI.Box(new Rect(14,14,375,30),Source.Detailed
+                    ? "Kirova  ·  2018–19 study     K  Compare     Tab  Views"
+                    : "Kirova  ·  Previous street     K  Compare     Tab  Views");
             if (FollowingGround && !_showMenu) DrawTerrainReadout();
             if (_section>0 && !_showMenu)
                 GUI.Box(new Rect(12,12,354,30), RussianUI ? $"Этаж {_section} · условная планировка · I сменить · Tab меню" : $"Floor {_section} · Sketch · I change · Tab menu");
@@ -178,11 +184,12 @@ namespace Tavda3D
             GUILayout.Label(RussianUI ? "ПКМ + WASD/QE · V зелень · B детали · I этаж" : "RMB + WASD/QE · V plants · B details · I floor");
             GUILayout.Label("G  Follow terrain at 1.72 m / free flight");
             GUILayout.Label("M  Switch school / district");
+            if (hasKirova) GUILayout.Label("K  Compare Kirova with the previous street");
             _scroll = GUILayout.BeginScrollView(_scroll);
             for (int row = 0; row < teleportPoints.Count; row++)
             {
                 // Keep school shortcut indices stable while showing the district routes first.
-                int index = DistrictLoaded ? (row + 14) % teleportPoints.Count : row;
+                int index = DistrictLoaded ? (row + (Source && Source.Kirova ? 23 : 14)) % teleportPoints.Count : row;
                 var tp = teleportPoints[index];
                 if (GUILayout.Button(tp.Name))
                 {

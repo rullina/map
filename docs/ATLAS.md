@@ -1,4 +1,4 @@
-# Tavda Atlas · Q01.11
+# Tavda Atlas · Q01.12
 
 2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -17,7 +17,7 @@ Unity **6000.3.30f1** · URP 17.3.0
 - [ ] **Facades and rooms**. Official facade photos and area figures are available. Verify window axes, finish color, roof and room layout. Distinguish numbers 27 and 29.
 - [ ] **Yards and street details**. WEB-12 supports the crossing, west rail and sign in QA2. Six illustrative cars now have closed bodies. Potholes and remaining street details need evidence.
 - [ ] **Neighbor seams**. Five loaded borders passed both mesh and traversal checks. Q08, property boundaries and detailed streetscape continuity remain open.
-- [ ] **Unity checks**. Q01.11 switched modes, visited 23 presets and passed 36 crossing legs in Play Mode. Check physical controls, Player views, full routes and performance.
+- [ ] **Unity checks**. Q01.12 visited 47 presets, compared Kirova layers and passed 36 crossing legs and 68 wall probes in Play Mode. Check physical controls, Player views, full routes and performance.
 ### Q02 · 0 of 10
 
 - [ ] **Bounds and scale**. Check ID and shared grid bounds. Verify 1 m per Unity unit.
@@ -95,13 +95,17 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ### T-06 · P1 · Q01 · In progress
 
-**Check boundary seams**. Five borders and 18 shared exits passed. Check western Q08, unmodeled lots, fences, paint and utility spans. [Source](../docs/Q01/DISTRICT.md)
+**Check boundary seams**. Five shared borders and 18 exits passed again with Kirova enabled. Check Q08, side yards, paint and utilities. [Source](../docs/Q01/DISTRICT.md)
 
 ### T-07 · P1 · Q01 · Done
 
 **Isolate the first cell**. M switches to school-only mode. Play Mode verifies neighboring geometry is absent. [Source](../docs/Q01/DISTRICT.md)
 
 ## Journal
+
+### E-31 · Q02 · 2026-12-26 · Kirova in the district
+
+18 site-specific Blender studies, 25 materials and 200 colliders. Preserved the previous street for comparison. 68 house-side rays and 36 district legs passed. Confirm the target year, property identity and hidden details. [Materials](../docs/Q02/INTEGRATION.md)
 
 ### E-30 · Q01 · 2026-12-26 · Five-cell Unity preview
 

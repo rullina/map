@@ -234,7 +234,7 @@ class Scene:
                     self.quad('green',m,ring[i-1],ring[i],pts[i],pts[i-1],(ring[i]+pts[i-1])/2-center)
                 ring=pts
         self.record('green',source,'birch' if birch else 'pollard',p,h)
-    def props(self):
+    def props(self, boulevard=False):
         for id,pts in DATA['lines'].items():
             if not id.startswith('17'):continue
             l=LineString(pts)
@@ -244,7 +244,7 @@ class Scene:
         for k,s in [('S2',53),('N1',27),('N2',74),('S1',114)]:
             p,d,n=frame(line(k),s)
             self.tree(p+5.6*n,10,k,True)
-        for k in ['S1','S2','N1','N2','Walk']:
+        for k in (['Walk'] if boulevard else ['S1','S2','N1','N2','Walk']):
             l=line(k)
             last=None
             stations=np.arange(16,l.length-8,31) if k!='Walk' else [17,48,79,110,139,178,209,241,271,300]
@@ -290,6 +290,7 @@ class Scene:
                     a=c+UP*dy
                     self.beam('furniture','k_grey',a-xyz(d)*.28,a+xyz(d)*.29,.22)
                 self.record('furniture','Rabochaya','signal proxy unlit',p,3.1)
+        if boulevard:return  # The property layer owns fences, gates and utility spans.
         footprints=sh.union_all([Polygon(h['points']).buffer(.22) for h in DATA['houses']])
         for id in ['93257865','93257884','93323537','93323553']:
             src=DATA['lines'][id]
@@ -322,7 +323,7 @@ class Scene:
                         p,d,n=frame(road,road.project(gate))
                         if 6<gate.distance(road)<16:
                             self.drape(LineString([p+4*n,(a+b)/2]).buffer(1.45,cap_style='flat'),'paint_dirt',dh=.009)
-    def export(self,out):
+    def export(self,out,inventory_dir=None):
         out.mkdir(parents=True,exist_ok=True)
         manifest=dict(quarter_id='Review' if self.review else 'Q02',mesh_version=1,name='Kirova | two blocks | draft DSM',
             bounds=dict(zip(['min_x','min_z','max_x','max_z'],self.bounds.bounds)),seam_owner_edges=['north','west'],
@@ -359,7 +360,7 @@ class Scene:
             put(name+'.bytes',buf)
             manifest['modules'].append(dict(file=name+'.obj',cache=name+'.bytes',origin_world=list(O),static=True,vertices=len(blob),triangles=len(blob)//3))
         put('q02_override.json',(json.dumps(manifest,indent=1)+'\n').encode())
-        writecsv((out if self.review else DOC)/'inventory.csv',self.inventory)
+        writecsv((inventory_dir or (out if self.review else DOC))/'inventory.csv',self.inventory)
         print(manifest['quarter_id'],len(self.houses),'houses',sum(m['triangles'] for m in manifest['modules']),'triangles')
 
 

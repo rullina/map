@@ -110,7 +110,8 @@ namespace Tavda3D
                         key == "paving_asphalt" || key == "sidewalk_grey" || key.Contains("concrete") ? "asphalt_albedo.png" :
                         key.Contains("road") || key == "unpaved_estimate" ? "soil_rock_albedo.png" :
                         key == "wall_brick_red" ? "wall_brick_albedo.png" :
-                        key == "stadium_grass" || key == "terrain_grass" ? "grass_albedo.png" : null;
+                        key == "terrain_grass" ? "grass_ground_diff_1k.jpg" :
+                        key == "stadium_grass" ? "grass_albedo.png" : null;
                     Texture2D albedo = file != null && tri != null ? TavdaTextureLoader.LoadTexture(file) : null;
                     mat = new Material(albedo != null ? tri : lit) { name = "Q01_" + key };
                     mat.SetColor("_BaseColor", data.colors[i]);
@@ -120,6 +121,13 @@ namespace Tavda3D
                         mat.SetTexture("_BaseMap", albedo);
                         mat.SetFloat("_TileScale", key.Contains("road") ? .21f : .31f);
                         mat.SetFloat("_TexStrength", .35f);
+                        if (key=="terrain_grass")
+                        {
+                            mat.SetColor("_BaseColor", new Color(.675f,.79f,.53f,1));
+                            mat.SetFloat("_TileScale",1f / 2.51f);
+                            mat.SetFloat("_TexStrength",.935f);
+                            mat.SetFloat("_GrassVariation",1f);
+                        }
                     }
                     cache[cacheKey] = mat;
                 }

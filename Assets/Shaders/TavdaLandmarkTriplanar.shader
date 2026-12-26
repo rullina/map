@@ -6,6 +6,7 @@ Shader "Tavda3D/URP/LandmarkTriplanar"
         _BaseColor ("Base Color", Color) = (1, 1, 1, 1)
         _TileScale ("World Tile Scale (1/m)", Float) = 0.28
         _TexStrength ("Texture Blend Strength", Range(0, 1)) = 0.42
+        _GrassVariation ("Grass variation", Range(0, 1)) = 0
         _Smoothness ("Smoothness", Range(0, 1)) = 0.20
     }
     SubShader
@@ -48,6 +49,7 @@ Shader "Tavda3D/URP/LandmarkTriplanar"
                 float _TileScale;
                 float _TexStrength;
                 float _Smoothness;
+                float _GrassVariation;
             CBUFFER_END
 
             Varyings vert(Attributes IN)
@@ -78,6 +80,14 @@ Shader "Tavda3D/URP/LandmarkTriplanar"
                 half3 texZ = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uvZ).rgb;
                 half3 triCol = texX * w.x + texY * w.y + texZ * w.z;
 
+                // Blend a rotated repeat and a low-frequency sample in continuous world space.
+                if (_GrassVariation > 0.5)
+                {
+                    float2 offsetUV = float2(0.8 * uvY.x - 0.6 * uvY.y, 0.6 * uvY.x + 0.8 * uvY.y);
+                    half3 alt = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, offsetUV * 0.93).rgb;
+                    half field = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, offsetUV * 0.083).g;
+                    triCol = lerp(triCol, alt, saturate(field * 3)) * (0.87 + 0.62 * field);
+                }
                 half3 albedo = _BaseColor.rgb * lerp(half3(1.0, 1.0, 1.0), triCol * 1.18, _TexStrength);
 
                 float4 shadowCoord = TransformWorldToShadowCoord(IN.positionWS);

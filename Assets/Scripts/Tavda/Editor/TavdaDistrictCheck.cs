@@ -21,7 +21,7 @@ namespace Tavda3D
             var cells = (List<object>)district["cells"];
             var exits = (List<object>)district["exits"];
             if (exits.Count == 0) throw new Exception("Missing exit test data");
-            bool original = root.loadDistrict;
+            bool original = root.loadDistrict, wasDetailed = root.Detailed;
             var probe = new GameObject("Temporary seam probe");
             try
             {
@@ -32,15 +32,16 @@ namespace Tavda3D
                 root.loadDistrict = true;
                 TavdaQ01Check.Run();
                 if (root.ActiveGroup.childCount != cells.Count) throw new Exception("Cell count");
+                TavdaKirova.Check(root,cam);
                 int modules = 0;
                 foreach (string id in cells)
                 {
                     var tile = root.ActiveGroup.Find(id);
                     if (!tile || tile.childCount == 0) throw new Exception("Missing " + id);
-                    foreach (Transform child in tile)
+                    foreach (var child in tile.GetComponentsInChildren<MeshRenderer>(true))
                     {
                         modules++;
-                        foreach (var mat in child.GetComponent<MeshRenderer>().sharedMaterials)
+                        foreach (var mat in child.sharedMaterials)
                             if (!mat || !mat.shader || !mat.shader.isSupported || ShaderUtil.ShaderHasError(mat.shader))
                                 throw new Exception("Invalid shader on " + child.name);
                     }
@@ -89,13 +90,14 @@ namespace Tavda3D
                         }
                     }
                 }
-                Debug.Log($"[District] {cells.Count} cells, {modules} modules, {cam.teleportPoints.Count} views, {exits.Count*2} legs, {steps} steps, worst XZ miss {maxMiss:F4} m, {failures} failures");
+                Debug.Log($"[District] {cells.Count} cells, {modules} mesh renderers including hidden variants, {cam.teleportPoints.Count} views, {exits.Count*2} legs, {steps} steps, worst XZ miss {maxMiss:F4} m, {failures} failures");
                 if (failures != 0) throw new Exception("District traversal failed");
             }
             finally
             {
                 UnityEngine.Object.DestroyImmediate(probe);
                 if (root.loadDistrict != original) { root.loadDistrict = original; root.Rebuild(); }
+                root.ShowKirova(wasDetailed);
                 cam.MoveTo(cam.teleportPoints[0]);
             }
         }

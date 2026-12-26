@@ -6,6 +6,8 @@ Open Assets/Scenes/TavdaMain.unity and press Play. Tab opens the route list. Sel
 
 ![Unity district preview](captures/district.png)
 
+For the current Kirova layer, updated counts and controls see [Q01.12](../Q02/INTEGRATION.md). The baseline evidence below refers to Q01.11.
+
 ## Integration
 
 The [input revisions](district_inputs.json) freeze Q02 on Kirova, Q03 east along Kirova, Q04 east of school and Q06 north. Their reviews and setup notes describe the standalone inputs at handoff. This report supersedes earlier integration blockers for the specific tests below. Preserve independent survey concerns. [Q02](../Q02/SOURCES.md) · [Q03](../Q03/SOURCES.md) · [Q04](../Q04/SOURCES.md) · [Q06](../Q06/REVIEW.md) · [Q01](SOURCES.md)

@@ -12,6 +12,6 @@
  ["Facades and rooms","Check entrances, windows and levels. Distinguish photos by address.","Official facade photos and area figures are available. Verify window axes, finish color, roof and room layout. Distinguish numbers 27 and 29."],
  ["Yards and street details","Review all nine sectors in photos. Record signs, parking, flower beds, road condition and fences.","WEB-12 supports the crossing, west rail and sign in QA2. Six illustrative cars now have closed bodies. Potholes and remaining street details need evidence."],
  ["Neighbor seams","Compare boundary profiles, surfaces and shared objects with adjacent models.","Five loaded borders passed both mesh and traversal checks. Q08, property boundaries and detailed streetscape continuity remain open."],
- ["Unity checks","Verify import, rebuild, Play Mode, PhysX, shaders, routes and Profiler.","Q01.11 switched modes, visited 23 presets and passed 36 crossing legs in Play Mode. Check physical controls, Player views, full routes and performance."]
+ ["Unity checks","Verify import, rebuild, Play Mode, PhysX, shaders, routes and Profiler.","Q01.12 visited 47 presets, compared Kirova layers and passed 36 crossing legs and 68 wall probes in Play Mode. Check physical controls, Player views, full routes and performance."]
  ]
 }

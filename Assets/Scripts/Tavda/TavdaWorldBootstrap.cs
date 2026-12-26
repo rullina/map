@@ -10,6 +10,19 @@ namespace Tavda3D
     public sealed class TavdaWorldBootstrap : MonoBehaviour
     {
         public bool loadDistrict;
+        public TavdaKirova Kirova { get; private set; }
+        GameObject proxies;
+        public bool Detailed { get; private set; } = true;
+
+        public void ShowKirova(bool detailed)
+        {
+            if (!Kirova) return;
+            Detailed = detailed;
+            if (detailed) proxies.SetActive(false);
+            Kirova.gameObject.SetActive(detailed);
+            if (!detailed) proxies.SetActive(true);
+            Physics.SyncTransforms();
+        }
         public Transform ActiveGroup { get; private set; }
         public bool buildOnStart = true;
         public bool showVegetation = true;
@@ -32,10 +45,46 @@ namespace Tavda3D
 
             Debug.Log($"[Q01] Unity {Application.unityVersion}. Starting Q01.");
             Rebuild();
+            // Match the fixed sky for inspection lighting. No capture time is implied.
+            var sun = RenderSettings.sun ? RenderSettings.sun : FindFirstObjectByType<Light>();
+            if (sun && sun.type==LightType.Directional && sky)
+                sun.transform.rotation = Quaternion.LookRotation(-(Vector3)sky.GetVector("_SunDir"));
+            if (Kirova)
+            {
+                var cam = Camera.main.GetComponent<TavdaFreeCameraController>();
+                var opening = cam.teleportPoints.Find(p => p.Name == "Kirova · 57 and 59");
+                if (Array.IndexOf(Environment.GetCommandLineArgs(),"-checkKirova") >= 0)
+                {
+                    TavdaKirova.Check(this,cam);
+                    cam.MoveTo(opening);
+                    StartCoroutine(ComparePlayer(cam));
+                }
+                else cam.MoveTo(opening);
+            }
+        }
+
+        // Explicit desktop QA mode only. Save matched Player views beside the build log.
+        System.Collections.IEnumerator ComparePlayer(TavdaFreeCameraController cam)
+        {
+            var position=cam.transform.position;
+            var rotation=cam.transform.rotation;
+            foreach (bool detailed in new[]{false,true})
+            {
+                ShowKirova(detailed);
+                yield return new WaitForSecondsRealtime(1);
+                if (Vector3.Distance(position,cam.transform.position)>.001f ||
+                    Quaternion.Angle(rotation,cam.transform.rotation)>.01f)
+                    throw new InvalidOperationException("Comparison moved the camera");
+                string file=detailed ? "TavdaStudy.png" : "TavdaPrevious.png";
+                ScreenCapture.CaptureScreenshot(Path.Combine(Path.GetDirectoryName(Application.consoleLogPath),file));
+                yield return new WaitForSecondsRealtime(1);
+            }
+            Debug.Log("[Kirova] Player comparison complete at "+position);
         }
 
         void Update()
         {
+            if (Input.GetKeyDown(KeyCode.K)) ShowKirova(!Detailed);
             if (Input.GetKeyDown(KeyCode.B)) showIllustrativeDetails = !showIllustrativeDetails;
             SetVisible(optional, showIllustrativeDetails);
             if (Input.GetKeyDown(KeyCode.V)) showVegetation = !showVegetation;
@@ -73,6 +122,8 @@ namespace Tavda3D
             var green = new List<GameObject>();
             var props = new List<GameObject>();
             Transform school = null;
+            TavdaKirova row = null;
+            GameObject baseline = null;
             static Vector3 Origin(Row item)
             {
                 var p = (List<object>)item["origin_world"];
@@ -96,6 +147,18 @@ namespace Tavda3D
                     var tile = new GameObject(id) { isStatic = true };
                     tile.transform.SetParent(group.transform,false);
                     if (id == "Q01") school = tile.transform;
+                    if (id == "Q02")
+                    {
+                        baseline = new GameObject("Previous street");
+                        baseline.transform.SetParent(tile.transform,false);
+                        baseline.SetActive(!Detailed);
+                        row = new GameObject("Kirova 2018-19").AddComponent<TavdaKirova>();
+                        row.transform.SetParent(tile.transform,false);
+                        row.gameObject.SetActive(Detailed);
+                        var sites = new HashSet<int>();
+                        foreach (object h in (List<object>)manifest["house_ids"]) sites.Add(Convert.ToInt32(h));
+                        row.Build(sites,shader,tri,materials,fresh,green,props);
+                    }
                     foreach (Row item in items)
                     {
                         string file = (string)item["cache"];
@@ -107,7 +170,8 @@ namespace Tavda3D
                             throw new InvalidDataException("Wrong vertex count in " + file);
                         var pos = Origin(item);
                         bool isGround = file == prefix + "ground.bytes";
-                        var part = TavdaQuarterMesh.InstantiatePart(data,tile.transform,Path.GetFileNameWithoutExtension(file),
+                        var parent = id=="Q02" && !isGround ? baseline.transform : tile.transform;
+                        var part = TavdaQuarterMesh.InstantiatePart(data,parent,Path.GetFileNameWithoutExtension(file),
                             pos,shader,tri,materials,fresh,!isGround);
                         // One continuous collider covers all roads, paint and terrain in the selection.
                         if (file == "q01_ground.bytes")
@@ -134,6 +198,7 @@ namespace Tavda3D
             }
             catch
             {
+                if (row) row.Release();
                 Destroy(group);
                 foreach (var mesh in fresh) Destroy(mesh);
                 throw;
@@ -144,6 +209,9 @@ namespace Tavda3D
                 Destroy(ActiveGroup.gameObject);
                 foreach (var mesh in meshes) Destroy(mesh);
             }
+            if (Kirova) Kirova.Release();
+            Kirova = row;
+            proxies = baseline;
             ActiveGroup = group.transform;
             ActiveTile = school;
             meshes = fresh;
@@ -157,7 +225,8 @@ namespace Tavda3D
             first.SetActive(false);
             second.SetActive(false);
             group.SetActive(true);
-            Debug.Log($"[Tavda] {cells.Count} cells, {owners.Count} buildings, {seen.Count} modules.");
+            Debug.Log($"[Tavda] {cells.Count} cells, {owners.Count} site IDs, {seen.Count} base modules. " +
+                (row ? $"Kirova {row.Sites.Length} sites, {row.Triangles} triangles, {row.Solids} colliders." : ""));
             Physics.SyncTransforms();
             var skyShader=Shader.Find("Tavda3D/URP/SkyDayStatic");
             if (!sky && skyShader)
@@ -208,6 +277,7 @@ namespace Tavda3D
                 new TavdaTeleportPoint {Name="Rabochaya · Uphill", FollowGround=true, Position=Eye(-1296.2f,-501f), LookTarget=Eye(-1337.6f,-357.8f), VerticalFieldOfView=42f}
             };
             cam.DistrictLoaded = loadDistrict;
+            cam.Source = this;
             if (loadDistrict)
             {
                 cam.teleportPoints.Add(new TavdaTeleportPoint {
@@ -227,6 +297,25 @@ namespace Tavda3D
                 Street("Rabochaya · Q01 to Q06", -1310f,-454.4f,-1247f,-665f);
                 Street("Q06 · Northern descent", -1352.005f,-713.552f,-1345.41f,-737.666f);
                 Street("Proletarskaya · Q03 to Q04", -889f,-168.2f,-857f,-286f);
+                if (Kirova)
+                {
+                    void View(string label,float x,float z,float bearing,float fov,float pitch=-2f,float lift=0)
+                    {
+                        var origin=Eye(x,z)+Vector3.up*lift;
+                        cam.teleportPoints.Add(new TavdaTeleportPoint {
+                            Name="Kirova · "+label, Position=origin,
+                            LookTarget=origin+Quaternion.Euler(pitch,180f-bearing,0)*Vector3.forward*16f,
+                            VerticalFieldOfView=fov });
+                    }
+                    View("57 and 59",-1134,-145,4,45,-5);
+                    View("57 west · uncertain",-1164.5f,-157,16.2f,36);
+                    View("57 east · candidate",-1146.8f,-152,16.7f,37);
+                    View("59 · construction study",-1133,-148,20,46,-5);
+                    View("Behind 57 and 59",-1135,-192,197,55,4,2);
+                    View("Roof lines",-1142,-171,0,56,81,40);
+                    foreach (var site in Kirova.Sites)
+                        View(site.label,site.front[0],site.front[1],site.front[2],40,-3);
+                }
             }
             cam.MoveTo(cam.teleportPoints[0]);
         }
