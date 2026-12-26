@@ -1,6 +1,6 @@
 # Tavda Atlas · Q01.8
 
-2026-12-19 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
+2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 Unity **6000.3.30f1** · URP 17.3.0
 
@@ -55,9 +55,13 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Journal
 
+### E-24 · Q01 · 2026-12-26 · Simpler chat setup
+
+Removed the identity prompt and the related handoff restrictions. Assignment ownership is unchanged. [Materials](../AGENTS.md)
+
 ### E-23 · Q01 · 2026-12-25 · Agent reading and merge safeguards
 
-Moved task-specific instructions behind required links. Kept name and assignment rules. No change to model evidence or acceptance. [Materials](../AGENTS.md)
+Moved task-specific instructions behind required links. Kept assignment rules. No change to model evidence or acceptance. [Materials](../AGENTS.md)
 
 ### E-22 · Q01 · 2026-12-25 · Shared English guidance
 
@@ -71,9 +75,9 @@ Translated agent prompts and checklist guidance. Kept checklist indices and revi
 
 Only explicit owner permission allows taking over or duplicating assigned work, even in part or before ВЗЯЛ. When blocked, await reassignment and continue independent work. [Materials](../AGENTS.md)
 
-### E-19 · Q01 · 2026-12-21 · Consistent name request
+### E-19 · Q01 · 2026-12-21 · Chat setup (retired)
 
-The owner names the worker directly in the receiving chat. Without a name open the K01_CHAT_NAME_REQUIRED_V1 input. [Materials](../AGENTS.md)
+Superseded by E-24. [Materials](../AGENTS.md)
 
 ### E-18 · Q01 · 2026-12-20 · Handoff model and effort
 

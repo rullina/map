@@ -1,5 +1,5 @@
 {
- "schema":"tavda-atlas-v1","version":"Q01.8","date":"2026-12-19","project":"Тавда 1:1","active":["Q01"],
+ "schema":"tavda-atlas-v1","version":"Q01.8","date":"2026-12-26","project":"Тавда 1:1","active":["Q01"],
  "grid":{"crs":"local spherical tangent approximation","origin":[58.04342,65.274283],"scale":[58918.784086,111319.490793],"axis":["east","up","south"],"originQ01":[-1219,-356],"cell":300,"heightBase":44,"bounds":[-3469,-3806,6731,6394]},
  "facts":{"buildings":40,"axes":12,"ground_m2":90000,"height_m":[73.23,81.00],"samples":16758,"seams":16,"borderSamples":1324,"editorVersion":"6000.3.30f1","urpVersion":"17.3.0","editorTested":true,"editorTestedCommit":"0c8ed0f9b4b612b38c5f19104cba1d563b0acfdb","floorPlanVerified":false},
  "tasks":[
@@ -13,11 +13,12 @@
   ["T-07","Q01","P1","done","Isolate the first cell","One cell remains in the project. The map background moved outside Unity.","docs/Q01/validation.txt"]
  ],
  "events":[
-  ["E-23","2026-12-25","Q01","Agent reading and merge safeguards","Moved task-specific instructions behind required links. Kept name and assignment rules. No change to model evidence or acceptance.","AGENTS.md"],
+  ["E-24","2026-12-26","Q01","Simpler chat setup","Removed the identity prompt and the related handoff restrictions. Assignment ownership is unchanged.","AGENTS.md"],
+  ["E-23","2026-12-25","Q01","Agent reading and merge safeguards","Moved task-specific instructions behind required links. Kept assignment rules. No change to model evidence or acceptance.","AGENTS.md"],
   ["E-22","2026-12-25","Q01","Shared English guidance","Centralized the agent rule and translated technical reviews, source guidance and Atlas records. Preserved identifiers, decisions, check status and Unity evidence. No new model or acceptance claims.","AGENTS.md"],
   ["E-21","2026-12-25","Q01","English task and verification guidance","Translated agent prompts and checklist guidance. Kept checklist indices and reviewed the Q01 evidence against the recorded revision. No new Unity acceptance.","docs/WORKFLOW.md"],
   ["E-20","2026-12-21","Q01","Assignment ownership","Only explicit owner permission allows taking over or duplicating assigned work, even in part or before ВЗЯЛ. When blocked, await reassignment and continue independent work.","AGENTS.md"],
-  ["E-19","2026-12-21","Q01","Consistent name request","The owner names the worker directly in the receiving chat. Without a name open the K01_CHAT_NAME_REQUIRED_V1 input.","AGENTS.md"],
+  ["E-19","2026-12-21","Q01","Chat setup (retired)","Superseded by E-24.","AGENTS.md"],
   ["E-18","2026-12-20","Q01","Handoff model and effort","Recommend a model and effort for remaining work in assignments and transfers.","AGENTS.md"],
   ["E-17","2026-12-19","Q01","Source attribution check","Main gained a CSV checker, instructions and a synthetic example. Twelve Python tests passed.","https://github.com/rullina/map/pull/16"],
   ["E-16","2026-12-19","Q01","Local backup protection","Git ignores dated backups in subdirectories. The index check catches forced additions.","https://github.com/rullina/map/pull/17"],
