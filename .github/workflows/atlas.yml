@@ -7,6 +7,11 @@ on:
       - '.github/workflows/atlas.yml'
       - 'index.html'
       - 'map/**'
+      - 'cells/**'
+      - 'tools/cell.py'
+      - 'tools/assemble.py'
+      - 'tools/test_live.py'
+      - '.github/workflows/live.yml'
       - 'docs/ATLAS.md'
       - 'docs/IDEAS.md'
       - 'docs/WEB_BACKLOG.md'
@@ -29,6 +34,11 @@ on:
       - '.github/workflows/atlas.yml'
       - 'index.html'
       - 'map/**'
+      - 'cells/**'
+      - 'tools/cell.py'
+      - 'tools/assemble.py'
+      - 'tools/test_live.py'
+      - '.github/workflows/live.yml'
       - 'docs/ATLAS.md'
       - 'docs/IDEAS.md'
       - 'docs/WEB_BACKLOG.md'
@@ -64,6 +74,10 @@ jobs:
           python-version: '3.12'
       - name: Check generated Atlas files
         run: python map/build.py --check
+      - name: Test cell claims and Q01 assembly
+        run: |
+          python tools/test_live.py -v
+          python tools/assemble.py Q01 --out "$RUNNER_TEMP/district"
       - name: Test terrain boundary preflight
         run: |
           python tools/check_border_profile.py --neighbor Q02
@@ -74,6 +88,11 @@ jobs:
       - name: Install Chromium test dependencies
         run: |
           python -m pip install -r tools/requirements-atlas.txt
-          python -m playwright install --with-deps --only-shell chromium
+          if browser=$(command -v google-chrome); then
+            "$browser" --version
+            echo "CHROMIUM=$browser" >> "$GITHUB_ENV"
+          else
+            python -m playwright install --with-deps --only-shell chromium
+          fi
       - name: Test offline progress import in desktop Chromium
         run: python tools/test_progress_import.py -v

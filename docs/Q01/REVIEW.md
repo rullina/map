@@ -150,3 +150,13 @@ Own north and west edges. Join continuous surfaces at boundaries. Building 27484
 The original description conflated the kilometer chunk and replacement area. Missing task history makes this a possible cause only. Source limits constrain heights, tree species and decoration. Compilation failures, missing road segments, incorrect north and mismatched terrain sampling were implementation errors. Preserve one origin, separate modules, ID checks and reproducible generation.
 
 [Outlines](buildings.csv) · [Roads](roads.csv) · [Node heights](junctions.csv) · [Imagery comparison](visual_check.csv) · [Address checks](addresses.csv) · [Exits](seams.csv) · [Profiles](border_heights.csv)
+
+### Stadium · Q01.9
+
+[Updated school view](../views/fresh_bird.webp) · [Pitch and track](../views/fresh_sport.webp) · [Overhead](../views/fresh_top.webp)
+
+The school photograph shows a red pitch surround, two running lanes, curved penalty areas, striped frames, tall screens and braced lights. Replaced the rectangular goal areas and plain frames, added lane lines, screen threads and light brackets. Estimated field proportions, 3 m goal openings and post spacing are modeling choices. Screen threads and painted bands are visual only. The terrain collider remains continuous. Real post spacing, individual trees, asphalt margins, drainage, accessibility ramp location and neighboring elevations remain unresolved.
+
+The Q01.9 buffers contain 108,577 triangles across all alternatives and 79,829 on the decorated exterior. Both offline builds matched. [Validation](validation.txt) covers 40 footprints, 12 axes and both sign lines. [Terrain checks](terrain_check.txt) cover 17,010 samples and 16 exits. Blender 4.3.2 rendered the updated views directly from the caches with [render.py](../../tools/Q01/render.py). Interior and gate views retain their earlier geometry. No Q01.9 Unity run or complete street survey is recorded.
+
+Reproduce with `blender -b -t 2 -P tools/Q01/render.py -- ../views` from the repository root. Cameras and framing are in the script. Use the result to review placement, not Unity shading or performance.

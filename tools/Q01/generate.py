@@ -249,32 +249,55 @@ def addSchool():
     court2=rect(local(-22.8,19.0),u,29,14.7)
     interior=rect(local(-7.25,48),u,60.4,26).buffer(1.2,quad_segs=4)
     track=interior.buffer(2.9,quad_segs=6).difference(interior)
-    drape('stadium_track_clay',track.union(court).union(court2))
+    # The school photograph shows a red apron, a separate two-lane loop,
+    # curved goal areas and striped frames. Dimensions remain estimates.
+    apron=pitch.buffer(1.45,join_style=2)
+    drape('stadium_track_clay',track.union(court).union(court2).union(apron.difference(pitch)))
     drape('stadium_grass',pitch)
-    for c in (pitch,court,court2):
-        drape('paint_sport',c.buffer(-.53).boundary.buffer(.066,join_style=2))
-    fieldLine(local(1.8,38.54),local(1.8,57.46))
-    drape('paint_sport',Point(local(1.8,48)).buffer(2.94,quad_segs=9).boundary.buffer(.063,join_style=2))
+    for delta in (.09,1.45,2.81):
+        drape('paint_sport',interior.buffer(delta,quad_segs=6).boundary.buffer(.048))
+    for c in (court,court2):
+        drape('paint_sport',c.buffer(-.53).boundary.buffer(.054,join_style=2))
+    fieldLine(local(-35.07,48),local(-20.53,48))
+    drape('paint_sport',Point(local(-27.8,48)).buffer(1.77,quad_segs=16).boundary.buffer(.052))
+    fieldLine(local(1.8,38.07),local(1.8,57.93))
+    drape('paint_sport',Point(local(1.8,48)).buffer(2.94,quad_segs=16).boundary.buffer(.063))
     for s in (-1,1):
-        x=1.8+s*19.20
-        for n in [43,53]:fieldLine(local(x,n),local(x-s*4.7,n))
-        fieldLine(local(x-s*4.7,43),local(x-s*4.7,53))
-        a=local(x,46);b=local(x,50);y=max(H(a),H(b))+2.09
-        for p in [a,b]:solid('goal_white',p,.10,.10,H(p)-.1,y,u)
-        beam('goal_white',a,b,.105,y-.05,y+.05)
+        x=1.8+s*19.70
+        arc=LineString([local(x,46.5),local(x,49.5)]).buffer(4.75,quad_segs=16).boundary
+        drape('paint_sport',arc.buffer(.06).intersection(pitch))
+        a=local(x,46.5);b=local(x,49.5)
+        ground=max(H(a),H(b));y=ground+2.05
+        for p in (a,b):
+            # A continuous post supports the alternating paint bands.
+            solid('goal_white',p,.10,.10,H(p)-.1,ground+2,u)
+            for j in range(0,10,2):
+                solid('paint_goal',p,.104,.104,ground+.2*j,ground+.2*(j+1),u)
+        for j in range(15):
+            solid('goal_white' if j%2==0 else 'metal_fence_dark',local(x,46.6+.2*j),.10,.20,y-.05,y+.05,u)
     # Higher protective screens and paired light heads visible on the stadium photograph.
     for side in [-1,1]:
         x=1.8+side*20.11
-        for j in range(7):
-            a=local(x,37.65+j*3.45)
+        for j in range(9):
+            a=local(x,37.65+j*20.70/8)
             trunk('court_screen',a,.055,H(a)-.32,H(a)+4.7,6)
-        for j in range(12):
-            a=local(x,37.65);b=local(x,58.35);k=.32+j*.392
+        # Fine vertical threads are visual details without collision.
+        for j in range(1,80):
+            if j%10==0:continue
+            a=local(x,37.65+j*20.70/80);b=a+N*.014
+            for start,end in ((a,b),(b,a)):
+                wall('court_net',start,end,H(a)+.06,H(a)+4.68)
+        for j in range(18):
+            a=local(x,37.65);b=local(x,58.35);k=.05+j*.27
             wall('court_screen',a,b,H(a)+k,H(a)+k+.024,H(b)+k,H(b)+k+.024)
             wall('court_screen',b,a,H(b)+k,H(b)+k+.024,H(a)+k,H(a)+k+.024)
         a=local(1.8+side*12.0,63.5);h=H(a)
         trunk('metal_pole',a,.096,h-.24,h+8.4)
         solid('metal_pole',a,2.7,.096,h+8.3,h+8.42,u)
+        for sign in (-1,1):
+            p=a+sign*.48*u
+            for start,end,lo,hi in [(a,p,7.65,8.3),(p,a,8.3,7.65)]:
+                wall('lamp_brace',start,end,h+lo,h+lo+.05,h+hi,h+hi+.05)
         for off in (-1,1):solid('goal_white',a+u*off,.75,.33,h+8.16,h+8.38,u,True)
     return track.union(interior).union(court2)
 sport=addSchool()

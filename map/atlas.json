@@ -1,9 +1,9 @@
 {
- "schema":"tavda-atlas-v1","version":"Q01.8","date":"2026-12-26","project":"Тавда 1:1","active":["Q01"],
+ "schema":"tavda-atlas-v1","version":"Q01.9","date":"2026-12-26","project":"Тавда 1:1","active":["Q01"],
  "grid":{"crs":"local spherical tangent approximation","origin":[58.04342,65.274283],"scale":[58918.784086,111319.490793],"axis":["east","up","south"],"originQ01":[-1219,-356],"cell":300,"heightBase":44,"bounds":[-3469,-3806,6731,6394]},
- "facts":{"buildings":40,"axes":12,"ground_m2":90000,"height_m":[73.23,81.00],"samples":16758,"seams":16,"borderSamples":1324,"editorVersion":"6000.3.30f1","urpVersion":"17.3.0","editorTested":true,"editorTestedCommit":"0c8ed0f9b4b612b38c5f19104cba1d563b0acfdb","floorPlanVerified":false},
+ "facts":{"buildings":40,"axes":12,"ground_m2":90000,"height_m":[73.23,81.00],"samples":17010,"seams":16,"borderSamples":1324,"editorVersion":"6000.3.30f1","urpVersion":"17.3.0","editorTested":true,"editorTestedCommit":"0c8ed0f9b4b612b38c5f19104cba1d563b0acfdb","floorPlanVerified":false},
  "tasks":[
-  ["T-01","Q01","P0","wip","Verify in Unity","At 0c8ed0f the Win64 Player built with zero errors and warnings. Both passes succeeded. Check the Q01.8 sign, the right mouse button in Player and the remaining views and layers per protocol.","docs/Q01/REVIEW.md"],
+  ["T-01","Q01","P0","wip","Verify in Unity","At 0c8ed0f the Win64 Player built with zero errors and warnings. Both passes succeeded. Check the Q01.9 stadium and sign, the right mouse button in Player and the remaining views and layers per protocol.","docs/Q01/REVIEW.md"],
   ["T-08","Q01","P0","wip","Compare the build with published views","At 0c8ed0f Game and Player matched byte for byte at 1344 × 814. Orientation and A/D were confirmed. The corrected Q01.8 sign cache passed the lettering check. Capture Game and Player frames and test the right mouse button in Player.","docs/Q01/REVIEW.md"],
   ["T-02","Q01","P0","wip","Check intersection alignment","At Pushkina and Narodnaya, WV02 on 2021-04-15 gave 2.1 m and WV03 on 2024-09-20 gave 13.1 m. Obtain ground control or an independently georeferenced orthophoto.","docs/Q01/visual_check_wayback.csv"],
   ["T-03","Q01","P1","wip","Survey all nine sectors","Use the sector checklist for each 100 m square. Verify ground, facades, paths, street furniture and individual plants against located photos. Record gaps separately.","docs/Q01/SURVEY.md"],
@@ -12,7 +12,9 @@
   ["T-06","Q01","P1","future","Check boundary seams","Once a neighbor is selected, check all exits, elevations, building ownership and fences.","docs/Q01/seams.csv"],
   ["T-07","Q01","P1","done","Isolate the first cell","One cell remains in the project. The map background moved outside Unity.","docs/Q01/validation.txt"]
  ],
+ "live":{"Q01":{"phase":"blocked","message":"Стадион уточнён по фото. Нужны уличные ракурсы, контроль перекрёстка, запуск Unity и соседние квадраты.","sectors":[]}},
  "events":[
+  ["E-27","2026-12-26","Q01","Stadium and live cell status","Revised the track, striped frames, goal areas and screens using the school photograph. Offline checks sampled 17,010 points. Added a shared work map for Q02–Q11. Field coverage, neighbor traversal and current Unity tests remain open.","docs/Q01/REVIEW.md"],
   ["E-26","2026-12-26","Q01","Photo review by sector","Added 14 topics per sector and linked 40 buildings, 251 illustrative trees and 195 illustrative shrubs to the plan. No new field observations or acceptance marks.","docs/Q01/SURVEY.md"],
   ["E-25","2026-12-26","Q01","Desktop progress report","Added a filterable Q01 report with nine Blender views. Two offline builds reproduced all twelve modules. Unity and the Q02 seam remain open.","index.html"],
   ["E-24","2026-12-26","Q01","Simpler chat setup","Removed the identity prompt and the related handoff restrictions. Assignment ownership is unchanged.","AGENTS.md"],

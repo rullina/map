@@ -81,7 +81,7 @@ namespace Tavda3D
                 name == "sand_road" || name == "unpaved_estimate" || name == "road_shoulder") return false;
             return !(name.StartsWith("print_") || name.StartsWith("bloom_") || name.StartsWith("foliage_") || name.StartsWith("bush_") ||
                      name.StartsWith("paint_") || name.StartsWith("trim_window") ||
-                     name == "road_worn" || name == "glass_s1");
+                     name == "court_net" || name == "road_worn" || name == "glass_s1");
         }
 
         internal static GameObject InstantiatePart(Part data, Transform parent, string name, Vector3 origin,
