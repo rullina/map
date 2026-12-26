@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Tavda | Interior atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192d29;background:#f7f6f0;font:14px "Segoe UI",sans-serif;display:grid;grid-template-columns:316px 1fr;height:100vh;min-width:960px}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;border-radius:7px;padding:9px 12px;font-weight:600}button:hover{background:#dfe8e1}button.on,.primary{background:#164b40;color:white}aside{display:flex;flex-direction:column;border-right:1px solid #cbcfc8;overflow:hidden}header{padding:26px 20px 16px}small,.tag{font:600 11px/1.5 "Segoe UI";letter-spacing:1.3px;text-transform:uppercase;color:#53736b}.mark{display:inline-block;width:14px;height:14px;background:#e76e3e;vertical-align:-2px;margin-right:8px;border-radius:10px 10px 0 0}h1{font:normal 38px/1.1 Georgia;margin:7px 0 12px;letter-spacing:-1.6px}p{line-height:1.52;margin:6px 0 10px}input,select{background:#fff;border:1px solid #d6d9d4;border-radius:7px;padding:10px 12px;width:100%;outline-color:#30816d}nav{display:flex;gap:3px;margin:12px 0 0}nav button{font-size:13px;flex:1;padding:7px}#list{overflow:auto;padding:0 10px 20px;flex:1}#list button{width:100%;text-align:left;display:block;padding:13px;margin:2px 0;line-height:1.34}#list span{display:block;font-size:12px;font-weight:400;margin-top:5px;opacity:.8}#list i{font:600 11px "Segoe UI";float:right;padding:2px 4px;margin-left:6px;color:#c75c2b}#list .on i{color:#f8bf8d}footer{padding:12px 20px;border-top:1px solid #dbded8;font-size:12px;color:#4d625e}main{display:flex;flex-direction:column;min-width:0;min-height:0}.head{padding:18px 22px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}h2{font:normal 24px Georgia;margin:4px 0;letter-spacing:-.5px}.tabs{white-space:nowrap;background:#e6e8e1;padding:3px;border-radius:9px}#stage{position:relative;flex:1;overflow:hidden;background:radial-gradient(ellipse at center,#d1d7cd,#778786);isolation:isolate}canvas{display:block;width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}.bar,.float{display:flex;align-items:center;gap:6px;position:absolute;background:#fbfaf4f5;border-radius:9px;box-shadow:0 2px 12px #14271b1c;padding:5px}.bar{left:18px;top:16px;max-width:64%}.float{right:18px;top:16px}.bar select{max-width:440px;font-size:13px;border:0;min-width:0;background:none}.bar button,.float button{font-size:13px;white-space:nowrap}#guide{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:white;background:#142b29e6;border-radius:8px;font-size:12px;white-space:nowrap;padding:11px 16px;pointer-events:none}#notes,#chooser{position:absolute;right:18px;top:72px;bottom:18px;width:min(410px,82%);background:#fafaf5;box-shadow:0 3px 20px #18251b30;border-radius:10px;overflow:auto;padding:18px 21px;line-height:1.5}#notes p{font-size:13px}h3{margin:14px 0 6px;font:normal 21px Georgia}a{color:#235d51;text-underline-offset:3px;overflow-wrap:anywhere}#bottom{display:flex;gap:15px;padding:16px 22px;align-items:center;min-height:88px}#bottom div{flex:1;min-width:0}#bottom p{font-size:13px;margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#bottom button{border:1px solid #bac9c0}#bottom button:hover{background:#297568;color:white}#attribution{position:absolute;bottom:0;right:0;background:#f6f4ec;padding:4px;font-size:11px}[hidden]{display:none!important}#alert{position:absolute;top:40%;left:20%;right:20%;text-align:center;padding:20px;background:#fff;border-radius:8px}
+</style>
+<aside><header><small><b class="mark"></b>Tavda &nbsp; / &nbsp; Field atlas</small><h1>Interiors</h1><p id="stats"></p><input type="search" placeholder="Find a venue or street" id="search"><nav><button id="built" class="on">3D studies</button><button id="all">All venues</button></nav></header><div id="list"></div><footer id="count"></footer></aside>
+<main><div class="head"><div><small id="address"></small><h2 id="title"></h2></div><div class="tabs"><button id="walk">Walk</button><button id="orbit">Overview</button><button id="city">City map</button></div></div>
+<div id="stage"><canvas id="gl"></canvas><canvas id="plan" hidden></canvas>
+<div class="bar" id="bar"><button id="prev" aria-label="Previous view">‹</button><select id="room" aria-label="Select view"></select><button id="next" aria-label="Next view">›</button></div>
+<div class="float"><button id="reset">Reset</button><button id="evidence">Sources</button></div><div id="guide"></div><a hidden id="attribution" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a><div id="alert" hidden></div><div id="notes" hidden></div><div id="chooser" hidden></div></div>
+<div id="bottom"><div><small id="tag"></small><p id="summary"></p></div><button id="details">Evidence &amp; limits</button></div></main>
+<!-- @@LICENSE@@ -->
+<script>@@THREE@@</script><script>
+const data=@@DATA@@, $=id=>document.getElementById(id), el=(tag,str)=>{let x=document.createElement(tag);x.textContent=str;return x}, places=data.places, views=data.views, studied=places.filter(p=>p.rooms.length), D=Math.PI/180;
+let place,view,index,mode='walk',only=true,drag=null,keys={},px,py,pz,yaw,pitch,dist,center,radius,mapX,mapZ,zoom,pins=[],dirty=true,scene,render,camera,obstacles=[];
+$('stats').textContent=views.length+' views across '+studied.length+' venues. All dimensions are estimates.';
+function list(){
+ const query=$('search').value.toLowerCase().trim();$('list').replaceChildren();let n=0;
+ for(const p of only?studied:places){
+ if(![p.name,p.address,p.category,p.location?.cell].join(' ').toLowerCase().includes(query))continue;
+ n++;let b=el('button','');if(p.rooms.length)b.append(el('i',p.rooms.length+' × 3D'));b.append(document.createTextNode(p.name),el('span',p.address||'Address unresolved'));b.classList.toggle('on',p===place);b.onclick=()=>select(p,0);$('list').append(b)}
+ $('count').textContent=n+' shown   /   '+places.length+' venue records';$('all').classList.toggle('on',!only);$('built').classList.toggle('on',only);
+}
+$('all').onclick=()=>{only=false;list()};$('built').onclick=()=>{only=true;list()};$('search').oninput=list;
+function select(p,i){
+ place=p;index=i;view=views.find(v=>v.id===p.id+'-'+String(i+1).padStart(2,'0'));$('title').textContent=p.name;$('address').textContent=[p.address,p.location?.cell].filter(Boolean).join('   /   ');
+ $('room').replaceChildren(...p.rooms.map((r,j)=>new Option((j+1)+'   '+r.name,j)));$('room').value=i;
+ $('notes').hidden=true;$('notes').replaceChildren(el('small','Reference record'),el('h3',p.name),el('p',p.observed));
+ if(view)$('notes').append(el('h3','Modeled view'),el('p',p.rooms[i].basis));
+ $('notes').append(el('h3','What remains unknown'),el('p',p.unknown));
+ let loc=p.location;$('notes').append(el('h3','Building match'),el('p',loc?.x!=null?loc.cell+' · '+(loc.osm?'OSM '+loc.osm:loc.atlas)+' · '+loc.match+'. '+loc.reason:loc?.reason||'Unconfirmed'));
+ p.sources.forEach((s,j)=>{let a=el('a',(j+1)+'. '+new URL(s.url).hostname+' ↗');a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';$('notes').append(a,el('p',s.kind+' · '+(s.date||'Date unknown')+' — '+s.note))});
+ $('tag').textContent=view?'Partial reconstruction   /   '+view.parts.length.toLocaleString()+' parts':'Research only   /   No room model';
+ $('summary').textContent=view?p.rooms[i].basis:p.observed;list();if(view&&render)model();change(view&&render?'walk':'city');
+}
+function step(n){let k=(views.indexOf(view)+n+views.length)%views.length,v=views[k];let p=places.find(p=>p.id===v.id.slice(0,-3));select(p,Number(v.id.slice(-2))-1);$('list').querySelector('.on')?.scrollIntoView({block:'nearest'})}
+$('room').onchange=e=>select(place,+e.target.value);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('details').onclick=$('evidence').onclick=()=>{$('chooser').hidden=true;$('notes').hidden=!$('notes').hidden};
+function change(m){
+ $('chooser').hidden=true;mode=m;keys={};const city=m==='city';$('gl').hidden=city;$('plan').hidden=!city;$('attribution').hidden=!city;$('bar').hidden=city;
+ for(let b of ['walk','orbit','city']){$(b).classList.toggle('on',b===m);$(b).disabled=b!=='city'&&(!view||!render)}
+ $('guide').textContent=city?(place.location?.x!=null?'Orange ring · building candidate   /   Drag · scroll · choose a pin':'No confirmed location   /   Drag · scroll · choose a pin'):m==='walk'?'Drag to look    ·    WASD to walk    ·    Scroll to zoom    ·    R to reset':'Drag to orbit    ·    Scroll to zoom    ·    R to reset';reset()
+}
+for(let m of ['walk','orbit','city'])$(m).onclick=()=>change(m);
+function reset(){dirty=true;if(mode==='city'){mapX=place.location?.x??-640;mapZ=place.location?.z??-410;zoom=place.location?.x!=null?.56:.28;return}
+ camera.fov=mode==='walk'?view.fov:46;camera.updateProjectionMatrix();px=view.eye.x;py=view.eye.y;pz=view.eye.z;yaw=mode==='walk'?view.yaw*D:-.55;pitch=mode==='walk'?view.pitch*D:.62;dist=radius*2.6
+}
+$('reset').onclick=reset;
+function material(p){
+ const c=new THREE.Color(p.color);
+ let m=new THREE.MeshStandardMaterial({color:c,roughness:p.finish==='metal'?.35:.78,metalness:p.finish==='metal'?.24:0});
+ if(p.finish==='clear'){m.transparent=true;m.opacity=.16;m.depthWrite=false;m.roughness=.15}
+ if(p.finish==='light'){m.emissive.copy(c);m.emissiveIntensity=.7}
+ m.onBeforeCompile=s=>{
+ s.vertexShader='varying vec3 worldP;\n'+s.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nworldP=(modelMatrix*vec4(transformed,1.)).xyz;');
+ s.fragmentShader='varying vec3 worldP;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat fine=fract(sin(dot(floor(worldP*210.),vec3(12.9898,78.233,43.197)))*43758.5453);diffuseColor.rgb*=.974+.052*fine;'+(p.finish==='wood'?'diffuseColor.rgb*=.97+.03*sin(260.*(worldP.y+worldP.z)+sin(worldP.x*14.));':''))
+ }; m.customProgramCacheKey=()=>p.finish==='wood'?'oak':'plain';return m
+}
+function model(){
+ if(scene){scene.traverse(x=>{x.geometry?.dispose();x.material?.dispose();x.shadow?.dispose()})}
+ scene=new THREE.Scene();scene.add(new THREE.HemisphereLight(0xfff9f1,0xc9cbd2,1.84));
+ const box=new THREE.Box3(),mats=new Map(),group=new THREE.Group();obstacles=[];scene.add(group);
+ for(let p of view.parts){
+ const {x:w,y:h,z:d}=p.size,c=p.center;let key=p.color+p.finish;
+ if(!mats.has(key))mats.set(key,material(p));
+ let g=p.shape==='cylinder'?new THREE.CylinderGeometry(w/2,w/2,h,24).scale(1,1,d/w):new THREE.BoxGeometry(w,h,d);
+ let obj=new THREE.Mesh(g,mats.get(key));obj.position.set(c.x,c.y,-c.z);obj.rotation.y=-p.yaw*D;obj.receiveShadow=true;obj.castShadow=p.finish!=="clear"&&c.y-h/2<view.eye.y+.38&&c.y+h/2>.04&&Math.max(w,d)<20;group.add(obj);
+ if(p.solid)obstacles.push([c.x,c.z,w*p.proxy/2,d*p.proxy/2,Math.cos(p.yaw*D),Math.sin(p.yaw*D)])
+ }
+ box.setFromObject(group);center=box.getCenter(new THREE.Vector3());radius=Math.max(box.getSize(new THREE.Vector3()).length()/2,1);
+ let sun=new THREE.DirectionalLight(0xffecd6,1.88);sun.position.copy(center).add(new THREE.Vector3(-.45,1,.46).multiplyScalar(radius*2));sun.target.position.copy(center);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.bias=-.00035;sun.shadow.normalBias=.007;
+ Object.assign(sun.shadow.camera,{left:-radius,right:radius,bottom:-radius,top:radius,near:.05,far:radius*6});sun.shadow.camera.updateProjectionMatrix();scene.add(sun,sun.target);
+ let light=new THREE.PointLight(0xfff2dd,4.3,14,1.45);light.position.set(view.eye.x,view.eye.y+.6,-view.eye.z);scene.add(light);render.shadowMap.needsUpdate=true;
+}
+let edgeTimer;
+function can(x,z){
+ if(x<view.left||x>view.right||z<view.near||z>view.far){
+   $('guide').textContent='Study boundary · Open edges are unverified';clearTimeout(edgeTimer);
+   edgeTimer=setTimeout(()=>{if(mode==='walk')$('guide').textContent='Drag to look    ·    WASD to walk    ·    Scroll to zoom    ·    R to reset'},800);return false
+ }
+ for(const [cx,cz,w,d,c,s] of obstacles){let u=x-cx,v=z-cz;if(Math.max(0,Math.abs(u*c-v*s)-w)**2+Math.max(0,Math.abs(v*c+u*s)-d)**2<.19**2)return false}return true
+}
+function choosePin(x,y){
+ const distance=r=>Math.hypot(r.x-x,r.y-y);
+ const hit=pins.filter(r=>distance(r)<12).sort((a,b)=>distance(a)-distance(b))[0];if(!hit)return;
+ const options=pins.filter(t=>t.x===hit.x&&t.y===hit.y).map(t=>t.p).sort((a,b)=>b.rooms.length-a.rooms.length||a.name.localeCompare(b.name));
+ if(options.length===1){select(options[0],0);return}
+ $('notes').hidden=true;const menu=$('chooser');menu.hidden=false;menu.replaceChildren(el('small','Shared location'),el('h3',options.length+' venue records'));
+ for(let p of options){
+   let b=el('button',p.name+' · '+(p.rooms.length?p.rooms.length+' views':'Record'));b.style.display='block';b.onclick=()=>select(p,0);menu.append(b)
+ }
+ const close=el('button','Close list');close.onclick=()=>menu.hidden=true;menu.append(close)
+}
+function drawMap(){
+ const canvas=$('plan'),w=canvas.width=canvas.clientWidth,h=canvas.height=canvas.clientHeight,ctx=canvas.getContext('2d'),X=x=>w/2+(x-mapX)*zoom,Y=z=>h/2+(z-mapZ)*zoom;
+ ctx.fillStyle='#edece2';ctx.fillRect(0,0,w,h);
+ for(const [k,color,line] of [['water','#b3d9dc',0],['buildings','#c5cabe',0],['roads','#fff',Math.max(2,zoom*6)],['railways','#929c94',1.2]]){
+ ctx.fillStyle=ctx.strokeStyle=color;ctx.lineWidth=line;ctx.beginPath();
+ for(const [,pts] of data.map[k]){if(!pts.length)continue;ctx.moveTo(X(pts[0][0]),Y(pts[0][1]));for(let j=1;j<pts.length;j++)ctx.lineTo(X(pts[j][0]),Y(pts[j][1]));if(!line)ctx.closePath()}
+ if(line)ctx.stroke();else ctx.fill()}
+ pins=[];
+ for(const p of [...places].sort((a,b)=>(a===place?2:a.rooms.length?1:0)-(b===place?2:b.rooms.length?1:0))){
+ const q=p.location;if(q?.x==null)continue;
+ const x=X(q.x),y=Y(q.z),sel=place===p;ctx.beginPath();ctx.arc(x,y,sel?10:p.rooms.length?7:4,0,Math.PI*2);ctx.fillStyle=sel?'#de642e':p.rooms.length?'#174f44':'#81958b';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.8;ctx.stroke();pins.push({x,y,p});
+ if(sel||p.rooms.length&&zoom>.48){ctx.font='600 12px Segoe UI';let t=p.name.slice(0,36),l=ctx.measureText(t).width+12;ctx.fillStyle=sel?'#bd5028':'#184d40';ctx.fillRect(x+10,y-11,l,21);ctx.fillStyle='white';ctx.fillText(t,x+16,y+4)}
+ }
+ ctx.fillStyle='#25483e';ctx.font='600 12px Segoe UI';ctx.fillText('N ↑',18,30);let len=zoom>.8?50:zoom>.2?200:500;ctx.fillRect(18,h-31,len*zoom,2);ctx.fillText(len+' m',18,h-39)
+}
+for(const canvas of [$('gl'),$('plan')]){
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,n:0}};
+ canvas.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.n+=Math.abs(dx)+Math.abs(dy);
+ if(mode==='city'){mapX-=dx/zoom;mapZ-=dy/zoom}else{yaw+=(mode==='walk'?1:-1)*dx*.005;pitch=Math.max(-1.48,Math.min(1.48,pitch+dy*.005))}dirty=true};
+ canvas.onpointerup=e=>{if(drag&&drag.n<4&&mode==='city')choosePin(e.offsetX,e.offsetY);drag=null};
+ canvas.onpointercancel=()=>drag=null;
+ canvas.onwheel=e=>{e.preventDefault();let f=Math.exp(e.deltaY*.001);if(mode==='city')zoom=Math.max(.06,Math.min(9,zoom/f));else if(mode==='orbit')dist=Math.min(radius*8,Math.max(radius*.08,dist*f));else{camera.fov=Math.max(24,Math.min(100,camera.fov*f));camera.updateProjectionMatrix()}dirty=true}
+}
+onfocusin=e=>{if(e.target.matches('input,select'))keys={}};
+onkeydown=e=>{if(e.target.matches('input,select'))return;keys[e.code]=true;if(e.code==='KeyR')reset();if(e.code==='Escape')$('chooser').hidden=$('notes').hidden=true};
+onkeyup=e=>delete keys[e.code];onblur=()=>keys={};onresize=()=>dirty=true;
+let last=0;
+function animate(t){requestAnimationFrame(animate);let dt=Math.min(.05,(t-last)*.001);last=t;
+ if(mode==='walk'){let f=(+!!keys.KeyW)-(+!!keys.KeyS),s=(+!!keys.KeyD)-(+!!keys.KeyA);if(f||s){let a=dt*1.85/Math.hypot(f,s);let x=px+a*(f*Math.sin(yaw)+s*Math.cos(yaw)),z=pz+a*(f*Math.cos(yaw)-s*Math.sin(yaw));if(can(x,pz))px=x;if(can(px,z))pz=z;dirty=true}}
+ if(!dirty)return;dirty=false;if(mode==='city'){drawMap();return}
+ const w=$('stage').clientWidth,h=$('stage').clientHeight;render.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+ if(mode==='walk'){camera.position.set(px,py,-pz);camera.rotation.set(-pitch,-yaw,0,'YXZ')}else{camera.position.copy(center).add(new THREE.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(dist));camera.lookAt(center)}
+ render.render(scene,camera)
+}
+try{render=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true});render.setPixelRatio(Math.min(devicePixelRatio,1.6));render.shadowMap.enabled=true;render.shadowMap.autoUpdate=false;render.shadowMap.type=THREE.PCFSoftShadowMap;camera=new THREE.PerspectiveCamera(64,1,.018,450)}catch(e){$('alert').hidden=false;$('alert').textContent='Enable WebGL in your desktop browser for 3D. The map and sources are available.';$('alert').onclick=()=>$('alert').hidden=true}
+select(studied[0],0);requestAnimationFrame(animate);
+</script></html>

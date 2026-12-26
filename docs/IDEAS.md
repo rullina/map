@@ -1,34 +1,18 @@
-# Design · Q01.9
+# Design · Q01.9-interiors.1
 
-2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
+2026-12-27 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 Owner decisions are separate from hypotheses and test results. P0 has the highest priority.
-
-<a id="идеи"></a>
-
-## Ideas
-
-### I-01 · One block at a time
-
-P0 · Keep · Owner
-
-Use only assigned cells in Unity. Keep the rest of Tavda as map background.
-
-### I-02 · Shared Atlas journal
-
-P0 · Keep · Owner
-
-Link site, decision, evidence and code by stable IDs. Update page and data each iteration. “Add missing” imports missing records and keeps current entries and history.
-
-### I-03 · Repeatable comparisons
-
-P1 · Consider · Proposal
-
-Fix viewpoint, azimuth and field of view across versions.
 
 <a id="хотелки"></a>
 
 ## Wishes
+
+### W-05 · Reconstruct public interiors across Tavda
+
+P0 · Keep · Owner
+
+Use building-specific photography and measurements. Track partial evidence separately from verified 1:1 geometry.
 
 ### W-01 · Eye-level details
 
@@ -53,6 +37,28 @@ Keep the map in Unity. After checking Q01 against real photos, connect several b
 P1 · Keep · Owner
 
 Find a cell in Atlas and give the agent its short ID or a task listing open checks.
+
+<a id="идеи"></a>
+
+## Ideas
+
+### I-01 · One block at a time
+
+P0 · Keep · Owner
+
+Use only assigned cells in Unity. Keep the rest of Tavda as map background.
+
+### I-02 · Shared Atlas journal
+
+P0 · Keep · Owner
+
+Link site, decision, evidence and code by stable IDs. Update page and data each iteration. “Add missing” imports missing records and keeps current entries and history.
+
+### I-03 · Repeatable comparisons
+
+P1 · Consider · Proposal
+
+Fix viewpoint, azimuth and field of view across versions.
 
 <a id="ограничения"></a>
 
