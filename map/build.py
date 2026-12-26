@@ -61,6 +61,17 @@ def csvdata(name):
         return list(csv.reader(f))[1:]
 for tbl in ('sectors','seams','junctions'):
     data[tbl]=csvdata(tbl)
+manifest=json.loads(take(root/'Assets/StreamingAssets/quarters/q01_override.json'))
+with (root/'tools/Q01/plants.csv').open(encoding='utf8',newline='') as stream:
+    plants=list(csv.reader(stream))[1:]
+need(sum(p[0]=='tree' for p in plants)==manifest['illustrative_trees'],'Tree count')
+need(len({tuple(p[:3]) for p in plants})==len(plants),'Duplicate plant keys')
+for kind,x,z,y,size in plants:
+    need(kind in ('tree','bush') and -1369<=float(x)<-1069 and -506<=float(z)<-206 and float(size)>0,'Plant location')
+data['plants']=plants
+data['houses']=[[way,name,x,z] for way,sector,name,_,_,x,z,*rest in csvdata('buildings')
+                if int(way) in manifest['house_ids']]
+need(len(data['houses'])==len(set(manifest['house_ids']))==atlas['facts']['buildings'],'Q01 inventory')
 html=replace(html,'data',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
 checks=atlas['facts']
 project_version=take(root/'ProjectSettings/ProjectVersion.txt').splitlines()[0].removeprefix('m_EditorVersion: ')

@@ -35,7 +35,7 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ### T-03 · P1 · Q01 · In progress
 
-**Survey all nine sectors**. Capture and verify shoulders, paths, damage, flower beds, house numbers and poles. Locate each observation. [Source](../docs/Q01/sectors.csv)
+**Survey all nine sectors**. Use the sector checklist for each 100 m square. Verify ground, facades, paths, street furniture and individual plants against located photos. Record gaps separately. [Source](../docs/Q01/SURVEY.md)
 
 ### T-04 · P1 · Q01 · Needs review
 
@@ -54,6 +54,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 **Isolate the first cell**. One cell remains in the project. The map background moved outside Unity. [Source](../docs/Q01/validation.txt)
 
 ## Journal
+
+### E-26 · Q01 · 2026-12-26 · Photo review by sector
+
+Added 14 topics per sector and linked 40 buildings, 251 illustrative trees and 195 illustrative shrubs to the plan. No new field observations or acceptance marks. [Materials](../docs/Q01/SURVEY.md)
 
 ### E-25 · Q01 · 2026-12-26 · Desktop progress report
 

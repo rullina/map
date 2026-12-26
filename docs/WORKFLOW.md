@@ -62,7 +62,7 @@ Design stores terrain decisions, the plan lists work and the journal records res
 - Each `blocked` row is `[WEB-ID, cell, priority, service, URL, reason, check]`. Store the latest attempt date by ID in `attempts`. Record every failure immediately. Log all results, including negative ones, in the cell journal.
 - In `map/progress.json`, key `items` by ID. The `done` indices run from 0 to 9. Never reorder criteria without migration. Each `tests` row holds the name, common criterion and Q01 evidence in that order. Record separate evidence for the next cell. Never copy Q01 checkmarks. Preserve the selected order in `queue`.
 - Compare the `tavda-handoff-v1` package version with main. Merge notes, local decisions and tasks by ID. Verify every new checkmark. Show both versions on conflict. Never replace repository files with a local export. The action log excludes per-keystroke drafts. Read current values from `progress`.
-- Run the commands below. The builder copies JSON and three Q01 tables into HTML and regenerates `docs/ATLAS.md`, `docs/IDEAS.md`, `docs/WEB_BACKLOG.md` and `map/cells.csv`. Check links, names, dates and evidence for losses. Commit data, page and journal together.
+- Run the commands below. The builder copies JSON, Q01 sectors, seams, junctions, active building centers and generated plant positions into HTML and regenerates `docs/ATLAS.md`, `docs/IDEAS.md`, `docs/WEB_BACKLOG.md` and `map/cells.csv`. Check links, names, dates and evidence for losses. Commit data, page and journal together.
 
 ```sh
 python map/build.py
