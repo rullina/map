@@ -33,6 +33,7 @@ namespace Tavda3D
                 TavdaQ01Check.Run();
                 if (root.ActiveGroup.childCount != cells.Count) throw new Exception("Cell count");
                 TavdaKirova.Check(root,cam);
+                TavdaEast.Check(root);
                 int modules = 0;
                 foreach (string id in cells)
                 {

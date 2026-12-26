@@ -11,6 +11,14 @@ namespace Tavda3D
     {
         public bool loadDistrict;
         public TavdaKirova Kirova { get; private set; }
+        public TavdaEast East { get; private set; }
+        public bool EastDetailed { get; private set; } = true;
+        public void ShowEast(bool detailed)
+        {
+            if (East == null) return;
+            EastDetailed = detailed;
+            East.Show(detailed);
+        }
         GameObject proxies;
         public bool Detailed { get; private set; } = true;
 
@@ -53,7 +61,14 @@ namespace Tavda3D
             {
                 var cam = Camera.main.GetComponent<TavdaFreeCameraController>();
                 var opening = cam.teleportPoints.Find(p => p.Name == "Kirova · 57 and 59");
-                if (Array.IndexOf(Environment.GetCommandLineArgs(),"-checkKirova") >= 0)
+                if (Array.IndexOf(Environment.GetCommandLineArgs(),"-checkEast") >= 0)
+                {
+                    TavdaEast.Check(this);
+                    TavdaKirova.Check(this,cam);
+                    cam.MoveTo(cam.teleportPoints.Find(p => p.Name == "East · Pushkina 35"));
+                    StartCoroutine(ComparePlayer(cam,true));
+                }
+                else if (Array.IndexOf(Environment.GetCommandLineArgs(),"-checkKirova") >= 0)
                 {
                     TavdaKirova.Check(this,cam);
                     cam.MoveTo(opening);
@@ -64,13 +79,13 @@ namespace Tavda3D
         }
 
         // Explicit desktop QA mode only. Save matched Player views beside the build log.
-        System.Collections.IEnumerator ComparePlayer(TavdaFreeCameraController cam)
+        System.Collections.IEnumerator ComparePlayer(TavdaFreeCameraController cam,bool east=false)
         {
             var position=cam.transform.position;
             var rotation=cam.transform.rotation;
             foreach (bool detailed in new[]{false,true})
             {
-                ShowKirova(detailed);
+                if (east) ShowEast(detailed); else ShowKirova(detailed);
                 yield return new WaitForSecondsRealtime(1);
                 if (Vector3.Distance(position,cam.transform.position)>.001f ||
                     Quaternion.Angle(rotation,cam.transform.rotation)>.01f)
@@ -79,11 +94,12 @@ namespace Tavda3D
                 ScreenCapture.CaptureScreenshot(Path.Combine(Path.GetDirectoryName(Application.consoleLogPath),file));
                 yield return new WaitForSecondsRealtime(1);
             }
-            Debug.Log("[Kirova] Player comparison complete at "+position);
+            Debug.Log((east ? "[East]" : "[Kirova]")+" Player comparison complete at "+position);
         }
 
         void Update()
         {
+            if (Input.GetKeyDown(KeyCode.U)) ShowEast(!EastDetailed);
             if (Input.GetKeyDown(KeyCode.K)) ShowKirova(!Detailed);
             if (Input.GetKeyDown(KeyCode.B)) showIllustrativeDetails = !showIllustrativeDetails;
             SetVisible(optional, showIllustrativeDetails);
@@ -122,6 +138,7 @@ namespace Tavda3D
             var green = new List<GameObject>();
             var props = new List<GameObject>();
             Transform school = null;
+            TavdaEast east = null;
             TavdaKirova row = null;
             GameObject baseline = null;
             static Vector3 Origin(Row item)
@@ -147,6 +164,8 @@ namespace Tavda3D
                     var tile = new GameObject(id) { isStatic = true };
                     tile.transform.SetParent(group.transform,false);
                     if (id == "Q01") school = tile.transform;
+                    if (id == "Q04")
+                        east = new TavdaEast(tile.transform,(List<object>)manifest["house_ids"],shader,tri,materials,fresh,EastDetailed);
                     if (id == "Q02")
                     {
                         baseline = new GameObject("Previous street");
@@ -170,7 +189,8 @@ namespace Tavda3D
                             throw new InvalidDataException("Wrong vertex count in " + file);
                         var pos = Origin(item);
                         bool isGround = file == prefix + "ground.bytes";
-                        var parent = id=="Q02" && !isGround ? baseline.transform : tile.transform;
+                        var parent = id=="Q02" && !isGround ? baseline.transform :
+                            id=="Q04" && !isGround ? east.Previous.transform : tile.transform;
                         var part = TavdaQuarterMesh.InstantiatePart(data,parent,Path.GetFileNameWithoutExtension(file),
                             pos,shader,tri,materials,fresh,!isGround);
                         // One continuous collider covers all roads, paint and terrain in the selection.
@@ -210,6 +230,7 @@ namespace Tavda3D
                 foreach (var mesh in meshes) Destroy(mesh);
             }
             if (Kirova) Kirova.Release();
+            East = east;
             Kirova = row;
             proxies = baseline;
             ActiveGroup = group.transform;
@@ -346,6 +367,7 @@ namespace Tavda3D
                 Yard("Behind 45 and 47", -1296, 63, -266, 46);
                 Yard("43 and Rabochaya", -1340, 58, -275, 47);
                 Yard("49 and east plot", -1274, 63, -257, 52);
+                East?.AddViews(cam.teleportPoints);
             }
             cam.MoveTo(cam.teleportPoints[0]);
         }

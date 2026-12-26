@@ -15,6 +15,10 @@ assert len(source)==len({r['osm_way'] for r in source})==198
 assert len(plots)==10 and len(row)==18 and plots.isdisjoint(row)
 assert {'274846200','274846201','274846205'}<=set(row)
 assert len({json.dumps(info['features']) for info in row.values()})==len(row)
+east_file=base/'docs/Q04/east-sites.csv'
+east={r['way']:r for r in csv.DictReader(east_file.read_text(encoding='utf8').splitlines())}
+assert {r['osm_way'] for r in source if r['cell']=='Q04'}==set(east)
+assert sum(r['placement']=='active' for r in east.values())==56
 output=io.StringIO()
 writer=csv.writer(output,lineterminator='\n')
 writer.writerow(['cell','feature','house_review','yard_review','garden_review','evidence','owner_accepted'])
@@ -30,6 +34,13 @@ for record in source:
         yard=r['yard']
         garden=r['vegetable_garden']
         evidence='../Q02/yards.json#'+key
+    elif key in east:
+        r=east[key]
+        assert all(r[field] for field in ('house','yard','vegetable_garden','reference'))
+        house=('Edge hold. ' if r['placement']=='hold' else 'Yard only. ' if r['house_state']=='withheld' else '')+r['house']
+        yard=r['yard']
+        garden=r['vegetable_garden']
+        evidence='../Q04/east-sites.csv#'+key
     elif key in plots:
         yard='Satellite study, boundaries open'
         garden='Soil use unknown' if any(str(i)==key and kind in ('earth','loam') for i,_,kind,*_ in yards.records) else 'Obscured, rows unresolved'
@@ -43,4 +54,4 @@ parser=argparse.ArgumentParser()
 parser.add_argument('--write',action='store_true')
 if parser.parse_args().write:path.write_bytes(output.getvalue().encode())
 if path.read_text(encoding='utf8')!=output.getvalue():raise SystemExit('Run tools/yard_register.py --write')
-print('198 unique sites. 28 outdoor studies. Visual acceptance remains independent.')
+print('198 unique sites. 84 outdoor studies, six further Q04 holds. Visual acceptance remains independent.')

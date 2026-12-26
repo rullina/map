@@ -35,6 +35,7 @@ namespace Tavda3D
         private float _pitch;
         private bool _showMenu;
         private Vector2 _scroll;
+        private int _viewGroup;
 
         // Sample only the continuous walk surface, ignoring tree crowns and roofs.
         public TavdaWorldBootstrap Source { get; set; }
@@ -176,20 +177,32 @@ namespace Tavda3D
                 GUI.Box(new Rect(14,14,375,30),Source.Detailed
                     ? "Kirova  ·  2018–19 study     K  Compare     Tab  Views"
                     : "Kirova  ·  Previous street     K  Compare     Tab  Views");
+            if (Source && Source.East!=null && !_showMenu && transform.position.x>=-1069 &&
+                transform.position.x< -769 && transform.position.z>=-506 && transform.position.z< -206)
+                GUI.Box(new Rect(14,14,375,30),Source.EastDetailed
+                    ? "East block  ·  Study     U  Compare     Tab  Views"
+                    : "East block  ·  Earlier model     U  Compare     Tab  Views");
             if (FollowingGround && !_showMenu) DrawTerrainReadout();
             if (_section>0 && !_showMenu)
                 GUI.Box(new Rect(12,12,354,30), RussianUI ? $"Этаж {_section} · условная планировка · I сменить · Tab меню" : $"Floor {_section} · Sketch · I change · Tab menu");
             if (!_showMenu || teleportPoints == null || teleportPoints.Count == 0) return;
-            GUILayout.BeginArea(new Rect(14, 14, 385, 372), DistrictLoaded ? "Tavda · Five cells   [Tab]" : RussianUI ? $"Тавда · Q01 · Школа № 1   [Tab]" : "Tavda · Q01 · School No. 1   [Tab]", GUI.skin.window);
+            GUILayout.BeginArea(new Rect(14, 14, 405, 422), DistrictLoaded ? "Tavda · Five cells   [Tab]" : RussianUI ? $"Тавда · Q01 · Школа № 1   [Tab]" : "Tavda · Q01 · School No. 1   [Tab]", GUI.skin.window);
             GUILayout.Label(RussianUI ? "ПКМ + WASD/QE · V зелень · B детали · I этаж" : "RMB + WASD/QE · V plants · B details · I floor");
             GUILayout.Label("G  Follow terrain at 1.72 m / free flight");
             GUILayout.Label("M  Switch school / district");
-            if (hasKirova) GUILayout.Label("K  Compare Kirova with the previous street");
+            if (hasKirova) GUILayout.Label("K  Compare Kirova    /    U  Compare east block");
+            int first=0;
+            if (DistrictLoaded)
+            {
+                int chosen=GUILayout.Toolbar(_viewGroup,new[]{"East","Yards","Kirova","School","Routes"});
+                if (_viewGroup!=chosen) { _viewGroup=chosen; _scroll=Vector2.zero; }
+                string prefix=new[]{"East ·","Yards ·","Kirova ·","","District ·"}[_viewGroup];
+                first=teleportPoints.FindIndex(p=>p.Name.StartsWith(prefix));
+            }
             _scroll = GUILayout.BeginScrollView(_scroll);
-            int first = DistrictLoaded ? teleportPoints.FindIndex(p => p.Name.StartsWith("Yards ·")) : 0;
             for (int row = 0; row < teleportPoints.Count; row++)
             {
-                // Keep school shortcut indices stable while showing yard views first.
+                // Rotate the menu while keeping keyboard shortcut indices stable.
                 int index = (row + Mathf.Max(0, first)) % teleportPoints.Count;
                 var tp = teleportPoints[index];
                 if (GUILayout.Button(tp.Name))

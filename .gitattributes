@@ -1,0 +1,4 @@
+Assets/TavdaEast/**/*.asset binary
+Assets/TavdaEast/**/*.meta text eol=lf
+Assets/TavdaEast/**/*.mat text eol=lf
+Assets/TavdaEast/**/*.prefab text eol=lf

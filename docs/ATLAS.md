@@ -1,4 +1,4 @@
-# Tavda Atlas · Q01.13
+# Tavda Atlas · Q01.14
 
 2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -15,9 +15,9 @@ Unity **6000.3.30f1** · URP 17.3.0
 - [x] **Rebuild and files**. Q01.11 Unity rebuilt twice. Win64 compiled with no warnings or errors and launched all five cells.
 - [ ] **Georeferencing**. At Pushkina and Narodnaya, separate captures gave offsets of 13.1 m in 2024 and 2.1 m in 2021. Both list 5 m accuracy. Obtain independent ground control or orthophoto alignment.
 - [ ] **Facades and rooms**. Official facade photos and area figures are available. Verify window axes, finish color, roof and room layout. Distinguish numbers 27 and 29.
-- [ ] **Yards and street details**. WEB-12 supports the crossing, west rail and sign in QA2. Six illustrative cars now have closed bodies. Q01.13 adds satellite studies of 10 Q01 yards and 18 Q02 sites. Boundaries, crops and remaining street details need evidence.
+- [ ] **Yards and street details**. WEB-12 supports the crossing, west rail and sign in QA2. Six illustrative cars now have closed bodies. The current district includes 10 Q01 yard studies, 18 Q02 sites and 56 Q04 sites. Boundaries, crops and remaining street details need evidence.
 - [ ] **Neighbor seams**. Five loaded borders passed both mesh and traversal checks. Q08, property boundaries and detailed streetscape continuity remain open.
-- [ ] **Unity checks**. Q01.13 visited 71 presets, compared Kirova layers and passed 36 crossing legs and 68 wall probes in Play Mode. Check physical controls, Player views, full routes and performance.
+- [ ] **Unity checks**. Q01.14 visited 131 presets, compared Q04 and Kirova layers and passed 36 crossing legs and 68 wall probes in Play Mode. Check physical controls, Player views, full routes and performance.
 ### Q02 · 0 of 10
 
 - [ ] **Bounds and scale**. Check ID and shared grid bounds. Verify 1 m per Unity unit.
@@ -71,7 +71,7 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ### T-09 · P0 · Q01 · In progress
 
-**Review houses, yards and gardens separately**. Check photographed boundaries, access, garden use and hidden sides. Keep disputed 57 labels separate. Complete the remaining site records. [Source](../docs/Q01/YARDS.md)
+**Review houses, yards and gardens separately**. Check photographed boundaries, access, garden use and hidden sides. Keep disputed 57 labels separate. Check 84 integrated outdoor studies and the six held sites. Complete the remaining records. [Source](../docs/Q01/YARDS.md)
 
 ### T-01 · P0 · Q01 · In progress
 
@@ -106,6 +106,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 **Isolate the first cell**. M switches to school-only mode. Play Mode verifies neighboring geometry is absent. [Source](../docs/Q01/DISTRICT.md)
 
 ## Journal
+
+### E-33 · Q04 · 2026-12-26 · Eastern block comparison
+
+Integrated 53 building studies and three yard-only sites with 1,181 recalibrated materials. Retained six original boundary proxies. Use U to compare and Tab to inspect the plots. [Materials](../docs/Q04/DISTRICT.md)
 
 ### E-32 · Q01 · 2026-12-26 · Satellite yard studies
 

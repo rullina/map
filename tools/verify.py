@@ -15,6 +15,7 @@ def snapshot():
 run('tools/district.py','--check')
 run('tools/kirova.py')
 run('tools/yard_register.py')
+run('tools/east.py')
 before=snapshot()
 run('tools/Q01/generate.py')
 first=snapshot()
