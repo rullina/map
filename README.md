@@ -4,7 +4,7 @@
 
 **[Live work map and parallel cells](docs/LIVE.md)** · **[Progress on desktop](index.html#progress)** · **[Continue on PC with one prompt](docs/NEXT.md)** · [Plan and journal](docs/ATLAS.md) · [Design](docs/IDEAS.md) · [Before and after](docs/Q01/REVIEW.md) · [Download project](https://github.com/rullina/map/archive/refs/heads/main.zip)
 
-Tavda Atlas tracks geometry and terrain checks. Use `rullina/kvartal01` for game implementation and design, and `rullina/assets` for material selection and test rigs. Both links appear in the offline Atlas Sources menu. [Game Atlas and Design](https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md) · [Assets](https://github.com/rullina/assets/blob/main/README.md)
+Tavda Atlas tracks geometry and terrain checks. Use `rullina/kvartal01` for game implementation and design, and `rullina/assets` for material selection and test rigs. Both links appear in the offline Atlas **Sources** menu (called “Источники” in the Russian view). [Game Atlas and Design](https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md) · [Assets](https://github.com/rullina/assets/blob/main/README.md)
 
 Use [Task Handoff](.agents/skills/task-handoff/SKILL.md) to resume one task in another chat.
 

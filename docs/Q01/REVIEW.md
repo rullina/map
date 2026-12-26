@@ -97,11 +97,11 @@ The owner tested `0c8ed0f9b4b612b38c5f19104cba1d563b0acfdb` in Unity **6000.3.30
 
 ### Entrance sign readability · Q01.8
 
-The generator placed letters along −u for the original camera. Atlas orientation then mirrored both lines. “ШКОЛА 1” and “ПУШКИНА 29” now read along +u from the street. Winding keeps letter fronts street-facing. [Sign generator](../../tools/Q01/streetscape.py)
+The generator placed letters along −u for the original camera. Atlas orientation then mirrored both lines. School 1 (“ШКОЛА 1”) and 29 Pushkina (“ПУШКИНА 29”) now read along +u from the street. Winding keeps letter fronts street-facing. [Sign generator](../../tools/Q01/streetscape.py)
 
 Offline projection checks every cell in both lines against cached triangles. It caught mirroring in 0c8ed0f and passed the new cache. Only `print_gold` changed among `q01_optional.bytes` materials. All 106,297 triangles, colliders and GUIDs were checked. Verify the sign in Game and Win64 Player, plus right-button rotation in Player. [Cache check](../../tools/Q01/validate.py)
 
-The revised “У ворот” view used Blender and Q01.8 cache at 1344 × 814. The camera moved slightly right of the game position to clear a post. XYZ (−1227.75, 37.719, −318.02), target (−1225.08, 38.889, −331.64), vertical FOV 60°. [Gate view](../views/fresh_eye.webp)
+The revised **Gate** (“У ворот”) view used Blender and Q01.8 cache at 1344 × 814. The camera moved slightly right of the game position to clear a post. XYZ (−1227.75, 37.719, −318.02), target (−1225.08, 38.889, −331.64), vertical FOV 60°. [Gate view](../views/fresh_eye.webp)
 
 ## Correction log
 
@@ -114,7 +114,7 @@ The revised “У ворот” view used Blender and Q01.8 cache at 1344 × 814
 | Entrance 1754460608, gate 2047562343 | Original door center offset 17.66 m. Entrance axis now crosses the node. Door projects 0.09 m. Gate approach 14.81 m. Added steps and canopy. Updated fence 93323430. Dimensions estimated. | High registration, low appearance |
 | Sports yard QA1–QB2 | Terrain hid parts of the old field and strip. Rebuilt separate green field, red track and two red courts from overhead evidence. Field about 40 × 20 m. | Medium, illustrative markings |
 | Residential area and vegetation | Kept 39 other footprints. Removed 33 speculative outbuildings from an interim version. Separate layer of 251 trees, seed 290924. Entrances, colors and fences partly speculative. | High outlines, low decoration, gates and species |
-| Street | Toggle set B has six cars and two flower beds. Signs read “ШКОЛА 1” and “ПУШКИНА 29”. Tonal wear replaced dark pothole marks. No inferred depths. | Temporary scale objects, illustrative text and typography |
+| Street | Toggle set B has six cars and two flower beds. Signs read School 1 (“ШКОЛА 1”) and 29 Pushkina (“ПУШКИНА 29”). Tonal wear replaced dark pothole marks. No inferred depths. | Temporary scale objects, illustrative text and typography |
 | School follow-up | Yellow gable canopy, red door and call button from photos. Refined nets and field lighting. Added two independent [sections](INTERIOR.md). | Features better supported than placement. Classrooms hypothetical. |
 
 Minimum plan distances from school outline to axes are Pushkina 32.29 m, Narodnaya 7.39 m, Kuybysheva 29.51 m, Rabochaya 72.22 m and sidewalk 130553494 17.49 m. Assuming 6 and 2 m widths gives about 29.3 and 16.5 m to Pushkina and sidewalk edges. Path 163764145 reaches the entrance. These minima exclude walking routes. Treat roads.csv widths as estimates.
