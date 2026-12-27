@@ -2,19 +2,29 @@
 import argparse
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
-CATALOGUE = Path(__file__).resolve().parents[3]/'Assets/StreamingAssets/Details/parcels.json'
-SITES = json.loads(CATALOGUE.read_bytes())['objects']
-PARCELS = [(o['id'],o.get('frame',0)) for o in SITES]
+MAP = Path(__file__).resolve().parents[3]
+CATALOGUE_FILE = Path("Assets/StreamingAssets/Details/parcels.json")
+DISTRICT_FILE = Path("Assets/StreamingAssets/quarters/district.json")
+CATALOGUE = MAP / CATALOGUE_FILE
+SITES = json.loads(CATALOGUE.read_bytes())["objects"]
 ROW = {"K63-274846219", "K65-274846224", "K67-274846228"}
-ROUTE = (
-    ("Later", 3), ("Opening", 1), *PARCELS,
-    ("RearSchool", 0), ("SchoolCars", 0), ("Gate", 0), ("District", 0),
-)
 FIRST, WARMUP, STEADY, DRAIN = 8, 60, 300, 8
 COUNTERS = ("allocatedBytes", "reservedBytes", "drawCalls", "batches", "triangles")
+
+
+def inspection_route(sites):
+    parcels = [(site["id"], site.get("frame", 0)) for site in sites]
+    return (
+        ("Later", 3), ("Opening", 1), *parcels,
+        ("RearSchool", 0), ("SchoolCars", 0), ("Gate", 0), ("District", 0),
+    )
+
+
+ROUTE = inspection_route(SITES)
 
 
 def require(condition, reason):
@@ -43,7 +53,17 @@ def vector(v):
     return [v[k] for k in "xyz"]
 
 
-def summarize(data):
+def district_size(path):
+    manifest = read_json(path)
+    cells = manifest.get("cells") if isinstance(manifest, dict) else None
+    require(isinstance(cells, list) and all(isinstance(cell, str) and
+            re.fullmatch(r"Q[0-9]{2,}", cell) for cell in cells), "invalid district cells")
+    require(len(set(cells)) == len(cells), "duplicate district cell")
+    require((len(cells), "Q32" in cells) in ((24, False), (25, True)), "unsupported district layout")
+    return len(cells)
+
+
+def summarize(data, *, sites=SITES, district=MAP / DISTRICT_FILE):
     require(isinstance(data, dict) and data.get("schema") == "tavda-perf-v1", "wrong schema")
     for k in ("utc", "unity", "build", "os", "cpu", "gpu", "driver", "api", "mode"):
         require(isinstance(data.get(k), str) and data[k].strip(), f"missing {k}")
@@ -52,24 +72,26 @@ def summarize(data):
     for k in ("width", "height", "threads", "ramMB", "vramMB", "cells", "vSync", "targetFps",
               "quality", "first", "warmup", "steady"):
         require(type(data.get(k)) is int, f"invalid {k}")
-    require(min(data["width"], data["height"]) > 0 and data["cells"] == 24, "invalid dimensions or district")
-    require(len(set(name for name, _ in PARCELS)) == len(SITES), "duplicate inspection ID")
-    require({p["id"] for p in SITES if p.get("edition") == "Kirova63-67"} == ROW, "Kirova edition")
+    require(min(data["width"], data["height"]) > 0, "invalid dimensions")
+    require(data["cells"] == district_size(district), "district size differs from manifest")
+    require(len({site["id"] for site in sites}) == len(sites), "duplicate inspection ID")
+    require({p["id"] for p in sites if p.get("edition") == "Kirova63-67"} == ROW, "Kirova edition")
     require((data["first"], data["warmup"], data["steady"]) == (FIRST, WARMUP, STEADY), "wrong windows")
     views = data.get("views")
-    require(type(views) is list and len(views) == len(ROUTE), "incomplete route")
+    route = inspection_route(sites)
+    require(type(views) is list and len(views) == len(route), "incomplete route")
     rows = []
-    for i, (view, (name, study)) in enumerate(zip(views, ROUTE)):
+    for i, (view, (name, study)) in enumerate(zip(views, route)):
         require(isinstance(view, dict) and view.get("id") == name, f"expected {name}")
         require(type(view.get("study")) is int and view["study"] == study, f"{name} study")
         parcel = view.get("parcel")
-        require(type(parcel) is int and parcel == (i-2 if 2 <= i < 2+len(PARCELS) else -1), f"{name} parcel")
+        require(type(parcel) is int and parcel == (i-2 if 2 <= i < 2+len(sites) else -1), f"{name} parcel")
         position = vector(view.get("position"))
         forward = vector(view.get("forward"))
         fov = view.get("fov")
         require(abs(math.hypot(*forward) - 1) < 0.0001 and number(fov) and 0 < fov < 180, f"{name} pose")
         if parcel >= 0:
-            site = SITES[parcel]
+            site = sites[parcel]
             eye = site["front_eye"]
             delta = [t - e for t, e in zip(site["target"], eye, strict=True)]
             length = math.hypot(*delta)
@@ -112,14 +134,20 @@ def unique(items):
     return result
 
 
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("capture", type=Path)
+    parser.add_argument("--map", type=Path, default=MAP, help="Trusted checkout matching the build")
     args = parser.parse_args()
     try:
-        data = json.loads(args.capture.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
-        print(json.dumps(summarize(data), indent=2, allow_nan=False))
-    except (ValueError, OverflowError, OSError) as error:
+        sites = read_json(args.map / CATALOGUE_FILE)["objects"]
+        report = summarize(read_json(args.capture), sites=sites, district=args.map / DISTRICT_FILE)
+        print(json.dumps(report, indent=2, allow_nan=False))
+    except (ValueError, OverflowError, OSError, KeyError, TypeError) as error:
         print(f"Invalid capture: {error}", file=sys.stderr)
         return 1
     return 0

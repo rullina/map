@@ -3,6 +3,16 @@
 window.addDistrict = function addDistrict(T, group, {relief = 1} = {}) {
   const d = window.DISTRICT;
   const [left, north, right, south] = d.bounds;
+  const {xmin: turn, zmin: seam} = d.cells.find(c=>c.id==='Q32');
+  function limitFlight(p) {
+    p.x=clamp(p.x,left+2,right-2);
+    p.z=clamp(p.z,north+2,south-2);
+    // Project onto the nearer outside edge, leaving the shared seam open.
+    if(p.x<turn+2 && p.z>seam-2) {
+      if(turn+2-p.x < p.z-seam+2) p.x=turn+2;
+      else p.z=seam-2;
+    }
+  }
   const {vertices: v, indices: faces} = d.terrain;
   const layers = {};
   for (const key of ['terrain', 'roads', 'buildings', 'trees', 'base']) {
@@ -99,41 +109,45 @@ window.addDistrict = function addDistrict(T, group, {relief = 1} = {}) {
   grain.needsUpdate=true;
   const mottling=(x,z)=>1+.058*Math.sin(x*.033+z*.041)+.042*Math.cos(x*.073-z*.062)
     +.036*Math.sin(x*.173)*Math.sin(z*.151);
-  const meadow=batch(), rim=[[],[],[],[]];
+  // Walk the six exterior edges clockwise in XZ, including the inside corner.
+  const corners=(o,y)=>[
+    [left-o,y,north-o],[right+o,y,north-o],[right+o,y,south+o],
+    [turn-o,y,south+o],[turn-o,y,seam+o],[left-o,y,seam+o]
+  ];
+  const meadow=batch(), outline=corners(0,0), points=[];
   for(let k=0;k<v.length;k+=3) {
     const x=v[k],z=v[k+2],p=[x,v[k+1]*relief,z];
     meadow.vertex(p,0xbac687,mottling(x,z));
-    if(z===north) rim[0].push(p);
-    if(x===right) rim[1].push(p);
-    if(z===south) rim[2].push(p);
-    if(x===left) rim[3].push(p);
+    points.push(p);
   }
   meadow.ids.push(...faces);
   meadow.finish(layers.terrain,'Walking surface',false,{map:grain});
   const slab=batch();
-  const corner=(side,offset,y)=>[
-    [left-offset,y,north-offset],[right+offset,y,north-offset],
-    [right+offset,y,south+offset],[left-offset,y,south+offset]
-  ][side%4];
-  for(let side=0;side<4;side++) {
-    const edge=rim[side].sort((a,b)=>(side<2?1:-1)*(a[side%2*2]-b[side%2*2]));
+  for(let side=0;side<outline.length;side++) {
+    const next=(side+1)%outline.length, start=outline[side], end=outline[next];
+    const along=side%2*2, fixed=2-along, sign=Math.sign(end[along]-start[along]);
+    const edge=points.filter(p=>p[fixed]===start[fixed] &&
+      sign*(p[along]-start[along])>=0 && sign*(p[along]-end[along])<=0)
+      .sort((a,b)=>sign*(a[along]-b[along]));
     for(let k=1;k<edge.length;k++) {
       const a=edge[k-1],b=edge[k];
       const lower=(p,h)=>[p[0],h,p[2]];
       slab.quad(lower(a,a[1]-3),a,b,lower(b,b[1]-3),0x839256);
       slab.quad(lower(a,low-16),lower(a,a[1]-3),lower(b,b[1]-3),lower(b,low-16),0xb58557);
     }
-    let a=corner(side,0,low-16),b=corner(side+1,0,low-16);
+    let a=corners(0,low-16)[side],b=corners(0,low-16)[next];
     for(const [depth,offset,tint] of [
       [20,0,0xe2bd82],[36,0,0x94644c],[40,-4,0x673f32],[44,-4,0x453a34],
       [48,1,0xf2cd86],[52,1,0xc89455],[62,1,0x4e4440],[65,-3,0x342e2d]
     ]) {
-      const u=corner(side,offset,low-depth),w=corner(side+1,offset,low-depth);
+      const ring=corners(offset,low-depth),u=ring[side],w=ring[next];
       slab.quad(u,a,b,w,tint);
       a=u; b=w;
     }
   }
-  slab.quad(...[0,1,2,3].map(i=>corner(i,-3,low-65)),0x352e2b);
+  const bottom=corners(-3,low-65);
+  slab.quad(bottom[0],bottom[1],[right-3,low-65,seam-3],bottom[5],0x352e2b);
+  slab.quad(bottom[4],[right-3,low-65,seam-3],bottom[2],bottom[3],0x352e2b);
   slab.finish(layers.base,'Cut earth and maple plinth');
 
   const lots={
@@ -239,5 +253,5 @@ window.addDistrict = function addDistrict(T, group, {relief = 1} = {}) {
   }
   trunks.finish(layers.trees,'Stems',true,{side:T.DoubleSide});
   crowns.finish(layers.trees,'Crowns',true);
-  return {heightAt,layers};
+  return {heightAt,layers,limitFlight};
 };

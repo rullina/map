@@ -1,10 +1,10 @@
-# Field Atlas · District 19 desktop build
+# Field Atlas · District 20 desktop build
 
 To view the offline edition, extract the entire folder and open its `index.html`. See the [desktop guide](../../docs/District18/FieldAtlas.md). The repository root `index.html` is the separate planning Atlas.
 
 ## Inputs
 
-HQ assembles the viewer from the **baked** [District 19](../../docs/District19/README.md) checkout. A checkout alone lacks the external artist handoffs and captures. Keep these inputs together by revision, even when relocating them.
+HQ assembles the viewer from the **baked** [District 20](../../docs/District20/README.md) checkout. A checkout alone lacks the external artist handoffs and captures. Keep these inputs together by revision, even when relocating them.
 
 - Use the current root `index.html`, `Assets/StreamingAssets`, `docs` and `tools`. The terrain generator reads the embedded Atlas data and joined walking mesh. Regenerate the planning Atlas first if its inputs changed.
 - Keep the complete original `Model16` tree, including card images, K59 and the ten `Research18/**/E??.md` reports. Supply the matching revised team folders in `Inputs` for the 26 inspections. The [ledger](../../tools/District19/Ledger/README.md) verifies source pins, placement, terrain and visual and collision meshes.
@@ -22,7 +22,7 @@ $repo = (Get-Location).Path
 $wave = (Resolve-Path 'D:/Unity/Projects/Tavda-Map/Model16').Path
 $inputs = (Resolve-Path '../Inputs').Path
 $checks = (Resolve-Path 'D:/Unity/Projects/Tavda-District-Checks/District16').Path
-$run = Join-Path (Split-Path $repo -Parent) 'Field19-run'
+$run = Join-Path (Split-Path $repo -Parent) 'Field20-run'
 if (Test-Path -LiteralPath $run) { throw "Choose a new directory for $run" }
 $src = "$run/src"
 $dist = "$src/AtlasModels/dist"
@@ -59,4 +59,4 @@ try {
 }
 ```
 
-Expect 24 squares, 112 unique packaged images, ten reports, 29 rendered meshes and 41 ledger records. Check the [test results and limits](../../docs/District18/FieldAtlas.md#desktop-checks). Keep the full viewer together, including `credits.html`, terrain and map attribution, and `THREE-LICENSE.txt`. The bundled Three.js 0.160.1 classic build from npm has SHA-256 `170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa` with LF line endings. Review image captions, evidence dates, redistribution rights and the report inventory separately before sharing.
+Expect 25 squares and 1,005 outlines, including 31 new outlines in the Q32 ground study. Retain 112 unique packaged images, ten reports, 29 rendered meshes and 41 ledger records. Check the [test results and limits](../../docs/District18/FieldAtlas.md#desktop-checks). Keep the full viewer together, including `credits.html`, terrain and map attribution, and `THREE-LICENSE.txt`. The bundled Three.js 0.160.1 classic build from npm has SHA-256 `170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa` with LF line endings. Review image captions, evidence dates, redistribution rights and the report inventory separately before sharing.

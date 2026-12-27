@@ -104,7 +104,8 @@ def window(p,u,w,b,t,school=False):
     # Thin layers are decorative. The structural wall owns the collision.
     v=-left(u)
     a=p-u*w/2+v*.054;d=p+u*w/2+v*.054
-    wall('glass_s1',a,d,b,t)
+    if school:school_finish.glaze(p,u,w,b,t)
+    else:wall('glass_s1',a,d,b,t)
     for step in ([-.5,-.14,.18,.5] if school else [-.5,0,.5]):
         m=p+u*(w*step)+v*.085
         wall('trim_window_white',m-u*.034,m+u*.034,b,t)
@@ -159,6 +160,8 @@ def roofblock(x,n,w,d,y,dh):
     c=local(x,n)
     solid('trim_limestone',c,w+.32,d+.32,y-.18,y+.03,u,True)
     hip('roof_galvanized',c,u,w+.58,d+.58,y+.025,dh)
+from runpy import run_path
+school_finish=run_path(str(here.parent/'District20/SCH/school_finish.py'))['SchoolFinish'](face)
 def addSchool():
     # Only exposed edges receive windows. Heights are reconstructions, in metres.
     ground=H(entrance)
@@ -173,6 +176,7 @@ def addSchool():
         y=gym if isHall else low if isLow else high
         wall('plinth_s1_grey',p,q,min(H(p),H(q))-1.25,base)
         wall('wall_s1_white',p,q,base,y)
+        school_finish.plaster(p,q,base,y)
         wall('trim_limestone',p+out*.055,q+out*.055,y-.40,y-.25)
         if length<2.8:continue
         if not isLow and not isHall:
@@ -193,7 +197,9 @@ def addSchool():
     for a,b in loops(orient(connector).exterior):
         mid=Point((a+b)/2)
         if school.boundary.distance(mid)>.001:
-            wall('wall_s1_white',b,a,low,gym if hall.boundary.distance(mid)<.001 else high)
+            upper=gym if hall.boundary.distance(mid)<.001 else high
+            wall('wall_s1_white',b,a,low,upper)
+            school_finish.plaster(b,a,low,upper,joint=True)
     roofblock(25.055,5.95,50.11,11.90,high,2.27)
     roofblock(4.865,16.57,9.73,16.38,high+.02,1.84)
     roofblock(45.40,16.57,9.43,16.32,high+.02,1.84)
@@ -544,6 +550,7 @@ import interior
 studyRooms=interior.build(sys.modules[__name__])
 for j in (1,2):D['modules'].append(dict(file=f'q01_floor_{j}.obj',origin_world=[-1219.,35.,-356.]))
 colors={k:v for k,v in (line.split() for line in (here/'palette.txt').read_text().splitlines() if line.strip())}
+colors.update(school_finish.colors)
 def bake():
     out=S/'quarters'
     out.mkdir(parents=True,exist_ok=True)

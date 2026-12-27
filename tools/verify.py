@@ -40,8 +40,18 @@ for p in [root/'ProjectSettings'/f for f in ('EditorBuildSettings.asset','Graphi
     for key in re.findall(r'guid: ([0-9a-f]{32})',p.read_text(encoding='utf-8-sig')):
         if not key.startswith('0000000000000000') and key not in guids:raise SystemExit(f'{p.name} unresolved GUID {key}')
 print(len(guids),'unique Unity GUIDs',flush=True)
+run('tools/District20/coverage.py','--check')
+run('tools/District20/WALKDOC/build_walkthrough.py','--check')
+run('tools/District20/FIELDS/check_fields.py')
 run('map/build.py','--check')
 if args.final:
     run('tools/District19/Walkthrough/check_parcels.py')
     run('tools/District19/Walkthrough/check_evidence.py')
+    run('tools/District20/QSEAM/check.py','--root','.','--candidate','.')
+    run('tools/District20/SIGN/check_sign.py')
+    run('-I','tools/District20/SQA/check_entrance.py','--root','.')
+    run('tools/District20/CAR/check.py')
+    run('tools/District20/WHEEL/check_wheels.py','.','--joined')
+    run('tools/District20/TREE/check.py','.','--scratch','.')
+    run('tools/District20/TREE/canopy.py','--root','.','--out','Assets/StreamingAssets/Details','--check')
 print('Offline checks passed. Unity Play Mode check is separate.')

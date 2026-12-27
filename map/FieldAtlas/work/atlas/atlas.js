@@ -77,7 +77,7 @@ function progress(filter=0){
     '<div class="eyebrow">Local snapshot</div><h3>Unity studies</h3><p>Historical replacement · '+historical+' at 59 Kirova in June 2019. Optional inspections · '+inspections+'. Each study opens its matching 3D mesh. Runtime checks and owner review are separate.</p>'+
     '<div class="cta">'+btn('go:fire59','Inspect the roof','solid')+btn('go:E01','Test the sun','ghost')+'</div>'+
     '<h3>Where work is waiting</h3><p>Review the roof and gate together. The hidden garden boundaries, cuts in the school tree and winter ground still need evidence. Use the pencil on a card to record a correction.</p>'+
-    '<h3>'+records.length+' Model16 records from '+folders+' handoffs</h3><p>These are specific properties and studies. They do not represent a completion percentage for all 974 building footprints.</p>'+
+    '<h3>'+records.length+' Model16 records from '+folders+' handoffs</h3><p>These are specific properties and studies. They do not represent a completion percentage for all '+DISTRICT.buildings.length+' building footprints.</p>'+
     '<div class="group" id="ledgerFilters" role="group" aria-label="Filter Model16 records">'+choices+'</div>'+
     '<p id="ledgerStatus" role="status">'+summary+'</p><div id="ledgerRows">'+content+'</div>'+
     '<h3>Environment research</h3><p>Ten reports compare sunlight, winter and autumn preparation, mud, weather tools and performance. Lighting is playable. Surface effects are offline simulations.</p>'+labs.map(k=>linkCard(k,k+' · '+cards[k].title)).join('')+
@@ -139,7 +139,7 @@ function modelTray(){
 }
 function hud(){
   const titles={
-    map:['Sverdlovsk Oblast  /  Russia','Tavda district','24 squares  ·  2.16 km²  ·  974 mapped footprints'],
+    map:['Sverdlovsk Oblast  /  Russia','Tavda district',`${CELLS.length} squares  ·  ${(CELLS.length*.09).toFixed(2)} km²  ·  ${DISTRICT.buildings.length} mapped footprints`],
     graph:['Connections  /  '+(focus==='overview'?'01':'02'),'How it fits together','Select a branch to follow the work. Drag to orbit.'],
     model:['Game geometry  /  '+cards[selected].cell+'  /  '+modelMeta[selected]?.epoch,cards[selected].title,'Drag to orbit  ·  Scroll to zoom  ·  Right drag to pan'],
     lab:['Lighting study  /  UTC+05','Sun over Tavda','2026 light over a mixed-date miniature']
@@ -213,7 +213,7 @@ function paintPanel(){
     selected==='overview'?btn('tour',icon('stamp')+' Play field route','solid'):
     btn('locate',icon('pin')+' Zoom to square','solid');
   const meta=m?(m.epoch==='unknown'?'Date unknown':m.epoch):c.kind==='square'?'300 × 300 m':isLab?'Environment':'Field notes';
-  const tag=selected==='overview'?'24 squares':c.id.startsWith('E')?c.id:c.cell;
+  const tag=selected==='overview'?CELLS.length+' squares':c.id.startsWith('E')?c.id:c.cell;
   const source=m?'<small class="modelSource">'+esc(m.sourceId)+(m.edition?' · '+esc(m.edition):'')+'</small>':'';
   let content=photo()+'<div class="block"><div class="row meta"><span class="eyebrow">'+tag+' / '+meta+'</span><span class="flag '+(c.status==='Research'?'hold':'')+'">'+c.status+'</span></div><h2>'+esc(c.title)+'</h2>'+source+'<p>'+esc(c.summary)+'</p>'+
     '<div class="cta">'+main+btn('write',icon('note'),'ghost','Leave review notes')+'</div>';
@@ -291,7 +291,7 @@ function route(){
   popup(stamps.length===8?'Route complete':'Field route · '+stamps.length+' of 8 stamps',
     '<p>Visit a stop, examine its evidence and answer a question. You can visit the stops in any order. Stamps record your exploration. They never approve work.</p>'+
     routeStops.map(([id,title],i)=>btn('visit:'+i,'<span class="badge">'+(stamps.includes(i)?icon('check'):('0'+(i+1)))+'</span><img src="'+cards[id].images[0].path+'" alt=""><span class="col">'+title+'<small>'+cards[id].title+'</small></span>'+icon('next'),'next')).join('')+
-    '<div class="row space"><small>'+visits.length+' of 24 squares viewed</small>'+btn('export',icon('note')+' Export field notes','ghost')+'</div>');
+    '<div class="row space"><small>'+visits.length+' of '+CELLS.length+' squares viewed</small>'+btn('export',icon('note')+' Export field notes','ghost')+'</div>');
 }
 function quiz(i){
   activeQuiz=i;
@@ -313,14 +313,14 @@ function answer(k){
   }
 }
 function exportNotes(){
-  const data={edition:'Q01.19',exported:new Date().toISOString(),visitedSquares:visits,routeStamps:stamps.map(i=>routeStops[i][1]),
+  const data={edition:'Q01.20',exported:new Date().toISOString(),visitedSquares:visits,routeStamps:stamps.map(i=>routeStops[i][1]),
     reviews:Object.entries(notes).filter(([,v])=>v.trim()).map(([id,text])=>({id,place:cards[id].title,cell:cards[id].cell,
       sourceId:modelMeta[id]?.sourceId,epoch:modelMeta[id]?.epoch,text}))};
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download='Tavda-field-notes.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 function help(){
-  popup('Explore the Field Atlas','<p><b>District</b> shows a miniature of all 24 squares. Click the ground or a pin to inspect it. Switch to Squares to find every ID. The building forms are simplified. Heights and plant identities include estimates.</p>'+
+  popup('Explore the Field Atlas','<p><b>District</b> shows a miniature of all '+CELLS.length+' squares. Click the ground or a pin to inspect it. Switch to Squares to find every ID. The building forms are simplified. Heights and plant identities include estimates.</p>'+
     '<p><b>Mind map</b> connects the project to the work behind it. Pick a branch to expand it. Select the hub to return.</p><p><b>Models</b> shows game meshes under studio lighting. Use the arrows beside the address list to step through the catalog. Progress opens each dated property directly. Earlier draft pictures may differ from the mesh.</p>'+
     '<p><b>Experiments</b> changes the sun over the miniature. Select each research team to inspect its findings. Snow, autumn foliage and mud are proposals.</p>'+
     '<p><b>Fly</b> launches the survey drone. Use WASD or the arrow keys to collect five beacons above the district. The last pass returns to School No. 1. Esc returns to inspection.</p>'+

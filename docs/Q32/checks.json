@@ -1,0 +1,36 @@
+{
+  "max_grade": 0.06974960835781036,
+  "smallest_face_m2": 6.624747766181827e-05,
+  "shortest_edge_m": 0.006975265891601532,
+  "vertices": 8736,
+  "walk_vertices": 1556,
+  "triangles": 2912,
+  "area_m2": 90000.0,
+  "missing_m2": 0.0,
+  "outside_m2": 0.0,
+  "overlap_m2": 0.0,
+  "min_normal_y": 0.9975763358492783,
+  "min_Y": 36.99900817871094,
+  "max_Y": 40.99916076660156,
+  "vertex_centroid_peak_mm": 0.0005814697061623519,
+  "station_count": 2475,
+  "station_peak_mm": 0.0003646857464900677,
+  "axis_gap_m": 3.771426921404026e-06,
+  "full_width_peak_mm": 0.008025450915294512,
+  "axis_m": 2441.681854425704,
+  "ribbon_symmetric_difference_m2": 0.007430870268700282,
+  "building_intrusions_m2": {},
+  "shared_dem_nodes": 51,
+  "profile_samples": {
+    "N": 351,
+    "E": 361,
+    "S": 345,
+    "W": 341
+  },
+  "exits": {
+    "E": 10,
+    "N": 7,
+    "S": 5,
+    "W": 3
+  }
+}

@@ -13,7 +13,8 @@ import assemble
 import district_edges
 
 ROOT = Path(__file__).resolve().parents[1]
-CELLS = tuple(json.loads((ROOT/'tools/District15/bake.json').read_bytes())['cells'])
+BASE_CELLS = tuple(json.loads((ROOT/'tools/District15/bake.json').read_bytes())['cells'])
+CELLS = BASE_CELLS + ('Q32',)
 TARGET = assemble.QUARTERS / 'district.json'
 
 
@@ -42,6 +43,14 @@ def native_nodes():
     add(0, -17, codes(source('Q06/source.json')['terrarium']))
     bake = source('District15/bake.json')
     add(*bake['offset'], bake['codes'])
+    # Only the easternmost column extends south. Reconcile the overlap on the
+    # original DEM lattice without extrapolating a rectangular southern strip.
+    if 'Q32' in CELLS:
+        patch = source('District20/Q32/inputs.json')['grid']
+        reference = source('Q01/grid.json')
+        if any(patch[key] != reference[key] for key in ('min_x', 'min_z', 'dx', 'dz', 'base_m', 'span_m')):
+            raise ValueError('Q32 grid does not match Q01')
+        add(patch['col0'], patch['row0'], patch['codes'])
     return nodes
 
 

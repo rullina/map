@@ -67,7 +67,15 @@ for id,name in [('E11','snow'),('E12','autumn'),('E13','mud'),('E14','sunplot')]
 for id in ('A03','E15','E16'):
     copy(teams/id/'index.html',id+'.html')
 cards = data(root/'AtlasCards/cells.json')
-assert len({c['id'] for c in cards})==24
+cards.append(dict(id='Q32',title='Kirova and Sennaya',cx=-319,cz=244,
+                  summary='South of Q33, the district narrows to one square. The 31 mapped footprints have estimated roof shapes and heights.',
+                  why='Only the north edge joins another loaded square. The west edge faces Q13, outside this edition.',
+                  next='Follow Kirova across the north edge. Compare the shoulders and paths on both sides. Check individual homes against dated views.',
+                  places=[],images=[]))
+terrain = catalogue(out/'district.js', 'window.DISTRICT=', ';')
+centres = {c['id']:(c['xmin']+150,c['zmin']+150) for c in terrain['cells']}
+assert len(cards)==len(centres)==len(terrain['cells'])==25
+assert {c['id']:(c['cx'],c['cz']) for c in cards}==centres
 # Legacy cards have no IDs. Project verified IDs only onto unique, dated addresses.
 linked=set()
 for row in ledger:
@@ -134,7 +142,7 @@ def js(x):
 credits = """<!doctype html><meta charset="utf-8"><title>Tavda • Sources</title>
 <style>body{font:17px/1.6 system-ui;max-width:850px;margin:50px auto;color:#d6e5e5;background:#0c181f}a{color:#ffbe63}pre{font:14px/1.55 monospace;white-space:pre-wrap;overflow-wrap:anywhere}</style>
 <h1>Tavda · Field Atlas</h1>
-<p>Local desktop edition Q01.19. Dated property models and Unity captures belong to the Tavda map project. The miniature uses inferred heights and forms. Coarse ground sampling cannot establish individual potholes.</p>
+<p>Local desktop edition Q01.20. Dated property models and Unity captures belong to the Tavda map project. The miniature uses inferred heights and forms. Coarse ground sampling cannot establish individual potholes.</p>
 <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. The district data is in <a href="district.js">district.js</a>. Terrain from Mapzen Terrain Tiles, USGS GMTED2010 and SRTM. Sky from <a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky">Poly Haven</a>, CC0.</p>
 <h2>Three.js r160</h2>"""
 for item in ['THREE-LICENSE.txt','TERRAIN_ATTRIBUTION.md']:

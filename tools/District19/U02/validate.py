@@ -1,9 +1,11 @@
-"""Extra checks for a District 19 D3D11 benchmark. Use a trusted checkout matching the build."""
+"""Extra checks for a Tavda D3D11 benchmark. Use a trusted checkout matching the build."""
 import argparse
 import json
 import math
 import sys
 from pathlib import Path
+
+import metrics
 
 ROW = {"K63-274846219", "K65-274846224", "K67-274846228"}
 
@@ -19,7 +21,6 @@ def check(summary, catalog, player_exit, log, mode):
     require(log.splitlines().count("[Performance] COMPLETE") == 1 and
             "[Performance] FAIL" not in log, "inconsistent Player completion")
     run = summary["run"]
-    require(run["cells"] == 24, "district size")
     require((run["width"], run["height"], run["api"], run["mode"]) ==
             (1600, 900, "Direct3D11", "Windowed"), "different review profile")
     ids = [p["id"] for p in catalog]
@@ -52,14 +53,12 @@ def main():
     parser.add_argument("--player-exit", required=True, type=int)
     parser.add_argument("--input-mode", required=True, choices=("unattended", "scripted", "unknown"))
     args = parser.parse_args()
-    sys.path.insert(0, str(args.map / "tools/District19/U02"))
     try:
-        import metrics
-        def read(path):
-            return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=metrics.unique)
         log = (args.folder / "player.log").read_text(encoding="utf-8-sig", errors="replace")
-        report = metrics.summarize(read(args.folder / "TavdaPerformance.json"))
-        result = check(report, read(metrics.CATALOGUE)["objects"], args.player_exit, log, args.input_mode)
+        catalog = metrics.read_json(args.map / metrics.CATALOGUE_FILE)["objects"]
+        data = metrics.read_json(args.folder / "TavdaPerformance.json")
+        report = metrics.summarize(data, sites=catalog, district=args.map / metrics.DISTRICT_FILE)
+        result = check(report, catalog, args.player_exit, log, args.input_mode)
         print(json.dumps(result, allow_nan=False, indent=2))
         return 0
     except (ValueError, OSError, KeyError, IndexError, TypeError, ImportError, OverflowError) as error:

@@ -1,0 +1,33 @@
+way,name,width_basis,width_m,osm_surface,material,axis_m,ribbon_m2,axis_distance_m,with_shoulder_m2_before_overlap
+45772551,Primary,primary estimate,7.5,asphalt,paving_asphalt,0.0,0.0,7.08528945379797,0.0
+45773517,Tertiary,tertiary estimate,6,unknown,unpaved_estimate,0.0,0.0,7.08528945379797,0.0
+46033688,Sverdlova,residential estimate,5,unpaved,gravel_road,138.54061446299963,692.7030723149952,0.0,876.9008711168894
+46033689,Uritskogo,residential estimate,5,unpaved,gravel_road,288.89352631306787,1444.4676315653358,0.0,1824.1242157723273
+46033707,Srednyaya south,residential estimate,5,unpaved,gravel_road,14.569945981593273,72.75562801966171,0.0,92.08170647944732
+46033709,Sennaya,residential estimate,5,unpaved,gravel_road,315.1659759228716,1575.8298796143556,0.0,1985.5456483140902
+46033710,9 Maya,tertiary estimate,6,asphalt,paving_asphalt,205.58627140118136,1233.5176283711414,0.0,1500.725090186063
+128818929,Median walk,median walk estimate,2.4,asphalt,sidewalk_grey,198.47956736439895,476.35096167455686,0.0,
+128818998,Residential,residential estimate,5,unpaved,gravel_road,0.0,0.0,9.764541317313956,0.0
+129102918,Footway,footway estimate,1.7,unknown,sidewalk_grey,6.160798646323065,10.473357698749187,0.0,
+129103865,Footway,footway estimate,1.7,unknown,sidewalk_grey,0.0,0.0,11.610252070895598,
+129103867,Kirova frontage path,footway estimate,1.7,unknown,sidewalk_grey,97.3817531922101,165.5489901351459,0.0,
+129211911,Kirova W,primary estimate,7.5,asphalt,paving_asphalt,134.0476935587768,1005.8265785797917,0.0,1180.4342720558352
+129211923,Tertiary,tertiary estimate,6,asphalt,paving_asphalt,0.0,0.0,18.285750308400935,0.0
+129304654,Footway,footway estimate,1.7,unknown,sidewalk_grey,240.91833076384393,409.56115730205653,0.0,
+129304656,Footway,footway estimate,1.7,unknown,sidewalk_grey,73.30658443959649,124.62119354731365,0.0,
+129742729,Service,service estimate,3.5,asphalt,paving_asphalt,23.05298353882329,80.68544238588251,0.0,113.77432098635293
+129742730,Service,service estimate,3.5,unknown,unpaved_estimate,0.0,0.0,31.703109444305483,0.0
+132733476,Kirova E,primary estimate,7.5,asphalt,paving_asphalt,273.2651957135916,2049.4889645464727,0.0,2404.733718401163
+134737385,Service,service estimate,3.5,unknown,unpaved_estimate,0.0,0.0,3.029712123939859,0.0
+134737386,Service through,service estimate,3.5,unknown,unpaved_estimate,10.937447237530852,38.28106533135771,0.0,55.619746740147576
+134737390,Service,service estimate,3.5,unknown,unpaved_estimate,0.0,0.0,24.325130713135717,0.0
+194350655,Primary,primary estimate,7.5,asphalt,paving_asphalt,0.0,0.0,18.285750308400935,0.0
+231168080,Sverdlova,residential estimate,5,unpaved,gravel_road,0.0,1.3443762529032255,1.5404146855678391,5.078739433596531
+231168081,Sverdlova,residential estimate,5,asphalt,paving_asphalt,109.27216596303745,544.7757530604284,0.0,688.8271453975066
+238270800,Footway,footway estimate,1.7,unknown,sidewalk_grey,152.0770310533938,258.5309527907683,0.0,
+238270801,Service,service estimate,3.5,unknown,unpaved_estimate,16.009149110377912,56.03202188632225,0.0,83.08391572981458
+238270803,Service,service estimate,3.5,asphalt,paving_asphalt,13.682692839582295,47.88942493853861,0.0,71.9169256299958
+238270805,Footway,footway estimate,1.7,unknown,sidewalk_grey,0.0,0.0,29.05610403875491,
+238270806,Service,service estimate,3.5,unknown,unpaved_estimate,12.164213489741044,42.57474721409358,0.0,61.50822475075707
+336067714,Footway,footway estimate,1.7,unknown,sidewalk_grey,10.408510168430073,17.694467286330998,0.0,
+400447623,Service,service estimate,3.5,unknown,unpaved_estimate,107.76140326433237,377.164911425165,0.0,523.4947356687983

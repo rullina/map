@@ -38,17 +38,17 @@ for (const [id,cell,title,dir] of [
   add(id,title,c.summary,c.why,c.next,items,'Unity inspection',cell,'home');
 }
 add('terrain','Ground and crossings',
-  'The 24 squares meet at 38 borders. One shared walking surface runs under streets, buildings and yards. The sampled district rises by about 29 metres.',
+  'The 25 squares share 39 borders. One walking surface runs under streets, buildings and yards. The southern extension joins Q33 at its north edge.',
   'A narrow crack or a second collider can catch a walking character. The broad survey cannot resolve a pothole or individual rut.',
   'Walk a road exit in each direction. Check the same join after applying a wet surface. Author small depressions only where they can be measured.',
-  [shot('roads/Road','Ground detail at street level.'),shot('district/Q35Joint','A joined edge near Q35.'),shot('district/MergedDistrict','Joined terrain overview.')],'38 borders','Q35','layers');
+  [shot('roads/Road','Ground detail at street level.'),shot('district/Q35Joint','A joined edge near Q35.'),shot('district/MergedDistrict','Earlier terrain overview without Q32.')],'39 borders','Q35','layers');
 add('parking','School parking',
   'Six vehicle positions are estimated for 20 September 2024. A seventh shoulder position remains a separate, disputed view.',
   'Body panels should stay opaque from the rear and below. A convincing car also needs believable wheel contact with the parking surface.',
   'Compare both parking views and record missing panels. Keep make and trim uncertain until a dated view resolves them.',
   [shot('district/CarsMerged','Dated vehicle studies.'),shot('district/CarsOld','Earlier parking geometry.')],'Comparison','Q01','bike');
 add('overview','Tavda 1:1',
-  'The route starts at School No. 1 and follows Kirova. The district contains 24 connected squares. Each square covers 300 × 300 metres.',
+  'The route starts at School No. 1 and follows Kirova. The district contains 25 connected squares. Each square covers 300 × 300 metres.',
   'The miniature shows spatial relationships. Models opens the individual meshes under studio lights. Only Unity captures show the game renderer.',
   'Choose a branch. Check a place, find out why it matters, then collect a stamp on the field route.',
   [shot('district/MergedDistrict','The integrated district before this street revision.'),shot('roads/Kirova','Kirova street context.')],'Local edition','Q01','map');

@@ -1,4 +1,4 @@
-# Tavda Atlas · Q01.19
+# Tavda Atlas · Q01.20
 
 2026-12-27 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -11,13 +11,13 @@ Unity **6000.3.30f1** · URP 17.3.0
 - [x] **Bounds and scale**. Verified 300 × 300 m. X runs from −1369 to −1069, Z from −506 to −206. North is −Z. Check absolute alignment separately.
 - [x] **Building footprints**. Verified 40 footprints. Two adjacent outlines inform seam checks. Their models are unloaded.
 - [x] **Roads and paths**. All 12 centerlines are covered. No plan-view gaps found along 1,841.45 m of source lines. Widths are estimates.
-- [x] **Terrain and collider**. 22,918 samples on one surface. The capsule crossed Q01 to Q06 in both directions and returned along the school approach. Ditches and subsidence still need field data.
-- [x] **Rebuild and files**. Two Q01 rebuilds in Play Mode each matched 3,688 collider heights and 112,406 triangles. Two restored-source bakes reproduced all district detail files.
+- [x] **Terrain and collider**. Q01 has 22,918 samples. Grade and verge caches span the joined floor. Check the new rim, the school approach and the Q13 corner in Unity.
+- [x] **Rebuild and files**. Two Q01 bakes matched. The District 20 replay preserved 606 file hashes. Both C# profiles compiled. Play Mode and Windows review remain open.
 - [ ] **Georeferencing**. At Pushkina and Narodnaya, separate captures gave offsets of 13.1 m in 2024 and 2.1 m in 2021. Both list 5 m accuracy. Obtain independent ground control or orthophoto alignment.
-- [ ] **Facades and rooms**. Official facade photos and area figures are available. Verify window axes, finish color, roof and room layout. Distinguish numbers 27 and 29.
-- [ ] **Yards and street details**. Five Pushkina inspections keep the original district available. Vehicle, garden and planting dates stay separate. The 57 to 59 Kirova strip has 24 exact exclusions. Individual stems need review.
-- [ ] **Neighbor seams**. 38 internal borders and 164 exits. All 328 traversal legs passed. Outer links, property boundaries and visual continuity still need review.
-- [ ] **Unity checks**. Q01.19 Play Mode checked 208 viewpoints, 26 exterior inspections, 105 room visits and 78,720 traversal steps. Check physical controls, frame timings and the owner walkthrough separately.
+- [ ] **Facades and rooms**. 131 modeled apertures and the two blank upper closures passed geometry checks. The rear finish, window layout and interiors still need dated views.
+- [ ] **Yards and street details**. Six September vehicles retain their original colliders. The 32 preview trees are illustrative. Keep the two July 2020 gate trees and dated parcel variants separate.
+- [ ] **Neighbor seams**. 39 joins and 171 crossings passed offline. Check 342 directional legs in Unity. Property boundaries, outer links and visual continuity remain open.
+- [ ] **Unity checks**. Q01.19 checked 208 views, 26 exterior inspections, 105 room visits and 78,720 traversal steps. Q01.20 needs new Editor and Player checks, hardware input and timing.
 ### Q02 · 0 of 10
 
 - [ ] **Bounds and scale**. Check ID and shared grid bounds. Verify 1 m per Unity unit.
@@ -246,6 +246,18 @@ Unity **6000.3.30f1** · URP 17.3.0
 - [ ] **Yards and street details**. Review all nine sectors in photos. Record signs, parking, flower beds, road condition and fences.
 - [ ] **Neighbor seams**. Compare boundary profiles, surfaces and shared objects with adjacent models.
 - [ ] **Unity checks**. Verify import, rebuild, Play Mode, PhysX, shaders, routes and Profiler.
+### Q32 · 0 of 10
+
+- [ ] **Bounds and scale**. Check ID and shared grid bounds. Verify 1 m per Unity unit.
+- [ ] **Building footprints**. Compare footprints with OSM and imagery. Account for centers on boundaries.
+- [ ] **Roads and paths**. Check every centerline intersection against actual triangles.
+- [ ] **Terrain and collider**. Compare the movement surface and mesh after export. Check foundations.
+- [ ] **Rebuild and files**. Rebuild twice from source. Compare hashes and check compilation and caches.
+- [ ] **Georeferencing**. Check intersections against independent imagery and report error.
+- [ ] **Facades and rooms**. Check entrances, windows and levels. Distinguish photos by address.
+- [ ] **Yards and street details**. Review all nine sectors in photos. Record signs, parking, flower beds, road condition and fences.
+- [ ] **Neighbor seams**. Compare boundary profiles, surfaces and shared objects with adjacent models.
+- [ ] **Unity checks**. Verify import, rebuild, Play Mode, PhysX, shaders, routes and Profiler.
 ### Q33 · 0 of 10
 
 - [ ] **Bounds and scale**. Check ID and shared grid bounds. Verify 1 m per Unity unit.
@@ -297,6 +309,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Plan
 
+### T-17 · P0 · Q32 · In progress
+
+**Walk all seven Q33 crossings**. Check both directions, the Q13 corner, retreat and Srednyaya width. The west and south road edges need more ground. [Source](../docs/District20/Walkthrough.html)
+
 ### T-16 · P0 · Q01 · In progress
 
 **Walk the school route and slopes**. Press P on clear ground. Check the gate, steps, closed door and return to Pushkina. Verify boundary recovery and the Tab and F6 pauses with physical input. [Source](../docs/District19/S01/review.md)
@@ -315,11 +331,11 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ### T-14 · P1 · Q02 · Needs review
 
-**Inspect the desktop Field Atlas**. Open 24 squares, the 29 models and the five-beacon flight. Verify the 41-record ledger. The headless desktop replay does not confirm visual fidelity. [Source](../docs/District18/FieldAtlas.md)
+**Inspect the desktop Field Atlas**. Inspect 25 squares, 1,005 outline records and 29 model studies. Check the Q13 notch and outer flight limits. [Source](../map/FieldAtlas/README.md)
 
 ### T-11 · P0 · Q33 · In progress
 
-**Check gates, parking and the district edge**. Walk the southern edge at 107 Kirova. Check 48 and 77 Lenina, the gatepost at 53 Kirova and returns along Pushkina. Measure first entry and repeat visits separately. [Source](../docs/District19/README.md)
+**Check gates, parking and the district edge**. Inspect the ground south of 107 Kirova and the cut toward Q13. Check 48 and 77 Lenina, the 53 Kirova gatepost and returns along Pushkina. [Source](../docs/District20/README.md)
 
 ### T-10 · P0 · Q01 · In progress
 
@@ -333,9 +349,9 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 **Verify district controls on desktop**. Both runtimes passed at 26 inspections. Walk in the matching Windows build. Check movement, menus, focus recovery and G against P. Record physical input separately. [Source](../docs/District19/Desktop.md)
 
-### T-08 · P0 · Q01 · Needs review
+### T-08 · P0 · Q01 · In progress
 
-**Compare the school and street captures**. The scripted reset matches the opening in both runtimes. Inspect the gate lettering, rear wall, parking, hedge and reflections at street height. [Source](../docs/District19/Desktop.md)
+**Compare the school and street captures**. Compare Gate, RearSchool and SchoolCars. Check the sign returns, upper panes, car wheel contact, tree silhouettes and lighting changes at street height. [Source](../docs/District20/README.md)
 
 ### T-02 · P0 · Q01 · In progress
 
@@ -355,13 +371,21 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ### T-06 · P1 · Q01 · Needs review
 
-**Check boundary seams**. 38 internal borders and 164 exits passed. Outer links remain open. [Source](../docs/District15/README.md)
+**Check boundary seams**. The projected meshes passed 39 joins and 171 axes. Verify every crossing in both directions in Unity. Keep the 78 outer axes open. [Source](../docs/District20/borders.csv)
 
 ### T-07 · P1 · Q01 · Done
 
 **Isolate the first cell**. M switches to school-only mode. Play Mode verifies neighboring geometry is absent. [Source](../docs/Q01/DISTRICT.md)
 
 ## Journal
+
+### E-55 · Q01 · 2026-12-27 · Stage the September school approach
+
+Added recessed glazing details, raised sign edges, 32 branching preview trees and six vehicle shells. The original six colliders remain. Compare the dated variants from matched cameras. [Materials](../docs/District20/README.md)
+
+### E-54 · Q32 · 2026-12-27 · Join the ground south of 107 Kirova
+
+The connected floor covers 2.25 km². All 164 earlier exits remain. Seven Q32 links bring the total to 171. The 6,600 m perimeter still excludes Q13. Runtime review pending. [Materials](../docs/Q32/README.md)
 
 ### E-53 · Q01 · 2026-12-27 · Verify the Windows walkthrough
 

@@ -45,10 +45,16 @@ def active(index, parcels, fire, specialists, pins, historical):
         car = pin["owner"] in ("V01", "V02")
         require(x["kind"] == ("car" if car else "plant") and x["solid"] is car,
                 f"{key} vehicle/plant collision policy")
+        if "collision" in x:
+            require(x["owner"] == "V01" and x["mode"] == "parking" and
+                    key in {f"V01-{i:02d}" for i in range(1, 7)} and not mesh.get("lower"),
+                    f"{key} unexpected visual override")
+            yield key+"-visual", "car", mesh
+            mesh = x["collision"]
         require(all(x[k] == pin[k] for k in ("owner", "epoch", "mode")) and
                 mesh["source"] == pin["source_sha256"] and mesh["sha256"] == pin["sha256"],
                 f"{key} specialist pin")
-        yield key, x["kind"], mesh
+        yield key, "collision" if "collision" in x else x["kind"], mesh
         lower = mesh.get("lower")
         require(key not in LOWER or lower, f"{key} omitted lower LOD")
         if lower is not None:
@@ -148,7 +154,7 @@ def payload(raw, shape, collision=False):
                 f"batch {i} invalid index range")
         try:
             if not collision:
-                material(m, shape.get("file") == "N2-birch.bytes", shape.get("file") == "K57-verge.bytes")
+                material(m, shape.get("file") in ("N2-birch.bytes", "School-canopy.bytes"), shape.get("file") == "K57-verge.bytes")
             faces = ids[start:start+count].reshape(-1, 3)
             rows.append(triangles(vertices, faces, not collision and (m["albedo"] or m["normal"])))
         except ValueError as exc:
@@ -261,12 +267,25 @@ def audit(root):
         require(digest(details.parent/"Kirova/q02_green.bytes") == N2["q02_green.bytes"],
                 "N2 original collider source changed")
         shapes.append(("N2-birch", "birch", birch(read(tree))))
+    canopy = details/"School-canopy.json"
+    if any(p["mode"] == "school" for p in index["parts"]):
+        shape = read(canopy)
+        # Match the sparse JsonUtility fields of this standalone shape.
+        defaults = dict(normal="", albedo="", metallic=0, both=False, leaf=False, cutoff=0)
+        shape["materials"] = [defaults | m for m in shape["materials"]]
+        shape.update(opposed=0, sha256=digest(details/"School-canopy.bytes"))
+        wood, leaves = shape["materials"]
+        require(not wood["leaf"] and leaves["leaf"] and leaves["both"] and
+                leaves["albedo"] == "N2-sprays.bytes" and leaves["cutoff"] > .001,
+                "September foliage mask")
+        shapes.append(("School-canopy", "plant", shape))
     strip = details/"K57-verge.json"
     if strip.is_file() or "TavdaVerge57.cs" in files:
         require(strip.is_file() and "TavdaVerge57.cs" in files, "incomplete 57 verge route")
         shapes.append(("K57-verge", "verge", verge(read(strip))))
     counts["expected_shapes"] = len(index["objects"]) + sum(
         bool(s["mesh"].get("lower")) for s in index["objects"]) + 2*(len(pins)+1) + int(tree.is_file()) + int(strip.is_file())
+    counts["expected_shapes"] += sum("collision" in x for x in index["objects"]) + int(canopy.is_file())
     report["selected"] = {}
     baseline = read(Path(__file__).with_name("bindings_308c627.json"))
     current = {}
@@ -334,11 +353,15 @@ def audit(root):
     report["inventory"] = verify_inventory(details, set(current), index, report["pushkina_q01m"])
     report["inventory"]["unlisted_json"] = sorted(
         p.name for p in details.glob("*.json")
-        if p.name not in ("index.json", "parcels.json", "N2-birch.json", "K57-verge.json", "fire59.json"))
+        if p.name not in ("index.json", "parcels.json", "N2-birch.json", "School-canopy.json", "K57-verge.json", "fire59.json"))
     report["added_bindings"] = {name: current[name] for name in sorted(current.keys()-baseline.keys())}
     optional = read(Path(__file__).with_name("bindings_district19.json"))
     # District 19 inspections are optional. Compare measured additions only when selected.
     required = baseline | {k: v for k, v in optional.items() if k in current}
+    additions = read(Path(__file__).with_name("bindings_district20.json"))
+    if "School-canopy.bytes" in current or any(
+            name.endswith("-visual.bytes") and name.startswith("V01-") for name in current):
+        required.update(additions)
     report["binding_review"] = sorted(k for k, v in required.items() if current.get(k) != v)
     report["new_unpinned"] = sorted(current.keys()-required.keys())
     textures(details/"Textures", refs, report)

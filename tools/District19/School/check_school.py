@@ -47,7 +47,7 @@ def q01(path, part):
 
 
 def car(details, entry):
-    mesh = entry["mesh"]
+    mesh = entry.get("collision", entry["mesh"])
     data = (details / mesh["file"]).read_bytes()
     magic, n, m, k = struct.unpack_from("<4siii", data)
     check((magic, n, m, k) == (b"TVD1", mesh["vertices"], mesh["triangles"] * 3,

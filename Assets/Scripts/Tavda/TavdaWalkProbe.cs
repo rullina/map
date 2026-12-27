@@ -38,7 +38,7 @@ namespace Tavda3D
             var view = camera.transform;
             var lens = camera.GetComponent<Camera>();
             Require(camera.isActiveAndEnabled && camera.DistrictLoaded && world.loadDistrict &&
-                world.ActiveGroup.childCount == 24 && !camera.FollowingGround && Usable(floor) &&
+                world.ActiveGroup.childCount == 25 && !camera.FollowingGround && Usable(floor) &&
                 floor.sharedMesh.name == "School District walk surface" && !GameObject.Find("Tavda walk"),
                 "Expected joined district, exterior flight and no live controller");
             var position = view.position;
@@ -65,7 +65,7 @@ namespace Tavda3D
             Restored();
             yield return null;
             Restored();
-            Require(retired.Count == 6 && retired.TrueForAll(c => !c), "Controller survived frame end");
+            Require(retired.Count == 8 && retired.TrueForAll(c => !c), "Controller survived frame end");
             Debug.Log("[Walk] PASS joined terrain, school contacts, unsafe starts, cleanup and camera restoration");
         }
 
@@ -93,14 +93,14 @@ namespace Tavda3D
             string path = Path.Combine(Application.streamingAssetsPath, "quarters", "district.json");
             var data = (Dictionary<string, object>)TavdaMiniJson.Deserialize(File.ReadAllText(path));
             var exits = (List<object>)data["exits"];
-            Require(exits.Count == 164, "District exit count changed");
+            Require(exits.Count == 171, "District exit count changed");
             int legs = 0;
             foreach (List<object> row in exits)
             {
                 var center = new Vector3(Convert.ToSingle(row[3]), 0, Convert.ToSingle(row[4]));
                 float a = Convert.ToSingle(row[5]) * Mathf.Deg2Rad;
                 var dir = new Vector3(Mathf.Sin(a), 0, -Mathf.Cos(a));
-                // Footprint checks only. TavdaDistrictCheck owns the full 328-leg traversal.
+                // Footprint checks only. TavdaDistrictCheck owns the full 342-leg traversal.
                 for (int i = -1; i <= 1; i++)
                     Require(Supported(camera.Ground, center + dir * (6 * i), out _),
                         $"Unsupported exit {row[0]}/{row[1]} way {row[2]} at {6 * i} m");
@@ -130,42 +130,57 @@ namespace Tavda3D
                 }
             }
             Require(legs == 2, "Missing or duplicate Q01/Q06 route");
-            Debug.Log("[Walk] 164 exits, 492 supported footprints, 2 physical legs");
+            Debug.Log("[Walk] 171 exits, 513 supported footprints, 2 physical legs");
         }
 
-        // The joined south edge is z=94. Test center-only coverage, footprint rejection,
-        // rollback on held input, and a retreat after the controller was re-enabled.
+        // Q33 south now joins Q32. Q13 remains outside the loaded floor.
         void ReviewEdge(TavdaFreeCameraController camera, List<CharacterController> retired)
         {
             var view = camera.transform;
-            foreach (var p in new[] {
-                new Vector3(-298.314948f, 40.526938f, 93.710966f),
-                new Vector3(-296.113115f, 40.5f, 94.375744f) })
+            var floor = camera.Ground;
+            var a = new Vector3(-468.70f, 40, 93.672f);
+            var b = new Vector3(-468.672f, 40, 93.700f);
+            Require(Supported(floor, a, out _) && Supported(floor, b, out _) &&
+                    !Supported(floor, b, out _, a) && !Supported(floor, a, out _, b),
+                    "Diagonal footprint cut through Q13");
+            Require(Supported(floor, new Vector3(-298.314948f, 40, 93.710966f), out _) &&
+                    Supported(floor, new Vector3(-296.113115f, 40, 94.375744f), out _),
+                    "Former Q33 rim still closed");
+            foreach (var test in new[] {
+                (p:new Vector3(-319, 40, 393.71f), covered:true),
+                (p:new Vector3(-319, 40, 394.38f), covered:false),
+                (p:new Vector3(-468.71f, 40, 95), covered:true),
+                (p:new Vector3(-469.38f, 40, 95), covered:false),
+                (p:new Vector3(-468.8f, 40, 93.8f), covered:true) })
             {
-                view.position = p;
-                Require(Sample(camera.Ground, p, out _) == (p.z < 94) &&
-                        !Start(camera) && !Active && view.position == p, "Open-edge start " + p);
+                view.position = test.p;
+                Require(Sample(floor, test.p, out _) == test.covered &&
+                        !Start(camera) && !Active && view.position == test.p, "Open-edge start " + test.p);
             }
             foreach (var route in new[] {
-                (start:new Vector3(-303.283426f,40.491879f,93), yaw:0f),
-                (start:new Vector3(-299.272267f,40.512686f,93.421933f), yaw:73.199885f) })
+                (start:new Vector3(-392.5991f,40,393), yaw:0f, normal:Vector3.forward, edge:394f),
+                (start:new Vector3(-226.20f,40,393.421933f), yaw:73.199885f, normal:Vector3.forward, edge:394f),
+                (start:new Vector3(-468,40,108.35977f), yaw:-90f, normal:Vector3.left, edge:469f),
+                (start:new Vector3(-470,40,93), yaw:0f, normal:Vector3.forward, edge:94f) })
             {
+                float Gap() => route.edge - Vector3.Dot(route.normal, view.position);
                 view.position = route.start;
-                Require(Start(camera), "Q33 approach " + route.yaw);
+                Require(Start(camera), "Rim approach " + route.start);
                 for (int i=0;i<65;i++)
                 {
                     Advance(view, route.yaw, Vector3.forward, Speed, 1f/60);
                     Require(Active && Supported(ground, view.position, out _) &&
-                            view.position.z <= 94-Radius+.001f, "Walk left the district");
+                            Gap() >= Radius-.001f, "Walk left the district");
                 }
                 var rim = view.position;
-                Require(rim.z > 93.62f && rim.z <= 93.681f, "Edge stop " + rim);
+                float gap = Gap();
+                Require(gap < Radius+.06f, "Stopped short of edge " + rim);
                 for (int i=0;i<8;i++) Advance(view, route.yaw, Vector3.forward, Speed, 1f/60);
                 Require(Vector3.Distance(rim,view.position)<.002f,"Edge drift while holding forward");
                 for (int i=0;i<18;i++) Advance(view, route.yaw, Vector3.back, Speed, 1f/60);
                 CheckPosition(view);
-                Require(view.position.z < rim.z-.1f, "Cannot leave edge");
-                Debug.Log($"[Walk] South boundary yaw {route.yaw:F2} at Z {rim.z:F5}, retreat clear");
+                Require(Gap() > gap+.1f, "Cannot leave edge");
+                Debug.Log($"[Walk] Rim {rim}, yaw {route.yaw:F2}, gap {gap:F5} m, retreat clear");
                 FinishLeg(retired);
             }
         }

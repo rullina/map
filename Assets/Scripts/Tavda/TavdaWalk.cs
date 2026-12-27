@@ -101,14 +101,42 @@ namespace Tavda3D
             return floor.Raycast(new Ray(p, Vector3.down), out hit, 150) && hit.normal.y >= .707107f;
         }
 
-        // The joined district and Q01 are rectangular. Require the full footprint,
-        // including after PhysX slides the body sideways along an obstacle.
-        static bool Supported(MeshCollider floor, Vector3 p, out RaycastHit hit)
+        // A footprint narrower than a map cell needs only its corners for coverage.
+        // Between two supported poses, a corner can still clip an unloaded cell
+        // by crossing two adjacent grid lines in one resolved substep.
+        static bool GroundBetween(MeshCollider floor, Vector3 a, Vector3 b)
+        {
+            const double size = 300, originX = -469, originZ = 94; // map/cells.csv, world XZ
+            double dx = (double)b.x - a.x, dz = (double)b.z - a.z;
+            if (System.Math.Abs(dx) >= size || System.Math.Abs(dz) >= size) return false;
+            if (dx == 0 || dz == 0) return true;
+
+            double Grid(double low, double origin) =>
+                origin + size * System.Math.Ceiling((low - origin) / size);
+            double x = Grid(Mathf.Min(a.x, b.x), originX);
+            double z = Grid(Mathf.Min(a.z, b.z), originZ);
+            double tx = (x - a.x) / dx, tz = (z - a.z) / dz;
+            if (tx < 0 || tx > 1 || tz < 0 || tz > 1 || tx == tz) return true;
+
+            // The first crossing enters the intermediate cell. Probe its interior
+            // for membership only. A distant slope must not block this step.
+            float sx = (dx > 0) == (tx < tz) ? 1 : -1;
+            float sz = (dz > 0) == (tz < tx) ? 1 : -1;
+            var inside = new Vector3((float)x + sx, 120, (float)z + sz);
+            return floor.Raycast(new Ray(inside, Vector3.down), out _, 150);
+        }
+
+        static bool Supported(MeshCollider floor, Vector3 p, out RaycastHit hit, Vector3? from = null)
         {
             if (!Sample(floor, p, out hit)) return false;
             for (int x = -1; x <= 1; x += 2)
                 for (int z = -1; z <= 1; z += 2)
-                    if (!Sample(floor, p + new Vector3(x * Radius, 0, z * Radius), out _)) return false;
+                {
+                    var offset = new Vector3(x * Radius, 0, z * Radius);
+                    var corner = p + offset;
+                    if (!Sample(floor, corner, out _) ||
+                        (from.HasValue && !GroundBetween(floor, from.Value + offset, corner))) return false;
+                }
             return true;
         }
 
@@ -144,7 +172,7 @@ namespace Tavda3D
             var settled = root.transform.position;
             if (!body.isGrounded || Mathf.Abs(settled.y - foot.y) > Lift ||
                 Vector3.ProjectOnPlane(settled - foot, Vector3.up).sqrMagnitude > .001f ||
-                !Supported(floor, settled, out _))
+                !Supported(floor, settled, out _, foot))
             {
                 Stop();
                 return false;
@@ -182,7 +210,7 @@ namespace Tavda3D
                 vertical = Mathf.Max(-12, vertical + Physics.gravity.y * t);
                 body.Move((velocity + Vector3.up * vertical) * t);
                 var p = body.transform.position;
-                if (!Supported(ground, p, out var hit) || p.y < hit.point.y - Lift || p.y > hit.point.y + .55f)
+                if (!Supported(ground, p, out var hit, before) || p.y < hit.point.y - Lift || p.y > hit.point.y + .55f)
                 {
                     body.enabled = false;
                     body.transform.position = before;

@@ -1,0 +1,25 @@
+{
+  "cars": {
+    "V01-01": "3b0cbabf22d769b43dc2ccc3bbc75e7860ed370a118d4c83bda6dc100ef7face",
+    "V01-02": "2f9b56e90b4d0d90f3eb0e675964886e620653afa5634bc58e9bb381bb3dc88d",
+    "V01-03": "d66a91e6b804b2161d63150feea55972b7e5e0c705f0fadfb75c41273ba8b886",
+    "V01-04": "f23cb621f676674102f13598f99842278ca99f73bbf8b15b2ead5a7a42070e44",
+    "V01-05": "ec15a6a6edecc694df362d85250d7d7514d46b956c0e01a0bbff44d506df2e73",
+    "V01-06": "5d4ea6c4c00f6e37e52ce652a67d8d513b2ed59a0568ad175c11de8651eba54c"
+  },
+  "district": "053f455f56633e875db79be2968176c9f232762c476f65a33e114475b4d38bcd",
+  "geometry": "01e14d93ac4b150002f8b998e553c75ba83e0908041e379e177e07cf2a3245f0",
+  "legacy": "e6ff127bf4f6db8fd0c088ba8a607b1ab1f8ef997c864689a295e2eb0d380622",
+  "origins": {
+    "q01_ground.bytes": [
+      -1219.0,
+      35.0,
+      -356.0
+    ],
+    "q01_roads_seams_nw.bytes": [
+      -1219.0,
+      35.626,
+      -356.0
+    ]
+  }
+}

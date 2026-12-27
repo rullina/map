@@ -121,7 +121,7 @@ function advanceFlight(dt,now){
   velocity.lerp(dir,1-Math.exp(-dt*7));
   const p=drone.position;
   p.addScaledVector(velocity,dt);
-  p.x=clamp(p.x,-1967,-171);p.z=clamp(p.z,-1104,92);
+  atlas.limitFlight(p);
   p.y=T.MathUtils.lerp(p.y,atlas.heightAt(p.x,p.z)+56,1-Math.exp(-dt*5))+Math.sin(now*.002)*dt*3;
   for(const r of rotors)r.rotation.y+=dt*36;
   drone.rotation.z=-velocity.x*.0018;drone.rotation.x=velocity.z*.0018;

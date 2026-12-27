@@ -71,6 +71,14 @@ def check_links(base, links):
 
 def check_routes(base, cells, exits):
     source = json.loads((base / DISTRICT).read_text(encoding="utf-8"))
+    # The release sheet describes the first 24 cells in the extended district.
+    # Compare the exact ordered subgraph. District 20 verifies the extension separately.
+    if len(source["cells"]) == 25 and source["cells"][-1] == "Q32":
+        require(len(source["exits"]) == 171 and
+                all(row[:2] == ["Q32", "Q33"] for row in source["exits"][164:]),
+                "Unexpected District 20 extension")
+        source["cells"] = source["cells"][:24]
+        source["exits"] = source["exits"][:164]
     require(cells == source["cells"] and len(set(cells)) == 24, "District cell list differs")
     require(len(exits) == len(source["exits"]) == 164, "Expected 164 exits")
     for i, (actual, expected) in enumerate(zip(exits, source["exits"]), 1):

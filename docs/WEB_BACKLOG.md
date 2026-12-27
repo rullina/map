@@ -1,4 +1,4 @@
-# Pages to check locally · Q01.19
+# Pages to check locally · Q01.20
 
 2026-12-27 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -2033,3 +2033,21 @@ Compare live address tags and fixme with district capture.
 2026-12-27 · 11 June 2024 frames 1593141440, 1593141443 and 1593141494 show a low hedge, poles and sandy verge.
 
 Register the garage and separate stems. Do not infer the 2019 hedge height from 2024.
+
+### WEB-339 · Q02 · P2 · [Google Street View](https://www.google.com/maps/@58.0449419,65.2537508,82a,75y,14.62h,90t/data=!3m7!1e1!3m5!1sHR3aW5_5kIDu9IArr945yA!2e0)
+
+2026-12-27 · Local record only, 2019-06 per existing ROW record. Existing June frontage control. Reopening failed in the earlier K53 pack. This desk reviewed local records only.
+
+Check above the west eave against a second approach. Separate verge from background vegetation.
+
+### WEB-340 · Q01 · P2 · [Google Street View](https://www.google.com/maps/@58.04549,65.25383,3a,55y,94h,91t/data=!3m1!1e1?hl=en)
+
+2026-12-27 · Local record only, 2014-09 per existing T11 record. Existing Narodnaya verge lead. Heavy cover, no individual attribution or later survival established.
+
+Locate the fence and road against overhead controls, check later coverage and resolve the direction of the K53 background.
+
+### WEB-341 · Q01 · P2 · [Google Street View](https://www.google.com/maps/@58.0453591,65.2536432,82a,48.9y,125.48h,90.72t/data=!3m7!1e1!3m5!1sisiCA1Pd-Lf0C8ZQWjtAcg!2e0)
+
+2026-12-27 · Local record only, 2014-09 per GROUND59 record. Existing Narodnaya station with gray gable and fence controls. Recorded heading faces southeast.
+
+Turn toward the background strip if panorama coverage permits. Confirm camera and independent 2019 evidence before assigning stems.

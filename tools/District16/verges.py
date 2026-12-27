@@ -7,6 +7,7 @@ import math, json, sys, struct, zlib, hashlib, argparse
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "District15"))
+from field_grid import corner, strips
 from common import STREAM,QUARTERS,save,sha,ROOT
 from probe import load_part
 
@@ -29,21 +30,31 @@ def raster(dst,tri):
     active=(u>=-1e-6)&(v>=-1e-6)&(u+v<=1+1e-6)
     dst[y0:y1+1,x0:x1+1][active]=255
 
-def blur(data):
+def blur(data, cut=None):
     # Five-tap filter at both ends of the same world-space sequence, no per-cell padding.
     for axis in (0,1):
-        t=data.swapaxes(0,axis)
-        for i in range(0,len(t),256):
-            a=max(i-4,0)
-            b=min(i+256+4,len(t))
-            block=t[a:b].astype('u2')
-            if i>0:block[:4]=tail
-            tail=block[-8:-4].copy()
-            if i==0:block=np.pad(block,((4,0),(0,0)),mode='edge')
-            if b==len(t):block=np.pad(block,((0,4),(0,0)),mode='edge')
-            n=min(len(t)-i,256)
-            t[i:i+n]=(sum(block[j:j+n]*w for j,w in enumerate([0,0,2,14,32,14,2,0,0]))+32)//64
+        for region in strips(axis, cut):
+            blur_axis(data[region].swapaxes(0,axis))
+    if cut:
+        # Emulate Clamp at both exposed half-texel boundaries. Keep all
+        # other unowned texels neutral. Share the diagonal guard texel.
+        row,col=cut
+        data[row,:col]=data[row-1,:col]
+        data[row+1:,col-1]=data[row+1:,col]
+        data[row,col-1]=(int(data[row-1,col-1])+int(data[row,col])+1)//2
     return data
+
+def blur_axis(t):
+    for i in range(0,len(t),256):
+        a=max(i-4,0)
+        b=min(i+256+4,len(t))
+        block=t[a:b].astype('u2')
+        if i>0:block[:4]=tail
+        tail=block[-8:-4].copy()
+        if i==0:block=np.pad(block,((4,0),(0,0)),mode='edge')
+        if b==len(t):block=np.pad(block,((0,4),(0,0)),mode='edge')
+        n=min(len(t)-i,256)
+        t[i:i+n]=(sum(block[j:j+n]*w for j,w in enumerate([0,0,2,14,32,14,2,0,0]))+32)//64
 
 def build():
     district=json.loads((QUARTERS/'district.json').read_bytes())
@@ -51,6 +62,7 @@ def build():
     xmin,zmin=xyz.min(axis=0)[[0,2]]
     xmax,zmax=xyz.max(axis=0)[[0,2]]
     w,h=int((xmax-xmin)*SCALE),int((zmax-zmin)*SCALE)
+    cut=corner(district['cells'],(xmin,zmin),(xmax,zmax),1/SCALE,False)
     masks=np.zeros((h,w,2),dtype='u1')
     hashes={}
     for q in district['cells']:
@@ -66,8 +78,12 @@ def build():
                 elif key in ('terrain_grass','stadium_grass'): k=1
                 else: continue
                 for tri in p[faces]:raster(masks[:,:,k],tri)
+    if cut:
+        row,col=cut
+        if 'q32_ground.bytes' not in hashes or masks[row:,:col].any() or not masks[row:,col:].any():
+            raise ValueError('Invalid Q32 coverage')
     rawareas=np.count_nonzero(masks,axis=(0,1)).tolist()
-    for k in range(2):blur(masks[:,:,k])
+    for k in range(2):blur(masks[:,:,k],cut)
     # Encode signed proximity. Neutral shoulders sit halfway between turf and pavement.
     raw=((256+masks[:,:,0].astype("i2")-masks[:,:,1])//2).astype("u1").tobytes()
     assert len(raw)<16*1024**2

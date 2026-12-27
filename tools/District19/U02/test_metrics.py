@@ -5,10 +5,12 @@ import os
 import unittest
 from pathlib import Path
 
-from metrics import COUNTERS, ROUTE, SITES, stats, summarize, unique
+from metrics import COUNTERS, DISTRICT_FILE, MAP, ROUTE, SITES, district_size, stats, summarize, unique
 
 
-def fixture():
+def fixture(*, cells=None):
+    if cells is None:
+        cells = district_size(MAP / DISTRICT_FILE)
     rows = []
     for i, (name, study) in enumerate(ROUTE):
         rows.append(dict(id=name, study=study, parcel=i - 2 if "-" in name else -1,
@@ -23,7 +25,7 @@ def fixture():
                     fov=site.get("verticalFov") or 46)
     return dict(schema="tavda-perf-v1", utc="2026-12-27T00:00:00Z", unity="6000.3.30f1",
                 build="synthetic", os="Windows", cpu="CPU", gpu="GPU", driver="driver",
-                api="Direct3D11", mode="Windowed", width=1600, height=900, cells=24,
+                api="Direct3D11", mode="Windowed", width=1600, height=900, cells=cells,
                 threads=8, ramMB=16384, vramMB=4096, development=False, frameTiming=False,
                 vSync=0, targetFps=-1, quality=2, first=8, warmup=60, steady=300, views=rows)
 

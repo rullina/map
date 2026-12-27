@@ -1,0 +1,46 @@
+# District 20 · School approach and Q32
+
+**Review candidate.** [Walkthrough](Walkthrough.html) · [39 borders](borders.csv) · [Ground sources and measurements](../Q32/README.md) · [Previous Windows evidence](../District19/Desktop.md)
+
+## What changed
+
+- **107 Kirova.** The ground extends 300 m south of Q33 to Z 394. The 25 cells share one 2.25 km² floor with 6,134 vertices and 11,608 upward triangles. The original 164 exits remain in order. Seven new crossings join Q32 to Q33. The measured peak mismatch on the new border is 0.0003 mm across 52 knots, with matching surface intervals. This measures mesh continuity only. It says nothing about survey accuracy.
+- **Outer rim.** The boundary is 6,600 m long. West Q13, south Q31 and east Q59 remain outside Q32. The 31 additional map outlines do not represent loaded houses. At 107 Kirova, 159.835 m of the former southern cut was in the reference frustum. The Q13 cut is still visible in the ground projection. Check the Srednyaya shoulder and the [corner walk](RIM/README.md) in both directions.
+- **29 Pushkina.** Compare [the school](SCH/README.md), [sign](SIGN/review.md) and [entrance](SQA/README.md) at the Gate and RearSchool poses. All 131 modeled windows received trim and transom detailing. Both blank closures remain intact. Door clearance and 12,375 original school collision triangles are unchanged offline. No dated rear photo establishes the wall finish or window count.
+- **Trees.** [32 school previews](TREE/README.md) use 32,256 two-sided leaf sprays in September frames 0 and 5. Individual stems and species remain estimates. The two July 2020 gate trees and the other dated strips keep their own geometry. The five Pushkina inspections still substitute their historical remainders. Check clearance, lighting and restoration after each switch.
+- **Parking.** The [placement record](CARREF/provenance.md) supports position and tone. Six [closed bodies](CAR/README.md) and [24 wheels](WHEEL/README.md) add 125,880 render triangles. Original colliders stay separate. Frame 5 alone shows the disputed seventh car. Make, orientation, glazing and paint are illustrative.
+
+## Rebuild and inspect
+
+Use the documented Q01 environment, one numerical thread and a disposable checkout with the tracked District 19 inputs or their current derivatives. No network or external capture packs are needed for this sequence. The historical District 15 team compiler verifies its own source snapshot. Preserve those pins.
+
+```text
+python -B tools/District20/Q32/ground.py
+python -B tools/District20/Q32/check.py
+python -B tools/district.py
+python -B tools/District20/coverage.py --write
+python -B tools/District16/grade.py
+python -B tools/District16/verges.py
+python -B tools/Q01/generate.py
+python -B tools/District20/SIGN/check_sign.py --sync-parking
+python -B tools/District20/CAR/parking.py
+python -B tools/District20/TREE/school.py
+python -B tools/District20/TREE/canopy.py --root . --out Assets/StreamingAssets/Details
+python -B tools/District20/WALKDOC/build_walkthrough.py
+python -B map/build.py
+python -B tools/verify.py --final
+```
+
+Review [the planning Atlas](../../index.html), then rebuild [the separate Field Atlas](../../map/FieldAtlas/README.md) with the original handoffs. Prior property and walking sessions belong to their original releases.
+
+## Offline results
+
+The desktop browser opened all 25 cells, selected the seven crossings, restored a District 20 walkthrough and rejected a mismatched route fingerprint. The historical sheet retained its 328 directions. The planning Atlas exported Q32 with an empty checklist. The separate Field Atlas passed its 29-model desktop replay and five-beacon flight. Its 41 ledger records include 26 inspections, one Unity source and 14 holds.
+
+The school entrance retained 4.300 m gate clearance and passed 1,374 sampled approaches per floor. The 24 tire contacts matched rendered gravel and the joined ground within 1 mm. The canopy geometry passed twice with identical vertices and indices. All 116 TVD1 shapes passed the material audit. The walking fixture passed 1,791 assertions on the projected district, including corner rejection. The Editor and Windows C# sources compiled using Unity 6000.3.30f1 references.
+
+## Native review still required
+
+Run Play Mode and Windows on the same candidate. Check 342 crossing legs, Q32 retreat, Q13 diagonal rejection and the school gate. Compare matched views at 1600 × 900, including the full survey and date changes. Test physical movement, focus recovery and performance independently. The offline report does not establish photorealism, access rights or owner acceptance.
+
+Source credits include © OpenStreetMap contributors, ODbL 1.0, [terrain notices](../Q32/TERRAIN_ATTRIBUTION.md) and [Q01 sources](../Q01/SOURCES.md). Preserve the original terms and access to the derived source cache.

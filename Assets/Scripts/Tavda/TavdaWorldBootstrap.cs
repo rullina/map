@@ -431,10 +431,12 @@ namespace Tavda3D
                 {
                     void Survey(string label,Vector3 pos,Vector3 target,float fov)
                     {
-                        cam.teleportPoints.Add(new TavdaTeleportPoint {Name="Survey · "+label,
+                        cam.teleportPoints.Add(new TavdaTeleportPoint {Name="Survey · "+label, FitDistrict=label=="Full district",
                             Position=pos, LookTarget=target, VerticalFieldOfView=fov});
                     }
-                    Survey("Full district",new Vector3(-1069,1400,-504),new Vector3(-1069,34,-506),54);
+                    // Center the survey over the 1800 x 1500 m envelope. The near-vertical
+                    // northward offset keeps orientation stable. FitDistrict protects narrower views.
+                    Survey("Full district",new Vector3(-1069,1400,-354),new Vector3(-1069,34,-356),62);
                     Survey("60 Kirova trees",new Vector3(-1186,44,-127),new Vector3(-1166,46,-111),51);
                     Survey("School parking",new Vector3(-1209,51,-283),new Vector3(-1223,36,-309),42);
                     Survey("School trees · July 2020",new Vector3(-1214,42,-318),new Vector3(-1195,44.5f,-336),42);
