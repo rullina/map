@@ -115,10 +115,18 @@ for folder, prefix, names in [
     (docs/'District17/captures','lots','Q16 Q16Rear Q16Top Q33 Q33Rear Q33Top Q35 Q35Rear Q35Top')]:
     for name in names.split():
         source[prefix+'/'+name] = image(folder/(name+'.png'))
+# The historical notes cite a private checkout with local edits. Use the
+# District 18 baseline for navigation and keep the authors' revision notes.
 reports = {}
+(out/'reports').mkdir(exist_ok=True)
 for f in sorted((wave/'Research18').rglob('E??.md')):
-    copy(f,'reports/'+f.name)
-    reports[f.stem]=f.read_text('utf-8-sig')
+    report = f.read_text('utf-8-sig')
+    report = report.replace('file:///D:/Unity/Projects/Tavda-Stitch/',
+                            'https://github.com/rullina/map/blob/308c627be6149702612258d82ec5e3fb83acad2b/')
+    report = report.replace('D:/Unity/Projects/Tavda-Stitch', 'the Map checkout')
+    report = report.replace('D:/Unity/Kvartal01-Assets/Packages', 'the local package inventory')
+    (out/'reports'/f.name).write_text(report, encoding='utf-8', newline='\n')
+    reports[f.stem] = report
 assert len(reports)==10
 def js(x):
     return json.dumps(x,ensure_ascii=False,separators=(',',':'))

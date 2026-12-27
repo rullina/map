@@ -386,6 +386,10 @@ namespace Tavda3D
             w.Daylight.Restore();
             Photo("Restored");
             Check(!w.Daylight.Active && SamePose(),"Clock reset");
+            Check(File.ReadAllBytes(Path.Combine(dir,"Opening.png"))
+                .SequenceEqual(File.ReadAllBytes(Path.Combine(dir,"Restored.png"))),
+                "Opening changed after daylight reset");
+            Debug.Log("[Desktop] Opening and restored renders match byte for byte");
             Check(f.teleportPoints.Count(p=>p.Name.StartsWith("Kirova east · Pushkina "))==2 &&
                   f.teleportPoints.Count(p=>p.Name.StartsWith("Kirova east · Zavodskaya "))==1,"Q03 menu");
             Debug.Log($"[Desktop] 24 cells, {s.ParcelCount} property inspections, both dates, 6 solar samples and Q03 labels passed");
