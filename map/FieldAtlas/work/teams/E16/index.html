@@ -1,11 +1,33 @@
 <!doctype html><html lang=en><meta charset=utf-8><title>Tavda · Thaw at the shoulder</title>
-<style>body{font:17px system-ui;max-width:900px;margin:6vh auto;background:#0c181f;color:#d6e5e5}h1,b{color:#ffbe63}button{padding:10px 22px;border:0;border-radius:7px;background:#7ee4cc;color:#11232f;cursor:pointer}svg{display:block;background:#142935;margin:26px 0;border-radius:10px}text{font:16px system-ui;fill:#d6e5e5}input{width:64%;vertical-align:middle;accent-color:#ffbe63}label{display:block;margin:20px 0}small{color:#afc3cf}</style>
-<h1>Thaw at the shoulder · Q04</h1><p>Synthetic test on Zavodskaya at Z −496 m. The model road is flat here. The 0.60 × 0.60 m basin and temporary 30 mm rim illustrate a blockage.</p>
-<svg viewBox="0 0 900 275" role="img" aria-label="Section across road and shoulder, vertical scale magnified four times"><rect x="90" y="205" width="360" height="18" fill="#637881"/><rect x="450" y="205" width="360" height="18" fill="#896249"/><rect id="pool" x="90" width="720" fill="#448adf"/><path d="M80 205V61" stroke="#ffbe63" stroke-width="20"/><rect id="gate" x="810" width="20" fill="#ffbe63"/><text x="90" y="37">30 mm rim</text><text x="690" y="37">East outlet</text><text x="150" y="251">Road</text><text x="580" y="251">Shoulder</text><text id="level" x="450" y="89" text-anchor="middle"></text></svg>
-<label>Water offered <input id="vol" type="range" min="0" max="12" value="7.2" step=".1"> <b id="v"></b></label>
-<label>Outlet height <input id="rim" type="range" min="0" max="30" value="30"> <b id="r"></b></label>
-<button id="phase">Freeze</button> <button id="reset">Reset</button><p id="result"></p>
-<small>Vertical scale ×4. Lowering the outlet drains liquid. Raising it cannot recover lost water. Move the water control to start a new fill. Ice retains its height until thaw. No expansion, seepage or vehicle physics. This is a proposed experiment, separate from the Unity map.</small>
+<style>
+*{box-sizing:border-box}
+html{background:#08141b;color-scheme:dark}
+body{width:860px;height:560px;margin:max(0px,calc(50vh - 280px)) auto 0;padding:18px 24px;background:#0c181f;color:#e6efed;font:15px/20px "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:24px;line-height:30px;margin:0;color:#ffbe63;letter-spacing:-.4px}
+p{margin:4px 0 10px}
+svg{display:block;width:812px;height:248px;background:#142935;border-radius:10px;margin-bottom:9px}
+text{font:16px "Segoe UI",sans-serif;fill:#d6e5e5}
+#level{fill:white;font-weight:600;paint-order:stroke;stroke:#142935;stroke-width:4px}
+label{display:grid;grid-template-columns:138px 1fr 80px;align-items:center;height:34px;gap:14px}
+input{width:100%;margin:0;accent-color:#ffbe63;cursor:pointer}
+#vol{accent-color:#7ee4cc}
+b{text-align:right;color:#ffbe63}
+#v{color:#7ee4cc}
+button{width:91px;height:34px;border:0;border-radius:7px;font:600 14px "Segoe UI",sans-serif;background:#7ee4cc;color:#11232f;cursor:pointer}
+#reset{background:#233d4b;color:white}
+button:hover:enabled{filter:brightness(1.2)}
+:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid #ffbe63;outline-offset:2px}
+.actions{display:flex;gap:9px;align-items:center;margin:9px 0 11px}
+#result{margin:0 0 0 auto;color:#e2f8f1;font-weight:600}
+small{display:block;font-size:13px;line-height:18px;color:#afc3cf}
+</style>
+<h1>Thaw at the shoulder · Q04</h1><p>Zavodskaya · Z −496 m · Synthetic 0.60 × 0.60 m ice dam on a flat road edge</p>
+<svg viewBox="0 0 900 275" role="img" aria-label="Section across road and shoulder, vertical scale magnified four times"><rect x="90" y="205" width="360" height="18" fill="#637881"/><rect x="450" y="205" width="360" height="18" fill="#896249"/><rect id="pool" x="90" width="720" fill="#448adf"/><path d="M80 205V61" stroke="#ffbe63" stroke-width="20"/><rect id="gate" x="810" width="20" fill="#ffbe63"/><text x="90" y="37">30 mm rim</text><text x="450" y="37" text-anchor="middle">0.60 m clear width</text><text x="690" y="37">East outlet</text><text x="150" y="251">Road</text><text x="580" y="251">Shoulder</text><text id="level" x="450" y="89" text-anchor="middle"></text></svg>
+<label>Water volume <input id="vol" type="range" min="0" max="12" value="7.2" step=".1"> <b id="v"></b></label>
+<label>East obstruction <input id="rim" type="range" min="0" max="30" value="30"> <b id="r"></b></label>
+<div class="actions"><button id="phase">Freeze</button> <button id="reset">Reset</button><p id="result" aria-live="polite"></p></div>
+<small>Vertical scale ×4. Changing volume starts a new fill. Lowering the outlet drains liquid. Raising it cannot recover spills.<br>Ice holds its level until thaw. This synthetic test excludes expansion, seepage and vehicle physics.</small>
 <script>
 const el=id=>document.getElementById(id);let frozen=false,litres=7.2;
 function update(){
@@ -13,9 +35,9 @@ function update(){
  const depth=litres/.36;
  for(const [id,value] of [['pool',depth],['gate',cap]]){el(id).setAttribute('height',4.8*value);el(id).setAttribute('y',205-4.8*value)}
  el('pool').setAttribute('fill',frozen?'#87cfd1':'#3570ab');
- el('v').textContent=offered.toFixed(1)+' L';el('r').textContent=cap+' mm';el('vol').disabled=frozen;el('phase').textContent=frozen?'Thaw':'Freeze';
+ el('v').textContent=offered.toFixed(1)+' L';el('r').textContent=cap+' mm';el('vol').disabled=frozen;el('phase').disabled=!litres;el('phase').textContent=frozen?'Thaw':'Freeze';
  el('level').textContent=litres?(frozen?'Ice':'Water')+' · '+depth.toFixed(1)+' mm · Y '+(31.999084+depth/1000).toFixed(6)+' m':'Empty basin';
- el('result').textContent=litres.toFixed(2)+' L retained · '+(offered-litres).toFixed(2)+' L lost · 0.36 m² test area';
+ el('result').textContent=litres.toFixed(2)+' L retained · '+(offered-litres).toFixed(2)+' L spilled · 0.36 m² test area';
 }
-el('vol').oninput=e=>{litres=+e.target.value;update()};el('rim').oninput=update;el('phase').onclick=()=>{frozen=!frozen;update()};el('reset').onclick=()=>{frozen=false;el('vol').value=litres=7.2;el('rim').value=30;update()};update()
+el('vol').oninput=e=>{litres=+e.target.value;update()};el('rim').oninput=update;el('phase').onclick=()=>{if(litres)frozen=!frozen;update()};el('reset').onclick=()=>{frozen=false;el('vol').value=litres=7.2;el('rim').value=30;update()};update()
 </script></html>

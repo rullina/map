@@ -65,6 +65,9 @@ def catalogs(pairs,north):
                     p=out/'Resources/Q03.meta'
                 if file in selected:
                     p=out/'Resources'/cell/Path(n).name
+                if cell=='Q06' and file.endswith('.asset') and p.parent.name.startswith('Q06_'):
+                    # Match the embedded mesh name. Move the original GUID with its asset.
+                    p=p.with_name(p.parent.name+'_'+p.name)
                 imports[p]=n
             for p,n in imports.items():
                 p.parent.mkdir(parents=True,exist_ok=True)

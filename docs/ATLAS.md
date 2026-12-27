@@ -359,6 +359,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Journal
 
+### E-44 · Q01 · 2026-12-27 · Run the merged district in Play Mode and Windows x64
+
+24 cells, 328 traversal legs, 105 interior visits and six parcel inspections passed. Windows captures include the school, parking and the two studies of 59 Kirova. Manual controls and visual acceptance remain open. [Materials](../docs/District18/Desktop.md)
+
 ### E-43 · Q03 · 2026-12-27 · Correct the three side-street menu entries
 
 The Kirova east group now decodes two Pushkina labels and one Zavodskaya label. Destinations and geometry are unchanged. Five source records and three prefix controls checked offline. [Materials](../docs/District18/Closeout.md)

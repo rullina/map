@@ -1,4 +1,5 @@
 """Offline UI regression tests. Requires Python Playwright and Chromium (see docs/WORKFLOW.md)."""
+import csv
 import json
 from copy import deepcopy
 import os
@@ -516,7 +517,8 @@ class ProgressImport(unittest.TestCase):
         self.choose(incoming)
         summary = self.page.locator("#importSummary")
         expect(summary).to_contain_text("Рабочие данные отличаются")
-        for key, counts in [("items", "5 → 5"), ("queue", "2 → 2"), ("newIdeas", "1 → 1"), ("decisions", "1 → 1")]:
+        n = len(before["items"])
+        for key, counts in [("items", f"{n} → {n}"), ("queue", "2 → 2"), ("newIdeas", "1 → 1"), ("decisions", "1 → 1")]:
             with self.subTest(key=key):
                 expect(summary.locator(f'[data-summary="{key}"]')).to_contain_text(counts + " · есть изменения")
         expect(self.page.locator("#content")).not_to_contain_text("Hidden")
@@ -526,13 +528,16 @@ class ProgressImport(unittest.TestCase):
         # Checklist order, record insertion order, and default records are not progress.
         incoming["items"]["Q01"]["done"].reverse()
         incoming["items"] = dict(reversed(list(incoming["items"].items())))
-        incoming["items"]["Q07"] = {"done": [], "started": False, "note": ""}
+        n = len(incoming["items"])
+        with (ROOT / "map/cells.csv").open(encoding="utf-8-sig") as cells:
+            unused = next(row["id"] for row in csv.DictReader(cells) if row["id"] not in incoming["items"])
+        incoming["items"][unused] = {"done": [], "started": False, "note": ""}
         incoming["log"] = []
         incoming["base"] = "older-version"
         self.choose(incoming)
         summary = self.page.locator("#importSummary")
         expect(summary).to_contain_text("Рабочие данные совпадают")
-        expect(summary.locator('[data-summary="items"]')).to_contain_text("5 → 5 · без изменений")
+        expect(summary.locator('[data-summary="items"]')).to_contain_text(f"{n} → {n} · без изменений")
         expect(summary.locator("li")).to_have_count(4)
         for row in summary.locator("li").all():
             expect(row).to_contain_text("без изменений")

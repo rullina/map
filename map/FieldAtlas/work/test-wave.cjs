@@ -10,11 +10,16 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await open('A03.html');
  for(const id of ['north','east']){
  await page.click('#'+id);await change('distance',128);console.log(await page.innerText('#probe'));assert.ok(!(await page.innerText('#probe')).includes('NaN'));
- const inside=await page.locator('polyline').evaluate(g=>Array.from(g.points).every(p=>p.y>0&&p.y<280));assert.ok(inside);await page.click('#scale');await page.click('#scale')
+ const inside=await page.locator('polyline').evaluate(g=>Array.from(g.points).every(p=>p.y>0&&p.y<280));assert.ok(inside);await page.click('#scale');await page.click('#scale');
+ await page.locator('#distance').press('End');
+ assert.ok((await page.innerText('#probe')).startsWith(id==='north'?'182.41 m':'319.09 m'));
  }
  await open('E15.html');assert.ok(await page.locator('canvas').count());
  await open('E16.html');assert.match(await page.textContent('#level'),/32.019084/);await page.click('#phase');await change('rim',5);assert.match(await page.textContent('#level'),/Ice.*20.0/);
  await page.click('#phase');assert.match(await page.textContent('#level'),/32.004084/);assert.match(await page.innerText('#result'),/1.80/);await change('rim',0);await change('rim',30);assert.match(await page.textContent('#level'),/Empty/);
+ assert.equal(await page.isDisabled('#phase'),true);
+ await page.click('#reset');assert.equal(await page.isEnabled('#phase'),true);
+ assert.match(await page.textContent('#level'),/32.019084/);
  await open('index.html');const click=id=>page.locator('[data-do="'+id+'"]').first().click();
  const ready=()=>page.waitForFunction(()=>activeModel&&$('loading').hidden);
  const snap=async()=>page.evaluate(async()=>{await new Promise(requestAnimationFrame);renderer.render(scene,camera);return renderer.domElement.toDataURL()});

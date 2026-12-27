@@ -65,3 +65,15 @@ Windows desktop, Unity 6000.3.30f1 compiler and URP 17.3.0. See [closeout](Distr
 - MAP-18 · K65 stopped the draft export at texture 607ceb49281719a368af424e. The packer assumed PNG. Preserve PNG for cutout albedo, allow verified JPEG on other channels and select the matching browser MIME type. PASS after re-export. All 14 models decoded offline, including 90,064 triangles at K65.
 - MAP-19 · The 57 Kirova comparison implied two dates. Both images use June 2024. The labels now distinguish previous and detailed models. PASS for the saved camera pair and revised labels. Fence details at 59 remain interpretive.
 - MAP-20 · At 7969e46, Q03 menu labels treated K and Z as part of a Kirova house number. Two Pushkina views and one Zavodskaya view were mislabeled. Decode both prefixes before the fallback. PASS offline for five sites and three controls with tools/District18/T6/check_fronts.py. The two new lines leave camera positions unchanged. In-game button inspection remains open.
+
+## 2026-12-27 · [Combined Play Mode and Win64](District18/Desktop.md)
+
+- PASS MAP-01/02/04/05/07/09/10/13/14/17. Two rebuilds, 12 Q01 modules, full road coverage, 0.09 m door error, readable gate sign, opaque rear join and six closed car bodies. All 328 legs passed. The district fits the survey view.
+- PARTIAL MAP-03/06/08/11/12/15/16. Checked paired frames, 40 footprints, collision heights and downhill ground following. Physical keys, uninterrupted porch route, every illustrative toggle, individual foliage and 35 Kalinina contacts remain open.
+- MAP-18/19/20. Keep the earlier export and dating checks. Both runtimes reported two Pushkina entries and one Zavodskaya entry. Physical menu clicks remain open.
+- MAP-21. Editor import warned about 143 Q06 mesh names. Pair each file with its embedded mesh name and move its original meta file too. Keep the staging script consistent. PASS on reimport, GUIDs unchanged and no console warnings.
+- MAP-22. Two browser tests assumed five seeded items and an empty Q07. Compare against the fixture count and use a genuine unused cell for the empty-record case. PASS 28/28 on desktop.
+- MAP-23. Clean Windows compilation failed with CS0103 for ScreenCapture. Editor tooling supplied the module transitively. Declare com.unity.modules.screencapture in the base manifest. PASS with the base manifest and no editor automation dependency.
+- MAP-24. A frame-count loop could finish before asynchronous PNG output. Capture synchronously at end of frame after splash, check pixels and save. A hidden window still produced black. The identical executable passed in a normal window with HUD and a populated 1600 × 900 frame. Keep the blank-frame failure and require a visible player for this check.
+- MAP-25. A03's 0.1 m slider step missed exact route endpoints. Allow fractional endpoints, clamp distance and press End on each route in Chrome. PASS at 182.41 m and 319.09 m.
+- MAP-26. E16 allowed freezing an empty basin. Disable the action at zero volume, then check that reset re-enables it. PASS for freeze, thaw, drainage and reset in Chrome.
