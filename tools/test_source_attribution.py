@@ -11,7 +11,9 @@ import unittest
 TOOL = Path(__file__).with_name("check_source_attribution.py").resolve()
 HEADER = "source_id,provider,terms_url,checked_on,credit"
 URL = "https://example.invalid/terms"
-GOOD = f'base-01,Вымышленный поставщик,{URL},2020-02-29,"Указание, как в условиях"'
+# Exercise Cyrillic in both free-text fields, including the quoted comma.
+PROVIDER = "Fictional provider (Тавда)"
+GOOD = f'base-01,{PROVIDER},{URL},2020-02-29,"Credit for Тавда, as required by the terms"'
 MARKER = "UNPRINTABLE_INPUT_MARKER"
 
 
@@ -88,12 +90,12 @@ class AttributionCheck(unittest.TestCase):
 
     def test_invalid_id_and_control_character_never_echoed(self):
         self.run_csv(HEADER + "\n" + GOOD.replace("base-01", MARKER + " invalid") + "\n", 1)
-        self.run_csv(HEADER + "\n" + GOOD.replace("Указание", MARKER + "\nline") + "\n", 1)
+        self.run_csv(HEADER + "\n" + GOOD.replace("Credit", MARKER + "\nline") + "\n", 1)
 
     def test_c1_controls_are_rejected_without_echoing_input(self):
         for original, replacement, field in (
-            ("Вымышленный поставщик", MARKER + "\u0080", "provider"),
-            ("Указание", MARKER + "\u009f", "credit"),
+            (PROVIDER, MARKER + "\u0080", "provider"),
+            ("Credit", MARKER + "\u009f", "credit"),
             (URL, URL + "/" + MARKER + "\u0080", "terms_url"),
         ):
             with self.subTest(field=field):
