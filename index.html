@@ -1128,9 +1128,9 @@ function surveyPage(c,sector='B2',filter='topic',chosen='',point=null){
 }
 
 const decode=x=>{
- if(!isRecord(x)||x.schema!==seed.schema||!isRecord(x.items)||!Array.isArray(x.queue)||x.queue.some(i=>!cells.has(i)))throw Error(ui('Unsupported file format or version','Формат или версия файла не подходят'));
+ if(!isRecord(x)||x.schema!==seed.schema||!isRecord(x.items)||!Array.isArray(x.queue)||x.queue.some(i=>!cells.has(i)))throw Error('Unsupported file format or version');
  let items={};for(const [id,v] of Object.entries(x.items)){
- if(!cells.has(id)||!isRecord(v)||(v.started!==undefined&&typeof v.started!=='boolean')||!Array.isArray(v.done)||v.done.some(n=>!Number.isInteger(n)||n<0||n>=N)||typeof v.note!=='string'||v.note.length>5000)throw Error(ui('Check cell records','Проверьте записи квадратов'));
+ if(!cells.has(id)||!isRecord(v)||(v.started!==undefined&&typeof v.started!=='boolean')||!Array.isArray(v.done)||v.done.some(n=>!Number.isInteger(n)||n<0||n>=N)||typeof v.note!=='string'||v.note.length>5000)throw Error('Check cell records');
  items[id]={done:[...new Set(v.done)],note:v.note,started:!!v.started}}
  const {decisions:sourceDecisions={},newIdeas=[],log:sourceLog=[]}=x,decisions={};
  if(!isRecord(sourceDecisions)||!Array.isArray(sourceLog))throw Error();
