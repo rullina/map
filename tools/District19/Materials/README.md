@@ -18,7 +18,7 @@ The two receipts compare SHA-256 before and after the scan. Each aggregate cover
 
 Select inspections by pack prefix and validate the pin's cell, edition, replacement and known date. Multiple packs can belong to one cell. Check the historical slot separately. Enumerate every selected file by role and reconcile it with on-disk TVD1 headers. Confirm the three Pushkina remainder targets per Q01 parcel, hashes and declared visual and physical cut counts against pins. Exclude all Q01M and Q2P1 payloads from TVD1 counts. This does not recalculate Q01M geometry or prove suppression at runtime.
 
-The N2 shape uses sparse JsonUtility defaults. Only that shape can use its three named texture files. Their digests, the birch payload and original collider source are pinned separately. The optional pane variant selects three K57 glazes and K59 Glass. Check the guard, rebind path, daylight include and opaque fallback. No environment texture is counted as a Details texture.
+The N2 shape uses sparse JsonUtility defaults. Only that shape can use its three named texture files. Their digests, the birch payload and original collider source are pinned separately. The _ReflectSky material setting selects three K57 glazes and K59 Glass. Check the guard, rebind path, daylight include and opaque fallback. No environment texture is counted as a Details texture.
 
 ## Scope and evidence
 

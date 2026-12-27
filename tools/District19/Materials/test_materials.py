@@ -318,10 +318,10 @@ class District19Tests(unittest.TestCase):
                 ("TavdaStudies.cs", "ReplaceN2Visual(row);", "", "Build"),
                 ("TavdaStudies.cs", "s.leaf || s.both", "s.leaf && s.both", "ReflectsSky"),
                 ("TavdaStudies.cs", "K57 Glaze2", "K57 Glaze3", "ReflectsSky"),
-                ("TavdaStudies.cs", "pane.DisableKeyword", "pane.EnableKeyword", "ApplyPaneSky"),
+                ("TavdaStudies.cs", 'pane.SetFloat("_ReflectSky", 0)', 'pane.SetFloat("_ReflectSky", 1)', "ApplyPaneSky"),
                 ("TavdaWorldBootstrap.cs", "studies.BindPaneSky(sky);", "", "WorldBootstrap"),
                 ("TavdaParcels.cs", "PrepareParcel(i);", "", "InspectParcel"),
-                ("FieldSurface.shader", "multi_compile_local_fragment", "shader_feature", "Pane shader"),
+                ("FieldSurface.shader", '_ReflectSky ("Reflect sky on glass", Float) = 0', '_ReflectSky ("Reflect sky on glass", Float) = 1', "Pane shader"),
                 ("FieldSurface.shader", "float _SolarPreview;", "", "UnityPerMaterial"),
                 ("FieldSurface.shader", "lerp(backing, environment, reflectance)", "backing", "Pane color")):
             with self.subTest(scope=scope, old=old):

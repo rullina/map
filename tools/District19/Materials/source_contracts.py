@@ -24,7 +24,7 @@ def read_sources(root):
 
 
 def has_panes(files):
-    return any("_TAVDA_PANE" in compact(files[f]) for f in ("FieldSurface.shader", "TavdaStudies.cs"))
+    return any("_ReflectSky" in compact(files[f]) for f in ("FieldSurface.shader", "TavdaStudies.cs"))
 
 
 def compact(source):
@@ -110,7 +110,7 @@ def review(files):
            "TEXTURE2D(_BaseMap);SAMPLER(sampler_BaseMap);", "TEXTURE2D(_Normal);SAMPLER(sampler_Normal);")
     extra = ""
     if has_panes(files):
-        extra = "half4 _HorizonColor,_GroundColor;float4 _SunDir;float _SolarPreview;"
+        extra = "half4 _HorizonColor,_GroundColor;float4 _SunDir;float _SolarPreview;float _ReflectSky;"
         guard = block(loader, "staticboolReflectsSky(")
         expected = ('if(s.leaf||s.both||s.cutoff!=0)return false;'
                     'return(shape.file=="K59-274846205.bytes"&&s.name=="K59 Glass")||'
@@ -122,8 +122,8 @@ def review(files):
         expect("BindPaneSky", block(loader, "voidBindPaneSky("),
                "paneSky=sky;foreach(var pane in panes)ApplyPaneSky(pane);")
         sky = block(loader, "voidApplyPaneSky(")
-        expect("ApplyPaneSky", sky, 'if(!paneSky){pane.DisableKeyword("_TAVDA_PANE");return;}',
-               'pane.EnableKeyword("_TAVDA_PANE");')
+        expect("ApplyPaneSky", sky, 'if(!paneSky){pane.SetFloat("_ReflectSky",0);return;}',
+               'pane.SetFloat("_ReflectSky",1);')
         for name, kind in (("Daylight", "Texture"), ("HorizonColor", "Color"),
                            ("GroundColor", "Color"), ("SunDir", "Vector"), ("SolarPreview", "Float")):
             expect("ApplyPaneSky", sky, f'pane.Set{kind}("_{name}",paneSky.Get{kind}("_{name}"));')
@@ -131,12 +131,12 @@ def review(files):
         expect("WorldBootstrap", compact(files.get("TavdaWorldBootstrap.cs", "")),
                "Daylight.SkyChanged+=()=>Studies?.BindPaneSky(sky);", "studies.BindPaneSky(sky);")
         expect("Daylight callback", compact(files.get("TavdaDaylight.cs", "")), "SkyChanged?.Invoke();")
-        expect("Pane shader", shader, "#pragma multi_compile_local_fragment _ _TAVDA_PANE",
-               '#if defined(_TAVDA_PANE)TEXTURE2D(_Daylight);SAMPLER(sampler_Daylight);'
-               '#include "../Shaders/TavdaDaylight.hlsl"#endif')
-        expect("Pane color", block(shader, "half4Daylight("), "else{#if defined(_TAVDA_PANE)",
+        expect("Pane shader", props, '_ReflectSky("Reflect sky on glass", Float) = 0')
+        expect("Pane shader", shader, 'TEXTURE2D(_Daylight);SAMPLER(sampler_Daylight);'
+               '#include "../Shaders/TavdaDaylight.hlsl"')
+        expect("Pane color", block(shader, "half4Daylight("), "else if(_ReflectSky>.5){",
                "TavdaSkyRadiance(reflected,1+8*_Roughness);",
-               "lit=lerp(backing,environment,reflectance);#else")
+               "lit=lerp(backing,environment,reflectance);}else{")
         expect("Pane environment", compact(files.get("TavdaDaylight.hlsl", "")),
                "half3 TavdaSkyRadiance(float3 d,float mipBias)", "SAMPLE_TEXTURE2D_LOD(_Daylight,")
     edges = "_GrassEdge" in shader or "MatchFrontGrass(" in loader

@@ -111,7 +111,7 @@ namespace Tavda3D
         {
             if (!paneSky)
             {
-                pane.DisableKeyword("_TAVDA_PANE");
+                pane.SetFloat("_ReflectSky", 0);
                 return;
             }
             pane.SetTexture("_Daylight", paneSky.GetTexture("_Daylight"));
@@ -119,7 +119,7 @@ namespace Tavda3D
             pane.SetColor("_GroundColor", paneSky.GetColor("_GroundColor"));
             pane.SetVector("_SunDir", paneSky.GetVector("_SunDir"));
             pane.SetFloat("_SolarPreview", paneSky.GetFloat("_SolarPreview"));
-            pane.EnableKeyword("_TAVDA_PANE");
+            pane.SetFloat("_ReflectSky", 1);
         }
 
         Transform original59, historical59;

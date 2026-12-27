@@ -8,6 +8,7 @@ Shader "Tavda3D/URP/FieldSurface"
         [HideInInspector] _HorizonColor ("Horizon", Color) = (0,0,0,1)
         [HideInInspector] _GroundColor ("Ground", Color) = (0,0,0,1)
         [HideInInspector] _SunDir ("Sun direction", Vector) = (0,1,0,0)
+        [HideInInspector] _ReflectSky ("Reflect sky on glass", Float) = 0
         [HideInInspector] _SolarPreview ("Solar preview", Float) = 0
         _Cutoff ("Leaf mask threshold", Range(0,1)) = 0
         _Leaf ("Laminar surface", Float) = 0
@@ -33,6 +34,7 @@ Shader "Tavda3D/URP/FieldSurface"
             half4 _HorizonColor, _GroundColor;
             float4 _SunDir;
             float _SolarPreview;
+            float _ReflectSky;
             half _Cutoff, _Leaf, _Relief, _Roughness, _Metallic, _Cull;
         CBUFFER_END
         struct Vertex {
@@ -82,12 +84,9 @@ Shader "Tavda3D/URP/FieldSurface"
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fog
-            // Selected at runtime. Keep both variants in the Windows Player.
-            #pragma multi_compile_local_fragment _ _TAVDA_PANE
-            #if defined(_TAVDA_PANE)
-                TEXTURE2D(_Daylight); SAMPLER(sampler_Daylight);
-                #include "../Shaders/TavdaDaylight.hlsl"
-            #endif
+            // Choose glass per material. Its first draw uses the same program as the facade.
+            TEXTURE2D(_Daylight); SAMPLER(sampler_Daylight);
+            #include "../Shaders/TavdaDaylight.hlsl"
 
             half4 Daylight(Vary i, FRONT_FACE_TYPE facing : FRONT_FACE_SEMANTIC) : SV_Target
             {
@@ -134,9 +133,8 @@ Shader "Tavda3D/URP/FieldSurface"
                     lit=albedo*occlusion*(sky+direct*lamina);
                     lit+=direct*.009h*pow(saturate(dot(n,SafeNormalize(view+sun.direction))),21)*saturate(ndl);
                 }
-                else
+                else if (_ReflectSky > .5)
                 {
-                    #if defined(_TAVDA_PANE)
                     // A rough dielectric front over the existing opaque, tinted backing.
                     half grazing = pow(1 - saturate(dot(n,view)), 5);
                     half reflectance = lerp(.04h, 1.h, grazing);
@@ -144,7 +142,9 @@ Shader "Tavda3D/URP/FieldSurface"
                     half3 environment = TavdaSkyRadiance(reflected, 1 + 8 * _Roughness);
                     half3 backing = albedo * (indirect + direct * saturate(ndl));
                     lit = lerp(backing, environment, reflectance);
-                    #else
+                }
+                else
+                {
                     half smooth=1-_Roughness;
                     half gloss=pow(saturate(dot(n,SafeNormalize(view+sun.direction))),lerp(8.h,160.h,smooth*smooth));
                     half fresnel=pow(1-saturate(dot(n,view)),5);
@@ -153,7 +153,6 @@ Shader "Tavda3D/URP/FieldSurface"
                     half3 reflection=lerp(f0,1,fresnel)*sky*smooth;
                     lit=albedo*(indirect+direct*saturate(ndl))*(1-.63h*_Metallic)
                         +reflection+direct*gloss*saturate(ndl)*f0*(.1h+smooth*3.1h);
-                    #endif
                 }
                 #if defined(UNITY_COLORSPACE_GAMMA)
                     lit=LinearToSRGB(lit);
