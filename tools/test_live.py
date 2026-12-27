@@ -13,6 +13,14 @@ from check_border_profile import Bounds
 
 
 class Live(unittest.TestCase):
+    def test_checked_in_cell_evidence(self):
+        ids = cell.catalog()
+        for path in (cell.ROOT / 'cells').glob('Q*/status.json'):
+            q = path.parent.name
+            with self.subTest(cell=q):
+                self.assertIn(q, ids)
+                cell.validate(q, json.loads(path.read_text(encoding='utf-8')))
+
     def test_ten_workers_and_duplicate(self):
         with tempfile.TemporaryDirectory() as parent:
             def git(root,*args):
