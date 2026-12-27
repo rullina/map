@@ -19,7 +19,7 @@ DISTRICT = "Assets/StreamingAssets/quarters/district.json"
 SCRIPTS = "Assets/Scripts/Tavda/"
 BOOTSTRAP = SCRIPTS + "TavdaWorldBootstrap.cs"
 PROBE = SCRIPTS + "Editor/TavdaDistrictCheck.cs"
-DESKTOP = "docs/District18/Desktop.md"
+DESKTOP = "docs/District19/Desktop.md"
 
 
 def require(ok, reason):

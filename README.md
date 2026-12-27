@@ -1,6 +1,6 @@
 # Tavda 1:1 · District and School No. 1
 
-**District 19** · [Open the model](#open-the-model) · [26 property inspections](docs/District19/README.md) · [Desktop checks](docs/District19/Desktop.md) · [Review sheet](docs/District19/Walkthrough.html)
+**District 19** · [Windows preview](docs/District19/captures/Screen.png) · [Open the model](#open-the-model) · [26 property inspections](docs/District19/README.md) · [Desktop checks](docs/District19/Desktop.md) · [Review sheet](docs/District19/Walkthrough.html)
 
 Explore 24 joined cells. Press **Tab → Inspect properties** to compare an address with the district. Use **P** on open ground for a collision-aware walk. [Issue 46](https://github.com/rullina/map/issues/46) tracks the manual review. Earlier [District 18 results](docs/District18/Desktop.md) cover the original six inspections.
 

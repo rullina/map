@@ -331,11 +331,11 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ### T-01 · P0 · Q01 · Needs review
 
-**Verify district controls on desktop**. 24 cells, 208 viewpoints and 328 crossing legs passed in Play Mode. Check manual controls in the matching Windows build. Record frame timings separately. [Source](../docs/District19/Desktop.md)
+**Verify district controls on desktop**. Both runtimes passed at 26 inspections. Walk in the matching Windows build. Check movement, menus, focus recovery and G against P. Record physical input separately. [Source](../docs/District19/Desktop.md)
 
 ### T-08 · P0 · Q01 · Needs review
 
-**Compare the school and street captures**. Inspect the sign, rear wall, parking, hedge and glazing. Check the restored opening against the original at the same clock settings. [Source](../docs/District19/Desktop.md)
+**Compare the school and street captures**. The scripted reset matches the opening in both runtimes. Inspect the gate lettering, rear wall, parking, hedge and reflections at street height. [Source](../docs/District19/Desktop.md)
 
 ### T-02 · P0 · Q01 · In progress
 
@@ -362,6 +362,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 **Isolate the first cell**. M switches to school-only mode. Play Mode verifies neighboring geometry is absent. [Source](../docs/Q01/DISTRICT.md)
 
 ## Journal
+
+### E-53 · Q01 · 2026-12-27 · Verify the Windows walkthrough
+
+Editor and Player at cfc1ff6 restored the opening byte for byte. Both ran 26 inspections, six light samples and 105 room round trips. Four rear supports at 22 Lenina now block the collision probes. Physical controls and visual decisions remain open. [Materials](../docs/District19/Desktop.md)
 
 ### E-52 · Q01 · 2026-12-27 · Replay the joined district
 

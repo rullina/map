@@ -1,17 +1,29 @@
 # District 19 desktop review
 
-27 December 2026 · Unity 6000.3.30f1 · URP 17.3.0 · D3D11 · Windows x64 · based on 308c627
+27 December 2026 · Unity 6000.3.30f1 · URP 17.3.0 · D3D11 · Windows x64 · tested source [cfc1ff6](https://github.com/rullina/map/commit/cfc1ff6134651994b936bf293660eea7fd669582)
 
 ## Results
 
 | Check | Evidence |
 | --- | --- |
-| Editor | The first Play Mode run loaded 24 cells, 227 site IDs and 208 camera presets. It saved 35 camera renders at 1600 × 900. The Editor game view itself was 640 × 480. |
+| Editor | The isolated Play Mode test loaded 24 cells, 227 site IDs and 208 camera presets. It saved 35 camera renders at 1600 × 900. The Editor game view itself was 640 × 480. |
 | School | Two rebuilds each matched 3,688 collider heights and 112,406 triangles. The [separate probe](S01/review.md) passed twice. Each trip covered 293.08 m in 7,338 advances with eight face hits and four blocked approaches. The probe started and ended outside. |
 | District | 6,220 renderers including hidden variants, 328 traversal legs, 78,720 steps, worst XZ miss 0.0001 m and zero failures. |
 | Walk | 492 supported footprints across 164 exits. The walking controller crossed Q01 to Q06 in both directions. Two step durations produced six school contacts each. Two approaches to the southern boundary allowed retreat. Unsafe starts, object cleanup and camera restoration passed. |
-| Inspection | 26 separate property views, both dates at 59 Kirova, six solar samples, 105 room visits and returns. The first reset restored pose but changed pane shading and roof pixels. Highest channel mean absolute difference between the first and restored renders was 0.344 on a 0–255 scale. |
-| Offline | 26 source packs restored from 142 inputs. Two consecutive bakes matched the original detail hashes. Seven [Q04 checks](Q04/review.md) passed. The Field Atlas opened 29 models in desktop Chromium. |
+| Inspection | 26 optional property inspections, the June 2019 and June 2024 street, six solar samples and 105 room visits and returns. The [22 Lenina](Q20/review.md) test hit four low braces, then checked their removal when leaving the study. |
+| Windows | Visible 1600 × 900 Player, two job workers, default contact shadows, PASS and exit 0. It saved the [HUD](captures/Screen.png) and 35 camera renders. Both processes closed. |
+| Comparison | Each runtime restored its [opening](captures/Opening.png) byte for byte. 24 of 35 renders matched byte for byte across runtimes. The largest mean absolute difference in any color channel was 0.0010 of 255 in K61-274846215.png. [Per-view hashes and RGB errors](frames.json). |
+| Offline | 26 source packs restored from 142 inputs. Two consecutive bakes matched the integrated property buffers. Seven [Q04 checks](Q04/review.md) passed. The Field Atlas opened 29 models in desktop Chromium. |
+
+The two Player runs used the same executable. The second also supplied the performance flag. Both exited 0, produced identical sets of 35 camera renders and wrote no performance sample. The scripts leave the normal launch path independent.
+
+## What to inspect
+
+Compare [June 2019](captures/Opening.png) and [June 2024](captures/Later.png) at 59 Kirova. Both images use the same camera. [57 Kirova](captures/House57.png) has its own hedge study. The [22 Lenina street view](captures/Q20-129176850.png) cannot establish rear-entry clearance.
+
+Check the [school gate lettering](captures/Gate.png), [upper rear wall](captures/RearSchool.png), [parked cars](captures/SchoolCars.png) and [district perimeter](captures/District.png). The gate uses the close-up pose in the capture script.
+
+An early cold Editor capture changed the pane and roof pixels after a reset. A warm repeat concealed the problem. After synchronous compilation alone, 7,901 pane pixels still changed. The facade shader now selects sky reflection per material in a single program. The scripted test fails on any byte difference between the first and restored PNGs.
 
 ## Reproduce
 

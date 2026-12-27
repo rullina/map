@@ -87,15 +87,15 @@ dialog .grid{row-gap:13px}.footerNote{margin-top:10px}
 <details class="card" id="controls"><summary>Player controls &amp; original evidence</summary>
 <p>Start Tavda.exe normally, without -verifyTavda. Use Tab, click a group and scroll to the exact view. Groups rotate the list. If only the school is loaded, press M for the district. Hold the right mouse button and drag to look. Use WASD, left Ctrl for slow movement and left Shift for speed. G switches terrain following at 1.72 m and free flight. Q descends and E rises in flight.</p>
 <p class="footerNote">Press P on open ground to walk with collision. Press P again to return to the previous camera. G follows terrain and ignores obstacles. Release movement keys and the right mouse button after closing a menu. F6 opens isolated interiors. Home resets the room and Esc returns to the district. I selects separate school sketches. Lighting does not date the geometry.</p>
-<h3 class="footerNote">Scripted reference · District 18 · 27 Dec 2026</h3>
-<p>Unity 6000.3.30f1 · 9b64ed4 plus desktop fixes · 208 views · 38 borders · 328 Editor legs over 78,720 steps · 0 failures · worst XZ miss 0.0001 m. Editor and Win64 scripts visited 105 interior views. Manual input, appearance, complete walks and owner acceptance remain open.</p>
+<h3 class="footerNote">Scripted reference · District 19 · 27 Dec 2026</h3>
+<p>Unity 6000.3.30f1 · cfc1ff6 · 208 views · 38 borders · 328 Editor legs over 78,720 steps · 0 failures · worst XZ miss 0.0001 m. Editor and Win64 scripts visited 105 interior views. Manual input, appearance, complete walks and owner acceptance remain open.</p>
 <h3 class="footerNote">Property inspections · post-merge review</h3>
 <p id="provenance" class="mono"></p>
 <p>The manifest lists selectable views. It contains no test outcomes. Enter the merged build revision and review date. The property list stays selected between inspections. Record each owner decision only after confirmation.</p>
 <div class="links">
 <a href="../../Assets/StreamingAssets/Details/parcels.json">Inspection manifest</a>
 <a href="../../Assets/Scripts/Tavda/TavdaParcels.cs">Property cameras</a>
-<a href="../District18/Desktop.md">Desktop report</a>
+<a href="../District19/Desktop.md">Desktop report</a>
 <a href="../../Assets/StreamingAssets/quarters/district.json">Route manifest</a>
 <a href="../District15/borders.csv">Border checks</a>
 <a href="../../map/cells.csv">Grid bounds</a>
@@ -105,13 +105,14 @@ dialog .grid{row-gap:13px}.footerNote{margin-top:10px}
 <a href="../../Assets/Scripts/Tavda/TavdaDesktopReview.cs">Capture script</a>
 <a href="../Interiors/README.md">Interior limits</a>
 <a href="../../Assets/StreamingAssets/interiors.json">Room poses</a>
-<a href="../District18/captures/Desktop/Screen.png">Player screen</a>
-<a href="../District18/captures/Desktop/Later.png">June 2024 render</a>
-<a href="../District18/captures/Desktop/SchoolCars.png">Parking render</a>
-<a href="../District18/captures/Desktop/Gate.png">Gate render (custom pose)</a>
-<a href="../District18/captures/Desktop/District.png">District render</a>
+<a href="../District19/captures/Screen.png">Player screen</a>
+<a href="../District19/captures/Opening.png">June 2019 render</a>
+<a href="../District19/captures/Later.png">June 2024 render</a>
+<a href="../District19/captures/SchoolCars.png">Parking render</a>
+<a href="../District19/captures/Gate.png">Gate render (custom pose)</a>
+<a href="../District19/captures/District.png">District render</a>
 </div>
-<p class="sub footerNote">Links open local originals in an extracted repository. The sheet works alone. Map data © OpenStreetMap contributors, ODbL 1.0. <a href="../../README.md">Credits and license</a> · <a href="../District18/TERRAIN_ATTRIBUTION.md">Terrain</a></p>
+<p class="sub footerNote">Links open local originals in the extracted release or source checkout. The sheet works alone. Map data © OpenStreetMap contributors, ODbL 1.0. <a href="../../README.md">Credits and license</a> · <a href="../District18/TERRAIN_ATTRIBUTION.md">Terrain</a></p>
 </details>
 </div>
 <footer>Issue 46 · Windows desktop · Map review only. No telemetry or shared storage. Exclude private details, people and plates. Review exports before sharing.</footer>
@@ -613,14 +614,14 @@ function describe(){
   }
   lines.push('','MANIFEST ONLY  /  '+parcelIds.length+' inspections · SHA-256 '+manifest.sha256,
     'Unobserved property views — '+(parcelIds.filter(id=>!rows.has(id)||!count(rows.get(id))).join(', ')||'none'));
-  lines.push('','SCRIPTED REFERENCE ONLY  /  District 18 · docs/District18/Desktop.md','24 cells, 38 borders, 164 exits, 328 Editor traversal legs, 105 interior views. Human controls and owner acceptance remain separate.');
+  lines.push('','SCRIPTED REFERENCE ONLY  /  District 19 · docs/District19/Desktop.md','24 cells, 38 borders, 164 exits, 328 Editor traversal legs, 105 interior views. Human controls and owner acceptance remain separate.');
   return lines.join('\n');
 }
 function report(){$('report').textContent=describe()}
 function snapshot(){
   return {schema,base,book,
     inspectionManifest:{path:'Assets/StreamingAssets/Details/parcels.json',sha256:manifest.sha256,count:parcelIds.length},
-    reference:{report:'docs/District18/Desktop.md',source:'Assets/StreamingAssets/quarters/district.json',scriptedLegs:328,scriptedInteriorViews:105},
+    reference:{report:'docs/District19/Desktop.md',source:'Assets/StreamingAssets/quarters/district.json',scriptedLegs:328,scriptedInteriorViews:105},
     stops:book.route.map(row=>stops.get(row.id)),checkOrder:checks,rankedFindings:ranked().map(({f},n)=>({rank:n+1,...f})),summary:describe()};
 }
 $('export').onclick=()=>{

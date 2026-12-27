@@ -38,4 +38,6 @@ Run the following from the integrated repository. The optional PowerShell prefli
 pwsh -NoProfile -File "$tools/preflight.ps1" -Data D:/Unity/Editors/6000.3.30f1/Editor/Data -Scratch ("D:/TavdaCheck-" + [guid]::NewGuid().ToString('N'))
 ```
 
-HQ should verify ordinary startup stays interactive with no performance output. Repeat [desktop verification](../../District18/Desktop.md) alone and with both flags. Expect the same Review PASS and exit 0 with no performance file. In a separate sampling run, change focus during measurement and check for failure without a completed report. Confirm actual counter availability and serialization in the built Player.
+At cfc1ff6 the [desktop check](../Desktop.md) passed alone and with both flags. Each run exited 0, saved 35 identical camera views plus a separate HUD framebuffer and produced no performance report. Keep ordinary interactive startup and a deliberate loss of focus as separate manual checks.
+
+For a paired comparison, repeat the command with a fresh directory and append -noTavdaSSAO. Check the contact shadow marker in player.log. Require True for the default run and False for the comparison. Keep the same build, route and display mode.
