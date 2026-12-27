@@ -15,7 +15,8 @@ import struct
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-DETAILS = Path("D:/Unity/Projects/Tavda-Stitch/Assets/StreamingAssets/Details")
+PROJECT = HERE.parents[2]
+DETAILS = PROJECT / "Assets/StreamingAssets/Details"
 PARCELS = {
     "fire59": "K59-274846205",
     "house57": "Q02-274846201",
@@ -40,19 +41,35 @@ def compact(obj):
     return json.dumps(obj, allow_nan=False, separators=(",", ":"))
 
 
-def records(root):
-    def read(name):
-        return json.loads((root / name).read_bytes())
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, f"Duplicate key: {key}")
+        result[key] = value
+    return result
 
-    lots = [read("fire59.json"), *read("parcels.json")["objects"]]
-    lots = {lot["id"]: lot for lot in lots}
-    studies = {s["key"]: s for s in read("index.json")["objects"]}
+
+def read(path):
+    return json.loads(path.read_bytes(), object_pairs_hook=unique)
+
+
+def property_record(key, lot):
+    meta = {
+        "sourceId": lot["id"], "title": lot["address"], "cell": lot["cell"],
+        "epoch": lot["epoch"], "xyz": lot["world_xyz"], "kind": "property",
+    }
+    if lot.get("edition"):
+        meta["edition"] = lot["edition"]
+    return key, lot["glb"], lot, meta
+
+
+def records(root):
+    lots = [read(root / "fire59.json"), *read(root / "parcels.json")["objects"]]
+    lots = unique((lot["id"], lot) for lot in lots)
+    studies = unique((s["key"], s) for s in read(root / "index.json")["objects"])
+
     for key, source in PARCELS.items():
-        lot = lots[source]
-        yield key, lot["glb"], lot, {
-            "sourceId": source, "title": lot["address"], "cell": lot["cell"],
-            "epoch": lot["epoch"], "xyz": lot["world_xyz"], "kind": "property",
-        }
+        yield property_record(key, lots[source])
     for key, (source, title, cell) in OBJECTS.items():
         study = studies[source]
         yield key, study["mesh"], study, {
@@ -64,8 +81,9 @@ def records(root):
 def inspect_frame(key, raw, n, record, meta):
     # The Unity map pass reflects the camera horizontally. With +Z toward
     # the viewer its displayed right is +X, exactly as in Three.js.
-    if key in PARCELS:
-        front = np.subtract(record["front_eye"], record["target"])[[0, 2]]
+    if meta["kind"] == "property":
+        front = np.subtract(record["front_eye"], record["target"], dtype=float)[[0, 2]]
+        require(np.isfinite(front).all() and np.any(front), f"Invalid front: {key}")
         front /= np.linalg.norm(front)
     else:
         # Lens at local z=-0.68, rear reflector at z=+0.96. Tree has no front.
@@ -79,15 +97,20 @@ def inspect_frame(key, raw, n, record, meta):
     center = (lo + hi) * 0.5
     center[1] = lo[1]
     meta.update(size=(hi-lo).tolist(), front=list(front), center=center.tolist())
-    if key in PARCELS:
+    if meta["kind"] == "property":
         for name, field in [("cameraEye", "front_eye"), ("cameraTarget", "target")]:
             point = np.subtract(record[field], meta["xyz"])
             meta[name] = (axes @ point - center).tolist()
         meta["fov"] = record.get("verticalFov", 46)
+        require(0 < meta["fov"] < 180, f"Invalid vertical FOV: {key}")
 
 
 def packed_mesh(root, key, mesh, record, meta):
+    require(re.fullmatch(r"[A-Za-z][A-Za-z0-9]*", key), key)
+    require(re.fullmatch(r"[A-Z0-9]+(?:-[A-Z0-9]+)+", meta["sourceId"]), key)
     require(mesh["file"] == meta["sourceId"] + ".bytes", key)
+    if meta["kind"] == "property":
+        require(mesh["degenerate"] == mesh["opposed"] == 0, f"Invalid triangles: {key}")
     raw = (root / mesh["file"]).read_bytes()
     require(hashlib.sha256(raw).hexdigest() == mesh["sha256"], mesh["file"])
     magic, n, count, nm = struct.unpack_from("<4sIII", raw)
@@ -110,7 +133,7 @@ def packed_mesh(root, key, mesh, record, meta):
     return raw[:16] + dv.T.tobytes() + di.T.tobytes()
 
 
-def payload(root, key, mesh, record, meta):
+def payload_parts(root, key, mesh, record, meta):
     body = bytearray(packed_mesh(root, key, mesh, record, meta))
     images = {}
     masked = {m["albedo"] for m in mesh["materials"] if m["cutoff"]}
@@ -129,6 +152,11 @@ def payload(root, key, mesh, record, meta):
             body.extend(image)
     meta["textures"] = len(images)
     info = compact({"id": key, "materials": mesh["materials"], "images": images})
+    return info, body
+
+
+def payload(root, key, mesh, record, meta):
+    info, body = payload_parts(root, key, mesh, record, meta)
     binary = base64.b64encode(gzip.compress(body, compresslevel=7, mtime=0))
     return b"document.currentScript.tavda = [" + info.encode() + b',"' + binary + b'"];\n'
 
@@ -145,6 +173,7 @@ def build(root, output):
         total += len(data)
         print(f"{key:12} {meta['triangles']:7} triangles  {meta['textures']:3} PNGs  {len(data)/2**20:6.2f} MiB", flush=True)
     js = (HERE / "models.template.js").read_text(encoding="utf-8")
+    require(js.count("/*CATALOG*/{}") == 1, "Invalid catalog template")
     loader = js.replace("/*CATALOG*/{}", compact(index)).encode()
     total += len(loader)
     (output / "models.js").write_bytes(loader)

@@ -2,7 +2,7 @@
 import argparse, hashlib, os, re, subprocess, sys
 from pathlib import Path
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--final', action='store_true', help='Include final school and car shell regression checks')
+parser.add_argument('--final', action='store_true', help='Include school, car shell and desktop walkthrough checks')
 args=parser.parse_args()
 root=Path(__file__).resolve().parents[1]
 def run(*args):
@@ -41,4 +41,7 @@ for p in [root/'ProjectSettings'/f for f in ('EditorBuildSettings.asset','Graphi
         if not key.startswith('0000000000000000') and key not in guids:raise SystemExit(f'{p.name} unresolved GUID {key}')
 print(len(guids),'unique Unity GUIDs',flush=True)
 run('map/build.py','--check')
+if args.final:
+    run('tools/District19/Walkthrough/check_parcels.py')
+    run('tools/District19/Walkthrough/check_evidence.py')
 print('Offline checks passed. Unity Play Mode check is separate.')

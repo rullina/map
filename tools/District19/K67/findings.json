@@ -1,0 +1,670 @@
+{
+ "approachGapM": 1.0809999411913032,
+ "bakes": {
+  "collision": {
+   "batches": 1,
+   "degenerate": 0,
+   "file": "K67-274846228-solid.bytes",
+   "high": [
+    6.3830695152282715,
+    3.3940000534057617,
+    10.594512939453125
+   ],
+   "low": [
+    -12.819747924804688,
+    -0.1899999976158142,
+    -9.726094245910645
+   ],
+   "maps": 0,
+   "nodes": 17,
+   "opposed": 0,
+   "sha256": "e1c60d2b3b1cefbf5fd1cb45b5c7e0461986147fcafdd2c5b4e4b4162a946889",
+   "source": "b9894b95583035bf383394da8284f9045662408e931d197b505573dadbdec116",
+   "triangles": 252,
+   "vertices": 504
+  },
+  "glb": {
+   "batches": 21,
+   "degenerate": 0,
+   "file": "K67-274846228.bytes",
+   "high": [
+    7.030020713806152,
+    6.062999725341797,
+    15.360146522521973
+   ],
+   "low": [
+    -17.13936996459961,
+    -0.393986314535141,
+    -34.39577102661133
+   ],
+   "maps": 42,
+   "nodes": 65,
+   "opposed": 0,
+   "sha256": "38179b117ce8e2f369524ff884578de41c86f3ba6fc9118dc319968bb0f70646",
+   "source": "38b24c2136dfe76240e9ebbe41d73b2f810ffa9596db4e3c0f2f4ea62a8ccd84",
+   "triangles": 138580,
+   "vertices": 381770
+  }
+ },
+ "base": "308c627be6149702612258d82ec5e3fb83acad2b",
+ "candidate": {
+  "address": "67 Kirova Street, Tavda",
+  "blend": "K67-274846228.blend",
+  "cameraCorrection": null,
+  "collision": "K67-274846228-solid.glb",
+  "epoch": "2024-09",
+  "eyeHeight": 1.720000199999994,
+  "feature": "274846228",
+  "frame": 0,
+  "front_eye": [
+   -970.7282116,
+   38.7190082,
+   -99.6977313
+  ],
+  "geometry_only": true,
+  "glb": "K67-274846228.glb",
+  "id": "K67-274846228",
+  "oldSite": {
+   "id": 274846228,
+   "label": "67",
+   "position": [
+    -965.4066746323665,
+    36.99900816357671,
+    -118.05958640847984
+   ],
+   "resource": "Q03/Q03-274846228",
+   "yaw": 161.4
+  },
+  "replace": [
+   "274846228"
+  ],
+  "status": "review",
+  "target": [
+   -969.1940982,
+   39.2690082,
+   -115.1137549
+  ],
+  "verticalFov": 53.6893,
+  "walkY": 36.999008,
+  "world_xyz": [
+   -965.4066746323665,
+   36.99900816357671,
+   -118.05958640847984
+  ],
+  "yaw": 0
+ },
+ "ground": {
+  "coverM2": {
+   "gravel_road": 0.0,
+   "paint_q3_drive": 16.76280223316699,
+   "paint_q3_hazard": 0.0,
+   "paint_q3_yard": 70.84185940509508,
+   "paving_asphalt": 0.0,
+   "road_shoulder": 6.547695424912937e-08,
+   "sidewalk_grey": 0.0,
+   "terrain_grass": 313.300182474164,
+   "unpaved_estimate": 0.0
+  },
+  "driveFacesZeroBased": [
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   79
+  ],
+  "driveM2": 16.76280266905087,
+  "solidGapM": {
+   "gravel_road": 45.85304141736007,
+   "paving_asphalt": 7.230925836055762,
+   "road_shoulder": 6.580930226599669,
+   "sidewalk_grey": 28.266632847542116,
+   "unpaved_estimate": 90.59476807598381
+  },
+  "uncoveredM2": 4.358839710607289e-07
+ },
+ "mask": {
+  "boxes": 41,
+  "children": {
+   "Q03-274846228-garden2024": {
+    "boxes": {
+     "67 EST auxiliary 0": 1,
+     "67 EST line 0": 11,
+     "67 EST line 1": 9
+    },
+    "renderers": 22,
+    "surfaces": [
+     "EST surface 67 wear 0",
+     "EST surface 67 northern plot"
+    ]
+   },
+   "Q03-274846228-reference2024": {
+    "boxes": {
+     "67 concrete": 1,
+     "67 dark frame": 1,
+     "67 east return": 3,
+     "67 entrance": 1,
+     "67 estimated tread": 3,
+     "67 garden": 5,
+     "67 insulated porch": 1,
+     "67 utility": 1,
+     "67 west return": 2,
+     "67 white timber doors": 2
+    },
+    "renderers": 103,
+    "surfaces": []
+   }
+  },
+  "renderers": 125,
+  "root": "Q03/Q03 studied/Q03-274846228"
+ },
+ "moduleHullContactsVisualSolid": {
+  "Details/median.bytes": {},
+  "Paired/Q03/q03_estimates.bytes": {},
+  "Paired/Q03/q03_houses.bytes": {},
+  "quarters/q03_details.bytes": {},
+  "quarters/q03_estimates.bytes": {
+   "door_dark": {
+    "solidCount": 0,
+    "visualCount": 2,
+    "visualStart": 74
+   },
+   "glass_s1": {
+    "solidCount": 8,
+    "visualCount": 24,
+    "visualStart": 1050
+   },
+   "q3_post": {
+    "solidCount": 0,
+    "visualCount": 40,
+    "visualStart": 1480
+   },
+   "q3_wood": {
+    "solidCount": 0,
+    "visualCount": 8,
+    "visualStart": 176
+   },
+   "trim_window_white": {
+    "solidCount": 14,
+    "visualCount": 48,
+    "visualStart": 2100
+   }
+  },
+  "quarters/q03_houses.bytes": {
+   "roof_green": {
+    "solidCount": 4,
+    "visualCount": 4,
+    "visualStart": 33
+   },
+   "wall_plaster_blue": {
+    "solidCount": 4,
+    "visualCount": 12,
+    "visualStart": 82
+   }
+  }
+ },
+ "neighborHullGapM": {
+  "K65-274846224-solid.glb": 1.4894161865427344,
+  "K65-274846224.glb": 0.16656954815722474,
+  "Q03-274846233-solid.glb": 16.675063944049946,
+  "Q03-274846233.glb": 16.34006203956068
+ },
+ "osmCenterDistanceM": 0.0004259631389648633,
+ "pairedBoxPlan": {
+  "Q03-274846224-garden2024": {
+   "contacts": 0,
+   "nearestM": 16.799954571804058,
+   "total": 20
+  },
+  "Q03-274846224-reference2024": {
+   "contacts": 0,
+   "nearestM": 1.33154829473637,
+   "total": 24
+  },
+  "Q03-274846228-garden2024": {
+   "contacts": 0,
+   "nearestM": 3.4178352716978484,
+   "total": 21
+  },
+  "Q03-274846228-reference2024": {
+   "contacts": 13,
+   "nearestM": 0.0,
+   "total": 20
+  },
+  "Q03-274846233-garden2024": {
+   "contacts": 0,
+   "nearestM": null,
+   "total": 0
+  },
+  "Q03-274846233-reference2024": {
+   "contacts": 0,
+   "nearestM": 16.638982499976105,
+   "total": 47
+  },
+  "Q03-274846296-garden2024": {
+   "contacts": 0,
+   "nearestM": 18.425792335163948,
+   "total": 6
+  },
+  "Q03-274846296-reference2024": {
+   "contacts": 0,
+   "nearestM": 1.3906101905048476,
+   "total": 18
+  }
+ },
+ "pairedSourceVisualGapLowerM": {
+  "Q03-274846224-garden2024": 10.54364855211928,
+  "Q03-274846224-reference2024": 0.019805747623102558,
+  "Q03-274846233-garden2024": 25.78548501846319,
+  "Q03-274846233-reference2024": 16.57768571691266,
+  "Q03-274846296-garden2024": 3.6212065609887074,
+  "Q03-274846296-reference2024": 1.349547041217121
+ },
+ "patchMinusWalkM": {
+  "30 Drive | wheel wear EST": [
+   0.008000163956687345,
+   0.008000163956687345
+  ],
+  "30 Ground EST | Drive": [
+   0.005000163464949026,
+   0.005000163464949026
+  ],
+  "30 Ground EST | Green margin": [
+   0.0049999432323559745,
+   0.005000251628850094
+  ],
+  "30 Ground EST | North soil": [
+   0.004999942123760093,
+   0.005000322941604907
+  ],
+  "30 Ground EST | Rear apron": [
+   0.005000010728046789,
+   0.005000278239428724
+  ],
+  "30 Ground EST | Verge": [
+   0.005000148563787832,
+   0.005000163464949026
+  ],
+  "30 Ground EST | West trail": [
+   0.0050000433243369,
+   0.005000163464949026
+  ]
+ },
+ "preserveMedian": {
+  "boundsGapM": {
+   "Q03-KM01": 70.21821827813585,
+   "Q03-KM02": 82.10060114626052,
+   "Q03-KM03": 85.52190301345242,
+   "Q03-KM04": 95.48665834004142,
+   "Q03-KM05": 100.07905694963755,
+   "Q03-KM06": 104.64847822964433,
+   "Q03-KM07": 107.50755967992869,
+   "Q03-KM08": 109.65176870412037,
+   "Q03-KM09": 111.47123217107202,
+   "Q03-KM10": 111.12359016413116
+  },
+  "patch": {
+   "file": "median.bytes",
+   "mode": "district",
+   "origin": [
+    -919.0,
+    37.0,
+    -56.0
+   ],
+   "solid": true,
+   "target": "Q03/Q03 studied/Retained q03_estimates.bytes",
+   "triangles": 12148,
+   "vertices": 36444
+  }
+ },
+ "roadAxisMinusHalfWidthM": [
+  [
+   0.6499935106576356,
+   132733471
+  ],
+  [
+   7.230927241311402,
+   132733471
+  ]
+ ],
+ "sha256": {
+  "Base/Assets/Q03Pairs/Models/Q03-274846224-garden2024.fbx": "c8fae33aea2a8c0030dd525e6982492f4429523f666fa1148588b59f20ca7599",
+  "Base/Assets/Q03Pairs/Models/Q03-274846224-garden2024.json": "6555809f42e34cdcb40d11791007cd23d50534ad3b8559bed696a3e065966e5d",
+  "Base/Assets/Q03Pairs/Models/Q03-274846224-reference2024.fbx": "86811ae48c1ee11b1658e4b800a84d5df6c45ece04d60698fa1d8a287cf40f60",
+  "Base/Assets/Q03Pairs/Models/Q03-274846224-reference2024.json": "22e123dc488740b5bd29306e793dac061cb7ca931391454437cebef3003009fc",
+  "Base/Assets/Q03Pairs/Models/Q03-274846228-garden2024.fbx": "e9c7eb6f30310e0d8375050a9419d04531aa43fbb51ca6e2befb4da2fd7f5c04",
+  "Base/Assets/Q03Pairs/Models/Q03-274846228-garden2024.json": "af80658432a2e12ec7547e32a9b84690752fb675f23ee92dd46429bed6f58e42",
+  "Base/Assets/Q03Pairs/Models/Q03-274846228-reference2024.fbx": "134e1f64591730de7bb6528235eb0aed668d1ab8ec477467a7ad76129245fce3",
+  "Base/Assets/Q03Pairs/Models/Q03-274846228-reference2024.json": "11a1e2bfe5884d7d8cd5f19686ac32bf8fbbee468395c126422ccbc2e9670313",
+  "Base/Assets/Q03Pairs/Models/Q03-274846233-garden2024.fbx": "3d98c9b9f82af5fcfd64ff7ea2feaf263887fb0fa769ca112f4f536b99d90ac9",
+  "Base/Assets/Q03Pairs/Models/Q03-274846233-garden2024.json": "2b908df5ae323c4f3608db3dde9e732c05cf0068ffe98007d49cf1fa1496c6d6",
+  "Base/Assets/Q03Pairs/Models/Q03-274846233-reference2024.fbx": "7178fa7636e9016ae81cfde7b9e7d5904249927447566b326cd2df666ce214c5",
+  "Base/Assets/Q03Pairs/Models/Q03-274846233-reference2024.json": "e1e3a9f5f7535fd5be3a89f840a2b5cb2ca43588c605fcef47513f11b5ce7756",
+  "Base/Assets/Q03Pairs/Models/Q03-274846296-garden2024.fbx": "6b622a72f23a6e6224a3ed0006d153a11068560e2e7427ea36de3ca059d0baea",
+  "Base/Assets/Q03Pairs/Models/Q03-274846296-garden2024.json": "007eecf7ee40dcd7abdfcfe39c57ce912b2742578e259d0b0d20762b7850d356",
+  "Base/Assets/Q03Pairs/Models/Q03-274846296-reference2024.fbx": "525cef85a9cddeaa7bd5921e30e73a8c77b4bd6fbaa9b0eaad7c3f5221429420",
+  "Base/Assets/Q03Pairs/Models/Q03-274846296-reference2024.json": "3a7193e1f3f3bff3c8955d8f5937efdcec18c282ac3efb289fac5d78961f0d89",
+  "Base/Assets/Q03Pairs/Resources/Q03/Q03-274846228.prefab": "9da97470f11831c5a696d7c59353a50f395f31870153999e0b2d3359ed6c332c",
+  "Base/Assets/Scripts/Tavda/TavdaNeighborhood.cs": "34e4543513db43596f34f2350fd6f7a9a2d51b7d8ac71589f00efa212424af51",
+  "Base/Assets/Scripts/Tavda/TavdaParcels.cs": "52fb373ae742a201b807c3d79831cc9813f494d119fdcc69c8870a1229893ea9",
+  "Base/Assets/Scripts/Tavda/TavdaQuarterMesh.cs": "ba9bb5128ed615e6e5b9454be564ad79d83e38734b4e9e1212552d6e0a182baa",
+  "Base/Assets/Scripts/Tavda/TavdaStudies.cs": "34f4b2ca31562e7648b9db3d3d6ad541090e7fb3a29eefeec6d8252870ad394b",
+  "Base/Assets/Scripts/Tavda/TavdaWorldBootstrap.cs": "6ce824efd15f4f35cd0613984d2750eb0671fee839c0894fed19a4f56277a3bf",
+  "Base/Assets/StreamingAssets/Details/Q03-KM01.bytes": "f5f1314a28f8b2e2b2a6e1b847a885f333a4d695a5e4501a8bde34e81d68cef1",
+  "Base/Assets/StreamingAssets/Details/Q03-KM02.bytes": "9cfecc069982228d56b0da0974941b3d0b133c27c1cb0481b4567f4491832b73",
+  "Base/Assets/StreamingAssets/Details/Q03-KM03.bytes": "c6b520cfedda7f41129571680a099b02d77a1f67909f8d5a4b9144c3e012ef7c",
+  "Base/Assets/StreamingAssets/Details/Q03-KM04.bytes": "34c41b8c035bb46604b1308f6d3909984aec0fc9aa3a06e38a3ff12cc2142a41",
+  "Base/Assets/StreamingAssets/Details/Q03-KM05.bytes": "d4413ccd58071ec721c93b1411394cc3c306d93a8e2902db7530da35aedfe95c",
+  "Base/Assets/StreamingAssets/Details/Q03-KM06.bytes": "b2b428d6f79204958d6b40ef7ce62879cb24b9d8426b44435902b0c64669829a",
+  "Base/Assets/StreamingAssets/Details/Q03-KM07.bytes": "04bdcc7c2796390732881433423427b2b614e7283e20ddc69e7147591064ef7b",
+  "Base/Assets/StreamingAssets/Details/Q03-KM08.bytes": "eb7f479807ec5f13b7aa4ee5c2419b725902e8a2a1da6affe4dc25f062f7e018",
+  "Base/Assets/StreamingAssets/Details/Q03-KM09.bytes": "e5aad90808f3f8bb172b18526f57cd7e17bc699b100557bda8dab26844e8321a",
+  "Base/Assets/StreamingAssets/Details/Q03-KM10.bytes": "4f2905c83da8e83e236ae1c034c35284bec77d6cf9797d4f7e122e7128efc3dd",
+  "Base/Assets/StreamingAssets/Details/index.json": "186fd482a563fcadb98de7b7e348f19c81d3496e9967d3754ac1d1b068937cfb",
+  "Base/Assets/StreamingAssets/Details/median.bytes": "150ee08741f002679593dc175884261b54942f1b5077b734e74383e373c87832",
+  "Base/Assets/StreamingAssets/Kirova/sites.json": "ca126384fd8b30841738c40a9f4165339bc575a3847d77430a9e096d67d62cc5",
+  "Base/Assets/StreamingAssets/Paired/Q03/parts.json": "5ff6ffa10eaefc48624dcedf241dcf9cc40be7539c480bdc7cebac1c3bb3dd3c",
+  "Base/Assets/StreamingAssets/Paired/Q03/q03_estimates.bytes": "4fc32b8078551db17109653e6e4d87cf8791b652827604e996f8a116a6ffd931",
+  "Base/Assets/StreamingAssets/Paired/Q03/q03_houses.bytes": "7367fb9d3df3e65bf1cebff5d81a5b94cae176ea9b374c86383c410cde014ffb",
+  "Base/Assets/StreamingAssets/Paired/Q03/sites.json": "f98f4c4a77bc24bccc6791f269a1eaf4eacfa8df028298fc7591402bb4619c8f",
+  "Base/Assets/StreamingAssets/quarters/district.json": "c168d987059ead2cc535713d340ab5ae0eec3892b2b63180f1745b42a09eaca5",
+  "Base/Assets/StreamingAssets/quarters/q03_details.bytes": "eddfe0c508d57b82356eb415a725442b87998373502a3bf53b59889429deba6c",
+  "Base/Assets/StreamingAssets/quarters/q03_estimates.bytes": "bab5409babe7a1d1b80771da67c0e13543f5384ab971618a4102dd0795b65bc7",
+  "Base/Assets/StreamingAssets/quarters/q03_ground.bytes": "132d5c4498ab2c7a27b3d4b3d640d2db295025729985c3d9438c4cb17d715da9",
+  "Base/Assets/StreamingAssets/quarters/q03_houses.bytes": "17ca13b7f3ad4bf57e7db0c5b330be38e757385d9fe41ee6b506d1a6dd5ad6ec",
+  "Base/Assets/StreamingAssets/quarters/q03_override.json": "0569c185ed4040520b8d2e6625f6206e427a29a12b9f4cd60bcae080f3c1220b",
+  "Base/tools/District15/common.py": "3fa5c449742aeccb05a9f0cb2ac30d114215a36b2db3e3f4af199c52cf4ebce9",
+  "Base/tools/District15/geometry.py": "11c5827f33d50cb9c5bd86e7eae2ccb9b59fa6b86b94d39d240b0c1109132dde",
+  "Base/tools/District15/probe.py": "8d71d78b259bad21d6f52f38b37b82012a6524eec6c82755a5a6a45802d80735",
+  "Base/tools/District16/check_parcels.py": "caa2b1f80644d454f5b07c1347ceb4084f31c1188441065d919d23905e143f70",
+  "Base/tools/Q03/osm.json": "3952a3ebda70d08fcee6a06b1641921299465007acf75b9756e4eab3f2a22268",
+  "Model16/K65/K65-274846224-solid.glb": "008f33b92d117d2fa950072f566d75d19f1555d9142fa52fcba76b968c614c39",
+  "Model16/K65/K65-274846224.glb": "733d034fcec106b27b0ca29ba15dc7e00919c6cfdea789db6da329a501c2ef9c",
+  "Model16/K65/placement.json": "6025db68fce673d1f63b712a51d535dc9e22bfd084f7b19be6ab2c93c3dd03c6",
+  "Model16/K67/K67-274846228-solid.glb": "b9894b95583035bf383394da8284f9045662408e931d197b505573dadbdec116",
+  "Model16/K67/K67-274846228.blend": "70d2203e7aab64e00675c4a511bf13eb57c1392b4c60f26561d48e6c95525eea",
+  "Model16/K67/K67-274846228.glb": "38b24c2136dfe76240e9ebbe41d73b2f810ffa9596db4e3c0f2f4ea62a8ccd84",
+  "Model16/K67/READY.txt": "bdebccd2aaa576b0faabcfb182404fda6ce1b3692661663547ed3374dd451867",
+  "Model16/K67/maps/materials.json": "9639548ee38941b8a98b0c16e1be97d275d8902591b09eb73c7deb43e8d5b47c",
+  "Model16/K67/placement.json": "a68ef01be83daea76748b13a1a6801ce7b8d38ea6ef0b9ddda46d744197e946d",
+  "Model16/K67/views/poses.json": "82130c71a4b52f94b500f99041077cdeb0e5bf1bbb6169f2d8b416d1f2660729",
+  "Model16/Q03/Q03-274846233-solid.glb": "6f35c8fcd7dc4cdb50f5ae4e716c07b81806b3c2e0385e03bac49535ae47325f",
+  "Model16/Q03/Q03-274846233.glb": "ceb01471220e46a8662860118ee5ebb850d53205439dfed49eddfd243d127682",
+  "Model16/Q03/placement.json": "aae13a2387c1f5a9ef7e429ac9f892232362b2bba09003603eafaf60b58c87f8",
+  "Q03-draft/gardens/Q03-274846224-garden2024.gz": "0bf7b46d1e850154433596d9c117717360ea9869fb4ef469c6e962bf16be4a88",
+  "Q03-draft/gardens/Q03-274846228-garden2024.gz": "8e1a4fbdbd1796b768d897421940422ba7d70dd0aa93ff45ed57508dbc8d9bda",
+  "Q03-draft/gardens/Q03-274846233-garden2024.gz": "5c59218055bb28cae3fd09e22ef729bcab6d89b626ad535f50b6b9d5208d3087",
+  "Q03-draft/gardens/Q03-274846296-garden2024.gz": "3f22b9abc4feeb72a0c38c0db1aace39c91c30db842034f78878fab655bfeae1",
+  "Q03-draft/properties/Q03-274846224-reference2024.gz": "2c0f6ad5242274e38938535aa0fd7be382a8fe30956df8053276943ad70f5c3d",
+  "Q03-draft/properties/Q03-274846228-reference2024.gz": "da51234631cee1d5694e2f59af4d91cdfc51913ee853906487335bf568f51bd2",
+  "Q03-draft/properties/Q03-274846233-reference2024.gz": "499eb9f48abb2d26f91c6f4a8d4bd146472b32905d0e8cd16acf26ee6be70dcd",
+  "Q03-draft/properties/Q03-274846296-reference2024.gz": "0a66b507190b9f9865acd3d51808c062308da1f4117c9ec363952f050415f748"
+ },
+ "solidBaseMinusWalkM": {
+  "Solid | East": [
+   -0.04299983788360606,
+   -0.04299983788360606
+  ],
+  "Solid | Frame": [
+   -0.18999983403910647,
+   -0.18999983403910647
+  ],
+  "Solid | Garage core": [
+   -0.18999983403910647,
+   -0.18999983403910647
+  ],
+  "Solid | Garage jamb": [
+   -0.18999983403910647,
+   -0.18999983403910647
+  ],
+  "Solid | Garage sill": [
+   -0.18999983403910647,
+   -0.18999983403910647
+  ],
+  "Solid | Porch core": [
+   -0.18999983403910647,
+   -0.18999983403910647
+  ],
+  "Solid | Porch jamb": [
+   -0.18999983403910647,
+   -0.18999983403910647
+  ],
+  "Solid | Porch sill": [
+   -0.18999983403910647,
+   -0.18999983403910647
+  ],
+  "Solid | Step": [
+   -0.04799983684052478,
+   -0.04799983684052478
+  ],
+  "Solid | Street": [
+   -0.04299983788360606,
+   -0.04299983788360606
+  ],
+  "Solid | T1 trunk": [
+   -0.11999983374108325,
+   -0.11999983374108325
+  ],
+  "Solid | West": [
+   -0.04299983788360606,
+   -0.04299983788360606
+  ]
+ },
+ "worldRays": {
+  "Door": {
+   "direction": [
+    0.31895930929807,
+    0.0,
+    -0.9477684100095857
+   ],
+   "distance": 5.624000116332406,
+   "hit": [
+    -973.7306276099197,
+    38.23900816357671,
+    -116.24374450750297
+   ],
+   "solid": "Solid | Door",
+   "start": [
+    -975.5244548025173,
+    38.23900816357671,
+    -110.91349485935288
+   ]
+  },
+  "East": {
+   "direction": [
+    -0.9477684100095857,
+    -0.0,
+    -0.31895930929807
+   ],
+   "distance": 3.0869998104948917,
+   "hit": [
+    -961.0783570815652,
+    37.80900816357671,
+    -112.3825063121176
+   ],
+   "solid": "Solid | East",
+   "start": [
+    -958.1525961794725,
+    37.80900816357671,
+    -111.39787898475888
+   ]
+  },
+  "Frame": {
+   "direction": [
+    0.31895930929807,
+    0.0,
+    -0.9477684100095857
+   ],
+   "distance": 1.6799999601483986,
+   "hit": [
+    -967.7323472712549,
+    38.71900816357671,
+    -114.28418614876642
+   ],
+   "solid": "Solid | Frame",
+   "start": [
+    -968.2681988981645,
+    38.71900816357671,
+    -112.6919352577204
+   ]
+  },
+  "Garage east": {
+   "direction": [
+    0.31895930929807,
+    0.0,
+    -0.9477684100095857
+   ],
+   "distance": 7.681000120339335,
+   "hit": [
+    -975.7880597459326,
+    38.22900816357671,
+    -116.99628819803392
+   ],
+   "solid": "Solid | Garage east",
+   "start": [
+    -978.2379862390344,
+    38.22900816357671,
+    -109.71647892669648
+   ]
+  },
+  "Garage header": {
+   "direction": [
+    0.31895930929807,
+    0.0,
+    -0.9477684100095857
+   ],
+   "distance": 7.762000102718645,
+   "hit": [
+    -975.7622240474997,
+    39.20900816357671,
+    -117.07305742254437
+   ],
+   "solid": "Solid | Garage header",
+   "start": [
+    -978.2379862390344,
+    39.20900816357671,
+    -109.71647892669648
+   ]
+  },
+  "Garage west": {
+   "direction": [
+    0.31895930929807,
+    0.0,
+    -0.9477684100095857
+   ],
+   "distance": 7.681000233335791,
+   "hit": [
+    -976.840082645002,
+    38.22900816357671,
+    -117.35033313844926
+   ],
+   "solid": "Solid | Garage west",
+   "start": [
+    -979.2900091741451,
+    38.22900816357671,
+    -110.07052376001734
+   ]
+  },
+  "Roof proxy": {
+   "direction": [
+    -0.0,
+    -1.0,
+    -0.0
+   ],
+   "distance": 6.605999946594238,
+   "hit": [
+    -964.6070862893289,
+    40.39300821698247,
+    -117.89600620894937
+   ],
+   "solid": "Solid | Frame",
+   "start": [
+    -964.6070862893289,
+    46.99900816357671,
+    -117.89600620894937
+   ]
+  },
+  "Step": {
+   "direction": [
+    -0.0,
+    -1.0,
+    -0.0
+   ],
+   "distance": 0.8510000169277205,
+   "hit": [
+    -973.7733681944709,
+    37.24800814664899,
+    -116.1167434303055
+   ],
+   "solid": "Solid | Step",
+   "start": [
+    -973.7733681944709,
+    38.09900816357671,
+    -116.1167434303055
+   ]
+  },
+  "Street": {
+   "direction": [
+    0.31895930929807,
+    0.0,
+    -0.9477684100095857
+   ],
+   "distance": 2.78699986900279,
+   "hit": [
+    -966.4497099706932,
+    37.63900816357671,
+    -108.68987730431039
+   ],
+   "solid": "Solid | Street",
+   "start": [
+    -967.3386495239241,
+    37.63900816357671,
+    -106.04844686976868
+   ]
+  },
+  "T1 trunk": {
+   "direction": [
+    0.31895930929807,
+    0.0,
+    -0.9477684100095857
+   ],
+   "distance": 1.4109997464948971,
+   "hit": [
+    -964.2005858512558,
+    37.93900816357671,
+    -110.7015721252123
+   ],
+   "solid": "Solid | T1 trunk",
+   "start": [
+    -964.6506373558176,
+    37.93900816357671,
+    -109.3642711389529
+   ]
+  },
+  "West": {
+   "direction": [
+    0.9477684100095857,
+    0.0,
+    0.31895930929807
+   ],
+   "distance": 1.2729999082325631,
+   "hit": [
+    -973.8254742965598,
+    38.09900816357671,
+    -113.50705497947132
+   ],
+   "solid": "Solid | West",
+   "start": [
+    -975.0319833955277,
+    38.09900816357671,
+    -113.91309015093769
+   ]
+  }
+ }
+}

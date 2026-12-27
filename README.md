@@ -1,24 +1,14 @@
-# Tavda 1:1 · Atlas and School No. 1
+# Tavda 1:1 · District and School No. 1
+
+**District 19** · [Windows preview](docs/District19/captures/Screen.png) · [Open the model](#open-the-model) · [26 property inspections](docs/District19/README.md) · [Desktop checks](docs/District19/Desktop.md) · [Review sheet](docs/District19/Walkthrough.html)
+
+Explore 24 joined cells. Press **Tab → Inspect properties** to compare an address with the district. Use **P** on open ground for a collision-aware walk. [Issue 46](https://github.com/rullina/map/issues/46) tracks the manual review. Earlier [District 18 results](docs/District18/Desktop.md) cover the original six inspections.
 
 [Q01.18 · June 2019 street, sun clock and Field Atlas](docs/District18/README.md) · [3D field guide](docs/District18/FieldAtlas.md) · [Environment decisions](docs/District18/Environment.md)
 
-[Q01.17 · Five optional Unity property views](docs/District17/README.md) · [107 Kirova](docs/District17/captures/Q33.png) · [48 Lenina](docs/District17/captures/Q16.png) · [77 Lenina](docs/District17/captures/Q35.png)
+**[Live work map and parallel cells](docs/LIVE.md)** · **[Progress on desktop](index.html#progress)** · **[Continue the desktop review](docs/NEXT.md)** · [Plan and journal](docs/ATLAS.md) · [Design](docs/IDEAS.md) · [Before and after](docs/Q01/REVIEW.md) · [Download project](https://github.com/rullina/map/archive/refs/heads/main.zip)
 
-[Q01.16 · Terrain lighting and two optional property views](docs/District16/README.md) · [57 Lenina](docs/District16/captures/Q18.png) · [92A Maksima Gorkogo](docs/District16/captures/Q36.png)
-
-[Q01.15 local merge](docs/District15/README.md) · 24 connected terrain tiles · 207 Unity views · [held studies](Studies/README.md) · [district overview](docs/District15/captures/MergedDistrict.png). The older downloads and figures below refer to previous versions.
-
-**[Q01.14 · Eastern block](docs/Q04/DISTRICT.md)** · **[Q01.13 · Satellite yard studies](docs/Q01/YARDS.md)** · **[Q01.12 · Kirova property review](docs/Q02/INTEGRATION.md)** · [Unity before and after](docs/Q01/FIELD_REVIEW.md) · School No. 1 and surroundings · 450,000 m² · **Unity 6000.3.30f1 LTS** · URP 17.3.0
-
-**[Live work map and parallel cells](docs/LIVE.md)** · **[Progress on desktop](index.html#progress)** · **[Continue on PC with one prompt](docs/NEXT.md)** · [Plan and journal](docs/ATLAS.md) · [Design](docs/IDEAS.md) · [Before and after](docs/Q01/REVIEW.md) · [Download project](https://github.com/rullina/map/archive/refs/heads/main.zip)
-
-Tavda Atlas tracks geometry and terrain checks. Use `rullina/kvartal01` for game implementation and design, and `rullina/assets` for material selection and test rigs. Both links appear in the offline Atlas **Sources** menu (called “Источники” in the Russian view). [Game Atlas and Design](https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md) · [Assets](https://github.com/rullina/assets/blob/main/README.md)
-
-Start opposite the two candidate 57 sites and 59 on Kirova. **K** compares the 2018–19 studies and the previous street without moving the camera. Use **Tab** for individual frontages. The exposed frame at 59 reflects a dated construction view.
-
-For the joined area, press **Tab** and choose **District · Overview**. The road network is a preview. Each building needs [individual Blender and photographic review](.agents/skills/tavda-map/references/properties.md).
-
-For school grades select **Narodnaya · Downhill** or **Rabochaya · Uphill**. Press **G** to toggle between free flight and 1.72 m above the terrain. [Grade profiles](docs/Q01/RELIEF.md)
+Tavda Atlas tracks geometry and terrain checks. Use `rullina/kvartal01` for game implementation and design, and `rullina/assets` for material selection and test rigs. Both links appear in the offline Atlas **Sources** menu. [Game Atlas and Design](https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md) · [Assets](https://github.com/rullina/assets/blob/main/README.md)
 
 Use [Task Handoff](.agents/skills/task-handoff/SKILL.md) to resume one task in another chat.
 
@@ -30,9 +20,9 @@ Use [Task Handoff](.agents/skills/task-handoff/SKILL.md) to resume one task in a
 Download and extract the ZIP on a PC. Open **index.html** in a desktop browser. That file alone runs the map. GitHub displays its HTML source. The map, search, terrain and views work without external tiles. External links require a network connection.
 
 - Atlas uses English unless the browser language is Russian. **EN** or **RU** opens the other language in a new tab. Download unsaved edits before switching. To select English directly, open `index.html?lang=en#progress`. Both languages use the same v1 backup format.
-- Search for Q02, Pushkina 29 or Пушкина 29, select a cell or use the arrow keys. The 1,156 cells are for planning. Unity previews Q01, Q02, Q03, Q04 and Q06. M isolates Q01. Its neighbors are Q06 north, Q04 east, Q02 south and Q08 west.
+- Search for Q02 or Pushkina 29, select a cell or use the arrow keys. The 1,156 cells are for planning. See the [Unity manifest](Assets/StreamingAssets/quarters/district.json) for the loaded cells. Q01 borders Q06 north, Q04 east, Q02 south and Q08 west.
 - Click the school image for nine views. Select a point in Terrain to see its north–south profile. Q01 has 7.77 m of modeled relief. The cell record lists sectors and road exits.
-- Expand a checklist row for details. Q01 has passed 5 of 10 checks. The owner verified the Win64 Player build and PhysX routes at `0c8ed0f`. Gameplay view checks continue. [Unity results](docs/Q01/REVIEW.md#editor-and-win64-player-verification--q016)
+- Expand a checklist row for details. At District18, Q01 had passed 5 of 10 [Atlas criteria](map/progress.json). Automated district checks do not grant visual approval.
 - Bookmark a cell to add it to the plan. Design stores ideas, wishes, constraints and references. The journal combines published events with the last 200 local actions. Sources lists links for a local browser.
 - If saved progress changes after loading or last saving in this tab, autosave keeps new edits only in the open tab. Download this tab’s progress before reloading. Tabs do not merge automatically.
 - **Progress** opens the Q01 report. Use `index.html#progress` for direct access. Filter tasks, expand checks and browse the nine Blender views. The report shows published evidence separately from local checklist totals.
@@ -42,16 +32,24 @@ Download and extract the ZIP on a PC. Open **index.html** in a desktop browser. 
 
 ## Open the model
 
-Install Unity 6000.3.30f1 LTS in Unity Hub. Choose Add and select the folder containing `Assets`. Open `Assets/Scenes/TavdaMain.unity` and press Play. Check the running editor or Player version in the `[Q01] Unity …` log line. The camera menu uses Russian on Russian systems and English elsewhere. Data loads from StreamingAssets. The first launch requires no Python generation. [Unity release](https://unity.com/releases/editor/whats-new/6000.3.30f1)
+Run `Tavda.exe` normally from an extracted Windows x64 build. For the source project, add the folder containing `Assets`, `Packages` and `ProjectSettings` in Unity Hub. Use Unity 6000.3.30f1 LTS with URP 17.3.0. Open `Assets/Scenes/TavdaMain.unity` and press Play. Check the `[Q01] Unity …` log line. School labels follow the system language (Russian or English). StreamingAssets load on Play without Python. [Unity release](https://unity.com/releases/editor/whats-new/6000.3.30f1)
 
-| Key | Action |
+The district opens at **59 Kirova in June 2019**. The owner identified fire damage. The fire date is unknown. For the same camera in June 2024, press **Tab** → **Kirova** → **Kirova · 59 · June 2024**. To return, choose **59 Kirova · June 2019 / Fire damage** in Tab. Dates apply only to the named subjects.
+
+| Control | Action |
 |---|---|
-| Tab | 24 Kirova views, district overview, eight routes and 14 school views |
-| K | Compare the two Kirova layers from the same pose |
-| M | Switch between district and school only |
-| Right mouse button, WASD, Q/E | Rotate and fly. Shift speeds up and Ctrl slows down |
-| I | Cycle through ground floor, upper floor and exterior |
-| B / V | Toggle speculative details / vegetation |
+| Tab | Select **Survey · Full district** or **Inspect properties** and choose an address and date. **Back to district views** returns to the presets. **Return to district at this position** clears the inspection in place. |
+| Tab → Light study | Adjust local time (2026, UTC+05). Only lighting changes. **Restore original inspection light** resets it. |
+| Right mouse drag, WASD | Look and move. In flight, Q descends and E climbs. Left Shift speeds up and left Ctrl slows down. |
+| P | Walk with a capsule on clear outdoor ground. P again resumes the prior mode. Release movement keys and the right mouse button after a menu. A teleport or layer change cancels walking. |
+| G | Follow terrain at 1.72 m or return to flight. From P, switch to terrain following. These camera modes pass through walls. [Grade profiles](docs/Q01/RELIEF.md) |
+| K / U / J | Compare Kirova, East, or the Q03 and Q06 neighborhoods. Switching to the earlier layer clears its active replacement. |
+| T / Y | Toggle original and study layers / cycle observations. |
+| M | Switch to Q01 alone at the school overview and back to the district opening. |
+| I / B / V | Cycle school floor sketches and exterior / toggle illustrative details / toggle vegetation. |
+| F6 | Choose a [separate interior study](docs/Interiors/README.md). F opens a nearby candidate when prompted. Use right mouse and WASD inside, Home to reset, PgUp/PgDn to switch and Esc to return to the city pose. |
+
+The 26 property inspections include three synchronized views of 63–67 Kirova. F6 offers 105 partial interior views at 62 venues. No street entrance is verified for these interiors. Each property needs [individual Blender and photographic review](.agents/skills/tavda-map/references/properties.md).
 
 | School and yard | Classroom |
 |---|---|
@@ -59,6 +57,21 @@ Install Unity 6000.3.30f1 LTS in Unity Hub. Choose Add and select the folder con
 | ![Entrance](docs/views/fresh_eye.webp) | ![Section](docs/views/fresh_second.webp) |
 
 Blender rendered these views from project geometry. The [illustrative interiors](docs/Q01/INTERIOR.md) use floor areas and photos. The actual layout is unknown. Six cars and two flower beds illustrate one possibility. Unconfirmed potholes have no effect on physics.
+
+<details>
+<summary>Earlier releases · figures and instructions apply only to those versions</summary>
+
+[Q01.17 · Five optional Unity property views](docs/District17/README.md) · [107 Kirova](docs/District17/captures/Q33.png) · [48 Lenina](docs/District17/captures/Q16.png) · [77 Lenina](docs/District17/captures/Q35.png)
+
+[Q01.16 · Terrain lighting and two optional property views](docs/District16/README.md) · [57 Lenina](docs/District16/captures/Q18.png) · [92A Maksima Gorkogo](docs/District16/captures/Q36.png)
+
+[Q01.15 local merge](docs/District15/README.md) · 24 connected terrain tiles · [held studies](Studies/README.md) · [district overview](docs/District15/captures/MergedDistrict.png).
+
+[Q01.14 · Eastern block](docs/Q04/DISTRICT.md) · [Q01.13 · Satellite yard studies](docs/Q01/YARDS.md) · [Q01.12 · Kirova property review](docs/Q02/INTEGRATION.md) · [Unity before and after](docs/Q01/FIELD_REVIEW.md)
+
+[Q01.11 · Five-cell preview](docs/Q01/DISTRICT.md) · 450,000 m² · [Q01.6 · Owner tests at 0c8ed0f](docs/Q01/REVIEW.md#editor-and-win64-player-verification--q016)
+
+</details>
 
 ## Continue work
 

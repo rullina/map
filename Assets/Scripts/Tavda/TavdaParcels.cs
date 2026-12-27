@@ -10,26 +10,45 @@ namespace Tavda3D
         [Serializable] class ParcelIndex { public Parcel[] objects; }
         [Serializable] class Parcel
         {
-            public string id,cell,address,epoch;
+            public string id,cell,address,epoch,edition;
             public float[] world_xyz,front_eye,target;
             public float verticalFov;
             public int replaces,frame;
             public Shape glb,collision;
+            public Remainder[] retained;
         }
         Parcel[] parcels=Array.Empty<Parcel>();
         Transform district;
+        TavdaWorldBootstrap world;
+        GameObject[] originals;
+        bool Together(int index,int other) => index==other ||
+            (!string.IsNullOrEmpty(parcels[index].edition) && parcels[index].edition==parcels[other].edition);
+        internal int ParcelFrame(int index) => parcels[index].frame;
+        internal bool Selected(int other) => ActiveParcel>=0 && Together(ActiveParcel,other);
+        internal GameObject LotAt(int i) => lots[i];
+        internal GameObject OriginalAt(int i) => originals[i];
+        internal GameObject SelectedLot => ActiveParcel<0 ? null : lots[ActiveParcel];
+        internal GameObject HiddenLot => ActiveParcel<0 ? null : originals[ActiveParcel];
+        internal string ParcelId(int index) => parcels[index].id;
         TavdaKirova street;
         GameObject[] lots;
         public int ActiveParcel { get; private set; } = -1;
         public int ParcelCount => parcels.Length;
-        public string ParcelName(int index) => parcels[index].address+"  /  "+parcels[index].epoch;
+        public string ParcelName(int index)
+        {
+            var lot=parcels[index];
+            return lot.address.Replace(" Street, Tavda","")+"  /  "+lot.epoch+
+                (string.IsNullOrEmpty(lot.edition) ? "" : "  /  63–67");
+        }
 
         void ReadParcels(Transform group,TavdaKirova row)
         {
             district=group;
+            world=group.parent.GetComponent<TavdaWorldBootstrap>();
             street=row;
             parcels=JsonUtility.FromJson<ParcelIndex>(File.ReadAllText(Path.Combine(path,"parcels.json"))).objects;
             lots=new GameObject[parcels.Length];
+            originals=new GameObject[parcels.Length];
         }
         // Historical 59 belongs to the dated street, independently of the 57 inspection.
         Transform CreateHistorical59(TavdaKirova.Site fallback)
@@ -49,20 +68,54 @@ namespace Tavda3D
             return lot.transform;
         }
 
+        // A parcel can replace an independently authored lot, never a whole
+        // street. Keep its original parent so street comparisons stay exclusive.
+        GameObject ExistingLot(Parcel p)
+        {
+            if (p.replaces==0) return null;
+            if (p.cell=="Q02" && street.Lots.TryGetValue(p.replaces,out var original))
+                return original.gameObject;
+            foreach (var block in world.Neighborhoods)
+                if (block.Cell==p.cell && block.Sites.TryGetValue(p.replaces,out var lot))
+                    return lot;
+            throw new InvalidDataException("Missing source lot for "+p.id);
+        }
+
+        internal void LeaveReplacedLayer(bool kirova)
+        {
+            if (HiddenLot && (parcels[ActiveParcel].cell=="Q02")==kirova) HideParcel();
+        }
+
+        internal void LeaveEastLayer()
+        {
+            if (ActiveParcel>=0 && parcels[ActiveParcel].cell=="Q04") HideParcel();
+        }
+
         void HideParcel()
         {
             if (ActiveParcel<0) return;
-            lots[ActiveParcel].SetActive(false);
-            int previous=parcels[ActiveParcel].replaces;
-            if (previous!=0) street.Lots[previous].gameObject.SetActive(true);
+            for (int i=0;i<lots.Length;i++)
+            {
+                if (!Selected(i)) continue;
+                lots[i].SetActive(false);
+                SwapParts(i,false);
+                if (originals[i]) originals[i].SetActive(true);
+            }
             ActiveParcel=-1;
+            SelectVerge(false);
         }
-        public TavdaTeleportPoint InspectParcel(int index)
+
+        void PrepareParcel(int index)
         {
             var parcel=parcels[index];
+            bool modular=parcel.cell=="Q01" || parcel.cell=="Q04";
+            if (modular) PrepareParts(index);
+            var prior=originals[index]=modular ? null : ExistingLot(parcel);
             if (!lots[index])
             {
-                var tile=parcel.replaces==0 ? district.Find(parcel.cell) : street.Lots[parcel.replaces].parent;
+                var tile=prior ? prior.transform.parent :
+                    parcel.cell=="Q04" ? world.East.Studies.transform :
+                    district.Find(modular ? "Q01/q01_g3_ne_row" : parcel.cell);
                 if (!tile) throw new InvalidDataException(parcel.cell);
                 var lot=new GameObject(parcel.id);
                 lot.SetActive(false);
@@ -80,10 +133,30 @@ namespace Tavda3D
                 }
                 lots[index]=lot;
             }
+        }
+
+        public TavdaTeleportPoint InspectParcel(int index)
+        {
+            var parcel=parcels[index];
+            // Build every member before changing visibility. In particular, the
+            // old fence at 63 intersects the September shed and boards at 65.
+            for (int i=0;i<lots.Length;i++)
+                if (Together(index,i)) PrepareParcel(i);
             Select(true,parcel.frame);
-            if (parcel.replaces!=0) street.Lots[parcel.replaces].gameObject.SetActive(false);
+            var prior=originals[index];
+            if (prior && parcel.cell=="Q02" && !world.Detailed) world.ShowKirova(true);
+            if (prior && parcel.cell!="Q02" && !world.NeighborhoodDetail)
+                world.ShowNeighborhoods(true);
+            if (parcel.cell=="Q04" && !world.EastDetailed) world.ShowEast(true);
             ActiveParcel=index;
-            lots[index].SetActive(true);
+            SelectVerge(parcel.id=="Q02-274846201");
+            for (int i=0;i<lots.Length;i++)
+            {
+                if (!Selected(i)) continue;
+                if (originals[i]) originals[i].SetActive(false);
+                SwapParts(i,true);
+                lots[i].SetActive(true);
+            }
             Physics.SyncTransforms();
             return new TavdaTeleportPoint { Name=ParcelName(index),Position=Point(parcel.front_eye),
                 LookTarget=Point(parcel.target),VerticalFieldOfView=parcel.verticalFov>0 ? parcel.verticalFov : 46 };

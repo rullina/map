@@ -115,7 +115,7 @@ function setSize(){
 }
 new ResizeObserver(setSize).observe(world);setSize();
 function coords(id) {
-  const c=cards[id],x=TAVDA_MODELS[id]?.xyz;
+  const c=cards[id],x=modelMeta[id]?.xyz;
   if(x)return new V(x[0],atlas.heightAt(x[0],x[2])+10,x[2]);
   if(id==='overview')return center.clone();
   const cell=cards[c.cell];
@@ -249,7 +249,7 @@ async function showModel(id){
   const req=++modelRequest;
   $('loading').hidden=false;$('loading').innerHTML='<i></i>Opening '+cards[id].title+'…';
   try{
-    const m=await loadTavdaModel(T,id);
+    const m=await loadTavdaModel(T,cards[id].modelKey);
     if(mode!=='model'||modelRequest!==req){dispose(m);return;}
     activeModel=m;studio.add(m);
     const info=m.userData,s=info.size,span=Math.max(...s);
@@ -259,7 +259,8 @@ async function showModel(id){
     const strip=new T.Mesh(new T.TorusGeometry(span*.68,.0015*span,6,120),new T.MeshBasicMaterial({color:0xb7b589}));
     strip.rotation.x=-Math.PI/2;strip.position.y=-.002*span;studio.add(strip);
     let t=info.cameraTarget;
-    modelHome=t?{x:t[0],y:t[1]-.25,z:t[2],d:Math.max(1.3*s[1],Math.abs(info.cameraEye[2]-t[2]))*1.42,a:-.38,b:.32}:
+    modelHome=!coreKeys.has(id)?{x:0,y:s[1]*.45,z:0,d:span*2.15/Math.min(1,camera.aspect),a:-.33,b:.52}:
+      t?{x:t[0],y:t[1]-.25,z:t[2],d:Math.max(1.3*s[1],Math.abs(info.cameraEye[2]-t[2]))*1.42,a:-.38,b:.32}:
       {x:0,y:s[1]*.5,z:0,d:span*2.13,a:-.54,b:.26};
     home(true);light(new V(0,s[1]*.4,0),new V(-.56,.85,.7),span*.84);
     hemi.intensity=1.82;key.intensity=2.42;

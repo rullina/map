@@ -1,4 +1,5 @@
 using System;
+using System.Buffers;
 using System.IO;
 using System.Collections.Generic;
 using UnityEngine;
@@ -89,6 +90,45 @@ namespace Tavda3D
                      name == "court_net" || name == "road_worn" || name == "glass_s1");
         }
 
+        // Only the private collider index list is writable. Keep distinct source IDs
+        // even for coincident positions, preserving source order and triangle winding.
+        static void SetCollision(Mesh collision, Vector3[] source, List<int> physical)
+        {
+            var remap = ArrayPool<int>.Shared.Rent(source.Length);
+            try
+            {
+                Array.Clear(remap, 0, source.Length);
+                int count = 0;
+                foreach (int id in physical)
+                {
+                    if (remap[id] != 0) continue;
+                    remap[id] = 1;
+                    count++;
+                }
+                if (count == source.Length) collision.vertices = source;
+                else
+                {
+                    var positions = ArrayPool<Vector3>.Shared.Rent(count);
+                    try
+                    {
+                        int next = 0;
+                        for (int i = 0; i < source.Length; i++)
+                        {
+                            if (remap[i] == 0) continue;
+                            remap[i] = next;
+                            positions[next++] = source[i];
+                        }
+                        collision.SetVertices(positions, 0, count);
+                    }
+                    finally { ArrayPool<Vector3>.Shared.Return(positions); }
+                    for (int i = 0; i < physical.Count; i++)
+                        physical[i] = remap[physical[i]];
+                }
+            }
+            finally { ArrayPool<int>.Shared.Return(remap); }
+            collision.SetTriangles(physical, 0);
+        }
+
         internal static GameObject InstantiatePart(Part data, Transform parent, string name, Vector3 origin,
             Shader lit, Shader tri, Dictionary<string, Material> cache, List<Mesh> owned, bool colliders)
         {
@@ -147,8 +187,7 @@ namespace Tavda3D
                 // Use visible positions for solid objects, separate from the continuous floor.
                 var collision = new Mesh { name = name + "_collision", indexFormat = IndexFormat.UInt32 };
                 owned.Add(collision);
-                collision.vertices = data.vertices;
-                collision.SetTriangles(physical, 0);
+                SetCollision(collision, data.vertices, physical);
                 go.AddComponent<MeshCollider>().sharedMesh = collision;
             }
             return go;

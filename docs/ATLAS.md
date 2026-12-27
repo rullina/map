@@ -1,4 +1,4 @@
-# Tavda Atlas · Q01.18
+# Tavda Atlas · Q01.19
 
 2026-12-27 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -11,13 +11,13 @@ Unity **6000.3.30f1** · URP 17.3.0
 - [x] **Bounds and scale**. Verified 300 × 300 m. X runs from −1369 to −1069, Z from −506 to −206. North is −Z. Check absolute alignment separately.
 - [x] **Building footprints**. Verified 40 footprints. Two adjacent outlines inform seam checks. Their models are unloaded.
 - [x] **Roads and paths**. All 12 centerlines are covered. No plan-view gaps found along 1,841.45 m of source lines. Widths are estimates.
-- [x] **Terrain and collider**. 22,918 samples on one surface. Q01.10 capsule crossed Rabochaya both ways. Remaining routes last tested at 0c8ed0f. Ditches and subsidence need ground data.
-- [x] **Rebuild and files**. Q01.15 local integration. Two school rebuilds passed. Earlier standalone results do not apply to this revision.
+- [x] **Terrain and collider**. 22,918 samples on one surface. The capsule crossed Q01 to Q06 in both directions and returned along the school approach. Ditches and subsidence still need field data.
+- [x] **Rebuild and files**. Two Q01 rebuilds in Play Mode each matched 3,688 collider heights and 112,406 triangles. Two restored-source bakes reproduced all district detail files.
 - [ ] **Georeferencing**. At Pushkina and Narodnaya, separate captures gave offsets of 13.1 m in 2024 and 2.1 m in 2021. Both list 5 m accuracy. Obtain independent ground control or orthophoto alignment.
 - [ ] **Facades and rooms**. Official facade photos and area figures are available. Verify window axes, finish color, roof and room layout. Distinguish numbers 27 and 29.
-- [ ] **Yards and street details**. Q01.15 keeps dated vegetation, vehicle and garden comparisons separate. The 57–59 Kirova strip has 24 exact exclusions. Outer parcels and individual identities remain under review.
-- [ ] **Neighbor seams**. Five loaded borders passed both mesh and traversal checks. Q08, property boundaries and detailed streetscape continuity remain open.
-- [ ] **Unity checks**. Q01.15 passed 207 Editor viewpoints and 328 crossing runs. Q01.18 loaded 24 cells and checked the Kirova views and light restoration in the Editor. A fresh Windows launch, physical controls, profiling and owner review remain open.
+- [ ] **Yards and street details**. Five Pushkina inspections keep the original district available. Vehicle, garden and planting dates stay separate. The 57 to 59 Kirova strip has 24 exact exclusions. Individual stems need review.
+- [ ] **Neighbor seams**. 38 internal borders and 164 exits. All 328 traversal legs passed. Outer links, property boundaries and visual continuity still need review.
+- [ ] **Unity checks**. Q01.19 Play Mode checked 208 viewpoints, 26 exterior inspections, 105 room visits and 78,720 traversal steps. Check physical controls, frame timings and the owner walkthrough separately.
 ### Q02 · 0 of 10
 
 - [ ] **Bounds and scale**. Check ID and shared grid bounds. Verify 1 m per Unity unit.
@@ -297,13 +297,17 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Plan
 
+### T-16 · P0 · Q01 · In progress
+
+**Walk the school route and slopes**. Press P on clear ground. Check the gate, steps, closed door and return to Pushkina. Verify boundary recovery and the Tab and F6 pauses with physical input. [Source](../docs/District19/S01/review.md)
+
 ### T-15 · P0 · Q01 · Later
 
-**Register interior views with the district**. Confirm each entrance, floor level, orientation, room scale and walkable route before connecting it to the street. [Source](../docs/Interiors/README.md)
+**Register interior views with the district**. 105 partial views at 62 venues remain separate. Check the hotel blinds. Confirm each door, level, orientation, scale and route before connecting a room to the street. [Source](../docs/District19/README.md)
 
 ### T-12 · P0 · Q02 · In progress
 
-**Review 57 and 59 Kirova**. Compare the June 2019 opening at 59 with the later street from the same pose. Check the gate, east barrier, hedge and garage against dated views. Inspect 57 independently and verify the return to the opening view. Ask the owner to assess the damage. [Source](../docs/District18/README.md)
+**Compare 57 and 59 Kirova**. Check the June 2019 opening at 59 against June 2024 at the same pose and light. At 57 check the three windows, dish, hedge, sandy verge and garage. The fire date is unknown. [Source](../docs/District19/README.md)
 
 ### T-13 · P1 · Q02 · Next
 
@@ -311,27 +315,27 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ### T-14 · P1 · Q02 · Needs review
 
-**Review the separate offline Field Atlas**. The desktop run opened 24 square selectors, nine game assets and five offline drafts. Inspect Kirova, test the five-beacon flight and export notes. Owner review remains open. [Source](../docs/District18/README.md)
+**Inspect the desktop Field Atlas**. Open 24 squares, the 29 models and the five-beacon flight. Verify the 41-record ledger. The headless desktop replay does not confirm visual fidelity. [Source](../docs/District18/FieldAtlas.md)
 
 ### T-11 · P0 · Q33 · In progress
 
-**Inspect new frontages and district limits**. Check the open southern edge at 107 Kirova, gate and asphalt contact at 48 Lenina, and screen at 77 Lenina. Profile first-use uploads. [Source](../docs/District17/README.md)
+**Check gates, parking and the district edge**. Walk the southern edge at 107 Kirova. Check 48 and 77 Lenina, the gatepost at 53 Kirova and returns along Pushkina. Measure first entry and repeat visits separately. [Source](../docs/District19/README.md)
 
 ### T-10 · P0 · Q01 · In progress
 
-**Review new properties and terrain lighting**. Check rear walls, yard evidence and missing neighbors at 57 Lenina and 92A Maksima Gorkogo. Keep 40 Lenina on hold. Distant Kirova tree silhouettes need individual checks. [Source](../docs/District16/README.md)
+**Review property limits and terrain lighting**. Compare all 26 address views with dated evidence. Inspect the shared roof at 6 Proletarskaya and the yards at 57 Lenina and 92A Maksima Gorkogo. Keep 40 Lenina on hold. [Source](../docs/District19/README.md)
 
 ### T-09 · P0 · Q01 · Needs review
 
-**Review houses, yards and gardens separately**. 49 dated study assets are selectable alongside the 60 Kirova pair. Six additional eastern sites and the Q20 building remain held. No visual approvals. [Source](../docs/District15/README.md)
+**Review yards and gardens by evidence date**. Inspect each optional address separately. Houses 63, 65 and 67 Kirova share one September 2024 comparison. Keep 14 unresolved records on hold. [Source](../docs/District19/README.md)
 
 ### T-01 · P0 · Q01 · Needs review
 
-**Verify in Unity**. 24 tiles and 207 Editor views passed. Physical controls, a fresh Player and performance remain unverified. [Source](../docs/District15/README.md)
+**Verify district controls on desktop**. Both runtimes passed at 26 inspections. Walk in the matching Windows build. Check movement, menus, focus recovery and G against P. Record physical input separately. [Source](../docs/District19/Desktop.md)
 
 ### T-08 · P0 · Q01 · Needs review
 
-**Compare the build with published views**. Gate sign, rear wall and parking passed the Editor replay. No current standalone comparison. [Source](../docs/District15/README.md)
+**Compare the school and street captures**. The scripted reset matches the opening in both runtimes. Inspect the gate lettering, rear wall, parking, hedge and reflections at street height. [Source](../docs/District19/Desktop.md)
 
 ### T-02 · P0 · Q01 · In progress
 
@@ -358,6 +362,38 @@ Unity **6000.3.30f1** · URP 17.3.0
 **Isolate the first cell**. M switches to school-only mode. Play Mode verifies neighboring geometry is absent. [Source](../docs/Q01/DISTRICT.md)
 
 ## Journal
+
+### E-53 · Q01 · 2026-12-27 · Verify the Windows walkthrough
+
+Editor and Player at cfc1ff6 restored the opening byte for byte. Both ran 26 inspections, six light samples and 105 room round trips. Four rear supports at 22 Lenina now block the collision probes. Physical controls and visual decisions remain open. [Materials](../docs/District19/Desktop.md)
+
+### E-52 · Q01 · 2026-12-27 · Replay the joined district
+
+The Editor checked 24 cells, 208 viewpoints, 328 legs and 105 separate interior studies. This evidence does not establish a street entrance or owner acceptance. [Materials](../docs/District19/Desktop.md)
+
+### E-51 · Q01 · 2026-12-27 · Reconcile the offline Atlas
+
+The ledger distinguishes 26 inspection models, one historical replacement and 14 holds. The offline viewer also opens a motorcycle and tree for a total of 29 models. [Materials](../docs/District18/FieldAtlas.md)
+
+### E-50 · Q01 · 2026-12-27 · Walk the school approach
+
+P starts a 1.80 m capsule on clear ground. Two scripted Play Mode runs returned from the school gate, porch and slope. The door stays closed. [Materials](../docs/District19/S01/review.md)
+
+### E-49 · Q02 · 2026-12-27 · Review windows and vegetation
+
+Compare the three front windows and hedge at 57 Kirova. The new verge follows dated street evidence. Hidden branches and the garage line remain uncertain. [Materials](../docs/District19/README.md)
+
+### E-48 · Q04 · 2026-12-27 · Check the Proletarskaya seam
+
+One September 2024 model of number 6 spans Q04 and Q05. The optional view retains both ground meshes and neighboring buildings. [Materials](../docs/District19/Q04/review.md)
+
+### E-47 · Q01 · 2026-12-27 · Inspect the Pushkina frontage
+
+Five optional views replace selected faces and collision surfaces at 31, 31A, 33, 50 and 52 Pushkina. Return to the district to restore the street. [Materials](../docs/District19/README.md)
+
+### E-46 · Q02 · 2026-12-27 · Expand the address comparisons
+
+Twenty new inspections bring the total to 26. The street retains 59 Kirova in June 2019 and June 2024. Neighbors at 63 through 67 switch together. [Materials](../docs/District19/README.md)
 
 ### E-45 · Q01 · 2026-12-27 · Restore Live Atlas publication
 

@@ -36,13 +36,17 @@ namespace Tavda3D
         private bool _showMenu;
         private Vector2 _scroll;
         private int _viewGroup;
+        private bool _browseProperties;
+        private Vector2 _propertyScroll;
 
         // Sample only the continuous walk surface, ignoring tree crowns and roofs.
         public TavdaWorldBootstrap Source { get; set; }
         public bool DistrictLoaded { get; set; }
         public MeshCollider Ground { get; set; }
-        public bool FollowingGround { get; private set; }
-        const float EyeHeight = 1.72f;
+        private readonly TavdaWalk _walk = new TavdaWalk();
+        private bool _followGround;
+        public bool FollowingGround { get => _followGround && !_walk.Active; private set => _followGround = value; }
+        internal const float EyeHeight = 1.72f;
 
         bool GroundAt(Vector3 position, out float y)
         {
@@ -59,6 +63,7 @@ namespace Tavda3D
         public bool PlaceOnGround(Vector3 position)
         {
             if (_section != 0 || !GroundAt(position, out float y)) return false;
+            _walk.Stop();
             position.y = y + EyeHeight;
             transform.position = position;
             FollowingGround = true;
@@ -103,6 +108,7 @@ namespace Tavda3D
 
         public void MoveTo(TavdaTeleportPoint tp)
         {
+            _walk.Stop();
             _section=tp.StudyFloor;
             DisplaySection?.Invoke(_section);
             FollowingGround = false;
@@ -123,6 +129,13 @@ namespace Tavda3D
         private void Start() => SyncRotation();
         private void OnEnable() => _mouse = Input.mousePosition;
 
+        private void OnDisable() => _walk.Stop();
+        private void OnApplicationFocus(bool focused)
+        {
+            if (!focused) _walk.Stop();
+            _mouse = Input.mousePosition;
+        }
+
         private void SyncRotation()
         {
             var e = transform.eulerAngles;
@@ -133,9 +146,17 @@ namespace Tavda3D
         private void Update()
         {
             if (Input.GetKeyDown(KeyCode.I) && teleportPoints.Count>=6)
+            {
+                if (Source && Source.Studies!=null && Source.Studies.ActiveParcel>=0) Source.SetStudy(true,0);
                 MoveTo(teleportPoints[_section==0 ? 4 : _section==1 ? 5 : 0]);
+            }
             if (Input.GetKeyDown(KeyCode.Tab)) _showMenu = !_showMenu;
 
+            if (_walk.ConsumeInput(this, _showMenu, _section))
+            {
+                _mouse = Input.mousePosition;
+                return;
+            }
             Vector3 mouse = Input.mousePosition;
             Vector3 delta = mouse - _mouse;
             _mouse = mouse;
@@ -146,6 +167,11 @@ namespace Tavda3D
                 transform.eulerAngles = new Vector3(_pitch, _yaw, 0f);
             }
 
+            if (_walk.Active)
+            {
+                _walk.Step(transform, _yaw);
+                return;
+            }
             float spd = (Input.GetKey(KeyCode.LeftControl) ? 1.65f : moveSpeed) * (Input.GetKey(KeyCode.LeftShift) ? fastMultiplier : 1f) * Time.deltaTime;
             Vector3 move = Vector3.zero;
             if (Input.GetKey(KeyCode.W)) move += transform.forward;
@@ -186,6 +212,7 @@ namespace Tavda3D
             if (_section==0 && Source && Source.Studies!=null && !_showMenu && !FollowingGround)
                 GUI.Box(new Rect(14,Screen.height-42,Mathf.Min(584,Screen.width-28),28),
                     "T  Compare    Y  Cycle    |    "+Source.Studies.Caption);
+            if (!_showMenu) _walk.Draw();
             if (FollowingGround && !_showMenu) DrawTerrainReadout();
             if (_section>0 && !_showMenu)
                 GUI.Box(new Rect(12,12,354,30), RussianUI ? $"Этаж {_section} · условная планировка · I сменить · Tab меню" : $"Floor {_section} · Sketch · I change · Tab menu");
@@ -193,7 +220,7 @@ namespace Tavda3D
             if (Source) Source.Daylight?.Draw();
             GUILayout.BeginArea(new Rect(14, 14, 434, Mathf.Min(540,Screen.height-24)), DistrictLoaded ? "Tavda · District preview   [Tab]" : RussianUI ? $"Тавда · Q01 · Школа № 1   [Tab]" : "Tavda · Q01 · School No. 1   [Tab]", GUI.skin.window);
             GUILayout.Label(RussianUI ? "ПКМ + WASD/QE · V зелень · B детали · I этаж" : "RMB + WASD/QE · V plants · B details · I floor");
-            GUILayout.Label("G  Follow terrain at 1.72 m / free flight");
+            GUILayout.Label("P  Walk / return     G  Follow terrain / fly");
             GUILayout.Label("M  Switch school / district");
             if (hasKirova) GUILayout.Label("K  Compare Kirova    /    U  Compare east block");
             if (DistrictLoaded) GUILayout.Label("J  Compare Kirova east and north");
@@ -206,15 +233,27 @@ namespace Tavda3D
                     Source.OpenKirova59(this);
                     _showMenu=false;
                 }
-                for (int i=0;i<Source.Studies.ParcelCount;i++)
-                    if (GUILayout.Button("Inspect  ·  "+Source.Studies.ParcelName(i)))
-                    {
-                        if (Source.Kirova && !Source.Detailed) Source.ShowKirova(true);
-                        MoveTo(Source.Studies.InspectParcel(i));
-                        _showMenu=false;
-                    }
                 if (Source.Studies.ActiveParcel>=0 && GUILayout.Button("Return to district at this position"))
                     Source.SetStudy(true,0);
+                if (Source.Studies.ParcelCount>0)
+                {
+                    if (GUILayout.Button(_browseProperties ? "Back to district views" :
+                        $"Inspect properties  ({Source.Studies.ParcelCount})"))
+                        _browseProperties=!_browseProperties;
+                    if (_browseProperties)
+                    {
+                        _propertyScroll=GUILayout.BeginScrollView(_propertyScroll);
+                        for (int i=0;i<Source.Studies.ParcelCount;i++)
+                        {
+                            if (!GUILayout.Button(Source.Studies.ParcelName(i))) continue;
+                            MoveTo(Source.Studies.InspectParcel(i));
+                            _showMenu=false;
+                        }
+                        GUILayout.EndScrollView();
+                        GUILayout.EndArea();
+                        return;
+                    }
+                }
             }
             int first=0;
             if (DistrictLoaded)

@@ -1,0 +1,33 @@
+{
+ "file": "N2-birch.bytes",
+ "vertices": 19456,
+ "triangles": 20470,
+ "low": [
+  -2.0887539386749268,
+  -0.18000000715255737,
+  -2.2479445934295654
+ ],
+ "high": [
+  2.17885422706604,
+  10.393349647521973,
+  2.17169189453125
+ ],
+ "materials": [
+  {
+   "name": "N2 bark",
+   "indices": 31914,
+   "rough": 0.87,
+   "albedo": "N2-bark.bytes",
+   "normal": "N2-normal.bytes"
+  },
+  {
+   "name": "N2 sprays",
+   "indices": 29496,
+   "both": true,
+   "leaf": true,
+   "rough": 0.78,
+   "cutoff": 0.31,
+   "albedo": "N2-sprays.bytes"
+  }
+ ]
+}

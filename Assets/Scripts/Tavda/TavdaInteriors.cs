@@ -37,6 +37,7 @@ namespace Tavda3D
         TavdaFreeCameraController flight;
         TavdaWorldBootstrap district;
         bool menu, wasMoving, wasUpdating;
+        internal bool MenuOpen => menu;
         Vector2 scroll, mouse;
         float yaw, pitch;
         float edgeUntil;

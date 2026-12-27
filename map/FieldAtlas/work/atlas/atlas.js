@@ -46,17 +46,41 @@ function go(id){start(keyFor(id),id);if(mode==='map')zoomAt(id);}
 function progress(filter=0){
   const records=ANNEX.ledger.map(p=>({...p,address:p.title,status:p.state,type:p.matched?0:p.state==='review'?1:2}));
   const labels=['Unity studies','Drafts','On hold'];
-  const choices=labels.map((title,i)=>btn('progress:'+i,records.filter(p=>p.type===i).length+' '+title,i===filter?'on':'')).join('');
+  const inspections=records.filter(p=>p.state==='inspection').length;
+  const historical=records.filter(p=>p.state==='Unity').length;
+  const folders=new Set(records.map(p=>p.team)).size;
+  const counts=labels.map((_,i)=>records.filter(p=>p.type===i).length);
+  const summary='Showing '+counts[filter]+' '+labels[filter];
   const rows=records.filter(p=>p.type===filter).map(p=>{
-    const id=models.find(m=>TAVDA_MODELS[m].sourceId===p.id)||(p.team==='T57'?'A07':p.cell);
-    return btn('go:'+id,'<span class="badge">'+p.cell+'</span><span class="col">'+esc(p.address)+'<small>'+p.epoch+' · '+p.status+'</small></span>'+icon('next',15),'next');
+    const model=p.matched&&cardBySource.get(p.id);
+    const id=model||(p.team==='T57'?'A07':p.cell);
+    const target=model?'Inspect 3D':id==='A07'?'Mask study':'Open square';
+    return '<button class="next ledgerRow" data-source-id="'+esc(p.id)+'" data-do="go:'+id+'"><span class="badge">'+p.cell+'</span>'+
+      '<span class="col">'+esc(p.address)+'<small>'+esc(p.epoch)+' · '+esc(p.id)+' · '+p.status+'</small></span>'+
+      '<span class="destination">'+target+'</span>'+icon('next',15)+'</button>';
   }).join('');
+  const content=rows||'<p>No drafts remain in this snapshot. Holds still require separate review.</p>';
+  // Keep the active native button in the dialog when Enter or Space changes the filter.
+  const results=modal.open && modal.querySelector('#ledgerRows');
+  if(results){
+    modal.querySelectorAll('#ledgerFilters button').forEach((button,i)=>{
+      button.classList.toggle('on',i===filter);
+      button.setAttribute('aria-pressed',String(i===filter));
+    });
+    results.innerHTML=content;
+    modal.querySelector('#ledgerStatus').textContent=summary;
+    return;
+  }
+  const choices=labels.map((title,i)=>'<button data-do="progress:'+i+'" class="'+(i===filter?'on':'')+
+    '" aria-pressed="'+(i===filter)+'" aria-controls="ledgerRows">'+counts[i]+' '+title+'</button>').join('');
   popup('Tavda · Work in progress',
-    '<div class="eyebrow">Local snapshot · Q01.18</div><h3>Now in the game</h3><p>The 24 terrain squares are joined. The current replay checked 59 Kirova in 2019, the separate 2024 yard at 57 and six sun positions. Models includes nine game assets and five additional draft properties. Miniature roofs remain estimates.</p>'+
+    '<div class="eyebrow">Local snapshot</div><h3>Unity studies</h3><p>Historical replacement · '+historical+' at 59 Kirova in June 2019. Optional inspections · '+inspections+'. Each study opens its matching 3D mesh. Runtime checks and owner review are separate.</p>'+
     '<div class="cta">'+btn('go:fire59','Inspect the roof','solid')+btn('go:E01','Test the sun','ghost')+'</div>'+
     '<h3>Where work is waiting</h3><p>Review the roof and gate together. The hidden garden boundaries, cuts in the school tree and winter ground still need evidence. Use the pencil on a card to record a correction.</p>'+
-    '<h3>41 Model16 records</h3><p>These are specific properties and studies. They do not represent a completion percentage for all 974 building footprints.</p>'+
-    group(choices)+'<br>'+rows+'<h3>Environment research</h3><p>Ten reports compare sunlight, winter and autumn preparation, mud, weather tools and performance. Lighting is playable. Surface effects are offline simulations.</p>'+labs.map(k=>linkCard(k,k+' · '+cards[k].title)).join('')+
+    '<h3>'+records.length+' Model16 records from '+folders+' handoffs</h3><p>These are specific properties and studies. They do not represent a completion percentage for all 974 building footprints.</p>'+
+    '<div class="group" id="ledgerFilters" role="group" aria-label="Filter Model16 records">'+choices+'</div>'+
+    '<p id="ledgerStatus" role="status">'+summary+'</p><div id="ledgerRows">'+content+'</div>'+
+    '<h3>Environment research</h3><p>Ten reports compare sunlight, winter and autumn preparation, mud, weather tools and performance. Lighting is playable. Surface effects are offline simulations.</p>'+labs.map(k=>linkCard(k,k+' · '+cards[k].title)).join('')+
     '<div class="cta">'+btn('export','Export field notes','solid')+'</div>');
 }
 function selectCard(id){
@@ -77,7 +101,7 @@ function remember(){
   const id=cards[selected].cell;
   if(id&&!visits.includes(id)){visits.push(id);storeField();}
   updateRoute();
-  try{history.replaceState(null,'','#'+mode+'/'+selected);}catch{}
+  try{history.replaceState(null,'','#'+mode+'/'+(mode==='model'?cards[selected].modelKey:selected));}catch{}
 }
 function start(view,id){
   if(flight)stopFlight();
@@ -91,13 +115,33 @@ function start(view,id){
   document.body.dataset.mode=mode;document.body.classList.remove('full');$('panelToggle').innerHTML=icon('next');
   $('hint').hidden=true;tab=0;imageIndex=0;
   $('nav').innerHTML=[['map','District'],['graph','Mind map'],['model','Models'],['lab','Experiments']].map(([k,t])=>btn('mode:'+k,icon(k)+t,k===view?'current':'')).join('');
-  surface('',0);hud();paintPanel();setupWorld(old);remember();
+  surface('',0);setupWorld(old);hud();paintPanel();remember();
+}
+function modelTray(){
+  const tray=$('tray');
+  if(mode!=='model'){tray.replaceChildren();return;}
+  if(!tray.childElementCount){
+    const items=models.map(id=>{
+      const m=modelMeta[id],c=cards[id];
+      const label=ledgerById.get(m.sourceId)?.title||c.title;
+      return btn('model:'+id,'<small>'+c.cell+' · '+esc(m.epoch)+'</small><span>'+esc(label)+'</span>',
+        'thumb',label+' · '+m.sourceId+' · '+m.epoch);
+    }).join('');
+    tray.innerHTML=control('prevModel','prev','Previous model')+'<div class="modelList">'+items+'</div>'+control('nextModel','next','Next model');
+  }
+  const list=tray.querySelector('.modelList');
+  const active=list.children[models.indexOf(selected)];
+  for(const b of list.children){
+    b.classList.toggle('on',b===active);
+    b.setAttribute('aria-current',String(b===active));
+  }
+  list.scrollLeft=active.offsetLeft+(active.offsetWidth-list.clientWidth)/2;
 }
 function hud(){
   const titles={
     map:['Sverdlovsk Oblast  /  Russia','Tavda district','24 squares  ·  2.16 km²  ·  974 mapped footprints'],
     graph:['Connections  /  '+(focus==='overview'?'01':'02'),'How it fits together','Select a branch to follow the work. Drag to orbit.'],
-    model:[(TAVDA_MODELS[selected]?.kind==='draft'?'Offline draft':'Game geometry')+'  /  '+(TAVDA_MODELS[selected]?.cell||''),cards[selected].title,'Drag to orbit  ·  Scroll to zoom  ·  Right drag to pan'],
+    model:['Game geometry  /  '+cards[selected].cell+'  /  '+modelMeta[selected]?.epoch,cards[selected].title,'Drag to orbit  ·  Scroll to zoom  ·  Right drag to pan'],
     lab:['Lighting study  /  UTC+05','Sun over Tavda','2026 light over a mixed-date miniature']
   }[mode];
   $('hud').innerHTML='<div class="eyebrow">'+titles[0]+'</div><h1>'+titles[1]+'</h1><div class="line">'+titles[2]+'</div>';
@@ -107,23 +151,34 @@ function hud(){
   if(mode==='model')tools+=group(btn('front','Street')+btn('whole','Orbit view')+btn('top','Above'));
   $('mapTools').innerHTML=tools;
   let overlay=mode==='map'?group(btn('places','Places',squares?'':'on')+btn('squares','Squares',squares?'on':'')):'';
-  if(mode==='model')overlay=group(btn('spin',icon(autoRotate?'pause':'play',15),'',autoRotate?'Stop rotation':'Auto rotate')+btn('wire','Wireframe',wire?'on':'')+(TAVDA_MODELS[selected].masks?btn('leaves','Hide leaves',leaves?'':'on'):''));
+  if(mode==='model')overlay=group(btn('spin',icon(autoRotate?'pause':'play',15),'',autoRotate?'Stop rotation':'Auto rotate')+btn('wire','Wireframe',wire?'on':'')+(modelMeta[selected].masks?btn('leaves','Hide leaves',leaves?'':'on'):''));
   if(mode==='map'||mode==='lab')overlay+=btn('north','<svg id="arrow" width="51" height="51" viewBox="0 0 50 50"><text x="25" y="11" fill="#eef5ee" font-family="Segoe UI" font-size="11" font-weight="bold" text-anchor="middle">N</text><path d="M25 14L18 37 25 31Z" fill="#ffbd61"/><path d="M25 14L32 37 25 31Z" fill="#eef5ee"/></svg>','compass','Face north');
   $('orientation').innerHTML=overlay;
-  const draft=TAVDA_MODELS[selected]?.kind==='draft';
-  $('tray').innerHTML=mode==='model'?btn(draft?'model:fire59':'model:K53',draft?'Game · 9':'Drafts · 5','ghost')+models.map((id,i)=>(TAVDA_MODELS[id].kind==='draft')!==draft?'':btn('model:'+id,'<img src="'+cards[id].images[0].path+'" alt=""><span>'+shortModel[i]+'</span>','thumb '+(id===selected?'on':''),cards[id].title)).join(''):'';
-  $('caption').innerHTML=mode==='model'?TAVDA_MODELS[selected].triangles.toLocaleString('en-US')+' triangles':mode==='graph'?'Drag to rotate':'<span id="length"></span><div id="scale"></div>';
+  modelTray();
+  $('caption').innerHTML=mode==='model'?(models.indexOf(selected)+1)+' / '+models.length+' models':mode==='graph'?'Drag to rotate':'<span id="length"></span><div id="scale"></div>';
   dirty=true;
 }
 function photo(){
   const c=cards[selected],img=c.images[imageIndex];
+  if(!img)return '';
+  const label=c.archivedImages?'EARLIER DRAFT':img.caption.startsWith('Unity')?'UNITY':'DRAFT';
   return '<div class="photo"><img data-do="expand" alt="'+esc(img.caption)+'" src="'+img.path+'">'+btn('expand',icon('expand'),'expand','Open full screenshot')+
-    '<div class="row"><span>'+(img.caption.startsWith('Unity')?'UNITY':'DRAFT')+' · '+(imageIndex+1)+' / '+c.images.length+'</span>'+
+    '<div class="row"><span>'+label+' · '+(imageIndex+1)+' / '+c.images.length+'</span>'+
     (c.images.length>1?control('back','prev','Previous image')+control('forward','next','Next image'):'')+'</div></div>';
+}
+function preview(c){
+  return c.images.length&&!c.archivedImages?'<img alt="" src="'+c.images[0].path+'">':'';
 }
 function linkCard(id,text){
   const c=cards[id];
-  return btn('go:'+id,'<img alt="" src="'+c.images[0].path+'"><span class="col">'+(text||c.title)+'<small>'+c.cell+' · '+c.status+'</small></span>'+icon('next',15),'next');
+  return btn('go:'+id,preview(c)+'<span class="col">'+esc(text||c.title)+'<small>'+c.cell+' · '+c.status+'</small></span>'+icon('next',15),'next');
+}
+function addressRegister(c){
+  return c.places.map(p=>{
+    const id=cardBySource.get(p.sourceId);
+    const text=esc(p.address)+'<small>'+esc(p.status)+' · '+esc(p.epoch)+'</small>';
+    return id?btn('go:'+id,icon('model',16)+'<span class="col">'+text+'</span>'+icon('next',15),'next'):'<p>'+text+'</p>';
+  }).join('');
 }
 function related(c){
   const nearby=Object.keys(cards).filter(id=>id!==c.id&&cards[id].cell===c.cell&&!labs.includes(id)&&id!=='overview');
@@ -132,10 +187,10 @@ function related(c){
 }
 function getNotes(c){
   if(tab===2)return '<h3>Review notes</h3><p>Saved in this browser. Export to share with the team.</p><textarea id="noteText" placeholder="What should change here?">'+esc(notes[selected]||'')+'</textarea><div class="cta">'+btn('export','Export field notes','ghost')+'</div>';
-  if(tab===1)return related(c)+(c.places?.length?'<div class="label">Address register</div>'+c.places.map(p=>'<p><b>'+p.address+'</b><small>'+p.epoch+' · '+p.status+'</small></p>').join(''):'');
-  const m=TAVDA_MODELS[selected];
+  if(tab===1)return related(c)+(c.places?.length?'<div class="label">Address register</div>'+addressRegister(c):'');
+  const m=modelMeta[selected];
   let info='<h3>Why it matters</h3><p>'+c.why+'</p><h3>What to check</h3><p>'+c.next+'</p>';
-  if(c.kind==='square')info+='<span class="label">In this square</span>'+related(c)+c.places.map(p=>'<p>'+p.address+'<small>'+p.status+' · '+p.epoch+'</small></p>').join('');
+  if(c.kind==='square')info+='<span class="label">In this square</span>'+related(c)+addressRegister(c);
   if(m)info+='<div class="kpis"><div>'+m.triangles.toLocaleString('en-US')+'<small>Triangles</small></div><div>'+m.materials+'<small>Materials</small></div><div>'+m.size[1].toFixed(1)+' m<small>Asset height</small></div></div>';
   if(c.id==='fire59'||c.id==='house57')info+='<div class="cta">'+btn('compare',icon('view')+' Compare the same camera','ghost')+'</div>';
   return info;
@@ -150,16 +205,17 @@ function labPanel(c){
     '<div class="block hr"><span class="label">Research teams</span>'+labs.map(k=>btn('lab:'+k,'<span class="badge">'+k+'</span><span class="col">'+cards[k].title+'</span>'+(k===c.id?icon('check',16):icon('next',14)),'next '+(k===c.id?'chosen':''))).join('')+'</div>';
 }
 function paintPanel(){
-  const c=cards[selected],m=TAVDA_MODELS[selected],isLab=mode==='lab',step=routeStops.findIndex(a=>a[0]===selected);
+  const c=cards[selected],m=modelMeta[selected],isLab=mode==='lab',step=routeStops.findIndex(a=>a[0]===selected);
   const main=isLab?btn('report',icon('note')+' Read the research','solid'):
     mode==='model'?btn('locate',icon('pin')+' Locate in district','solid'):
     m?btn('model:'+selected,icon('model')+' Inspect 3D model','solid'):
     labs.includes(selected)?btn('lab:'+selected,icon('lab')+' Open experiment','solid'):
     selected==='overview'?btn('tour',icon('stamp')+' Play field route','solid'):
     btn('locate',icon('pin')+' Zoom to square','solid');
-  const meta=m&&m.epoch!=='unknown'?m.epoch:c.kind==='square'?'300 × 300 m':isLab?'Environment':'Field notes';
+  const meta=m?(m.epoch==='unknown'?'Date unknown':m.epoch):c.kind==='square'?'300 × 300 m':isLab?'Environment':'Field notes';
   const tag=selected==='overview'?'24 squares':c.id.startsWith('E')?c.id:c.cell;
-  let content=photo()+'<div class="block"><div class="row meta"><span class="eyebrow">'+tag+' / '+meta+'</span><span class="flag '+(c.status==='Research'?'hold':'')+'">'+c.status+'</span></div><h2>'+c.title+'</h2><p>'+c.summary+'</p>'+
+  const source=m?'<small class="modelSource">'+esc(m.sourceId)+(m.edition?' · '+esc(m.edition):'')+'</small>':'';
+  let content=photo()+'<div class="block"><div class="row meta"><span class="eyebrow">'+tag+' / '+meta+'</span><span class="flag '+(c.status==='Research'?'hold':'')+'">'+c.status+'</span></div><h2>'+esc(c.title)+'</h2>'+source+'<p>'+esc(c.summary)+'</p>'+
     '<div class="cta">'+main+btn('write',icon('note'),'ghost','Leave review notes')+'</div>';
   if(mode==='model'&&ANNEX.poses[selected])content+='<div class="cta">'+group(ANNEX.poses[selected].map((p,i)=>btn('pose:'+i,p.name)).join(''))+'</div>';
   if(mode==='model'&&['tree','house57'].includes(selected)){
@@ -198,6 +254,7 @@ function fullShot(){
 }
 function flip(dir){
   const n=cards[selected].images.length;
+  if(n<2)return;
   imageIndex=(imageIndex+dir+n)%n;
   $('panel').querySelector('.photo').outerHTML=photo();
   if(modal.open&&modal.className==='viewer')fullShot();
@@ -215,9 +272,17 @@ function search(){
   const input=$('query');
   const run=()=>{
     const words=input.value.trim().toLowerCase().split(/\s+/);
-    const set=Object.values(cards).filter(c=>words.every(word=>[c.title,c.id,c.cell,c.summary,c.status,...(c.places||[]).map(p=>p.address)].join(' ').toLowerCase().includes(word)));
-    set.sort((a,b)=>Number(!a.title.toLowerCase().includes(words[0]))-Number(!b.title.toLowerCase().includes(words[0]))||Number(!TAVDA_MODELS[a.id])-Number(!TAVDA_MODELS[b.id]));
-    $('results').innerHTML=set.map(c=>btn('go:'+c.id,'<img alt="" src="'+c.images[0].path+'"><span class="badge">'+(labs.includes(c.id)?c.id:c.cell)+'</span><span>'+c.title+'<small>'+c.status+'</small></span>','result')).join('')||'<p>No match. Try Kirova, Q01 or snow.</p>';
+    const set=Object.values(cards).filter(c=>{
+      const m=modelMeta[c.id];
+      const terms=[c.title,c.id,c.cell,c.summary,c.status,m?.sourceId,m?.epoch,m?.title,...(c.places||[]).map(p=>p.address)].join(' ').toLowerCase();
+      return words.every(word=>terms.includes(word));
+    });
+    const rank=c=>c.id.toLowerCase()===words[0]?0:c.title.toLowerCase().includes(words[0])?1:2;
+    set.sort((a,b)=>rank(a)-rank(b)||Number(!modelMeta[a.id])-Number(!modelMeta[b.id]));
+    $('results').innerHTML=set.map(c=>{
+      const m=modelMeta[c.id];
+      return btn('go:'+c.id,preview(c)+'<span class="badge">'+(labs.includes(c.id)?c.id:c.cell)+'</span><span>'+esc(c.title)+'<small>'+c.status+(m?' · '+esc(m.epoch)+' · '+esc(m.sourceId):'')+'</small></span>','result');
+    }).join('')||'<p>No match. Try Kirova, Q01 or snow.</p>';
   };
   input.oninput=run;run();input.focus();
   input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('results').querySelector('button')?.click();}};
@@ -248,18 +313,19 @@ function answer(k){
   }
 }
 function exportNotes(){
-  const data={edition:'Q01.18',exported:new Date().toISOString(),visitedSquares:visits,routeStamps:stamps.map(i=>routeStops[i][1]),
-    reviews:Object.entries(notes).filter(([,v])=>v.trim()).map(([id,text])=>({id,place:cards[id].title,cell:cards[id].cell,text}))};
+  const data={edition:'Q01.19',exported:new Date().toISOString(),visitedSquares:visits,routeStamps:stamps.map(i=>routeStops[i][1]),
+    reviews:Object.entries(notes).filter(([,v])=>v.trim()).map(([id,text])=>({id,place:cards[id].title,cell:cards[id].cell,
+      sourceId:modelMeta[id]?.sourceId,epoch:modelMeta[id]?.epoch,text}))};
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download='Tavda-field-notes.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 function help(){
   popup('Explore the Field Atlas','<p><b>District</b> shows a miniature of all 24 squares. Click the ground or a pin to inspect it. Switch to Squares to find every ID. The building forms are simplified. Heights and plant identities include estimates.</p>'+
-    '<p><b>Mind map</b> connects the project to the work behind it. Pick a branch to expand it. Select the hub to return.</p><p><b>Models</b> opens game geometry with its original textures. The browser uses studio lighting. The images in the sidebar are labeled Unity or draft. Click to enlarge them.</p>'+
+    '<p><b>Mind map</b> connects the project to the work behind it. Pick a branch to expand it. Select the hub to return.</p><p><b>Models</b> shows game meshes under studio lighting. Use the arrows beside the address list to step through the catalog. Progress opens each dated property directly. Earlier draft pictures may differ from the mesh.</p>'+
     '<p><b>Experiments</b> changes the sun over the miniature. Select each research team to inspect its findings. Snow, autumn foliage and mud are proposals.</p>'+
     '<p><b>Fly</b> launches the survey drone. Use WASD or the arrow keys to collect five beacons above the district. The last pass returns to School No. 1. Esc returns to inspection.</p>'+
     '<p><b>Controls</b> · Drag to orbit. Right drag or WASD to pan. Scroll to zoom. R resets the camera. Ctrl+K searches. Esc closes a dialog. Use ← and → for screenshots.</p>'+
-    '<p>Notes and route stamps stay in this browser profile. Export before moving the folder. Local snapshot dated 26 December 2026. Task state is frozen at assembly.</p>'+btn('tour',icon('stamp')+' Play field route','solid'));
+    '<p>Notes and route stamps stay in this browser profile. Export before moving the folder. Local snapshot dated 27 December 2026. Task state is frozen at assembly.</p>'+btn('tour',icon('stamp')+' Play field route','solid'));
 }
 function report(){
   const body=REPORTS[selected].split(/\r?\n/).map(line=>{
@@ -270,6 +336,10 @@ function report(){
 }
 function command(action){
   const [a,v]=action.split(':');
+  if(a==='prevModel'||a==='nextModel'){
+    const index=models.indexOf(selected)+(a==='prevModel'?-1:1);
+    start('model',models[(index+models.length)%models.length]);return;
+  }
   if(a==='pose'){pose(+v);return;}
   if(a==='effect'&&activeModel){
     const offset=$('panel').scrollTop;surface(v,v==='original'?0:1);paintPanel();$('panel').scrollTop=offset;return;
@@ -323,7 +393,8 @@ window.addEventListener('keydown',e=>{
   if(key==='r')home();if(key==='?')help();
 });
 window.addEventListener('keyup',e=>held.delete(e.key.toLowerCase()));
-const [initial,id]=location.hash.slice(1).split('/');
+const [initial,routeId]=location.hash.slice(1).split('/');
+const id=initial==='model'?(modelCardFor[routeId]||routeId):routeId;
 if(['map','model','lab','graph'].includes(initial)&&Object.hasOwn(cards,id)&&(initial!=='model'||models.includes(id))&&(initial!=='lab'||labs.includes(id)))start(initial,id);
 else start('map','fire59');
 home(true);

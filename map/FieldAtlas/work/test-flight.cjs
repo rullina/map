@@ -10,10 +10,25 @@ const {pathToFileURL}=require('url'),path=require('path'),assert=require('assert
     await page.context().setOffline(true);
     await page.goto(pathToFileURL(path.resolve(process.argv[2]||'outputs/Tavda-Atlas','index.html')).href);
     await page.locator('#status').click();
+    const rows=await page.evaluate(()=>ANNEX.ledger);
+    const counts=['Unity','inspection','review','hold'].map(state=>rows.filter(r=>r.state===state).length);
+    assert.strictEqual(counts[0],1);
+    assert.strictEqual(counts.reduce((a,b)=>a+b),rows.length);
+    assert.strictEqual(new Set(rows.map(r=>r.id)).size,rows.length);
+    for(const r of rows)assert.strictEqual(r.matched,['Unity','inspection'].includes(r.state));
+    const progress=await page.innerText('#overlay');
+    assert.ok(progress.includes(rows.length+' Model16 records from '+new Set(rows.map(r=>r.team)).size+' handoffs'));
+    assert.ok(progress.includes('Optional inspections · '+counts[1]+'.'));
     for (const i of [0,1,2]){
-      await page.locator('[data-do="progress:'+i+'"]').click();
-      const n=await page.locator('#overlay .next').count()-10;
-      console.log('Tracked',i,n);assert.strictEqual(n,[7,20,14][i]);
+      const button=page.locator('[data-do="progress:'+i+'"]');
+      await button.focus();
+      await page.keyboard.press(i===1?'Space':'Enter');
+      assert.ok(await button.evaluate(b=>b===document.activeElement));
+      assert.strictEqual(await button.getAttribute('aria-pressed'),'true');
+      assert.strictEqual(await page.locator('#ledgerFilters [aria-pressed="true"]').count(),1);
+      if(i===1 && counts[2]===0)assert.match(await page.innerText('#ledgerRows'),/No drafts/i);
+      const n=await page.locator('#overlay .ledgerRow').count();
+      console.log('Tracked',i,n);assert.strictEqual(n,[counts[0]+counts[1],counts[2],counts[3]][i]);
     }
     await page.keyboard.press('Escape');
     await page.locator('[data-do=fly]').click();

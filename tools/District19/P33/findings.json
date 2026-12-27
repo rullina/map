@@ -1,0 +1,269 @@
+{
+  "base": "308c627be6149702612258d82ec5e3fb83acad2b",
+  "cell": "Q01",
+  "id": "P33-274846134",
+  "epoch": "2024-09",
+  "world_xyz": [
+    -1083.2975000000001,
+    34.5,
+    -274.7175
+  ],
+  "yaw": 0,
+  "geometry_only": true,
+  "unity": false,
+  "accepted": false,
+  "maps": {
+    "verified": 46,
+    "sorted_register_sha256": "1ab540b8144e1b4c56ae8a4c9d2be5638d30b6457b1127c476860e46458be1db"
+  },
+  "glb": {
+    "tvd1_sha256": "ed89c18961cfbc75817a12b55a10affc178ca33a0b1fa255a40c7c1ddc327f84",
+    "vertices": 197677,
+    "triangles": 80458,
+    "nodes": 48,
+    "materials": 23,
+    "degenerate": 0,
+    "opposed": 0,
+    "min_signed_mean_normal_dot": 0.9999096501792482,
+    "closed_components": 2243,
+    "min_volume_m3": 1.0287256863135172e-06,
+    "bounds_xyz": [
+      [
+        -1097.961311683655,
+        33.90969008207321,
+        -312.2009632873535
+      ],
+      [
+        -1072.151193008423,
+        41.78599977493286,
+        -258.39072731018064
+      ]
+    ]
+  },
+  "collision": {
+    "tvd1_sha256": "3dec86799c236041811e1e9579a25a8995a55f85db920135b4a3d05b245c25cb",
+    "vertices": 492,
+    "triangles": 248,
+    "nodes": 11,
+    "materials": 1,
+    "degenerate": 0,
+    "opposed": 0,
+    "min_signed_mean_normal_dot": 0.9995162060176538,
+    "closed_components": 14,
+    "min_volume_m3": 0.007655314911209869,
+    "bounds_xyz": [
+      [
+        -1095.6702760314943,
+        33.90969008207321,
+        -307.45554092407224
+      ],
+      [
+        -1073.5452254867555,
+        41.46000003814697,
+        -261.33663299560544
+      ]
+    ]
+  },
+  "camera": {
+    "front_eye": [
+      -1086.880005124208,
+      36.71947000837326,
+      -254.11032510786538
+    ],
+    "target": [
+      -1085.0673557315497,
+      37.7,
+      -268.98359987098644
+    ],
+    "verticalFov": 46,
+    "walk_y": 34.999466,
+    "above_walk_m": 1.7200040083732588,
+    "correction": null
+  },
+  "terrain": {
+    "skin_samples": 808,
+    "skin_offset_m": [
+      0.015994759342476073,
+      0.016004036323764126
+    ],
+    "low_vertex_groups": 23,
+    "low_vertex_max_m": -0.07999598781204043
+  },
+  "road_lower_bounds": {
+    "gravel_road": {
+      "visual_hull_gap_m": 1.1467430172743678,
+      "solid_gap_m": 3.455631348593484
+    },
+    "road_shoulder": {
+      "visual_hull_gap_m": 0.4967427672396777,
+      "solid_gap_m": 2.805631403033041
+    },
+    "road_worn": {
+      "visual_hull_gap_m": 2.9967463789071656,
+      "solid_gap_m": 5.305635211879728
+    }
+  },
+  "modules": {
+    "scanned": 15,
+    "nearby_after_exclusions": [
+      "plants-gate.bytes",
+      "plants-strip.bytes",
+      "q01_g3_ne_row.bytes",
+      "q01_static_details.bytes",
+      "q01_vegetation.bytes"
+    ],
+    "projected_contacts": {
+      "q01_static_details.bytes/metal_fence_dark": {
+        "visual_m2": 0.0015460977526256916,
+        "solid_m2": 0.0,
+        "bounds_xz": [
+          -1095.7170968590551,
+          -269.0006313954152,
+          -1078.5622863362728,
+          -263.7596993203368
+        ]
+      }
+    }
+  },
+  "joints": {
+    "west": {
+      "first": 5346,
+      "stop": 5356,
+      "visual_intersection_m2": 0.0006391406657813604,
+      "solid_gap_m": 0.05431072944872957,
+      "post_center_xz": [
+        -1095.743314922992,
+        -268.9656476247158
+      ]
+    },
+    "east": {
+      "first": 5276,
+      "stop": 5286,
+      "visual_intersection_m2": 0.0009069570868443311,
+      "solid_gap_m": 0.04820665329066183,
+      "post_center_xz": [
+        -1078.5386347234678,
+        -263.7954536747864
+      ]
+    }
+  },
+  "neighbor_packs": {
+    "P31A": {
+      "skin_gap_m": 0.058507880982348597,
+      "collider_gap_m": 0.17874917369601084
+    },
+    "Q01P": {
+      "skin_gap_m": 15.376580572907324,
+      "collider_gap_m": 16.67541425084609
+    }
+  },
+  "east": {
+    "q04_border_gap_m": 3.151193008422979,
+    "pushkina35_mesh_boxes": 37,
+    "pushkina35_x_gap_lower_bound_m": 5.940252569871745,
+    "mesh_set_sha256": "d5792d2542b89cd1d61794aab272578c0c55ea1c72f603ede726fc4468ad933b"
+  },
+  "probes": {
+    "roof": {
+      "start": [
+        -1083.2975000000001,
+        50.5,
+        -274.7175
+      ],
+      "end": [
+        -1083.2975000000001,
+        34.5,
+        -274.7175
+      ],
+      "visual": {
+        "name": "H05 B eaves",
+        "xyz": [
+          -1083.2975000000001,
+          39.020743222342205,
+          -274.7175
+        ]
+      },
+      "collision": {
+        "name": "C B house",
+        "xyz": [
+          -1083.2975000000001,
+          39.0064873554781,
+          -274.7175
+        ]
+      }
+    },
+    "camera_axis": {
+      "start": [
+        -1086.880005124208,
+        36.71947000837326,
+        -254.11032510786538
+      ],
+      "end": [
+        -1083.2547063388913,
+        38.68052999162675,
+        -283.8568746341075
+      ],
+      "visual": {
+        "name": "V1 leaves folded blades",
+        "xyz": [
+          -1085.6344731625024,
+          37.39322492696289,
+          -264.33024914156334
+        ]
+      },
+      "collision": {
+        "name": "C B house",
+        "xyz": [
+          -1085.3090422944756,
+          37.56926268009581,
+          -267.0004967560036
+        ]
+      }
+    }
+  },
+  "inputs_sha256": {
+    "P33/placement.json": "78dd27db758031ccc65c9e800a8e430e77a67dcbebb93cc114c5fee7089cd0f7",
+    "P33/materials.json": "c85bcc9794b850de3c26c45c0d82fcc509a5ef7eeba49fd54fde7b43bf63aa03",
+    "P33/suppression.json": "0c4f769e06a48ec55ac41d990f2faaf0763b5a13738e4aa1d433ba0f54568970",
+    "P33/evidence.md": "d32456a33c431525b50ff6da3e2bacd0885cc12e979cd8b659b17c03a3c15ad4",
+    "P33/review.jpg": "54d7cba6ee6afc9e27ee627665180e7c5a1703fa24532ee7fa940518876788b1",
+    "P33/previews/views.json": "f9401a44599a852cf11608ec352fc72c15e1543feabd360a96f832c1f144f9a6",
+    "P33/P33-274846134.blend": "e984c24342674019c054c1d9c0d0e90a64431c1e034ede677ad36f062152b45d",
+    "P33/P33-274846134.glb": "9e1b36cb42b7dec4f7f2afae239d3c7e530560731dc407669d99ec90b076ed56",
+    "P33/P33-274846134-solid.glb": "f6d95766fbe472af4ace08b9c34c4c9c9ce987e775f4ca9ed786fee79313aa50",
+    "tools/District15/geometry.py": "11c5827f33d50cb9c5bd86e7eae2ccb9b59fa6b86b94d39d240b0c1109132dde",
+    "tools/District15/common.py": "3fa5c449742aeccb05a9f0cb2ac30d114215a36b2db3e3f4af199c52cf4ebce9",
+    "tools/District15/probe.py": "8d71d78b259bad21d6f52f38b37b82012a6524eec6c82755a5a6a45802d80735",
+    "tools/District16/check_parcels.py": "caa2b1f80644d454f5b07c1347ceb4084f31c1188441065d919d23905e143f70",
+    "tools/Q01/source.json": "16f380f25b993f7de0d643f7992377037de09b0d16217b3526d407f5ed5ae9e6",
+    "Assets/Scripts/Tavda/TavdaParcels.cs": "52fb373ae742a201b807c3d79831cc9813f494d119fdcc69c8870a1229893ea9",
+    "Assets/Scripts/Tavda/TavdaWorldBootstrap.cs": "6ce824efd15f4f35cd0613984d2750eb0671fee839c0894fed19a4f56277a3bf",
+    "Assets/Scripts/Tavda/TavdaStudies.cs": "34f4b2ca31562e7648b9db3d3d6ad541090e7fb3a29eefeec6d8252870ad394b",
+    "Assets/StreamingAssets/quarters/district.json": "c168d987059ead2cc535713d340ab5ae0eec3892b2b63180f1745b42a09eaca5",
+    "Assets/StreamingAssets/quarters/q01_override.json": "a14722b5acf443df0b8a00ebd534e3036b33cce5905e39e8a20c6bb858257043",
+    "Assets/StreamingAssets/Details/index.json": "186fd482a563fcadb98de7b7e348f19c81d3496e9967d3754ac1d1b068937cfb",
+    "Assets/StreamingAssets/quarters/q01_g1_school1.bytes": "a356af2eba094cf1a60f97904d9d71dc6ea3c87c843e61457aa6f9551ba003a8",
+    "Assets/StreamingAssets/quarters/q01_g2_nw_row.bytes": "6de0a2bbe632d75008b48fedec8410218ec55fa8b3cf69d44206d1c7bbb4ccff",
+    "Assets/StreamingAssets/quarters/q01_g3_ne_row.bytes": "858c566f60a209442d7d4a05871b8ac93dfaafe6a4fb93e768ef3d93bf8987c0",
+    "Assets/StreamingAssets/quarters/q01_g4_east_row.bytes": "9000bb22d765be4fa6b453a2012730ee70b7a4799567dd8a571106a2ae88cc35",
+    "Assets/StreamingAssets/quarters/q01_g5_sw_row.bytes": "6ed5bdbde415a3ca8fafe593dc8b86d3bcc7902ae0bc42ce3a4370633db8e9c9",
+    "Assets/StreamingAssets/quarters/q01_roads_seams_nw.bytes": "f26f8e2dda3f4dd33570c814e5e2a0cdc6f71e9d07d0b35fca6087838dd8c08c",
+    "Assets/StreamingAssets/quarters/q01_static_details.bytes": "a3234c146b875af37c3f23a5a8abd1145673b4a7227a9499f2a55392341b3c98",
+    "Assets/StreamingAssets/quarters/q01_vegetation.bytes": "b5ea636f6536c291261f0884c2c3dec88a9ba99c4e9ee2247c5e976233ade508",
+    "Assets/StreamingAssets/quarters/q01_ground.bytes": "1f8cf889e23145a611b9f854ef207fd1d3a3878f99156c03fa82f334e53fa26a",
+    "Assets/StreamingAssets/quarters/q01_optional.bytes": "33ed737bb6f4ef269d7d4180be6e3179e9a4c0ed443843031d74d5c707a9066c",
+    "Assets/StreamingAssets/quarters/q01_floor_1.bytes": "54ede66a4ed65e30a5f21ae5cadb9c4c4629e0fd7088084430c6eb4c5cdc9ac8",
+    "Assets/StreamingAssets/quarters/q01_floor_2.bytes": "9e10b322ea7c00de121536fbc7f47d4d399a87233d01794e744e33c6c66ba1f7",
+    "Assets/StreamingAssets/Details/plants-strip.bytes": "dd5eb6fe9a48eb5a7ff3a5e71baab5925e225781687eac1038265a5c3decf4c7",
+    "Assets/StreamingAssets/Details/plants-gate.bytes": "2d4e511c676f06972931885bbf4a32fe97a84d715393816d057119a6c9667857",
+    "Assets/StreamingAssets/Details/parking-clear.bytes": "4ea98eac530658e98af4698d5f38a0e0ed419033af0555ba2af410c943af3ee4",
+    "P31A/placement.json": "618f0b4dc36ac2ee3187e28948bd01331be8db7811b5d1b7702212b52c9a370c",
+    "P31A/P31A-274846130.glb": "39cc0c567aacbc5acefb62ee1007e0addec760e8c81766badb62d2769aec8fae",
+    "P31A/P31A-274846130-solid.glb": "6dbc003bab50cacbd14f7ba57b19ae979c50becdfb6c75718b819b4f382870aa",
+    "Q01P/placement.json": "f1c739f75c864d912559f4e6ddb38a3e3ec54c6e57fcb6c732e43ef1a5d632a0",
+    "Q01P/Q01P-274846184.glb": "e922536d5dea0e8f6977d25d66a0069ce28a444c7e7741edd187a80e3fb34d60",
+    "Q01P/Q01P-274846184-solid.glb": "30f687261f65812724f4cec4d6edc22eb10c8077503fc1d0f5a2647c26f4cf8d",
+    "Assets/StreamingAssets/East/index.json": "6d15309af13ab471721b45a0ad4576b2a564407645ee62f32049053827b3e249",
+    "Assets/TavdaEast/Resources/East/Q04_274846138.prefab": "c617147aec3c16ea41d8a2c17a7b04fcf25e75147712566004ed8af98abcac9c"
+  }
+}

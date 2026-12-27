@@ -1,10 +1,100 @@
-# Pages to check locally · Q01.18
+# Pages to check locally · Q01.19
 
 2026-12-27 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 [Agent task](LOCAL_AGENT.md) · [Source log](Q01/SOURCES.md)
 
 No entry below proves an image exists. Keep each ID until closure.
+
+### WEB-324 · Q01 · P2 · [Sverdlovsk regional metadata portal](https://rgis.egov66.ru/rfpd/catalog/services)
+
+2026-12-27 · HTTP 200. Application shell only. No verified Q01 catalog record.
+
+T-02. Verify Q01 coverage, capture, independent georeferencing, CRS, accuracy and permitted use.
+
+### WEB-325 · Q01 · P2 · [Regional fund](https://sromski.ru/files/11142.aspx)
+
+2026-12-27 · HTTP 200. Letter 222-41-05/716 dated 2025-03-31 describes a regional program. No Q01 georeferencing record in the letter.
+
+T-02. Verify Q01 coverage, capture, independent georeferencing, CRS, accuracy and permitted use.
+
+### WEB-326 · Q01 · P2 · [OpenAerialMap](https://api.openaerialmap.org/meta?bbox=65.25104,58.04527,65.25614,58.04797)
+
+2026-12-27 · HTTP 200. Q01 bounding box query returned meta.found 0 on page 1. Other sources remain possible.
+
+T-02. Verify Q01 coverage, capture, independent georeferencing, CRS, accuracy and permitted use.
+
+### WEB-327 · Q01 · P2 · [Panoramax](https://api.panoramax.xyz/api/search?bbox=65.2538,58.0446,65.2565,58.0463&limit=10)
+
+2026-12-27 · Search service transport failed. Direct metadata request failed DNS in sandbox. Both automatic review attempts timed out. No coverage inference.
+
+Look for dated rear views between Pushkina and Kirova near 58.0455,65.2551.
+
+### WEB-328 · Q01 · P2 · [KartaView](https://api.openstreetcam.org/1.0/list/nearby-photos/?lat=58.04550&lng=65.2551&radius=125&ipp=10)
+
+2026-12-27 · Search service transport failed. Direct metadata request failed DNS in sandbox. Both automatic review attempts timed out. No coverage inference.
+
+Check endpoint availability and geolocated views within 125 m of T12.
+
+### WEB-329 · Q01 · P2 · [Travelandia](https://travelandia.ru/tavda/hotels/gostinica-1-219388/)
+
+2026-12-27 · I01, Hotel No. 1, Lenina 28A. Existing source 1. Capture date unknown.
+
+Confirm single room identity and date, separate other layouts.
+
+### WEB-330 · Q01 · P2 · [Travelandia](https://travelandia.ru/data/l-b57f789ed42eea4205c837620110d5f1.jpg)
+
+2026-12-27 · I01, stay-lenina-28a-01 source 2, undated.
+
+Compare fixed corners, window, furniture and camera in this frame only.
+
+### WEB-331 · Q34 · P2 · [Yandex Maps S3](https://avatars.mds.yandex.net/get-altay/14296560/2a000001945a49495632541931d766b885f5/XXXL)
+
+2026-12-27 · Indoor display reference lacks a dated continuous route.
+
+Seek a reverse view showing the same jambs, transom and clear floor path.
+
+### WEB-332 · Q34 · P2 · [Yandex Maps S6](https://avatars.mds.yandex.net/get-altay/14238289/2a000001945ac4932801d44595f32f3597c5/XXXL)
+
+2026-12-27 · Indoor display reference lacks a dated continuous route.
+
+Seek a reverse view showing the same jambs, transom and clear floor path.
+
+### WEB-333 · Q34 · P2 · [Yandex Maps S8](https://avatars.mds.yandex.net/get-altay/14393272/2a000001945aa4a231e97c1b6fef5e536cce/XXXL)
+
+2026-12-27 · Indoor display reference lacks a dated continuous route.
+
+Seek a reverse view showing the same jambs, transom and clear floor path.
+
+### WEB-334 · Q33 · P2 · [Yandex Maps](https://yandex.com/maps/org/ozon/99120882737/)
+
+2026-12-27 · Listing recorded in Base. Search transport unavailable. Public gallery directly confirmed the business point.
+
+Check Ozon listing and business point.
+
+### WEB-335 · Q33 · P2 · [Yandex Maps](https://yandex.com/maps/org/ozon/99120882737/gallery/)
+
+2026-12-27 · Yandex gallery page confirms listing 99120882737 and coordinates. No capture date in the three photo templates.
+
+Find the signed facade, photo ID, capture date and two fixed street controls.
+
+### WEB-336 · Q33 · P2 · [Yandex Maps](https://yandex.com/maps/org/ozon/99120882737/gallery/?photos%5Bbusiness%5D=99120882737&photos%5Bid%5D=urn%3Ayandex%3Asprav%3Aphoto%3A16136409-2a00000198a48bad826a0672891a5e2ecd39)
+
+2026-12-27 · Public page returned the gallery. No separate exterior date verified.
+
+Verify August gallery label separately from capture date.
+
+### WEB-337 · Q33 · P2 · [Yandex Maps](https://yandex.com/maps/org/ozon/99120882737/gallery/?photos%5Bbusiness%5D=99120882737&photos%5Bid%5D=urn%3Ayandex%3Asprav%3Aphoto%3A15267123-2a000001965b50342884ee60e36b77671793)
+
+2026-12-27 · Base venue source. Capture date unverified.
+
+Verify April gallery label separately from capture date.
+
+### WEB-338 · Q60 · P2 · [Yandex Maps](https://yandex.com/maps/20685/tavda/house/YkwYdABhTEIGQFtifXx1c3tlZg%3D%3D/)
+
+2026-12-27 · House page confirms source point. Display latitude differs by 0.000001 degree.
+
+Distinguish the house reference from the west entrance.
 
 ### WEB-288 · Q01 · P2 · [Citywide interiors · culture · www.kinoafisha.info](https://www.kinoafisha.info/russia/tavda/cinema/8325349/)
 
@@ -1718,9 +1808,9 @@ Check the opposite approach and date the installation against the 2024 target.
 
 ### WEB-13 · Q01 · P1 · [Kirova 57–59 street view](https://www.google.com/maps/@58.0446907,65.2549138,3a,43y,353h,92t/data=!3m4!1e1!3m2!1spV7OTKLX2wCQG3aQ0moBWg!2e0?hl=en)
 
-2026-12-26 · The final direct request showed a black frame. Existing dated observations do not settle the rear canopy.
+2026-12-27 · June 2019 panorama inspected at 57. The log wall, curtains and hedge are visible. The front view leaves the rear canopy unresolved.
 
-Missing a dated unobstructed side or rear view.
+Find a dated side or rear view without occlusion.
 
 ### WEB-14 · Q01 · P1 · [Kirova rear vegetation · Yandex](https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=1593141440&mrc%5BsegmentIndex%5D=100&z=18)
 
@@ -1742,7 +1832,7 @@ Check both Lenina approaches at 40.
 
 ### WEB-17 · Q05 · P1 · [Yandex Mirrors](https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.258685%2C58.050950&mrc%5Bid%5D=3026252860&mrc%5BsegmentIndex%5D=100&z=18)
 
-2026-12-26 · 2026-07-22 L1 direct frame limited
+2026-12-27 · 2026-07-22 L1 direct frame limited
 
 Inspect south side and west approach if available
 
@@ -1760,7 +1850,7 @@ Check candidate 70 separately
 
 ### WEB-20 · Q05 · P1 · [Street View](https://www.google.com/maps/@58.0508128,65.2587265,83a,90y,204h,84t/data=!3m4!1e1!3m2!1spzCm_0wo9NuTXONjIKYOMQ!2e0?hl=en)
 
-2026-12-26 · Street layer confirmed. Viewer blank at 204 degrees, thumbnail HTTP 403.
+2026-12-27 · Street layer confirmed. Viewer blank at 204 degrees, thumbnail HTTP 403.
 
 Check north elevation with dated frame.
 
@@ -1772,7 +1862,7 @@ Check both approaches to 40
 
 ### WEB-22 · Q05 · P1 · [Street View](https://www.google.com/maps/@58.0506774,65.2596337,3a,75y,293.27h,90t/data=!3m4!1e1!3m2!1sd59-ueI4bpV9K2wJZdPRfA!2e0)
 
-2026-12-26 · Junction blank
+2026-12-27 · Junction blank
 
 Check east end and balconies
 
@@ -1790,7 +1880,7 @@ Look for westbound sightline on left
 
 ### WEB-25 · Q05 · P1 · [2GIS](https://2gis.ru/tavda/search/Lenina%2040/geo/65.25847%2C58.05049?m=65.25847%2C58.05049%2F18)
 
-2026-12-26 · Forbidden
+2026-12-27 · Forbidden
 
 Check facade photos for 40 Lenina
 
@@ -1940,6 +2030,6 @@ Compare live address tags and fixme with district capture.
 
 ### WEB-50 · Q02 · P1 · [Yandex Mirrors](https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=1593141443&mrc%5BsegmentIndex%5D=101&z=18)
 
-2026-12-26 · Service returned limited. Prior frame observation available in GROUND59.
+2026-12-27 · 11 June 2024 frames 1593141440, 1593141443 and 1593141494 show a low hedge, poles and sandy verge.
 
-Check 11 June 2024 hedge and garage.
+Register the garage and separate stems. Do not infer the 2019 hedge height from 2024.

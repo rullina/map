@@ -78,3 +78,22 @@ Windows desktop, Unity 6000.3.30f1 compiler and URP 17.3.0. See [closeout](Distr
 - MAP-25. A03's 0.1 m slider step missed exact route endpoints. Allow fractional endpoints, clamp distance and press End on each route in Chrome. PASS at 182.41 m and 319.09 m.
 - MAP-26. E16 allowed freezing an empty basin. Disable the action at zero volume, then check that reset re-enables it. PASS for freeze, thaw, drainage and reset in Chrome.
 - MAP-27. The live snapshot rejected Q03, Q04 and Q06 because they cited a Q01 document. Keep evidence under its owning cell. Validate every checked-in record and run the snapshot against committed files before publication.
+
+## 2026-12-27 · District 19 · cfc1ff6
+
+Unity 6000.3.30f1, URP 17.3.0, D3D11, Windows x64, two job workers. [Desktop evidence](District19/Desktop.md) · [35 paired views](District19/frames.json) · [Physical review pending](NEXT.md).
+
+- PASS MAP-01/02/04/05/07/09/10/13/14/17. Two Play Mode rebuilds each matched 3,688 collider heights and 112,406 triangles. One Q01, 12 modules, 12 covered axes, 0.09 m door offset, 38 terrain joins and 328 traversal legs with zero failures. Both sign lines read in order. The rear wall is opaque. The six closed vehicle shells retain their roofs and side panels. The survey view includes all 24 cells.
+- PASS MAP-08/11 for 40 footprints, scripted switches, three terrain presets and recovery to flight. The physical G key and the apparent grade still need a human check.
+- BLOCKED MAP-03/06 for physical movement and the complete porch, street, field and slope route. The automated controller crossed Q01/Q06 both ways. Two 293.08 m school traversals checked eight faces and four blocked approaches each. These runs end outside.
+- BLOCKED MAP-12/15/16 for individual stem and crown evidence, supports for T12 and T15, and the side fence at 35 Kalinina. Preserve the separate mask, diagnostics and held geometry.
+- PASS MAP-18/19/20/21. Desktop Chrome opened all 29 model payloads. The two 57 Kirova views retain June 2024. Both Unity runs checked two Pushkina labels and one Zavodskaya label. The Q06 mesh-name warning did not return.
+- PASS MAP-22/23/24/25/26/27. 28 Chromium import checks and four live snapshot tests passed. The standalone build used the repository manifest. Both visible Player runs saved a nonblank 1600 × 900 framebuffer. Chrome reached the 182.41 m and 319.09 m endpoints and disabled freezing at zero volume.
+
+### Defects reproduced and fixed
+
+- PASS MAP-28. At c363568, start a cold Editor at 59 Kirova, sample six light settings and restore. The pose matched while 7,903 pane pixels differed. Synchronous compilation alone at 807a256 left 7,901 changed pixels. Using a uniform in one shader program removed the separate pane variant. The first and restored PNGs now match byte for byte in each runtime. The test fails on drift.
+- PASS MAP-29. The first District 19 captures of 63–67 Kirova showed abrupt grass edges and old driveway wear. Match the leading 51 and 408 triangles at 65 and 67 to district grass without the old wear mask. Taper the street edge at 63. Both runtimes loaded the grouped edition and restored adjacent lots. The shoulder and yard edges still need review in motion.
+- PASS MAP-30. The 244-face source solid at [22 Lenina](District19/Q20/review.md) omitted four low braces seen from the rear landing. Copy the 96 original support faces into the same collision batch after verifying both inputs. Require four upward hits from Y 21, each 1.371 ± 0.006 m, and no stale hits when switched off. Both runtimes passed.
+- PASS MAP-31. The [53 Kirova](District19/K53/review.md) east gatepost let a horizontal probe through a 5 mm slit. Move four collider vertices 10 mm inside the post. The model and camera stay fixed. Both runtimes detected the post and released it on switching.
+- PASS MAP-32. At c363568 the inspection sheet still recorded manifest 494dea92 after the Q20 correction changed it to 139a6d44. Regenerate with tools/District19/Walkthrough/parcels.py --update. The same 26 menu entries now match. Final verification checks the projection, local evidence links and route data.
