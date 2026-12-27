@@ -1,0 +1,11 @@
+{
+  "Q20": {
+    "placement": "b44c3d3fbee0fa8794ce4efd73a0307c77ea045af4957abc0fa8757431fed836",
+    "terrain": "3dbfeaa00668209a6832a4194336b378a498b1c0101c91160af092c571b6d11d",
+    "glb": "75fb9991564579a9e460f075e84e037482db59e16a3a26fb528421a6eb6596dd",
+    "collision": "21093fb2c26f8aab71155f8c056ec594c5792292827d69fe2e27edfdafa5f524",
+    "blend": "b8efd8c6086a8b3fc8c30a5d44f3bffaa9df3244d28a51cb05346a12ca521118",
+    "geometry_only": true,
+    "verticalFov": 64.19737972741585
+  }
+}

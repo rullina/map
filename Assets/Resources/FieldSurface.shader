@@ -4,6 +4,11 @@ Shader "Tavda3D/URP/FieldSurface"
     {
         _BaseMap ("Colour", 2D) = "white" {}
         _Normal ("Tangent normal", 2D) = "bump" {}
+        [HideInInspector] _Daylight ("Pane environment", 2D) = "black" {}
+        [HideInInspector] _HorizonColor ("Horizon", Color) = (0,0,0,1)
+        [HideInInspector] _GroundColor ("Ground", Color) = (0,0,0,1)
+        [HideInInspector] _SunDir ("Sun direction", Vector) = (0,1,0,0)
+        [HideInInspector] _SolarPreview ("Solar preview", Float) = 0
         _Cutoff ("Leaf mask threshold", Range(0,1)) = 0
         _Leaf ("Laminar surface", Float) = 0
         _Relief ("Bark normal weight", Float) = 0
@@ -11,6 +16,7 @@ Shader "Tavda3D/URP/FieldSurface"
         _Metallic ("Metallic", Range(0,1)) = 0
         _Cull ("Cull", Float) = 2
         _Vertical ("Local height and inverse span", Vector) = (0,1,0,0)
+        [HideInInspector] _GrassEdge ("Street edge UV and taper", Vector) = (0,0,0,0)
     }
     SubShader
     {
@@ -23,7 +29,10 @@ Shader "Tavda3D/URP/FieldSurface"
         TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
         TEXTURE2D(_Normal); SAMPLER(sampler_Normal);
         CBUFFER_START(UnityPerMaterial)
-            float4 _Vertical;
+            float4 _Vertical, _GrassEdge;
+            half4 _HorizonColor, _GroundColor;
+            float4 _SunDir;
+            float _SolarPreview;
             half _Cutoff, _Leaf, _Relief, _Roughness, _Metallic, _Cull;
         CBUFFER_END
         struct Vertex {
@@ -70,6 +79,12 @@ Shader "Tavda3D/URP/FieldSurface"
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fog
+            // Selected at runtime. Keep both variants in the Windows Player.
+            #pragma multi_compile_local_fragment _ _TAVDA_PANE
+            #if defined(_TAVDA_PANE)
+                TEXTURE2D(_Daylight); SAMPLER(sampler_Daylight);
+                #include "../Shaders/TavdaDaylight.hlsl"
+            #endif
 
             half4 Daylight(Vary i, FRONT_FACE_TYPE facing : FRONT_FACE_SEMANTIC) : SV_Target
             {
@@ -95,6 +110,12 @@ Shader "Tavda3D/URP/FieldSurface"
                     energy=SRGBToLinear(energy);
                 #endif
                 half3 albedo=i.tint.rgb*tex.rgb;
+                if (_GrassEdge.x > 0)
+                {
+                    float metres = abs(i.uv.y * _GrassEdge.x - _GrassEdge.y);
+                    half blend = smoothstep(_GrassEdge.z, _GrassEdge.w, metres);
+                    albedo *= lerp(half3(.47h, .70h, .55h), half3(1, 1, 1), blend);
+                }
                 half3 view=GetWorldSpaceNormalizeViewDir(i.world);
                 half ndl=dot(n,sun.direction);
                 half3 direct=energy*sun.shadowAttenuation;
@@ -112,6 +133,15 @@ Shader "Tavda3D/URP/FieldSurface"
                 }
                 else
                 {
+                    #if defined(_TAVDA_PANE)
+                    // A rough dielectric front over the existing opaque, tinted backing.
+                    half grazing = pow(1 - saturate(dot(n,view)), 5);
+                    half reflectance = lerp(.04h, 1.h, grazing);
+                    float3 reflected = normalize(reflect(-(float3)view, (float3)n));
+                    half3 environment = TavdaSkyRadiance(reflected, 1 + 8 * _Roughness);
+                    half3 backing = albedo * (indirect + direct * saturate(ndl));
+                    lit = lerp(backing, environment, reflectance);
+                    #else
                     half smooth=1-_Roughness;
                     half gloss=pow(saturate(dot(n,SafeNormalize(view+sun.direction))),lerp(8.h,160.h,smooth*smooth));
                     half fresnel=pow(1-saturate(dot(n,view)),5);
@@ -120,6 +150,7 @@ Shader "Tavda3D/URP/FieldSurface"
                     half3 reflection=lerp(f0,1,fresnel)*sky*smooth;
                     lit=albedo*(indirect+direct*saturate(ndl))*(1-.63h*_Metallic)
                         +reflection+direct*gloss*saturate(ndl)*f0*(.1h+smooth*3.1h);
+                    #endif
                 }
                 #if defined(UNITY_COLORSPACE_GAMMA)
                     lit=LinearToSRGB(lit);

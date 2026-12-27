@@ -1,0 +1,232 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+
+namespace Tavda3D
+{
+    // Installed only on the short-lived review controller. Ray hits alone do not
+    // establish which collider stopped CharacterController.Move.
+    public sealed class TavdaWalkProbe : MonoBehaviour
+    {
+        internal Collider target;
+        internal bool touched;
+        void OnControllerColliderHit(ControllerColliderHit hit)
+        {
+            if (hit.collider == target) touched = true;
+        }
+    }
+
+    internal sealed partial class TavdaWalk
+    {
+        static void Require(bool ok, string reason)
+        {
+            if (!ok) throw new InvalidOperationException("[Walk] " + reason);
+        }
+
+        // Explicit Desktop review only. Use an isolated walk instance so the
+        // camera's keyboard state and release latch remain untouched.
+        internal static IEnumerable Review(TavdaFreeCameraController camera)
+        {
+            yield return new WaitForFixedUpdate();
+            yield return new WaitForFixedUpdate();
+            // Resume in the normal frame loop before testing deferred destruction.
+            yield return null;
+            var floor = camera.Ground;
+            var world = camera.Source;
+            var view = camera.transform;
+            var lens = camera.GetComponent<Camera>();
+            Require(camera.isActiveAndEnabled && camera.DistrictLoaded && world.loadDistrict &&
+                world.ActiveGroup.childCount == 24 && !camera.FollowingGround && Usable(floor) &&
+                floor.sharedMesh.name == "School District walk surface" && !GameObject.Find("Tavda walk"),
+                "Expected joined district, exterior flight and no live controller");
+            var position = view.position;
+            var rotation = view.rotation;
+            float fov = lens.fieldOfView;
+            var walk = new TavdaWalk();
+            var retired = new List<CharacterController>();
+            void Restored() => Require(!walk.Active && camera.Ground == floor && !camera.FollowingGround &&
+                Vector3.Distance(view.position, position) < .001f && Quaternion.Angle(view.rotation, rotation) < .05f &&
+                Mathf.Abs(lens.fieldOfView - fov) < .001f, "Camera or walk state changed");
+            try
+            {
+                Physics.SyncTransforms();
+                walk.ReviewGround(camera, retired);
+                walk.ReviewWall(camera, retired);
+                walk.ReviewEdge(camera, retired);
+            }
+            finally
+            {
+                walk.Stop();
+                view.SetPositionAndRotation(position, rotation);
+                lens.fieldOfView = fov;
+            }
+            Restored();
+            yield return null;
+            Restored();
+            Require(retired.Count == 6 && retired.TrueForAll(c => !c), "Controller survived frame end");
+            Debug.Log("[Walk] PASS joined terrain, school contacts, unsafe starts, cleanup and camera restoration");
+        }
+
+        void FinishLeg(List<CharacterController> retired)
+        {
+            var old = body;
+            Stop();
+            Require(!Active && !ground && vertical == 0 && !paused && waitForRelease && !old.enabled,
+                "Stop did not disable and reset the controller");
+            retired.Add(old);
+            waitForRelease = false; // Each scripted leg starts with controls released.
+        }
+
+        void CheckPosition(Transform view)
+        {
+            var p = body.transform.position;
+            Require(body.enabled && body.isGrounded && Sample(ground, p, out var hit) &&
+                Mathf.Abs(hit.point.y - p.y) < .12f &&
+                Vector3.Distance(view.position, p + Vector3.up * 1.72f) < .002f,
+                "Lost terrain contact or camera attachment at " + p);
+        }
+
+        void ReviewGround(TavdaFreeCameraController camera, List<CharacterController> retired)
+        {
+            string path = Path.Combine(Application.streamingAssetsPath, "quarters", "district.json");
+            var data = (Dictionary<string, object>)TavdaMiniJson.Deserialize(File.ReadAllText(path));
+            var exits = (List<object>)data["exits"];
+            Require(exits.Count == 164, "District exit count changed");
+            int legs = 0;
+            foreach (List<object> row in exits)
+            {
+                var center = new Vector3(Convert.ToSingle(row[3]), 0, Convert.ToSingle(row[4]));
+                float a = Convert.ToSingle(row[5]) * Mathf.Deg2Rad;
+                var dir = new Vector3(Mathf.Sin(a), 0, -Mathf.Cos(a));
+                // Footprint checks only. TavdaDistrictCheck owns the full 328-leg traversal.
+                for (int i = -1; i <= 1; i++)
+                    Require(Supported(camera.Ground, center + dir * (6 * i), out _),
+                        $"Unsupported exit {row[0]}/{row[1]} way {row[2]} at {6 * i} m");
+                if ((string)row[0] != "Q01" || (string)row[1] != "Q06" || (string)row[2] != "93323493") continue;
+                foreach (int sign in new[] { 1, -1 })
+                {
+                    var delta = dir * sign;
+                    var view = camera.transform;
+                    view.position = center - delta * 6;
+                    Require(Start(camera), "Q01/Q06 start " + sign);
+                    var sensor = body.gameObject.AddComponent<TavdaWalkProbe>();
+                    sensor.target = camera.Ground;
+                    float initialY = body.transform.position.y;
+                    float yaw = Mathf.Atan2(delta.x, delta.z) * Mathf.Rad2Deg;
+                    for (int j = 0; j < 300; j++)
+                    {
+                        Advance(view, yaw, Vector3.forward, Speed, .04f / Speed);
+                        CheckPosition(view);
+                    }
+                    float miss = Vector3.ProjectOnPlane(view.position - center - delta * 6, Vector3.up).magnitude;
+                    float drop = initialY - body.transform.position.y;
+                    Require(sensor.touched && miss < .1f && drop * sign > .4f,
+                        $"Q01/Q06 dir {sign}, floor {sensor.touched}, miss {miss:F4}, drop {drop:F4} m");
+                    Debug.Log($"[Walk] Q01/Q06 way 93323493 dir {sign}, miss {miss:F4}, drop {drop:F4} m");
+                    FinishLeg(retired);
+                    legs++;
+                }
+            }
+            Require(legs == 2, "Missing or duplicate Q01/Q06 route");
+            Debug.Log("[Walk] 164 exits, 492 supported footprints, 2 physical legs");
+        }
+
+        // The joined south edge is z=94. Test center-only coverage, footprint rejection,
+        // rollback on held input, and a retreat after the controller was re-enabled.
+        void ReviewEdge(TavdaFreeCameraController camera, List<CharacterController> retired)
+        {
+            var view = camera.transform;
+            foreach (var p in new[] {
+                new Vector3(-298.314948f, 40.526938f, 93.710966f),
+                new Vector3(-296.113115f, 40.5f, 94.375744f) })
+            {
+                view.position = p;
+                Require(Sample(camera.Ground, p, out _) == (p.z < 94) &&
+                        !Start(camera) && !Active && view.position == p, "Open-edge start " + p);
+            }
+            foreach (var route in new[] {
+                (start:new Vector3(-303.283426f,40.491879f,93), yaw:0f),
+                (start:new Vector3(-299.272267f,40.512686f,93.421933f), yaw:73.199885f) })
+            {
+                view.position = route.start;
+                Require(Start(camera), "Q33 approach " + route.yaw);
+                for (int i=0;i<65;i++)
+                {
+                    Advance(view, route.yaw, Vector3.forward, Speed, 1f/60);
+                    Require(Active && Supported(ground, view.position, out _) &&
+                            view.position.z <= 94-Radius+.001f, "Walk left the district");
+                }
+                var rim = view.position;
+                Require(rim.z > 93.62f && rim.z <= 93.681f, "Edge stop " + rim);
+                for (int i=0;i<8;i++) Advance(view, route.yaw, Vector3.forward, Speed, 1f/60);
+                Require(Vector3.Distance(rim,view.position)<.002f,"Edge drift while holding forward");
+                for (int i=0;i<18;i++) Advance(view, route.yaw, Vector3.back, Speed, 1f/60);
+                CheckPosition(view);
+                Require(view.position.z < rim.z-.1f, "Cannot leave edge");
+                Debug.Log($"[Walk] South boundary yaw {route.yaw:F2} at Z {rim.z:F5}, retreat clear");
+                FinishLeg(retired);
+            }
+        }
+
+        void ReviewWall(TavdaFreeCameraController camera, List<CharacterController> retired)
+        {
+            // U01's school fixture, exercised with the district and its study layer still loaded.
+            var view = camera.transform;
+            var eye = new Vector3(-1181.56885f, 36.71947f, -380.45398f);
+            var dir = new Vector3(-.270214596f, 0, .962800121f);
+            var school = camera.Source.ActiveTile.Find("q01_g1_school1").GetComponent<MeshCollider>();
+            Require(school && !school.attachedRigidbody && !school.isTrigger &&
+                Physics.Raycast(eye, dir, out var face, 6, Physics.AllLayers, QueryTriggerInteraction.Ignore) &&
+                face.collider == school && Mathf.Abs(face.distance - 5) < .03f, "School facade changed");
+            foreach (float distance in new[] { 4.70f, 11f })
+            {
+                var start = eye + dir * distance;
+                view.position = start;
+                Require(Supported(camera.Ground, start, out var hit), "Missing unsafe fixture floor");
+                var foot = hit.point;
+                bool roof = Physics.Raycast(new Vector3(foot.x, 120, foot.z), Vector3.down, out var above,
+                    120 - foot.y - .01f, Physics.AllLayers, QueryTriggerInteraction.Ignore);
+                bool overlap = Physics.CheckCapsule(foot + Vector3.up * .33f, foot + Vector3.up * 1.60f,
+                    .32f, Physics.AllLayers, QueryTriggerInteraction.Ignore);
+                Require(roof == (distance > 5) && (!roof || above.collider == school) && overlap == !roof,
+                    $"Unsafe fixture at {distance} m, roof {roof}, overlap {overlap}");
+                Require(!Start(camera) && !Active && view.position == start, "Unsafe activation at " + distance);
+            }
+            float yaw = Mathf.Atan2(dir.x, dir.z) * Mathf.Rad2Deg;
+            float Travel() => Vector3.Dot(view.position - eye, dir);
+            foreach (float dt in new[] { 1f / 60, .1f })
+            {
+                view.position = eye;
+                Require(Start(camera), "School approach start");
+                var sensor = body.gameObject.AddComponent<TavdaWalkProbe>();
+                sensor.target = school;
+                int contacts = 0;
+                for (int i = 0; i < 120 && contacts < 6; i++)
+                {
+                    sensor.touched = false;
+                    Advance(view, yaw, Vector3.forward, Speed * 2, dt);
+                    CheckPosition(view);
+                    float travel = Travel();
+                    Require(travel <= 4.75f && Mathf.Abs(Vector3.Dot(view.position - eye,
+                        Vector3.Cross(Vector3.up, dir))) < .06f, "Penetration or lateral drift at " + travel);
+                    if (i == 0) Require(Mathf.Abs(travel - Mathf.Min(dt, .05f) * 3.3f) < .003f,
+                        "Unexpected sprint speed or time cap");
+                    contacts = sensor.touched && (body.collisionFlags & CollisionFlags.Sides) != 0 &&
+                        travel >= 4.58f ? contacts + 1 : 0;
+                }
+                float stop = Travel();
+                Require(contacts == 6, $"No sustained school contact at dt {dt}, travel {stop:F4} m");
+                for (int i = 0; i < 24; i++)
+                {
+                    Advance(view, yaw, Vector3.back, Speed, dt);
+                    CheckPosition(view);
+                }
+                Require(stop - Travel() > .5f, "Retreat blocked");
+                Debug.Log($"[Walk] {school.name}, dt {dt:F4} s, 6 contacts, clearance {5-stop:F4} m, retreat {stop-Travel():F4} m");
+                FinishLeg(retired);
+            }
+        }
+    }
+}

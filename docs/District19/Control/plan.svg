@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 818" width="1360" height="818">
+<title>Q01 • Pushkina and Narodnaya • leave-one-out residuals in metres</title>
+<desc>Each arrow compares the indicated junction with the mean offset of the other three. North up. No independent control.</desc>
+<rect width="1360" height="818" fill="white"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="42" y="38" fill="#4C6476" font-size="15" font-weight="700" text-anchor="start">TAVDA    /    Q01     +     T-02                                     REGISTRATION REVIEW</text>
+<text x="42" y="85" fill="#152C3E" font-size="38" font-weight="700" text-anchor="start">Pushkina × Narodnaya</text>
+<text x="1318" y="78" fill="#9B381B" font-size="21" font-weight="600" text-anchor="end">HOLD    /    Independent control missing</text>
+<text x="42" y="122" fill="#152C3E" font-size="19" font-weight="400" text-anchor="start">Each arrow shows the offset left after subtracting the mean of the other three junctions. Labels give its length.</text>
+<rect x="42" y="149" width="628" height="490" rx="10" fill="#F2F6F6"/>
+<text x="65" y="185" fill="#006F6C" font-size="23" font-weight="700" text-anchor="start">WV02    /    2021-04-15</text>
+<text x="646" y="183" fill="#4C6476" font-size="17" font-weight="600" text-anchor="end">Centered RMS   1.05 m</text>
+<path d="M181.18 246.84 L474.46 333.80" stroke="#C4D3D9" stroke-width="5" fill="none"/>
+<g transform="translate(327.82 290.32) rotate(16.52)">
+<text x="0" y="-10" fill="#4C6476" font-size="15" font-weight="600" text-anchor="middle">Kuybysheva</text>
+</g>
+<path d="M116.14 475.28 L423.88 561.72" stroke="#C4D3D9" stroke-width="5" fill="none"/>
+<g transform="translate(270.01 518.50) rotate(15.69)">
+<text x="0" y="-10" fill="#4C6476" font-size="15" font-weight="600" text-anchor="middle">Pushkina</text>
+</g>
+<path d="M181.18 246.84 L116.14 475.28" stroke="#C4D3D9" stroke-width="5" fill="none"/>
+<g transform="translate(148.66 361.06) rotate(-74.11)">
+<text x="0" y="-10" fill="#4C6476" font-size="15" font-weight="600" text-anchor="middle">Rabochaya</text>
+</g>
+<path d="M474.46 333.80 L423.88 561.72" stroke="#C4D3D9" stroke-width="5" fill="none"/>
+<g transform="translate(449.17 447.76) rotate(-77.49)">
+<text x="0" y="-10" fill="#4C6476" font-size="15" font-weight="600" text-anchor="middle">Narodnaya</text>
+</g>
+<circle cx="181.18" cy="246.84" r="5" fill="white" stroke="#152C3E" stroke-width="2"/>
+<path d="M181.18 246.84 L176.83 252.93" stroke="#006F6C" stroke-width="3.4409301068170506" fill="none"/>
+<path d="M175.18 255.24 L175.94 248.81 L181.02 252.44 Z" fill="#006F6C"/>
+<text x="141" y="230" fill="#006F6C" font-size="18" font-weight="700" text-anchor="start">KR   0.86 m</text>
+<circle cx="474.46" cy="333.80" r="5" fill="white" stroke="#152C3E" stroke-width="2"/>
+<path d="M474.46 333.80 L470.11 342.21" stroke="#006F6C" stroke-width="4" fill="none"/>
+<path d="M468.46 345.40 L468.25 337.21 L475.27 340.84 Z" fill="#006F6C"/>
+<text x="462" y="312" fill="#006F6C" font-size="18" font-weight="700" text-anchor="start">KN   1.09 m</text>
+<circle cx="116.14" cy="475.28" r="5" fill="white" stroke="#152C3E" stroke-width="2"/>
+<path d="M116.14 475.28 L129.19 476.73" stroke="#006F6C" stroke-width="4" fill="none"/>
+<path d="M134.14 477.28 L123.63 481.63 L124.85 470.74 Z" fill="#006F6C"/>
+<text x="76" y="527" fill="#006F6C" font-size="18" font-weight="700" text-anchor="start">PR   1.51 m</text>
+<circle cx="423.88" cy="561.72" r="5" fill="white" stroke="#152C3E" stroke-width="2"/>
+<path d="M423.88 561.72 L419.20 544.54" stroke="#006F6C" stroke-width="4" fill="none"/>
+<path d="M417.88 539.72 L425.82 547.92 L415.21 550.82 Z" fill="#006F6C"/>
+<text x="439" y="568" fill="#006F6C" font-size="18" font-weight="700" text-anchor="start">PN   1.90 m</text>
+<path d="M609.00 275.00 L609.00 246.00" stroke="#152C3E" stroke-width="4" fill="none"/>
+<path d="M609.00 241.00 L614.50 251.00 L603.50 251.00 Z" fill="#152C3E"/>
+<text x="609" y="231" fill="#152C3E" font-size="16" font-weight="700" text-anchor="middle">N</text>
+<path d="M518.00 492.00 L618.00 492.00" stroke="#152C3E" stroke-width="3" fill="none"/>
+<text x="568" y="519" fill="#4C6476" font-size="15" font-weight="600" text-anchor="middle">50 m plan</text>
+<path d="M538.00 552.00 L593.00 552.00" stroke="#006F6C" stroke-width="4" fill="none"/>
+<path d="M598.00 552.00 L588.00 557.50 L588.00 546.50 Z" fill="#006F6C"/>
+<text x="568" y="579" fill="#006F6C" font-size="15" font-weight="600" text-anchor="middle">5 m vector</text>
+<text x="65" y="613" fill="#152C3E" font-size="18" font-weight="600" text-anchor="start">PN   /   Original pick 2.1 m    ·    Held out 1.90 m</text>
+<rect x="690" y="149" width="628" height="490" rx="10" fill="#F2F6F6"/>
+<text x="713" y="185" fill="#AA4018" font-size="23" font-weight="700" text-anchor="start">WV03    /    2024-09-20</text>
+<text x="1294" y="183" fill="#4C6476" font-size="17" font-weight="600" text-anchor="end">Centered RMS   4.33 m</text>
+<path d="M829.18 246.84 L1122.46 333.80" stroke="#C4D3D9" stroke-width="5" fill="none"/>
+<g transform="translate(975.82 290.32) rotate(16.52)">
+<text x="0" y="-10" fill="#4C6476" font-size="15" font-weight="600" text-anchor="middle">Kuybysheva</text>
+</g>
+<path d="M764.14 475.28 L1071.88 561.72" stroke="#C4D3D9" stroke-width="5" fill="none"/>
+<g transform="translate(918.01 518.50) rotate(15.69)">
+<text x="0" y="-10" fill="#4C6476" font-size="15" font-weight="600" text-anchor="middle">Pushkina</text>
+</g>
+<path d="M829.18 246.84 L764.14 475.28" stroke="#C4D3D9" stroke-width="5" fill="none"/>
+<g transform="translate(796.66 361.06) rotate(-74.11)">
+<text x="0" y="-10" fill="#4C6476" font-size="15" font-weight="600" text-anchor="middle">Rabochaya</text>
+</g>
+<path d="M1122.46 333.80 L1071.88 561.72" stroke="#C4D3D9" stroke-width="5" fill="none"/>
+<g transform="translate(1097.17 447.76) rotate(-77.49)">
+<text x="0" y="-10" fill="#4C6476" font-size="15" font-weight="600" text-anchor="middle">Narodnaya</text>
+</g>
+<circle cx="829.18" cy="246.84" r="5" fill="white" stroke="#152C3E" stroke-width="2"/>
+<path d="M829.18 246.84 L825.76 276.27" stroke="#AA4018" stroke-width="4" fill="none"/>
+<path d="M825.18 281.24 L820.87 270.67 L831.80 271.94 Z" fill="#AA4018"/>
+<text x="789" y="230" fill="#AA4018" font-size="18" font-weight="700" text-anchor="start">KR   2.89 m</text>
+<circle cx="1122.46" cy="333.80" r="5" fill="white" stroke="#152C3E" stroke-width="2"/>
+<path d="M1122.46 333.80 L1200.18 363.23" stroke="#AA4018" stroke-width="4" fill="none"/>
+<path d="M1204.86 365.00 L1193.56 366.60 L1197.46 356.32 Z" fill="#AA4018"/>
+<text x="1110" y="312" fill="#AA4018" font-size="18" font-weight="700" text-anchor="start">KN   7.34 m</text>
+<circle cx="764.14" cy="475.28" r="5" fill="white" stroke="#152C3E" stroke-width="2"/>
+<path d="M764.14 475.28 L764.72 473.54" stroke="#AA4018" stroke-width="0.8433162159000621" fill="none"/>
+<path d="M764.94 472.88 L765.23 474.44 L763.77 473.96 Z" fill="#AA4018"/>
+<text x="724" y="527" fill="#AA4018" font-size="18" font-weight="700" text-anchor="start">PR   0.21 m</text>
+<circle cx="1071.88" cy="561.72" r="5" fill="white" stroke="#152C3E" stroke-width="2"/>
+<path d="M1071.88 561.72 L996.59 501.64" stroke="#AA4018" stroke-width="4" fill="none"/>
+<path d="M992.68 498.52 L1003.93 500.46 L997.07 509.06 Z" fill="#AA4018"/>
+<text x="1087" y="568" fill="#AA4018" font-size="18" font-weight="700" text-anchor="start">PN   8.44 m</text>
+<path d="M1257.00 275.00 L1257.00 246.00" stroke="#152C3E" stroke-width="4" fill="none"/>
+<path d="M1257.00 241.00 L1262.50 251.00 L1251.50 251.00 Z" fill="#152C3E"/>
+<text x="1257" y="231" fill="#152C3E" font-size="16" font-weight="700" text-anchor="middle">N</text>
+<path d="M1166.00 492.00 L1266.00 492.00" stroke="#152C3E" stroke-width="3" fill="none"/>
+<text x="1216" y="519" fill="#4C6476" font-size="15" font-weight="600" text-anchor="middle">50 m plan</text>
+<path d="M1186.00 552.00 L1241.00 552.00" stroke="#AA4018" stroke-width="4" fill="none"/>
+<path d="M1246.00 552.00 L1236.00 557.50 L1236.00 546.50 Z" fill="#AA4018"/>
+<text x="1216" y="579" fill="#AA4018" font-size="15" font-weight="600" text-anchor="middle">5 m vector</text>
+<text x="713" y="613" fill="#152C3E" font-size="18" font-weight="600" text-anchor="start">PN   /   Original pick 13.1 m    ·    Held out 8.44 m</text>
+<text x="42" y="679" fill="#152C3E" font-size="18" font-weight="600" text-anchor="start">North up    /    +X east, +Z south    /    Vectors ×6    /    Lines connect project controls only</text>
+<text x="42" y="714" fill="#152C3E" font-size="18" font-weight="400" text-anchor="start">Both images list 5 m accuracy. Dirt-road center picks can add several metres. Confidence and shared errors are unknown.</text>
+<text x="42" y="745" fill="#152C3E" font-size="18" font-weight="400" text-anchor="start">The 5 m arrow is a scale key. Neither capture provides an independent fifth point. No geometry moved.</text>
+<text x="42" y="792" fill="#4C6476" font-size="15" font-weight="400" text-anchor="start">Q01 visual checks   ·   Esri World Imagery / Wayback, Vantor / Maxar   ·   Project geodata © OpenStreetMap contributors, ODbL 1.0</text>
+</g>
+</svg>

@@ -1,22 +1,34 @@
 # Continue on the owner’s PC
 
-Copy this block for a local agent with Unity access.
+## Manual desktop walkthrough · [issue #46](https://github.com/rullina/map/issues/46)
+
+Use the District 19 Windows build, the [review sheet](District19/Walkthrough.html) and [camera controls](../README.md#open-the-model). Keep the matching sheet with each export. [District 18 evidence](District18/Desktop.md) describes the previous release.
 
 ```text
-Use Astra High or equivalent. Continue the supplied local Q01.14 project in an isolated copy. Record its revision. Follow AGENTS.md, docs/Q01/DISTRICT.md and docs/Q02/INTEGRATION.md. Review docs/Q01/YARDS.md. Read docs/Q04/DISTRICT.md. Use Tab to inspect the latest yards and U to compare the eastern block. Check both Kirova states with K. Respect all active property owners. Test both loading modes, replay the district crossings and check the new property against its sources. Continue T-01, T-06 and T-08 with the criteria below. Preserve the school baseline. Report open evidence and physical-input gaps. Keep this work local. Do not publish.
+Use Astra High. Follow AGENTS.md and the manual walkthrough in docs/NEXT.md.
+Review issue #46 locally with the District 19 Windows x64 Player, keyboard and mouse.
+Record revision, resolution and route. Separate movement defects from visual issues.
+Rank findings, list untested areas and ask the owner to set the next map priority.
+No map edits, claims or publishing. Keep Kvartal gameplay and destruction trials separate.
 ```
 
-Apply the [delegation rule](../AGENTS.md#assigned-work) from assignment, even before the `ВЗЯЛ` claim. If blocked, tell the owner and wait for a reassignment decision. Continue independent steps.
+1. Launch `Tavda.exe` without `-verifyTavda`. Compare June 2019 and June 2024 at 59 Kirova from the same pose. Inspect 57 separately. Return to the opening and check the original light.
+2. Open **Routes** → **Kirova · Q01 to Q02**. Cross and return. G follows terrain and can pass through walls. On clear ground, press P and test contacts along both approaches. Record blocked starts separately. Compare 63, 65 and 67 Kirova together, then 69 separately. Check all five Pushkina inspections and both sides of 6 Proletarskaya.
+3. Inspect the school approach and entrance at **Pushkina · Gate**, a parked vehicle at **Survey · School parking**, and trees at **Survey · School trees · July 2020**. Check scale, collision, visibility and transitions. Use F6 for a [provisional interior](Interiors/HANDOFF.md), Home to reset and Esc to check the return pose. I cycles separate school sketches. No doorway connection is verified.
+4. For each finding give the cell, address or ID, preset or XYZ and direction, date, layers, steps, expected and observed result, and a reproducible view.
 
 ## Completion criteria
 
-1. Use a separate clean copy of main. Record its SHA and Editor version. If the editor is unavailable or needs owner action, give the exact reason. Never open the main project with automatic version migration.
-2. In Unity Hub choose Add and select the root with Assets, Packages and ProjectSettings. Wait for Unity 6000.3.30f1 to restore URP 17.3.0. Open Assets/Scenes/TavdaMain.unity and press Play. The block appears only on Play. Run the editor menu check. Require both Pass 1/2 and Pass 2/2 without exceptions. Repeat after exiting Play. Check for one active Q01 with 12 child modules, no pink materials and no duplicates.
-3. Compare the opening view in Game and the built Player with the [Atlas view](views/fresh_bird.webp) at 1344 × 814. Record the `[Q01] Unity …` line and resolution. Facing north, east must be on the right. Test mouse rotation, A/D and all 47 district presets and 14 school-only presets. Test G on each grade and return to free flight. Each I switch must show one school variant. B toggles illustrative cars, sign and flower beds. V toggles vegetation. From **Pushkina · Gate**, approach until the left post clears the sign. Verify both lines, School 1 (**ШКОЛА 1**) and 29 Pushkina (**ПУШКИНА 29**), in Game and Player. Check ground under the wheels, shadows, windows and steps.
-4. The free camera passes through walls. In a temporary copy, add a PhysX test CharacterController with capsule and gravity. Record radius, step and slope. Traverse Pushkina → school approach → porch, the Rabochaya crossing, road edges, field and slope. For each issue record XYZ, direction, layer states, collider type, height difference and reproduction steps. Keep the test controller out of the clean scene. Detailed neighbors are unavailable, so crossing an outer edge cannot count as a pass.
-5. Compare Profiler results before and after V and B at identical positions, resolution and lighting. Record hardware, CPU/GPU times in ms when available, memory, triangles and draw calls over a stable series after warm-up. Disabling vegetation with V is an experiment. Do not automatically remove vegetation.
-6. Save anonymized evidence in docs/Q01, including overhead, eye-level entrance, slope, field and section views. Fix the cause and retest. For proven results, update facts and status in map/atlas.json and map/progress.json, add an event, run `python map/build.py` and `python tools/verify.py`. Attach a ZIP or patch. Never commit Library, Temp, IDE caches or secrets. If evidence is incomplete, report partial results and keep the task open.
+Deliver a local route summary with ranked findings, untested areas and the owner’s decision or pending status. Only the owner can accept the appearance. Follow [assignment rules](../AGENTS.md#assigned-work) even before a claim. If blocked, report it, await reassignment and continue independent work.
 
-7. Only during final checklist review follow [Delivery](AGENT_TASKS.md#delivery). Record unresolved cases before sign-off.
+## Separate technical replay for the integrator
 
-After technical verification, you may resume [reference research](LOCAL_AGENT.md).
+Use a clean isolated copy of the assigned revision. Use Unity 6000.3.30f1 and URP 17.3.0. Record the SHA, actual versions and resolution. Never migrate the main project. If blocked, record the exact reason. Follow the [desktop procedure](District19/Desktop.md) with fresh logs.
+
+- Start Play in `Assets/Scenes/TavdaMain.unity`. Run `Tavda3D.TavdaDesktopReview.Begin()` before moving. Wait for a fresh `Review/result.txt` with `PASS`, then run `Tavda3D.TavdaDistrictCheck.Run()` in Play. Require both Q01 rebuilds, 12 modules, both loading modes, valid shaders and zero traversal failures. Stop Play after the result.
+- Run the documented Win64 verification in a visible, unobstructed window without input. Require exit 0, PASS, 35 camera renders and the separate HUD framebuffer `Screen.png`. Compare matched Editor and Player views for orientation, gate lettering, rear wall and wheel contact. Check that each restored opening matches its original byte for byte.
+- **District18 reference, 27 December 2026** · Offline checks covered 38 internal borders and 164 shared exits. The Editor covered 24 cells, 208 views and 328 legs over 78,720 steps. Both runtimes passed six property inspections, six light samples and 105 interior visits and resets. Earlier five-cell and 207-view reports cover older revisions.
+- After additions, compare the assigned [district](../Assets/StreamingAssets/quarters/district.json) and [property](../Assets/StreamingAssets/Details/parcels.json) manifests with the runtime menus and test expectations. Identify each property by ID and date. Check direct switches, paired geometry and collision, an unchanged neighbor and restoration. Report new counts separately.
+- For T-01, T-06 and T-08 keep full porch-to-street PhysX traversal, outer links, fence contacts and performance budgets open until measured. Record controller dimensions, step, slope and contact gaps. Profile first use and warmed B/V comparisons at fixed pose, light and resolution. Record hardware, CPU/GPU times, memory, triangles and draw calls where available.
+
+Send anonymized evidence and gaps to the integrator. Follow the [workflow](WORKFLOW.md) for authorized changes and [delivery rules](AGENT_TASKS.md#delivery) only at final review. Recommend Astra High for cross-cell integration.

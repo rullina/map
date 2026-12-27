@@ -22,6 +22,7 @@ namespace Tavda3D
         public bool NeighborhoodDetail { get; private set; } = true;
         public void ShowNeighborhoods(bool enabled)
         {
+            if (!enabled) Studies?.LeaveReplacedLayer(false);
             NeighborhoodDetail=enabled;
             foreach(var area in Neighborhoods) area.Show(enabled);
             Physics.SyncTransforms();
@@ -31,8 +32,10 @@ namespace Tavda3D
         public void ShowEast(bool detailed)
         {
             if (East == null) return;
+            if (!detailed) Studies?.LeaveEastLayer();
             EastDetailed = detailed;
             East.Show(detailed);
+            Physics.SyncTransforms();
         }
         GameObject proxies;
         public bool Detailed { get; private set; } = true;
@@ -40,6 +43,7 @@ namespace Tavda3D
         public void ShowKirova(bool detailed)
         {
             if (!Kirova) return;
+            if (!detailed) Studies?.LeaveReplacedLayer(true);
             Detailed = detailed;
             if (detailed) proxies.SetActive(false);
             Kirova.gameObject.SetActive(detailed);
@@ -76,6 +80,7 @@ namespace Tavda3D
             {
                 sun.transform.rotation = Quaternion.LookRotation(-(Vector3)sky.GetVector("_SunDir"));
                 Daylight = new TavdaDaylight(sun, sky);
+                Daylight.SkyChanged += () => Studies?.BindPaneSky(sky);
             }
             if (Kirova)
             {
@@ -307,6 +312,7 @@ namespace Tavda3D
                 sky.SetTexture("_Daylight", panorama);
                 RenderSettings.skybox=sky;
             }
+            studies.BindPaneSky(sky);
             var cam=Camera.main?.GetComponent<TavdaFreeCameraController>();
             if (cam == null) return;
             cam.DisplaySection=level=>{

@@ -10,3 +10,4 @@ Assets/StreamingAssets/**/*.json text eol=lf
 *.blend binary
 *.glb binary
 *.fbx binary
+docs/District19/Q01/clearance.json text eol=lf

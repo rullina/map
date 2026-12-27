@@ -1,0 +1,218 @@
+{
+  "base": "308c627be6149702612258d82ec5e3fb83acad2b",
+  "east": {
+    "decision": "Retain shared post once. Preserve the pale strip. Only P31A may mask tree 252.",
+    "legacy_dark_5466_5476": {
+      "world_bounds": [
+        [
+          -1124.8335723876953,
+          35.21813000535965,
+          -277.7511215209961
+        ],
+        [
+          -1124.7090225219727,
+          36.782579971313474,
+          -277.62657165527344
+        ]
+      ],
+      "xyz_f64_sha256": "f912637932de6431aa0ed4583666886b58feaaa31dc73321c22bb9096590140c"
+    }
+  },
+  "epoch": "2024-09",
+  "feature": "274846129",
+  "indexing": "Zero-based faces within each original material. GLB collision uses importer primitive order. Stops exclusive.",
+  "neighboring_mask_intersection_counts": {
+    "P31A": 0,
+    "P33": 0,
+    "Q01": 0,
+    "Q01P": 0
+  },
+  "plan_gaps_m": {
+    "combined_hull_to_P31A": 0.9079065884746119,
+    "combined_hull_to_P33": 23.349787413412923,
+    "combined_hull_to_Q01": 7.71751495368016,
+    "combined_hull_to_Q01P": 19.750885755981056,
+    "east_post_to_P31A_collision": 0.02764673799951937,
+    "east_post_to_P31A_glb": 0.026514848335542903,
+    "east_post_to_P31_collision": 3.9518844127401116,
+    "east_post_to_P31_glb": 1.6796898906349067,
+    "west_steel_without_post_to_P31_collision": 0.04322683476474613,
+    "west_steel_without_post_to_P31_glb": 0.033726717851607864
+  },
+  "retained_projected_contacts": {
+    "plants-gate.bytes/foliage_green/glb": {
+      "components": [
+        "Y04"
+      ],
+      "faces": [
+        4710,
+        4711,
+        4713,
+        4716,
+        4718,
+        4719,
+        4734,
+        4736,
+        4737,
+        4758,
+        4759,
+        4761
+      ],
+      "min_y_gap_lower_bound_m": 3.4633333683013916
+    },
+    "plants-strip.bytes/foliage_green/glb": {
+      "components": [
+        "Y04"
+      ],
+      "faces": [
+        5730,
+        5731,
+        5733,
+        5736,
+        5738,
+        5739,
+        5754,
+        5756,
+        5757,
+        5778,
+        5779,
+        5781
+      ],
+      "min_y_gap_lower_bound_m": 3.4633333683013916
+    },
+    "q01_static_details.bytes/metal_fence_dark/collision": {
+      "components": [
+        "F01"
+      ],
+      "faces": [
+        5550,
+        5551,
+        5552,
+        5553,
+        5554,
+        5555
+      ]
+    },
+    "q01_static_details.bytes/metal_fence_dark/glb": {
+      "components": [
+        "F01",
+        "Y04"
+      ],
+      "faces": [
+        5546,
+        5547,
+        5550,
+        5551,
+        5552,
+        5553,
+        5554,
+        5555
+      ]
+    },
+    "q01_vegetation.bytes/foliage_green/glb": {
+      "components": [
+        "Y04"
+      ],
+      "faces": [
+        6036,
+        6037,
+        6039,
+        6042,
+        6044,
+        6045,
+        6060,
+        6062,
+        6063,
+        6084,
+        6085,
+        6087
+      ],
+      "min_y_gap_lower_bound_m": 3.4633333683013916
+    }
+  },
+  "scope": "World metres XYZ, yaw 0. All Q01 modules except ground. Vegetation buffers tested independently.",
+  "sha256": {
+    "Assets/Scripts/Tavda/TavdaQuarterMesh.cs": "ba9bb5128ed615e6e5b9454be564ad79d83e38734b4e9e1212552d6e0a182baa",
+    "Assets/Scripts/Tavda/TavdaWorldBootstrap.cs": "6ce824efd15f4f35cd0613984d2750eb0671fee839c0894fed19a4f56277a3bf",
+    "Assets/StreamingAssets/Details/plants-gate.bytes": "2d4e511c676f06972931885bbf4a32fe97a84d715393816d057119a6c9667857",
+    "Assets/StreamingAssets/Details/plants-strip.bytes": "dd5eb6fe9a48eb5a7ff3a5e71baab5925e225781687eac1038265a5c3decf4c7",
+    "Assets/StreamingAssets/quarters/q01_floor_1.bytes": "54ede66a4ed65e30a5f21ae5cadb9c4c4629e0fd7088084430c6eb4c5cdc9ac8",
+    "Assets/StreamingAssets/quarters/q01_floor_2.bytes": "9e10b322ea7c00de121536fbc7f47d4d399a87233d01794e744e33c6c66ba1f7",
+    "Assets/StreamingAssets/quarters/q01_g1_school1.bytes": "a356af2eba094cf1a60f97904d9d71dc6ea3c87c843e61457aa6f9551ba003a8",
+    "Assets/StreamingAssets/quarters/q01_g2_nw_row.bytes": "6de0a2bbe632d75008b48fedec8410218ec55fa8b3cf69d44206d1c7bbb4ccff",
+    "Assets/StreamingAssets/quarters/q01_g3_ne_row.bytes": "858c566f60a209442d7d4a05871b8ac93dfaafe6a4fb93e768ef3d93bf8987c0",
+    "Assets/StreamingAssets/quarters/q01_g4_east_row.bytes": "9000bb22d765be4fa6b453a2012730ee70b7a4799567dd8a571106a2ae88cc35",
+    "Assets/StreamingAssets/quarters/q01_g5_sw_row.bytes": "6ed5bdbde415a3ca8fafe593dc8b86d3bcc7902ae0bc42ce3a4370633db8e9c9",
+    "Assets/StreamingAssets/quarters/q01_optional.bytes": "33ed737bb6f4ef269d7d4180be6e3179e9a4c0ed443843031d74d5c707a9066c",
+    "Assets/StreamingAssets/quarters/q01_override.json": "a14722b5acf443df0b8a00ebd534e3036b33cce5905e39e8a20c6bb858257043",
+    "Assets/StreamingAssets/quarters/q01_roads_seams_nw.bytes": "f26f8e2dda3f4dd33570c814e5e2a0cdc6f71e9d07d0b35fca6087838dd8c08c",
+    "Assets/StreamingAssets/quarters/q01_static_details.bytes": "a3234c146b875af37c3f23a5a8abd1145673b4a7227a9499f2a55392341b3c98",
+    "Assets/StreamingAssets/quarters/q01_vegetation.bytes": "b5ea636f6536c291261f0884c2c3dec88a9ba99c4e9ee2247c5e976233ade508",
+    "Model16/P31/P31-274846129-solid.glb": "1e7b6a693627f19a7d71fbf891fcaedc68cd7480399099f5235aa0e285b26d3c",
+    "Model16/P31/P31-274846129.glb": "1eb4219ec6c03be109a27ff7239c00c4891845ff38e3e03976cc3813237cab20",
+    "Model16/P31/placement.json": "c23bc8db392fa255070f7a100a327d4ece70ad81fefb2a3abdf826bbff86803d",
+    "Model16/P31/suppression.json": "2ed86021281404c4b4a4031330a76574b798f2052190395b2ac621c48ea0e48a",
+    "Model16/P31A/P31A-274846130-solid.glb": "6dbc003bab50cacbd14f7ba57b19ae979c50becdfb6c75718b819b4f382870aa",
+    "Model16/P31A/P31A-274846130.glb": "39cc0c567aacbc5acefb62ee1007e0addec760e8c81766badb62d2769aec8fae",
+    "Model16/P31A/placement.json": "618f0b4dc36ac2ee3187e28948bd01331be8db7811b5d1b7702212b52c9a370c",
+    "Model16/P31A/suppression.json": "f71b50be2e2c8af4434553adf01f66b12b786295c6240d023656344acabe0f52",
+    "Model16/P33/P33-274846134-solid.glb": "f6d95766fbe472af4ace08b9c34c4c9c9ce987e775f4ca9ed786fee79313aa50",
+    "Model16/P33/P33-274846134.glb": "9e1b36cb42b7dec4f7f2afae239d3c7e530560731dc407669d99ec90b076ed56",
+    "Model16/P33/placement.json": "78dd27db758031ccc65c9e800a8e430e77a67dcbebb93cc114c5fee7089cd0f7",
+    "Model16/P33/suppression.json": "0c4f769e06a48ec55ac41d990f2faaf0763b5a13738e4aa1d433ba0f54568970",
+    "Model16/Q01/Q01-274846178-solid.glb": "b6f84e0c26df39d2bb814ceace8c93376a9eb63e4f71f6b35e88075191ef4c7f",
+    "Model16/Q01/Q01-274846178.glb": "f1954595e23ab6722db5664f96c2af806042d3c846caf78ca1c82f0d7fb163fd",
+    "Model16/Q01/placement.json": "4c15f923ad4784a7ff52b5aee30b2c163705bd33f4da312a9cb2f4917ec45b1f",
+    "Model16/Q01/suppression.json": "c6013fd8f917057ec22af0a2dd0eb1340904adc8e1ddb437859593142d47da7f",
+    "Model16/Q01P/Q01P-274846184-solid.glb": "30f687261f65812724f4cec4d6edc22eb10c8077503fc1d0f5a2647c26f4cf8d",
+    "Model16/Q01P/Q01P-274846184.glb": "e922536d5dea0e8f6977d25d66a0069ce28a444c7e7741edd187a80e3fb34d60",
+    "Model16/Q01P/placement.json": "f1c739f75c864d912559f4e6ddb38a3e3ec54c6e57fcb6c732e43ef1a5d632a0",
+    "Model16/Q01P/suppression.json": "2ac651fb620f755be4888545d6a227e74427fadcc1ded9c7818bf77630efe3b5",
+    "tools/District15/geometry.py": "11c5827f33d50cb9c5bd86e7eae2ccb9b59fa6b86b94d39d240b0c1109132dde",
+    "tools/District15/probe.py": "8d71d78b259bad21d6f52f38b37b82012a6524eec6c82755a5a6a45802d80735"
+  },
+  "west": {
+    "P31_F01_collision_760_772": {
+      "world_bounds": [
+        [
+          -1144.305347442627,
+          35.509812861680984,
+          -283.6162060546875
+        ],
+        [
+          -1144.1975655555725,
+          36.85981285572052,
+          -283.50981700897216
+        ]
+      ],
+      "xyz_f64_sha256": "1fbdf8b4945cd4d70a61f740af70b8b80cfabaf286cf5c6670137337c41fd9cc"
+    },
+    "decision": "Hold west join. Keep original until HQ resolves intersecting uprights and adjacent steel [1056,1062) end gap.",
+    "interior_xyz": [
+      -1144.2922574527674,
+      36.18481285870075,
+      -283.56823033332824
+    ],
+    "joint_plan_m2": 0.0004890266827913564,
+    "legacy_dark_5546_5556": {
+      "world_bounds": [
+        [
+          -1144.4029083251953,
+          35.39921000397205,
+          -283.6319122314453
+        ],
+        [
+          -1144.2783584594727,
+          37.23520000076294,
+          -283.50736236572266
+        ]
+      ],
+      "xyz_f64_sha256": "661dd5a95398d5c33fee438e71d26ca9e9d220f00b8e7f21d09e84ea28d77974"
+    },
+    "prism_overlap_m3": 0.0006601860188535049,
+    "y_interval_m": [
+      35.509812861680984,
+      36.85981285572052
+    ]
+  }
+}

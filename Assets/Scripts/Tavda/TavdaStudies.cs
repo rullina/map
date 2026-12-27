@@ -30,6 +30,7 @@ namespace Tavda3D
         [Serializable] class Shape
         {
             public string file;
+            public string sha256 = string.Empty;
             public int vertices,triangles;
             public Surface[] materials;
             public float[] low,high;
@@ -88,12 +89,47 @@ namespace Tavda3D
         readonly List<UObject> owned=new List<UObject>();
         readonly string path=Path.Combine(Application.streamingAssetsPath,"Details");
         Shader surface;
+        readonly List<Material> panes = new List<Material>();
+        Material paneSky;
+
+        // These exterior panes have opaque backing. Keep other finishes and openings unchanged.
+        static bool ReflectsSky(Shape shape, Surface s)
+        {
+            if (s.leaf || s.both || s.cutoff != 0) return false;
+            return (shape.file == "K59-274846205.bytes" && s.name == "K59 Glass") ||
+                   (shape.file == "Q02-274846201.bytes" &&
+                    (s.name == "K57 Glaze0" || s.name == "K57 Glaze1" || s.name == "K57 Glaze2"));
+        }
+
+        internal void BindPaneSky(Material sky)
+        {
+            paneSky = sky;
+            foreach (var pane in panes) ApplyPaneSky(pane);
+        }
+
+        void ApplyPaneSky(Material pane)
+        {
+            if (!paneSky)
+            {
+                pane.DisableKeyword("_TAVDA_PANE");
+                return;
+            }
+            pane.SetTexture("_Daylight", paneSky.GetTexture("_Daylight"));
+            pane.SetColor("_HorizonColor", paneSky.GetColor("_HorizonColor"));
+            pane.SetColor("_GroundColor", paneSky.GetColor("_GroundColor"));
+            pane.SetVector("_SunDir", paneSky.GetVector("_SunDir"));
+            pane.SetFloat("_SolarPreview", paneSky.GetFloat("_SolarPreview"));
+            pane.EnableKeyword("_TAVDA_PANE");
+        }
+
         Transform original59, historical59;
 
         T Own<T>(T item) where T:UObject { owned.Add(item); return item; }
         public void Release()
         {
             foreach (var obj in owned) if (obj) UObject.Destroy(obj);
+            panes.Clear();
+            paneSky = null;
             owned.Clear();
             images.Clear();
         }
@@ -133,6 +169,18 @@ namespace Tavda3D
                 m.SetTexture("_Normal",Picture(s.normal,true));
                 m.SetFloat("_Relief",1);
             }
+            if (shape.file == "K63-274846219.bytes" && s.name == "K63 Parcel")
+            {
+                if (s.indices != 216 || shape.sha256 != "b64ec88d17b9f5af37b89e1c402263ee4eee43b9f045ba8b7a4729214b902f10")
+                    throw new InvalidDataException("Check 63 Kirova parcel UVs");
+                // 43 m atlas. Match the street edge without darkening the rear soil.
+                m.SetVector("_GrassEdge", new Vector4(43f, 3.47f, .18f, 1.35f));
+            }
+            if (ReflectsSky(shape, s))
+            {
+                panes.Add(m);
+                ApplyPaneSky(m);
+            }
             return m;
         }
         static readonly VertexAttributeDescriptor[] Layout={
@@ -141,6 +189,36 @@ namespace Tavda3D
             new VertexAttributeDescriptor(VertexAttribute.Color,VertexAttributeFormat.UNorm8,4),
             new VertexAttributeDescriptor(VertexAttribute.TexCoord0,VertexAttributeFormat.Float32,2)
         };
+        // The street strips hide obsolete driveways. Only the front triangles use
+        // district ground. Keep the original yard materials and collision meshes.
+        void MatchFrontGrass(Shape s, Mesh mesh, ref Material[] materials)
+        {
+            bool west = s.file == "K65-274846224.bytes";
+            if (!west && s.file != "K67-274846228.bytes") return;
+            string hash = west ? "63a3a904534c13fd3027ad067be569c70b52422b37dedd1c226ed613978848cc"
+                               : "38179b117ce8e2f369524ff884578de41c86f3ba6fc9118dc319968bb0f70646";
+            string name = west ? "65 Lawn" : "67 | Turf";
+            int index = Array.FindIndex(s.materials, m => m.name == name);
+            int front = 3 * (west ? 51 : 408);
+            if (s.sha256 != hash || index < 0 || s.materials[index].indices != (west ? 270 : 1608))
+                throw new InvalidDataException("Check street and garden ranges in " + s.file);
+
+            var strip = mesh.GetSubMesh(index);
+            var garden = strip;
+            strip.indexCount = front;
+            garden.indexStart += front;
+            garden.indexCount -= front;
+            int extra = materials.Length;
+            mesh.subMeshCount = extra + 1;
+            mesh.SetSubMesh(index, garden, MeshUpdateFlags.DontRecalculateBounds);
+            mesh.SetSubMesh(extra, strip, MeshUpdateFlags.DontRecalculateBounds);
+            Array.Resize(ref materials, extra + 1);
+            var grass = Own(TavdaGround.Create("terrain_grass"));
+            // The district wear mask still paints drives ending at the new palings.
+            grass.SetTexture("_Coverage", Texture2D.blackTexture);
+            materials[extra] = grass;
+        }
+
         MeshRenderer Attach(Transform root,Shape s,bool solid,bool collisionOnly=false)
         {
             byte[] data=File.ReadAllBytes(FilePath(s.file));
@@ -177,6 +255,7 @@ namespace Tavda3D
                 start+=count;
             }
             if (start!=ni) throw new InvalidDataException(s.file);
+            if (!collisionOnly) MatchFrontGrass(s,mesh,ref materials);
             mesh.bounds=bounds;
             var part=new GameObject(Path.GetFileNameWithoutExtension(s.file));
             part.transform.SetParent(root,false);
@@ -258,6 +337,9 @@ namespace Tavda3D
             }
             if (row)
             {
+                parcelLit=lit; parcelTri=tri; parcelMaterials=cache; parcelMeshes=meshes;
+                ReplaceN2Visual(row);
+                verge57=CreateVerge57(row);
                 ReadParcels(group,row);
                 var west=group.Find("Q23/q23_trees");
                 if (!west || west.GetComponent<Collider>()) throw new InvalidDataException("Q23 tree part changed");
@@ -310,6 +392,7 @@ namespace Tavda3D
             HideParcel();
             Current=frame;
             Enabled=enabled;
+            SelectVerge(false);
             foreach (var pair in replacements)
             {
                 bool visible=true;

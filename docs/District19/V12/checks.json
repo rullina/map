@@ -1,0 +1,326 @@
+{
+  "revision": "308c627be6149702612258d82ec5e3fb83acad2b",
+  "editable_source": "T12/T12.blend",
+  "blend_sha256": "944f59093830d61ecca4721b2e963070c86e6ae0025436a41d9ec0165dbeabf8",
+  "selection": {
+    "mode": "outline",
+    "enabled_frame": 6,
+    "solid": false
+  },
+  "june_2019_gate_xz_fits_m": [
+    {
+      "L": [
+        -1136.1179,
+        -169.13396
+      ],
+      "P": [
+        -1135.44865,
+        -169.76076
+      ],
+      "M": [
+        -1134.72217,
+        -169.5921
+      ],
+      "R": [
+        -1133.88196,
+        -169.5115
+      ],
+      "E": [
+        -1133.45411,
+        -169.84748
+      ],
+      "T": [
+        -1133.00687,
+        -168.30748
+      ],
+      "Gap": [
+        -1134.95362,
+        -170.19905
+      ],
+      "R2": [
+        -1133.46816,
+        -170.00057
+      ]
+    },
+    {
+      "L": [
+        -1136.31751,
+        -168.94392
+      ],
+      "P": [
+        -1135.67426,
+        -169.53551
+      ],
+      "M": [
+        -1134.97584,
+        -169.36126
+      ],
+      "R": [
+        -1134.169,
+        -169.27001
+      ],
+      "E": [
+        -1133.75878,
+        -169.58622
+      ],
+      "T": [
+        -1133.32865,
+        -168.09803
+      ],
+      "Gap": [
+        -1135.19877,
+        -169.94879
+      ],
+      "R2": [
+        -1133.77238,
+        -169.73367
+      ]
+    },
+    {
+      "L": [
+        -1135.90277,
+        -169.34751
+      ],
+      "P": [
+        -1135.20533,
+        -170.0131
+      ],
+      "M": [
+        -1134.44843,
+        -169.85115
+      ],
+      "R": [
+        -1133.572,
+        -169.78283
+      ],
+      "E": [
+        -1133.12497,
+        -170.14062
+      ],
+      "T": [
+        -1132.6592,
+        -168.54487
+      ],
+      "Gap": [
+        -1134.68909,
+        -170.47892
+      ],
+      "R2": [
+        -1133.13951,
+        -170.2998
+      ]
+    }
+  ],
+  "crowns": [
+    {
+      "id": "T12-S1",
+      "epoch": "2024-09-20",
+      "origin_xyz_m": [
+        -1127.86471,
+        36.8578,
+        -209.36396
+      ],
+      "yaw_deg": 0,
+      "support_id": null,
+      "stem_base_xyz_m": null,
+      "disposition": "hold",
+      "glb_sha256": "8e3c63f3ded837f758e00096172a3efc66f77a2266bd6e1260cce02c060275d8",
+      "tvd1_sha256": "e984de54014decc96e795071eb72a4b418d8ab31853f27c493ffcccb7ab51459",
+      "vertices": 81968,
+      "triangles": 81968,
+      "q02_vertices": 0,
+      "q02_overhang_m": 0.0,
+      "pivot_minus_surface_m": 1.1e-06,
+      "max_walk_surface_delta_m": 3e-07,
+      "min_vertex_gap_m": 0.81179,
+      "all_faces_gap_lower_bound_m": 0.78479,
+      "gate_tip_hull_distance_m": 37.2712,
+      "other_hull_distances_m": {
+        "T02-E03": 37.5128,
+        "T02-N01": 50.8237,
+        "T02-N02": 51.6696,
+        "T02-SM1": 14.579
+      }
+    },
+    {
+      "id": "T12-S2",
+      "epoch": "2024-09-20",
+      "origin_xyz_m": [
+        -1123.75586,
+        36.92793,
+        -207.94174
+      ],
+      "yaw_deg": 0,
+      "support_id": null,
+      "stem_base_xyz_m": null,
+      "disposition": "hold",
+      "glb_sha256": "f7fdc55a88f2eb10b65658787a4b22c8fa0437f149d6fc5b4e557b836a408dee",
+      "tvd1_sha256": "93a0b2c3e13e43daa232b9a645ab29d2c1e5509bd7fc1e440a467abe85d68bc7",
+      "vertices": 68152,
+      "triangles": 68152,
+      "q02_vertices": 0,
+      "q02_overhang_m": 0.0,
+      "pivot_minus_surface_m": -7e-07,
+      "max_walk_surface_delta_m": 3e-07,
+      "min_vertex_gap_m": 1.09855,
+      "all_faces_gap_lower_bound_m": 1.08978,
+      "gate_tip_hull_distance_m": 36.9766,
+      "other_hull_distances_m": {
+        "T02-E03": 37.2449,
+        "T02-N01": 49.7144,
+        "T02-N02": 50.3927,
+        "T02-SM1": 10.2702
+      }
+    },
+    {
+      "id": "T12-S3",
+      "epoch": "2024-09-20",
+      "origin_xyz_m": [
+        -1119.80505,
+        36.99027,
+        -206.67755
+      ],
+      "yaw_deg": 0,
+      "support_id": null,
+      "stem_base_xyz_m": null,
+      "disposition": "hold",
+      "glb_sha256": "11f49049be5306fd2f20b691c0954c73d9f761493f7a532e9ee2ca8494e38a9b",
+      "tvd1_sha256": "023ad378901d02a149e593441f0d33f6409e8c0626aa840a08c86ff578582bdd",
+      "vertices": 64816,
+      "triangles": 64816,
+      "q02_vertices": 8132,
+      "q02_overhang_m": 0.7282,
+      "pivot_minus_surface_m": 2e-07,
+      "max_walk_surface_delta_m": 3e-07,
+      "min_vertex_gap_m": 1.40292,
+      "all_faces_gap_lower_bound_m": 1.40292,
+      "gate_tip_hull_distance_m": 37.4552,
+      "other_hull_distances_m": {
+        "T02-E03": 37.7495,
+        "T02-N01": 48.9741,
+        "T02-N02": 49.4874,
+        "T02-SM1": 5.8996
+      }
+    },
+    {
+      "id": "T12-W1",
+      "epoch": "2024-09-20",
+      "origin_xyz_m": [
+        -1134.18601,
+        36.4396,
+        -214.42073
+      ],
+      "yaw_deg": 0,
+      "support_id": null,
+      "stem_base_xyz_m": null,
+      "disposition": "hold",
+      "glb_sha256": "8822d1a039b3abbe08531373ef136e5ce32bad50ae827d2a29876eb11b3aa200",
+      "tvd1_sha256": "8e67ddaeb915767ef9b1d32e664d8b434f860df45f13b3360a976d96a06bcdc1",
+      "vertices": 144504,
+      "triangles": 144504,
+      "q02_vertices": 0,
+      "q02_overhang_m": 0.0,
+      "pivot_minus_surface_m": -6.7e-06,
+      "max_walk_surface_delta_m": 2e-07,
+      "min_vertex_gap_m": 0.29942,
+      "all_faces_gap_lower_bound_m": 0.17871,
+      "gate_tip_hull_distance_m": 41.4346,
+      "other_hull_distances_m": {
+        "T02-E03": 41.4854,
+        "T02-N01": 56.1036,
+        "T02-N02": 57.1002,
+        "T02-SM1": 19.9944
+      }
+    },
+    {
+      "id": "T12-W2",
+      "epoch": "2024-09-20",
+      "origin_xyz_m": [
+        -1133.23781,
+        35.99924,
+        -224.8503
+      ],
+      "yaw_deg": 0,
+      "support_id": null,
+      "stem_base_xyz_m": null,
+      "disposition": "hold",
+      "glb_sha256": "b0b149609ddd8cd08c6663b1a7564ec6d6257fcdba4569b20caef23dee30f5eb",
+      "tvd1_sha256": "173b3f76bcdd73d831a815691399a2d9a075c7e19afa917ffd2f702faeca9c8c",
+      "vertices": 188632,
+      "triangles": 188632,
+      "q02_vertices": 0,
+      "q02_overhang_m": 0.0,
+      "pivot_minus_surface_m": 0.0,
+      "max_walk_surface_delta_m": 2e-07,
+      "min_vertex_gap_m": 0.65597,
+      "all_faces_gap_lower_bound_m": 0.54228,
+      "gate_tip_hull_distance_m": 51.4344,
+      "other_hull_distances_m": {
+        "T02-E03": 51.5469,
+        "T02-N01": 65.757,
+        "T02-N02": 66.6984,
+        "T02-SM1": 25.8219
+      }
+    },
+    {
+      "id": "T12-N1",
+      "epoch": "2024-09-20",
+      "origin_xyz_m": [
+        -1130.39323,
+        35.99924,
+        -234.3317
+      ],
+      "yaw_deg": 0,
+      "support_id": null,
+      "stem_base_xyz_m": null,
+      "disposition": "hold",
+      "glb_sha256": "a4dd9151b6bb3769c4714abd229865dbd3ad609116d7e06d2a4fd59fa3a195a1",
+      "tvd1_sha256": "a76d7e6ed4574d3035809ba41cdce37016dea50990a9214126221e91fc679b83",
+      "vertices": 95048,
+      "triangles": 95048,
+      "q02_vertices": 0,
+      "q02_overhang_m": 0.0,
+      "pivot_minus_surface_m": 0.0,
+      "max_walk_surface_delta_m": 0.0,
+      "min_vertex_gap_m": 0.72068,
+      "all_faces_gap_lower_bound_m": 0.72068,
+      "gate_tip_hull_distance_m": 61.9335,
+      "other_hull_distances_m": {
+        "T02-E03": 62.0847,
+        "T02-N01": 75.9255,
+        "T02-N02": 76.7771,
+        "T02-SM1": 32.0058
+      }
+    },
+    {
+      "id": "T12-N2",
+      "epoch": "2024-09-20",
+      "origin_xyz_m": [
+        -1127.54864,
+        35.99924,
+        -230.53914
+      ],
+      "yaw_deg": 0,
+      "support_id": null,
+      "stem_base_xyz_m": null,
+      "disposition": "hold",
+      "glb_sha256": "10ec3e04bf5d9f79fff2dacc5b57fd900de8961a5f4c5b1b9c8e2ced704aac3f",
+      "tvd1_sha256": "98769ed713c44140bb1889b5fc48ccecf630fb391113c4c90e124a522c899f91",
+      "vertices": 82208,
+      "triangles": 82208,
+      "q02_vertices": 0,
+      "q02_overhang_m": 0.0,
+      "pivot_minus_surface_m": 0.0,
+      "max_walk_surface_delta_m": 0.0,
+      "min_vertex_gap_m": 0.42216,
+      "all_faces_gap_lower_bound_m": 0.42216,
+      "gate_tip_hull_distance_m": 58.0259,
+      "other_hull_distances_m": {
+        "T02-E03": 58.2461,
+        "T02-N01": 71.6307,
+        "T02-N02": 72.4138,
+        "T02-SM1": 26.9802
+      }
+    }
+  ]
+}

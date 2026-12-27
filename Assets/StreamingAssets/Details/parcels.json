@@ -2418,6 +2418,6675 @@
     "degenerate": 0,
     "opposed": 0
    }
+  },
+  {
+   "id": "Q14-274846259",
+   "address": "81 Kirova Street, Tavda",
+   "epoch": "2026-07",
+   "world_xyz": [
+    -700.4898429072097,
+    36.999008,
+    -44.27176148844417
+   ],
+   "front_eye": [
+    -708.5104751714642,
+    38.719008,
+    -18.432642459931415
+   ],
+   "target": [
+    -703.30485524343,
+    39.789008,
+    -37.179485425210984
+   ],
+   "cell": "Q14",
+   "verticalFov": 47,
+   "glb": {
+    "file": "Q14-274846259.bytes",
+    "vertices": 162726,
+    "triangles": 81804,
+    "materials": [
+     {
+      "name": "81 Base",
+      "albedo": "240b63f1338fee34d392c336.bytes",
+      "normal": "dd3aa6dd78cf26961e11c66b.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8600000143051147,
+      "both": false,
+      "leaf": false,
+      "indices": 5544
+     },
+     {
+      "name": "81 Silk",
+      "albedo": "f00cb4281c3389f017e1b451.bytes",
+      "normal": "3e7cb80193c9656e62aa7442.bytes",
+      "cutoff": 0,
+      "metallic": 0.05999999865889549,
+      "rough": 0.46000000834465027,
+      "both": false,
+      "leaf": false,
+      "indices": 16596
+     },
+     {
+      "name": "81 Frame",
+      "albedo": "991eaa194c28ba8c03c958cb.bytes",
+      "normal": "4b87e83db3d8c04af29bfbb2.bytes",
+      "cutoff": 0,
+      "metallic": 0.05000000074505806,
+      "rough": 0.3700000047683716,
+      "both": false,
+      "leaf": false,
+      "indices": 91476
+     },
+     {
+      "name": "81 Zinc",
+      "albedo": "d96f4edea0b848ed080b4fbf.bytes",
+      "normal": "9f6920e1fa17132384ccff1f.bytes",
+      "cutoff": 0,
+      "metallic": 0.49000000953674316,
+      "rough": 0.44999998807907104,
+      "both": false,
+      "leaf": false,
+      "indices": 42936
+     },
+     {
+      "name": "81 Ochre",
+      "albedo": "87ca9ae7ece2bb811becab06.bytes",
+      "normal": "da25ab651e71d435e13e16c7.bytes",
+      "cutoff": 0,
+      "metallic": 0.11999999731779099,
+      "rough": 0.5400000214576721,
+      "both": false,
+      "leaf": false,
+      "indices": 1980
+     },
+     {
+      "name": "81 Iron",
+      "albedo": "64266c176324e35efdcea51d.bytes",
+      "normal": "cfeae8d9a451255340f22557.bytes",
+      "cutoff": 0,
+      "metallic": 0.4300000071525574,
+      "rough": 0.47999998927116394,
+      "both": false,
+      "leaf": false,
+      "indices": 18684
+     },
+     {
+      "name": "81 Pale",
+      "albedo": "73aeb6917c4fc1df0de209ac.bytes",
+      "normal": "7368c8799f27090dc37c1dc6.bytes",
+      "cutoff": 0,
+      "metallic": 0.09000000357627869,
+      "rough": 0.7099999785423279,
+      "both": false,
+      "leaf": false,
+      "indices": 360
+     },
+     {
+      "name": "81 Shade",
+      "albedo": "33069e3f3b239b0508bb179d.bytes",
+      "normal": "1d9102f4f8b2eda405b39144.bytes",
+      "cutoff": 0,
+      "metallic": 0.18000000715255737,
+      "rough": 0.5299999713897705,
+      "both": false,
+      "leaf": false,
+      "indices": 14256
+     },
+     {
+      "name": "81 Seal",
+      "albedo": "664a02abe37baa4c3bbf6195.bytes",
+      "normal": "629a0640aaba52cd7b32e825.bytes",
+      "cutoff": 0,
+      "metallic": 0.09000000357627869,
+      "rough": 0.6700000166893005,
+      "both": false,
+      "leaf": false,
+      "indices": 1944
+     },
+     {
+      "name": "81 Glass",
+      "albedo": "1f5438947bc2de64de365690.bytes",
+      "normal": "0bfa57c48a7936f59837c6cf.bytes",
+      "cutoff": 0,
+      "metallic": 0.33000001311302185,
+      "rough": 0.1899999976158142,
+      "both": false,
+      "leaf": false,
+      "indices": 2268
+     },
+     {
+      "name": "81 Door",
+      "albedo": "84d2a6115484bd56bdbf10b6.bytes",
+      "normal": "eed7258b33c6923609377568.bytes",
+      "cutoff": 0,
+      "metallic": 0.17000000178813934,
+      "rough": 0.4699999988079071,
+      "both": false,
+      "leaf": false,
+      "indices": 324
+     },
+     {
+      "name": "81 Currant",
+      "albedo": "19b2a30493bfbc728ea40b93.bytes",
+      "normal": "458084a6aaea4d9bff606759.bytes",
+      "cutoff": 0,
+      "metallic": 0.2800000011920929,
+      "rough": 0.4099999964237213,
+      "both": false,
+      "leaf": false,
+      "indices": 7968
+     },
+     {
+      "name": "81 Fold",
+      "albedo": "867ace5862a02048b8d9aa62.bytes",
+      "normal": "b95851b4029e443977ea604a.bytes",
+      "cutoff": 0,
+      "metallic": 0.3199999928474426,
+      "rough": 0.41999998688697815,
+      "both": false,
+      "leaf": false,
+      "indices": 696
+     },
+     {
+      "name": "81 Masonry",
+      "albedo": "5a3711df20456251980c7238.bytes",
+      "normal": "63fec095b00397b0d79b52ab.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8700000047683716,
+      "both": false,
+      "leaf": false,
+      "indices": 2592
+     },
+     {
+      "name": "81 Edge",
+      "albedo": "96de9c2882ec7e8eca9aaf55.bytes",
+      "normal": "4e1314f6b3642c1b342b2b6a.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9200000166893005,
+      "both": false,
+      "leaf": false,
+      "indices": 15516
+     },
+     {
+      "name": "81 Green",
+      "albedo": "50de013abae0ff5ee7ac0cfe.bytes",
+      "normal": "ef808f07826676e249cd80cd.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.949999988079071,
+      "both": false,
+      "leaf": false,
+      "indices": 36
+     },
+     {
+      "name": "81 Gravel",
+      "albedo": "b1f6f3bdf190d2dce530cde7.bytes",
+      "normal": "4195dedfe9165ec060f6438f.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9100000262260437,
+      "both": false,
+      "leaf": false,
+      "indices": 144
+     },
+     {
+      "name": "81 Loam",
+      "albedo": "ffadbca259b3217ba54e2a8d.bytes",
+      "normal": "50f6b3a6ab61b1dc9c3866c4.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9399999976158142,
+      "both": false,
+      "leaf": false,
+      "indices": 1524
+     },
+     {
+      "name": "81 Boards",
+      "albedo": "95080acb2de350da8e26b0aa.bytes",
+      "normal": "73717cfb4e165de744bb60c5.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8299999833106995,
+      "both": false,
+      "leaf": false,
+      "indices": 12144
+     },
+     {
+      "name": "81 Blue",
+      "albedo": "ad5ed407afdef4f2be742f7a.bytes",
+      "normal": "747c93682e35a59d77af82a3.bytes",
+      "cutoff": 0,
+      "metallic": 0.20999999344348907,
+      "rough": 0.44999998807907104,
+      "both": false,
+      "leaf": false,
+      "indices": 8424
+     }
+    ],
+    "low": [
+     -16.66631507873535,
+     -0.13500000536441803,
+     -30.531625747680664
+    ],
+    "high": [
+     9.956047058105469,
+     6.257417678833008,
+     19.300121307373047
+    ],
+    "source": "4fef34ae2248507d2207949b8af19852b7fa8dd175add08a56b6ddec9586586b",
+    "sha256": "441af9cb5befd5a47c578636d183fc0dcb5533141306d1c5b6e5f69764281c31",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
+    "file": "Q14-274846259-solid.bytes",
+    "vertices": 1260,
+    "triangles": 644,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 1932
+     }
+    ],
+    "low": [
+     -14.135940551757812,
+     -0.11999999731779099,
+     -12.690964698791504
+    ],
+    "high": [
+     8.366659164428711,
+     6.257417678833008,
+     11.608116149902344
+    ],
+    "source": "bc4d2650efe66f7f82ce95d74b904b372cf65b2cc172006f6bd44823497d397f",
+    "sha256": "0ad0c2b0afcf3131b835457932e2ba626eddfb7eb4b4edebf496973c40288d7b",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "id": "Q15-273447653",
+   "address": "63 Kalinina Street, Tavda",
+   "epoch": "unknown",
+   "world_xyz": [
+    -642.715556,
+    29.922091,
+    -390.54217
+   ],
+   "front_eye": [
+    -656.264617,
+    32.952381,
+    -375.901833
+   ],
+   "target": [
+    -642.894594,
+    32.592091,
+    -385.900602
+   ],
+   "cell": "Q15",
+   "verticalFov": 48.53017689535997,
+   "glb": {
+    "file": "Q15-273447653.bytes",
+    "vertices": 213185,
+    "triangles": 92594,
+    "materials": [
+     {
+      "name": "63 | concrete",
+      "albedo": "3f896815903f8ab8012c6be3.bytes",
+      "normal": "9e8cc3c3288cd6bba395117a.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8999999761581421,
+      "both": false,
+      "leaf": false,
+      "indices": 288
+     },
+     {
+      "name": "63 | clay",
+      "albedo": "63d7d5fcacc3e6c8a898ae11.bytes",
+      "normal": "5585b6fe27dfc20be325b334.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8199999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 468
+     },
+     {
+      "name": "63 | front",
+      "albedo": "8eed845a870eea61aa7a68cb.bytes",
+      "normal": "d99eb70df4c7f7d6d7f032ed.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8199999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 348
+     },
+     {
+      "name": "63 | steel",
+      "albedo": "ffcedbf5cc5dd71a5ea7fe6c.bytes",
+      "normal": "4b93446efb71801f41a08050.bytes",
+      "cutoff": 0,
+      "metallic": 0.6000000238418579,
+      "rough": 0.46000000834465027,
+      "both": false,
+      "leaf": false,
+      "indices": 5568
+     },
+     {
+      "name": "63 | glass",
+      "albedo": "70c63497f15fbda8072a741b.bytes",
+      "normal": "89f080390626c617340b2d42.bytes",
+      "cutoff": 0,
+      "metallic": 0.25999999046325684,
+      "rough": 0.1899999976158142,
+      "both": false,
+      "leaf": false,
+      "indices": 180
+     },
+     {
+      "name": "63 | lime",
+      "albedo": "e29915f0fa82d09c198eaeb5.bytes",
+      "normal": "55246b427e0ea00c92da3994.bytes",
+      "cutoff": 0,
+      "metallic": 0.05000000074505806,
+      "rough": 0.6000000238418579,
+      "both": false,
+      "leaf": false,
+      "indices": 5520
+     },
+     {
+      "name": "63 | zinc",
+      "albedo": "b58e1f1fe47f3c76e498bb4c.bytes",
+      "normal": "3ec57830aa800268dd5ee28e.bytes",
+      "cutoff": 0,
+      "metallic": 0.44999998807907104,
+      "rough": 0.47999998927116394,
+      "both": false,
+      "leaf": false,
+      "indices": 11448
+     },
+     {
+      "name": "63 | west",
+      "albedo": "20dba2cda84bf0436b288e86.bytes",
+      "normal": "83644cccbf81cdd52f0f5a6e.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8199999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 216
+     },
+     {
+      "name": "63 | cedar",
+      "albedo": "b7f1527b7032e81de1b139e1.bytes",
+      "normal": "872c349c3dab3aac915eb308.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8999999761581421,
+      "both": false,
+      "leaf": false,
+      "indices": 11988
+     },
+     {
+      "name": "63 | oldroof",
+      "albedo": "3a43667ef16534d993a7d098.bytes",
+      "normal": "fe565218adb5f31201444a07.bytes",
+      "cutoff": 0,
+      "metallic": 0.11999999731779099,
+      "rough": 0.8299999833106995,
+      "both": false,
+      "leaf": false,
+      "indices": 936
+     },
+     {
+      "name": "63 | roof",
+      "albedo": "3b8d4f8a43fe4f3223c4edd6.bytes",
+      "normal": "d9b9994476e4bd7c1c0eadd1.bytes",
+      "cutoff": 0,
+      "metallic": 0.3100000023841858,
+      "rough": 0.4099999964237213,
+      "both": false,
+      "leaf": false,
+      "indices": 13908
+     },
+     {
+      "name": "63 | pales",
+      "albedo": "a4c4eada1f078c018cf772c9.bytes",
+      "normal": "bca28753101291fc37222939.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8799999952316284,
+      "both": false,
+      "leaf": false,
+      "indices": 13500
+     },
+     {
+      "name": "63 | oxide",
+      "albedo": "958e29b24300fc3f9e53789d.bytes",
+      "normal": "05c92423db55868776684aaa.bytes",
+      "cutoff": 0,
+      "metallic": 0.2800000011920929,
+      "rough": 0.6800000071525574,
+      "both": false,
+      "leaf": false,
+      "indices": 12576
+     },
+     {
+      "name": "63 | wine",
+      "albedo": "ff962b143f0bced16f645050.bytes",
+      "normal": "687c1ab3c91b3e8827f2aa3c.bytes",
+      "cutoff": 0,
+      "metallic": 0.25,
+      "rough": 0.5099999904632568,
+      "both": false,
+      "leaf": false,
+      "indices": 5484
+     },
+     {
+      "name": "63 | wing",
+      "albedo": "79789bcd249fb0c72644b9ec.bytes",
+      "normal": "f0445c9b367e829cb8ce4eca.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8199999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 36
+     },
+     {
+      "name": "63 | drive",
+      "albedo": "4c30fdda0e6dc8a1fccda043.bytes",
+      "normal": "0facf8bc1e9df4b897f7c771.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9399999976158142,
+      "both": false,
+      "leaf": false,
+      "indices": 4404
+     },
+     {
+      "name": "63 | soil",
+      "albedo": "82f78e6f19f3ad4a89588cf6.bytes",
+      "normal": "7111c09ae1b8140dd4cc09f5.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9800000190734863,
+      "both": false,
+      "leaf": false,
+      "indices": 8592
+     },
+     {
+      "name": "63 | trunk",
+      "albedo": "bbbaa7190b8e8edee06174ef.bytes",
+      "normal": "67fbdcfbc917ef8467a06a10.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.949999988079071,
+      "both": false,
+      "leaf": false,
+      "indices": 27408
+     },
+     {
+      "name": "63 | needles",
+      "albedo": "b5364dddd67e24265776e485.bytes",
+      "normal": "eeddb5252faeea186da54a0b.bytes",
+      "cutoff": 0.41999998688697815,
+      "metallic": 0,
+      "rough": 0.8700000047683716,
+      "both": true,
+      "leaf": true,
+      "indices": 51504
+     },
+     {
+      "name": "63 | blade",
+      "albedo": "c367ddbee7e080300e123bce.bytes",
+      "normal": "87f7b9bf7f3533b50c50b3c1.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8700000047683716,
+      "both": false,
+      "leaf": false,
+      "indices": 80100
+     },
+     {
+      "name": "63 | gold",
+      "albedo": "0fb4bcdf5f396e9b1a8ffdf9.bytes",
+      "normal": "34c288bfcb762038680733f1.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.699999988079071,
+      "both": false,
+      "leaf": false,
+      "indices": 4050
+     },
+     {
+      "name": "63 | bloom",
+      "albedo": "74edf80bd5d665f73a9f0e59.bytes",
+      "normal": "a079b6f5f44bbcec90c277e1.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7099999785423279,
+      "both": false,
+      "leaf": false,
+      "indices": 1620
+     },
+     {
+      "name": "63 | purple",
+      "albedo": "ab3c538344b0f4b8352efd13.bytes",
+      "normal": "fab5bcad50f0bff4caf88f74.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.699999988079071,
+      "both": false,
+      "leaf": false,
+      "indices": 3240
+     },
+     {
+      "name": "63 | turf",
+      "albedo": "6f085d6cf73202d88ebce4ec.bytes",
+      "normal": "0c3503564d23bccb1e8a471b.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9599999785423279,
+      "both": false,
+      "leaf": false,
+      "indices": 14400
+     }
+    ],
+    "low": [
+     -8.887332916259766,
+     -1.2939814329147339,
+     -23.56878089904785
+    ],
+    "high": [
+     22.801671981811523,
+     13.613055229187012,
+     14.207682609558105
+    ],
+    "source": "bfccf4159897a7e398e8de875bd9a1148f7803258e8f23caa72b7813d96bc482",
+    "sha256": "9c6e7262b0ccd5faec231fa2c593a5b3a7276c039bbf49b61d297d686557b40b",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
+    "file": "Q15-273447653-solid.bytes",
+    "vertices": 1705,
+    "triangles": 864,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 2592
+     }
+    ],
+    "low": [
+     -8.31596851348877,
+     -1.190000057220459,
+     -23.575950622558594
+    ],
+    "high": [
+     22.808822631835938,
+     7.530795574188232,
+     10.452427864074707
+    ],
+    "source": "d557db53b0cd1d44ca5c7fdd406daa754cd96b082ed77b34fe308541e7e4e131",
+    "sha256": "f69727f657c0c665543da26f7ffd4220e3282f567c8698fc432ce839ceb2c758",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "id": "Q17-129176945",
+   "address": "67 Lenina Street, north block",
+   "epoch": "2024-09",
+   "world_xyz": [
+    -746.945831,
+    19.377378,
+    -908.4561
+   ],
+   "front_eye": [
+    -765.5900958103537,
+    21.08129383898399,
+    -929.0568618713825
+   ],
+   "target": [
+    -751.6300042550128,
+    26.577378,
+    -915.1872604435657
+   ],
+   "cell": "Q17",
+   "verticalFov": 60.44038501164302,
+   "glb": {
+    "file": "Q17-129176945.bytes",
+    "vertices": 110736,
+    "triangles": 54060,
+    "materials": [
+     {
+      "name": "67.Dado",
+      "albedo": "6d6352958daf1bf767c57bcb.bytes",
+      "normal": "4a17ec96402ca09c6fb87160.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8799999952316284,
+      "both": false,
+      "leaf": false,
+      "indices": 1836
+     },
+     {
+      "name": "67.Seal",
+      "albedo": "131edf92e4170166eb09d1be.bytes",
+      "normal": "bd3465963645b610931ea94a.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8999999761581421,
+      "both": false,
+      "leaf": false,
+      "indices": 36
+     },
+     {
+      "name": "67.Zinc",
+      "albedo": "6b33ae1e44d628be879deaa9.bytes",
+      "normal": "64eea98a13b6628117057443.bytes",
+      "cutoff": 0,
+      "metallic": 0.550000011920929,
+      "rough": 0.5299999713897705,
+      "both": false,
+      "leaf": false,
+      "indices": 19248
+     },
+     {
+      "name": "67.Chalk",
+      "albedo": "cffff6997ec37fdd83400f56.bytes",
+      "normal": "5d12f6c5121485a1074c41bb.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8799999952316284,
+      "both": false,
+      "leaf": false,
+      "indices": 9240
+     },
+     {
+      "name": "67.Lime",
+      "albedo": "ed73778270b714fddbf22243.bytes",
+      "normal": "89f16ec4d0cf7c19c4617231.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8799999952316284,
+      "both": false,
+      "leaf": false,
+      "indices": 2496
+     },
+     {
+      "name": "67.Ash",
+      "albedo": "f223a35379a0b4e3c537d178.bytes",
+      "normal": "f5ccdd3c0d1e5397a9b188e2.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8799999952316284,
+      "both": false,
+      "leaf": false,
+      "indices": 4704
+     },
+     {
+      "name": "67.Precast",
+      "albedo": "b4c3d567fc53fcca7b5d6313.bytes",
+      "normal": "c51be809361f513ac789ce1c.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8799999952316284,
+      "both": false,
+      "leaf": false,
+      "indices": 13488
+     },
+     {
+      "name": "67.Hem",
+      "albedo": "30fff3fd923492560308fa2b.bytes",
+      "normal": "4b654fc4d6dc126e3f8acb9f.bytes",
+      "cutoff": 0,
+      "metallic": 0.4099999964237213,
+      "rough": 0.5899999737739563,
+      "both": false,
+      "leaf": false,
+      "indices": 17664
+     },
+     {
+      "name": "67.Cement",
+      "albedo": "8af30abff2db8791252e86f0.bytes",
+      "normal": "057511e6b188d3b2323a30d1.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7900000214576721,
+      "both": false,
+      "leaf": false,
+      "indices": 828
+     },
+     {
+      "name": "67.Rebate",
+      "albedo": "4377da21c4e72410f8888e54.bytes",
+      "normal": "bd0543c78fc6f66e39c7d587.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": false,
+      "leaf": false,
+      "indices": 2988
+     },
+     {
+      "name": "67.Ivory",
+      "albedo": "6069f885e5f4add29300f4c4.bytes",
+      "normal": "e59bf183e2fcf32fde6927fd.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.47999998927116394,
+      "both": false,
+      "leaf": false,
+      "indices": 40044
+     },
+     {
+      "name": "67.GlassInk",
+      "albedo": "757f500122e994640c2554e3.bytes",
+      "normal": "f86410912ebd724c1a4ec93a.bytes",
+      "cutoff": 0,
+      "metallic": 0.11999999731779099,
+      "rough": 0.27000001072883606,
+      "both": false,
+      "leaf": false,
+      "indices": 3024
+     },
+     {
+      "name": "67.Steel",
+      "albedo": "4fffcc16286a50d2ccd9960a.bytes",
+      "normal": "0da3803b1e7de04a9676ac03.bytes",
+      "cutoff": 0,
+      "metallic": 0.33000001311302185,
+      "rough": 0.5600000023841858,
+      "both": false,
+      "leaf": false,
+      "indices": 19212
+     },
+     {
+      "name": "67.GlassBlue",
+      "albedo": "5bda68bf9b65f871af3c795b.bytes",
+      "normal": "138622f8ac1a7354398fd5da.bytes",
+      "cutoff": 0,
+      "metallic": 0.17000000178813934,
+      "rough": 0.23999999463558197,
+      "both": false,
+      "leaf": false,
+      "indices": 2808
+     },
+     {
+      "name": "67.Putty",
+      "albedo": "b340f200123bb502f1885814.bytes",
+      "normal": "9a26afb6b87b829bbc93fef7.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6600000262260437,
+      "both": false,
+      "leaf": false,
+      "indices": 18468
+     },
+     {
+      "name": "67.GlassGreen",
+      "albedo": "52ed387784624efec5043328.bytes",
+      "normal": "2ac164af4c47cd4d7877419a.bytes",
+      "cutoff": 0,
+      "metallic": 0.11999999731779099,
+      "rough": 0.25,
+      "both": false,
+      "leaf": false,
+      "indices": 3168
+     },
+     {
+      "name": "67.GlassPale",
+      "albedo": "bee5f1ff10601edba522f805.bytes",
+      "normal": "61491fd0f49419ad96f4aaea.bytes",
+      "cutoff": 0,
+      "metallic": 0.10000000149011612,
+      "rough": 0.3100000023841858,
+      "both": false,
+      "leaf": false,
+      "indices": 2880
+     },
+     {
+      "name": "67.Sheet",
+      "albedo": "b61ca28acbda10ef23919acb.bytes",
+      "normal": "86c4fceb5df7445e1238c311.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.800000011920929,
+      "both": false,
+      "leaf": false,
+      "indices": 48
+     }
+    ],
+    "low": [
+     -12.674447059631348,
+     -0.8199999928474426,
+     -17.722421646118164
+    ],
+    "high": [
+     12.181755065917969,
+     15.864580154418945,
+     17.722421646118164
+    ],
+    "source": "767cb839f572a1959d2c484bdf79c7af5de3140fdd4551adf393c8c92400e460",
+    "sha256": "16817d78744442ddcdfcc05a5bb4740e57e02340a3e4b8767fe26195b8a63648",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
+    "file": "Q17-129176945-solid.bytes",
+    "vertices": 130,
+    "triangles": 64,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 192
+     }
+    ],
+    "low": [
+     -12.604002952575684,
+     -0.8199999928474426,
+     -17.663667678833008
+    ],
+    "high": [
+     12.123001098632812,
+     15.21500015258789,
+     17.663667678833008
+    ],
+    "source": "c6415bb6166c6155f94acd0d4493ba4faf8b1bf28140578e858629090af403fb",
+    "sha256": "3bcbf6823a5daba538b34b1cc3c8436d29eb41263b43ff3a2de1074d9fd3bfdd",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "id": "Q20-129176850",
+   "address": "22 Lenina Street, Tavda",
+   "epoch": "2026-07",
+   "world_xyz": [
+    -1471.1166063903172,
+    20.0,
+    -952.1364771572015
+   ],
+   "front_eye": [
+    -1461.1205841928725,
+    20.719923706054686,
+    -986.8344958330529
+   ],
+   "target": [
+    -1468.2870779507812,
+    23.93,
+    -962.7793224348449
+   ],
+   "cell": "Q20",
+   "verticalFov": 64.19737972741585,
+   "glb": {
+    "file": "Q20-129176850.bytes",
+    "vertices": 346703,
+    "triangles": 128200,
+    "materials": [
+     {
+      "name": "base_graphite",
+      "albedo": "b361cb31b07a194a222b27d9.bytes",
+      "normal": "a6529790b87c8a9e2ec69ee3.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8999999761581421,
+      "both": false,
+      "leaf": false,
+      "indices": 480
+     },
+     {
+      "name": "concrete_old",
+      "albedo": "cd99e3d65a3b96cd915148be.bytes",
+      "normal": "09f5db3a8a3bcc2a39c0ba3a.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": false,
+      "leaf": false,
+      "indices": 3036
+     },
+     {
+      "name": "paint_sage",
+      "albedo": "66c1c70265c3fa8037fe911a.bytes",
+      "normal": "29e2052383fe32be0a38f809.bytes",
+      "cutoff": 0,
+      "metallic": 0.07999999821186066,
+      "rough": 0.6600000262260437,
+      "both": false,
+      "leaf": false,
+      "indices": 11364
+     },
+     {
+      "name": "wash_chalk",
+      "albedo": "228bd7f674ccfc66d1512034.bytes",
+      "normal": "03b47f56a730bcb1ad453868.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8600000143051147,
+      "both": false,
+      "leaf": false,
+      "indices": 5568
+     },
+     {
+      "name": "paint_fascia",
+      "albedo": "83b0dc9f8c41bcf3637b43e6.bytes",
+      "normal": "b39bc4f00d1fa3fffc477a85.bytes",
+      "cutoff": 0,
+      "metallic": 0.4099999964237213,
+      "rough": 0.550000011920929,
+      "both": false,
+      "leaf": false,
+      "indices": 26256
+     },
+     {
+      "name": "glass_sky",
+      "albedo": "63301a18fa03d16e1409471d.bytes",
+      "normal": "2ade3e35bee00053ab7cca4d.bytes",
+      "cutoff": 0,
+      "metallic": 0.2199999988079071,
+      "rough": 0.27000001072883606,
+      "both": false,
+      "leaf": false,
+      "indices": 1008
+     },
+     {
+      "name": "paint_linen",
+      "albedo": "e9b70c1c8d43c547d8ed56ef.bytes",
+      "normal": "6233939acfa58a5078e48724.bytes",
+      "cutoff": 0,
+      "metallic": 0.019999999552965164,
+      "rough": 0.5699999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 16416
+     },
+     {
+      "name": "glass_veil",
+      "albedo": "87841feac76796e5d70840cb.bytes",
+      "normal": "d9fb92edc053c1f5e18f27ef.bytes",
+      "cutoff": 0,
+      "metallic": 0.07999999821186066,
+      "rough": 0.36000001430511475,
+      "both": false,
+      "leaf": false,
+      "indices": 576
+     },
+     {
+      "name": "glass_shade",
+      "albedo": "034cd295344575206e4e0ec1.bytes",
+      "normal": "48d5a403faca82dfd80a2a05.bytes",
+      "cutoff": 0,
+      "metallic": 0.17000000178813934,
+      "rough": 0.3100000023841858,
+      "both": false,
+      "leaf": false,
+      "indices": 648
+     },
+     {
+      "name": "paint_door",
+      "albedo": "a0a1ee60d023aa730c58d449.bytes",
+      "normal": "555b8b6e72c1c3f0fee95317.bytes",
+      "cutoff": 0,
+      "metallic": 0.18000000715255737,
+      "rough": 0.6200000047683716,
+      "both": false,
+      "leaf": false,
+      "indices": 792
+     },
+     {
+      "name": "zinc_dull",
+      "albedo": "af2acc7d0d7280f1a9bc43ca.bytes",
+      "normal": "26374e5b4a2d387b0cfe9cda.bytes",
+      "cutoff": 0,
+      "metallic": 0.4300000071525574,
+      "rough": 0.5699999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 8718
+     },
+     {
+      "name": "board_umber",
+      "albedo": "0377bf44249bc21a6857e12f.bytes",
+      "normal": "4b8c82a100af4bd932bdfcf7.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7599999904632568,
+      "both": false,
+      "leaf": false,
+      "indices": 1218
+     },
+     {
+      "name": "turf_verge",
+      "albedo": "0066013ea59943fdd53c574f.bytes",
+      "normal": "4d6499914152b800a34f397b.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9300000071525574,
+      "both": false,
+      "leaf": false,
+      "indices": 1176
+     },
+     {
+      "name": "earth_fines",
+      "albedo": "cabbbf004e7ed4fdb4a2d543.bytes",
+      "normal": "3c47e7838c8f53acc73fba4e.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8999999761581421,
+      "both": false,
+      "leaf": false,
+      "indices": 540
+     },
+     {
+      "name": "bark_grey",
+      "albedo": "b1ea5a4c559589a9288ac50b.bytes",
+      "normal": "69e8215ea8767f3ee55c98c9.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8600000143051147,
+      "both": false,
+      "leaf": false,
+      "indices": 38004
+     },
+     {
+      "name": "leaf_shadow",
+      "albedo": "797f9eb5615fcabbc3751413.bytes",
+      "normal": "a107c64a959640a383277834.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": false,
+      "leaf": false,
+      "indices": 151176
+     },
+     {
+      "name": "leaf_light",
+      "albedo": "9a3f38431073089840ccb544.bytes",
+      "normal": "709dbc2058fabd17801ef02a.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8100000023841858,
+      "both": false,
+      "leaf": false,
+      "indices": 117624
+     }
+    ],
+    "low": [
+     -23.438648223876953,
+     -1.3362730741500854,
+     -30.028289794921875
+    ],
+    "high": [
+     25.18347930908203,
+     10.564716339111328,
+     14.48682689666748
+    ],
+    "source": "75fb9991564579a9e460f075e84e037482db59e16a3a26fb528421a6eb6596dd",
+    "sha256": "78e1d786ba78895870abfcd3b4bdce3f51b2e41373a129023e1df22b051cc404",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
+    "file": "Q20-129176850-solid.bytes",
+    "vertices": 755,
+    "triangles": 340,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 1020
+     }
+    ],
+    "low": [
+     -20.907331466674805,
+     -1.2505888938903809,
+     -25.170467376708984
+    ],
+    "high": [
+     21.76165199279785,
+     6.80941104888916,
+     10.240001678466797
+    ],
+    "source": "21093fb2c26f8aab71155f8c056ec594c5792292827d69fe2e27edfdafa5f524",
+    "sha256": "558b9a14a4840f576baa8b21cfd8ed14ad9b8d135c3a0a98f152a76a9914dee2",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "id": "Q22-274846127",
+   "address": "30 Kuybysheva",
+   "epoch": "2014-09",
+   "world_xyz": [
+    -1919.75,
+    22.0,
+    -597.5
+   ],
+   "front_eye": [
+    -1902.1075173277218,
+    23.30556242237181,
+    -619.2107739419478
+   ],
+   "target": [
+    -1907.959784201536,
+    23.30556242237181,
+    -597.3807883158038
+   ],
+   "cell": "Q22",
+   "verticalFov": 80.5045437945552,
+   "glb": {
+    "file": "Q22-274846127.bytes",
+    "vertices": 109939,
+    "triangles": 53436,
+    "materials": [
+     {
+      "name": "Foot",
+      "albedo": "d7c4540c2310c3c79ad92dbc.bytes",
+      "normal": "d542429979b7ffb63fd13b0b.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9200000166893005,
+      "both": false,
+      "leaf": false,
+      "indices": 72
+     },
+     {
+      "name": "Walnut",
+      "albedo": "cabc30d42ff4f76aad38e1e3.bytes",
+      "normal": "82c37e00717aba48c6a4d3e1.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.800000011920929,
+      "both": false,
+      "leaf": false,
+      "indices": 9828
+     },
+     {
+      "name": "Larch",
+      "albedo": "be952dafd4f34e507a138c84.bytes",
+      "normal": "2b73f4329aa4d5c9e1e8bf29.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.800000011920929,
+      "both": false,
+      "leaf": false,
+      "indices": 4068
+     },
+     {
+      "name": "Honey",
+      "albedo": "137616c3e7230f0fa6c55481.bytes",
+      "normal": "d34d3d795da5bf27dcf9b43b.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.800000011920929,
+      "both": false,
+      "leaf": false,
+      "indices": 9048
+     },
+     {
+      "name": "Silver",
+      "albedo": "7f8e886755a5f94a90544a3e.bytes",
+      "normal": "dfa6f7c7aa7e299654683d42.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.800000011920929,
+      "both": false,
+      "leaf": false,
+      "indices": 8058
+     },
+     {
+      "name": "Void",
+      "albedo": "ee1f8e39f1ad1b8a127205ed.bytes",
+      "normal": "eaa1afc4b371000409facfc7.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9399999976158142,
+      "both": false,
+      "leaf": false,
+      "indices": 156
+     },
+     {
+      "name": "Pane",
+      "albedo": "649812a5146d3568b8ac5417.bytes",
+      "normal": "a390983ed041ed9777642455.bytes",
+      "cutoff": 0,
+      "metallic": 0.27000001072883606,
+      "rough": 0.20999999344348907,
+      "both": false,
+      "leaf": false,
+      "indices": 252
+     },
+     {
+      "name": "Ochre",
+      "albedo": "d52f4d1980a3b62f9d0ba182.bytes",
+      "normal": "a81449f7476e80dd5352d2cd.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.800000011920929,
+      "both": false,
+      "leaf": false,
+      "indices": 6558
+     },
+     {
+      "name": "Bone",
+      "albedo": "cb79fb4d88a38d7f50d8fb36.bytes",
+      "normal": "52b3482aaff40ab5ee132cc2.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.800000011920929,
+      "both": false,
+      "leaf": false,
+      "indices": 540
+     },
+     {
+      "name": "Ash",
+      "albedo": "e8960fce376cad27afb38f1b.bytes",
+      "normal": "7b2dc9db3d3a29d04155944d.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.800000011920929,
+      "both": false,
+      "leaf": false,
+      "indices": 7164
+     },
+     {
+      "name": "Tin",
+      "albedo": "0a52752803b69382f67b0b5c.bytes",
+      "normal": "3c6211b8d6a7f85ae71ddb98.bytes",
+      "cutoff": 0,
+      "metallic": 0.47999998927116394,
+      "rough": 0.5699999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 528
+     },
+     {
+      "name": "Slate",
+      "albedo": "b1ff32790b3b86a2c3dfc80c.bytes",
+      "normal": "5a8b9b43338b89c910be6ad8.bytes",
+      "cutoff": 0,
+      "metallic": 0.07999999821186066,
+      "rough": 0.7200000286102295,
+      "both": false,
+      "leaf": false,
+      "indices": 612
+     },
+     {
+      "name": "Fence",
+      "albedo": "40eb0ba3e49178b55d31c4ee.bytes",
+      "normal": "cec553aa879eb284f4a2b445.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.800000011920929,
+      "both": false,
+      "leaf": false,
+      "indices": 6984
+     },
+     {
+      "name": "Iron",
+      "albedo": "76c53c49157fcf6720fa7358.bytes",
+      "normal": "16c32dca13babbf3cafc1d96.bytes",
+      "cutoff": 0,
+      "metallic": 0.47999998927116394,
+      "rough": 0.5699999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 3252
+     },
+     {
+      "name": "Lime",
+      "albedo": "e0187d629e2496b36fadad44.bytes",
+      "normal": "02bcd5cf82c7ba90436894e4.bytes",
+      "cutoff": 0,
+      "metallic": 0.07999999821186066,
+      "rough": 0.7200000286102295,
+      "both": false,
+      "leaf": false,
+      "indices": 180
+     },
+     {
+      "name": "Block",
+      "albedo": "bd9b48df20929459d212eaaa.bytes",
+      "normal": "19c951f51520da52dbc1d202.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9200000166893005,
+      "both": false,
+      "leaf": false,
+      "indices": 1332
+     },
+     {
+      "name": "Door",
+      "albedo": "e5fb68961ba9fed7ec0d54ea.bytes",
+      "normal": "19faa88d3134a9ac8fb7f615.bytes",
+      "cutoff": 0,
+      "metallic": 0.47999998927116394,
+      "rough": 0.5699999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 72
+     },
+     {
+      "name": "Turf",
+      "albedo": "556ebae13bcce8f93e8cff16.bytes",
+      "normal": "97b1f8aca0928c25a5f6f010.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9700000286102295,
+      "both": false,
+      "leaf": false,
+      "indices": 3324
+     },
+     {
+      "name": "G01 provisional turf",
+      "albedo": "556ebae13bcce8f93e8cff16.bytes",
+      "normal": "97b1f8aca0928c25a5f6f010.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9700000286102295,
+      "both": false,
+      "leaf": false,
+      "indices": 18
+     },
+     {
+      "name": "Ruts",
+      "albedo": "83cf37df9b89da8acef97fd9.bytes",
+      "normal": "df25adc8c181d2f6d2bf4c53.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.949999988079071,
+      "both": false,
+      "leaf": false,
+      "indices": 318
+     },
+     {
+      "name": "Wheel",
+      "albedo": "fe326fff64e2a7e06575fb41.bytes",
+      "normal": "2a0fadbfedeab16e4e4767b6.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9700000286102295,
+      "both": false,
+      "leaf": false,
+      "indices": 5664
+     },
+     {
+      "name": "Bark",
+      "albedo": "82bfef7fa25a587b343f3a78.bytes",
+      "normal": "a43cd018a222d11300fac79b.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.800000011920929,
+      "both": false,
+      "leaf": false,
+      "indices": 52092
+     },
+     {
+      "name": "Gold",
+      "albedo": "9a767d6f49c6bade77c9305c.bytes",
+      "normal": "43c45f78d0913ef1f697768e.bytes",
+      "cutoff": 0.46,
+      "metallic": 0,
+      "rough": 0.7400000095367432,
+      "both": true,
+      "leaf": true,
+      "indices": 11352
+     },
+     {
+      "name": "Canopy",
+      "albedo": "a73f50d2039125c6c70f9019.bytes",
+      "normal": "47cf178c64ccecefcb4b2001.bytes",
+      "cutoff": 0.46,
+      "metallic": 0,
+      "rough": 0.7400000095367432,
+      "both": true,
+      "leaf": true,
+      "indices": 17388
+     },
+     {
+      "name": "LimeLeaf",
+      "albedo": "819987e4c0a37ef8f26e0bc5.bytes",
+      "normal": "2b4207df0cf8d4cefcb691b9.bytes",
+      "cutoff": 0.46,
+      "metallic": 0,
+      "rough": 0.7400000095367432,
+      "both": true,
+      "leaf": true,
+      "indices": 8484
+     },
+     {
+      "name": "Herbs",
+      "albedo": "7cb00a120bb690096ee67124.bytes",
+      "normal": "bd9f20e1e018f5c4434e08fd.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9700000286102295,
+      "both": false,
+      "leaf": false,
+      "indices": 2964
+     }
+    ],
+    "low": [
+     -10.547967910766602,
+     -1.507993459701538,
+     -17.65584945678711
+    ],
+    "high": [
+     29.209081649780273,
+     15.094287872314453,
+     21.960920333862305
+    ],
+    "source": "c1fcc5c6439073f49d6e3314b21769497cdae2e9d8ca844ff616e10865b64b31",
+    "sha256": "2115a230cc8c3d7b00ed8418ba1aae9c9ad62b3b79a48da0ac309f74a60f0dd1",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
+    "file": "Q22-274846127-solid.bytes",
+    "vertices": 672,
+    "triangles": 348,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 1044
+     }
+    ],
+    "low": [
+     -9.806758880615234,
+     -1.507993459701538,
+     -12.363913536071777
+    ],
+    "high": [
+     28.6593017578125,
+     3.1972908973693848,
+     12.436421394348145
+    ],
+    "source": "523e4f92c413775deb8604b270acd3e960491f7f9a083a623ccb487ec8fb2fb2",
+    "sha256": "680d5051b821513ce5d6c7c4399958736c2605dc7d052ab0bfcd485f5098d1ff",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "id": "Q23-274254813",
+   "address": "19 Bazhova Street, Tavda",
+   "epoch": "2026-07",
+   "world_xyz": [
+    -1694.9446482241142,
+    36.999008,
+    -209.32238750036203
+   ],
+   "front_eye": [
+    -1714.2638341063778,
+    38.35145338079606,
+    -218.21965993895532
+   ],
+   "target": [
+    -1699.182367328393,
+    40.069008000000004,
+    -212.17794993064268
+   ],
+   "cell": "Q23",
+   "verticalFov": 52.91519898948601,
+   "glb": {
+    "file": "Q23-274254813.bytes",
+    "vertices": 360504,
+    "triangles": 144250,
+    "materials": [
+     {
+      "name": "BZ19 Plinth",
+      "albedo": "acab9ef16ba86014c5842462.bytes",
+      "normal": "a452c599ccdd7b7b02f011d1.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8999999761581421,
+      "both": false,
+      "leaf": false,
+      "indices": 288
+     },
+     {
+      "name": "BZ19 Siding",
+      "albedo": "d860df68341f776078504a9e.bytes",
+      "normal": "9956ade1bd1e46b0560e7300.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6499999761581421,
+      "both": false,
+      "leaf": false,
+      "indices": 14268
+     },
+     {
+      "name": "BZ19 Batten",
+      "albedo": "6676b0c9fdac04d1750b3cfe.bytes",
+      "normal": "9cd070c8fa74f0228458968c.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7799999713897705,
+      "both": false,
+      "leaf": false,
+      "indices": 15252
+     },
+     {
+      "name": "BZ19 Buff",
+      "albedo": "66dbcfc70585d5eec8e1f65a.bytes",
+      "normal": "e46fb7b9882d533e1920f213.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7699999809265137,
+      "both": false,
+      "leaf": false,
+      "indices": 4176
+     },
+     {
+      "name": "BZ19 Pale",
+      "albedo": "60c1188dbf71e1a2fb4f3bd4.bytes",
+      "normal": "ca6474302e3c65b962787a17.bytes",
+      "cutoff": 0,
+      "metallic": 0.46000000834465027,
+      "rough": 0.5899999737739563,
+      "both": false,
+      "leaf": false,
+      "indices": 23976
+     },
+     {
+      "name": "BZ19 Flake",
+      "albedo": "9939565d7ab5e20f8c874227.bytes",
+      "normal": "d6e6144fc64c91ca213ccff0.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.5199999809265137,
+      "both": false,
+      "leaf": false,
+      "indices": 3432
+     },
+     {
+      "name": "BZ19 Coal",
+      "albedo": "c39b972e5c9f39a78743ac91.bytes",
+      "normal": "39f2317921706ecfe9f9cf82.bytes",
+      "cutoff": 0,
+      "metallic": 0.25999999046325684,
+      "rough": 0.6499999761581421,
+      "both": false,
+      "leaf": false,
+      "indices": 2772
+     },
+     {
+      "name": "BZ19 Patina",
+      "albedo": "974bcb465cef116fa16f8046.bytes",
+      "normal": "8c0cb8e6798ca8898fb6b0c9.bytes",
+      "cutoff": 0,
+      "metallic": 0.3400000035762787,
+      "rough": 0.6700000166893005,
+      "both": false,
+      "leaf": false,
+      "indices": 10908
+     },
+     {
+      "name": "BZ19 Lace",
+      "albedo": "5f44c4c1bde67bf15cb2786c.bytes",
+      "normal": "8b7bdc0426116a8c46cee9d7.bytes",
+      "cutoff": 0,
+      "metallic": 0.09000000357627869,
+      "rough": 0.3199999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 264
+     },
+     {
+      "name": "BZ19 Shade",
+      "albedo": "c2aaf0c4411f797a256ac093.bytes",
+      "normal": "8b7bdc0426116a8c46cee9d7.bytes",
+      "cutoff": 0,
+      "metallic": 0.20999999344348907,
+      "rough": 0.2800000011920929,
+      "both": false,
+      "leaf": false,
+      "indices": 2112
+     },
+     {
+      "name": "BZ19 Cobalt",
+      "albedo": "87d32956ed15e6975f46e134.bytes",
+      "normal": "b3aca3a4ac0b27dce18192d9.bytes",
+      "cutoff": 0,
+      "metallic": 0.36000001430511475,
+      "rough": 0.38999998569488525,
+      "both": false,
+      "leaf": false,
+      "indices": 27636
+     },
+     {
+      "name": "BZ19 Royal",
+      "albedo": "acaf7677481a619c40a81990.bytes",
+      "normal": "e80a91e9231e859c1f81117e.bytes",
+      "cutoff": 0,
+      "metallic": 0.23000000417232513,
+      "rough": 0.4300000071525574,
+      "both": false,
+      "leaf": false,
+      "indices": 5148
+     },
+     {
+      "name": "BZ19 Sage",
+      "albedo": "41c30f20c24e9bf3cb01a62c.bytes",
+      "normal": "8f7f125a1806bdbda0626b6d.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6200000047683716,
+      "both": false,
+      "leaf": false,
+      "indices": 132
+     },
+     {
+      "name": "BZ19 Post",
+      "albedo": "1576635123797cb1fd5cbd81.bytes",
+      "normal": "82d8a9a7222217b5fcc13875.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7900000214576721,
+      "both": false,
+      "leaf": false,
+      "indices": 108
+     },
+     {
+      "name": "BZ19 Cultivated",
+      "albedo": "a015cf4d99ae63d19dfad68a.bytes",
+      "normal": "86e46de00c3993a5e072ba6b.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9399999976158142,
+      "both": false,
+      "leaf": false,
+      "indices": 192
+     },
+     {
+      "name": "BZ19 Loam",
+      "albedo": "fd1c6d8c08ec72738f8a8505.bytes",
+      "normal": "bdb5cc393a35ec35e85f26e8.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8799999952316284,
+      "both": false,
+      "leaf": false,
+      "indices": 480
+     },
+     {
+      "name": "BZ19 Turf",
+      "albedo": "1311bcd298d13ac418fd049c.bytes",
+      "normal": "6e032e293d3d0f081bbd683f.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9599999785423279,
+      "both": false,
+      "leaf": false,
+      "indices": 648
+     },
+     {
+      "name": "BZ19 Twig",
+      "albedo": "f757b15bdd73ddc15f3ac8f0.bytes",
+      "normal": "835e900856cb2be343ef4362.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9200000166893005,
+      "both": false,
+      "leaf": false,
+      "indices": 96948
+     },
+     {
+      "name": "BZ19 Dark",
+      "albedo": "4fefe0d3a338140a23637e50.bytes",
+      "normal": "44facf08fc6860b1bcd8f8f7.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7099999785423279,
+      "both": true,
+      "leaf": false,
+      "indices": 80340
+     },
+     {
+      "name": "BZ19 Lime",
+      "albedo": "bd4774c960e27e61f04c5627.bytes",
+      "normal": "afa14a7ee0b89f69e2bafb65.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6800000071525574,
+      "both": true,
+      "leaf": false,
+      "indices": 58104
+     },
+     {
+      "name": "BZ19 Willow",
+      "albedo": "38159ced296d210625bb6846.bytes",
+      "normal": "4d6d1d008adb585143946f54.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.699999988079071,
+      "both": true,
+      "leaf": false,
+      "indices": 73866
+     },
+     {
+      "name": "BZ19 Reed",
+      "albedo": "96c6c66629776bb549c37077.bytes",
+      "normal": "f2f029054a387c8705618cee.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.75,
+      "both": true,
+      "leaf": false,
+      "indices": 11700
+     }
+    ],
+    "low": [
+     -15.522686958312988,
+     -0.5015529990196228,
+     -17.431243896484375
+    ],
+    "high": [
+     29.472990036010742,
+     10.239509582519531,
+     16.037372589111328
+    ],
+    "source": "7f6518aa1efd7af324b2d0dacfc23d594bce1a420e67bd099e78cdf1cbe52057",
+    "sha256": "9267e145073077230cdf1a43867e5658bc77ee77f91b606b20523e46ed4270a9",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
+    "file": "Q23-274254813-solid.bytes",
+    "vertices": 1230,
+    "triangles": 624,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 1872
+     }
+    ],
+    "low": [
+     -15.371200561523438,
+     -0.5015529990196228,
+     -15.085328102111816
+    ],
+    "high": [
+     29.47178840637207,
+     9.170831680297852,
+     16.02515411376953
+    ],
+    "source": "f776e9199ee22bfedf91c4be955506ea51f55a415aa96bf014059f85370546c0",
+    "sha256": "931db0f20dbb8aba325e60a459d5a02bd8a4e111ec77df2dc468c5a065cd8b05",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "id": "Q34-336079959",
+   "address": "8 Srednyaya Street",
+   "epoch": "2014-09",
+   "world_xyz": [
+    -363.86025,
+    26.0852,
+    -347.55325
+   ],
+   "front_eye": [
+    -343.32281899855207,
+    28.087400180498847,
+    -340.9594022719458
+   ],
+   "target": [
+    -356.8716202572727,
+    28.5652,
+    -345.3094464615708
+   ],
+   "cell": "Q34",
+   "verticalFov": 44.09589492712077,
+   "glb": {
+    "file": "Q34-336079959.bytes",
+    "vertices": 312053,
+    "triangles": 139272,
+    "materials": [
+     {
+      "name": "34 Foundation",
+      "albedo": "d5dac288559d09120717fe95.bytes",
+      "normal": "5c8585d7ac8c8673732e0826.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9100000262260437,
+      "both": false,
+      "leaf": false,
+      "indices": 72
+     },
+     {
+      "name": "34 Shadow",
+      "albedo": "b2479dca3e79723d59d6a506.bytes",
+      "normal": "c283479089176afa41a73c2c.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7799999713897705,
+      "both": false,
+      "leaf": false,
+      "indices": 6192
+     },
+     {
+      "name": "34 Iron",
+      "albedo": "145fe727740d80be71d076b0.bytes",
+      "normal": "37559009b7c319d648574f5f.bytes",
+      "cutoff": 0,
+      "metallic": 0.6800000071525574,
+      "rough": 0.49000000953674316,
+      "both": false,
+      "leaf": false,
+      "indices": 8868
+     },
+     {
+      "name": "34 Pine",
+      "albedo": "9f4c6b8421be397e8ff7357f.bytes",
+      "normal": "8782de569157f6847d12a7ec.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7799999713897705,
+      "both": false,
+      "leaf": false,
+      "indices": 12000
+     },
+     {
+      "name": "34 WeatheredEnd",
+      "albedo": "4900c6710792afac78f27f08.bytes",
+      "normal": "961259f29f2eba16c60417f6.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8600000143051147,
+      "both": false,
+      "leaf": false,
+      "indices": 9480
+     },
+     {
+      "name": "34 Amber",
+      "albedo": "d565e08a5ab56c0cd2f440eb.bytes",
+      "normal": "3f2fdbf2e0259dd746bc0ba9.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7799999713897705,
+      "both": false,
+      "leaf": false,
+      "indices": 2232
+     },
+     {
+      "name": "34 Umber",
+      "albedo": "da1eacf5fb115583aee190c7.bytes",
+      "normal": "8fd6005a1c14821c7c8844bf.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7799999713897705,
+      "both": false,
+      "leaf": false,
+      "indices": 99654
+     },
+     {
+      "name": "34 Ice",
+      "albedo": "94f133c1fd8b6144ac94154a.bytes",
+      "normal": "9829e4d20709f7b50a6a46a1.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6399999856948853,
+      "both": false,
+      "leaf": false,
+      "indices": 7500
+     },
+     {
+      "name": "34 Glass",
+      "albedo": "ad7a215021293f81b0368e89.bytes",
+      "normal": "5042b2707897e92c0c31eb85.bytes",
+      "cutoff": 0,
+      "metallic": 0.1599999964237213,
+      "rough": 0.25999999046325684,
+      "both": false,
+      "leaf": false,
+      "indices": 588
+     },
+     {
+      "name": "34 Limewash",
+      "albedo": "4098ae861a13056703996b21.bytes",
+      "normal": "075ab8de7b9c165b9e551ead.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6399999856948853,
+      "both": false,
+      "leaf": false,
+      "indices": 9000
+     },
+     {
+      "name": "34 Chalk",
+      "albedo": "7cc8544999c941165ce1afa5.bytes",
+      "normal": "02d558d9131d05def698814a.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6399999856948853,
+      "both": false,
+      "leaf": false,
+      "indices": 924
+     },
+     {
+      "name": "34 Cornflower",
+      "albedo": "6bcc8d4ee3f48a0327fbe6e5.bytes",
+      "normal": "133c38bac144bbb6bd1c0902.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6399999856948853,
+      "both": false,
+      "leaf": false,
+      "indices": 4944
+     },
+     {
+      "name": "34 Curtain",
+      "albedo": "d3b5b89c4e6dc54cf3fe63d5.bytes",
+      "normal": "f64177524939b7d8621a1bb2.bytes",
+      "cutoff": 0,
+      "metallic": 0.07000000029802322,
+      "rough": 0.41999998688697815,
+      "both": false,
+      "leaf": false,
+      "indices": 168
+     },
+     {
+      "name": "34 Slate",
+      "albedo": "02f2dde8362fceda70517d6c.bytes",
+      "normal": "7f936949c6eb08e2c695281d.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8999999761581421,
+      "both": false,
+      "leaf": false,
+      "indices": 123324
+     },
+     {
+      "name": "34 Scale",
+      "albedo": "17a68c7afc4257adb30e3f01.bytes",
+      "normal": "c7eda27fcefb2ad1fd1fed8b.bytes",
+      "cutoff": 0,
+      "metallic": 0.4099999964237213,
+      "rough": 0.6399999856948853,
+      "both": false,
+      "leaf": false,
+      "indices": 1848
+     },
+     {
+      "name": "34 Brick",
+      "albedo": "df1247d83fff6eff24f83726.bytes",
+      "normal": "3e5c299ce8c81dec80c757dc.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9200000166893005,
+      "both": false,
+      "leaf": false,
+      "indices": 2352
+     },
+     {
+      "name": "34 Larch",
+      "albedo": "0a84ac6e409fd5e4c6690585.bytes",
+      "normal": "1dce6ff7c885a6d3b18f8d14.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7799999713897705,
+      "both": false,
+      "leaf": false,
+      "indices": 13092
+     },
+     {
+      "name": "34 Silver",
+      "albedo": "baad73e281f68cc126f363fc.bytes",
+      "normal": "021bd356de30a8db35b3b328.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7799999713897705,
+      "both": false,
+      "leaf": false,
+      "indices": 13956
+     },
+     {
+      "name": "34 New",
+      "albedo": "3898be8f70f5384288ea0448.bytes",
+      "normal": "a699cc5027d87edc0d48983c.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7799999713897705,
+      "both": false,
+      "leaf": false,
+      "indices": 2484
+     },
+     {
+      "name": "34 Birch",
+      "albedo": "6ba0447358b14e10c9e317bf.bytes",
+      "normal": "ad206f0d7efb2990a7839412.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": false,
+      "leaf": false,
+      "indices": 2442
+     },
+     {
+      "name": "34 Cut",
+      "albedo": "8505729db50781011c3af6b0.bytes",
+      "normal": "219f502d6e41d0e24daef012.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": false,
+      "leaf": false,
+      "indices": 2292
+     },
+     {
+      "name": "34 Leaf",
+      "albedo": "58181707decd3ee03f1c918e.bytes",
+      "normal": "3a9b58681e0536f40c527e98.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": false,
+      "leaf": false,
+      "indices": 54864
+     },
+     {
+      "name": "34 Sage",
+      "albedo": "fc4d133db917b8998a0c43c2.bytes",
+      "normal": "4591047c1d3b1cd7bc556d1c.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8100000023841858,
+      "both": false,
+      "leaf": false,
+      "indices": 37296
+     },
+     {
+      "name": "34 Rose",
+      "albedo": "a5d0965d784eee61e5f6b850.bytes",
+      "normal": "616ead0694ac064cf47249c0.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.75,
+      "both": false,
+      "leaf": false,
+      "indices": 1680
+     },
+     {
+      "name": "34 Rut",
+      "albedo": "ba393de444804bedc803d151.bytes",
+      "normal": "c26f279dce41a657ab41dcc3.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9399999976158142,
+      "both": false,
+      "leaf": false,
+      "indices": 384
+     },
+     {
+      "name": "34 Soil",
+      "albedo": "9f4cf538c62aaf406cf39efb.bytes",
+      "normal": "4a68b15c6f454bc8c98442ce.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9700000286102295,
+      "both": false,
+      "leaf": false,
+      "indices": 180
+     }
+    ],
+    "low": [
+     -8.763545989990234,
+     -0.8199999928474426,
+     -8.554706573486328
+    ],
+    "high": [
+     14.377692222595215,
+     7.283999919891357,
+     12.428651809692383
+    ],
+    "source": "fc350b1f715c26ab00d9370584cd2fde85dc3563e56f2280ed776a90dd0908e0",
+    "sha256": "171e9095adbb2999d52075ec8ca09bb852fe196342d50c2d76ae8170bd9999a9",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
+    "file": "Q34-336079959-solid.bytes",
+    "vertices": 690,
+    "triangles": 348,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 1044
+     }
+    ],
+    "low": [
+     -8.363460540771484,
+     -0.75,
+     -8.526711463928223
+    ],
+    "high": [
+     13.324026107788086,
+     7.177955150604248,
+     12.375846862792969
+    ],
+    "source": "329d6a4ccf166278352a9a496c17e65d8831d394a312d6dcc2745395364aae1b",
+    "sha256": "c0dc94837df6303c94bcc9f7f57632554da24c0c00ed8e157a6455c634f1060c",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "id": "K53-274846187",
+   "address": "53 Kirova Street, Tavda",
+   "epoch": "2019-06",
+   "world_xyz": [
+    -1202.7945718,
+    35.4453795,
+    -191.1216507
+   ],
+   "front_eye": [
+    -1209.7856486,
+    37.6482068,
+    -169.4409394
+   ],
+   "target": [
+    -1202.768633,
+    38.1053795,
+    -185.4346543
+   ],
+   "cell": "Q02",
+   "replaces": 274846187,
+   "frame": 1,
+   "verticalFov": 42.49176342044996,
+   "glb": {
+    "file": "K53-274846187.bytes",
+    "vertices": 88915,
+    "triangles": 37250,
+    "materials": [
+     {
+      "name": "K53 Footing",
+      "albedo": "01493cdfe3decf7f9a81f1b0.bytes",
+      "normal": "3b8361d17053d00005b72c53.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9200000166893005,
+      "both": false,
+      "leaf": false,
+      "indices": 36
+     },
+     {
+      "name": "K53 Ivory",
+      "albedo": "4db73b1e618721f8262076b4.bytes",
+      "normal": "f831a702c3a495d964e3f200.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.5299999713897705,
+      "both": false,
+      "leaf": false,
+      "indices": 4188
+     },
+     {
+      "name": "K53 Zinc",
+      "albedo": "6f877aa7673895375a6e811a.bytes",
+      "normal": "324523eee958b09aeac3eb4a.bytes",
+      "cutoff": 0,
+      "metallic": 0.5600000023841858,
+      "rough": 0.4699999988079071,
+      "both": false,
+      "leaf": false,
+      "indices": 1740
+     },
+     {
+      "name": "K53 Tar",
+      "albedo": "349bdc205c917d0fe570e54c.bytes",
+      "normal": "dbc702acf82a90a0a9a34cfb.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8299999833106995,
+      "both": false,
+      "leaf": false,
+      "indices": 26568
+     },
+     {
+      "name": "K53 Brick",
+      "albedo": "56e23acaf6c91ba68b7b0caf.bytes",
+      "normal": "c067c462280b359dc74efeff.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8700000047683716,
+      "both": false,
+      "leaf": false,
+      "indices": 180
+     },
+     {
+      "name": "K53 Larch",
+      "albedo": "c952b2693ecb5ec2643febf1.bytes",
+      "normal": "c41d61c91e13016d61297299.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7300000190734863,
+      "both": false,
+      "leaf": false,
+      "indices": 10896
+     },
+     {
+      "name": "K53 Glass",
+      "albedo": "3168fb75426b9bd9dcfd0016.bytes",
+      "normal": "ea8133212cacdbd000251221.bytes",
+      "cutoff": 0,
+      "metallic": 0.1899999976158142,
+      "rough": 0.20999999344348907,
+      "both": false,
+      "leaf": false,
+      "indices": 108
+     },
+     {
+      "name": "K53 Latch",
+      "albedo": "761f137a0b860998f5c83ae5.bytes",
+      "normal": "68bca9c396fc37e0d4ec2828.bytes",
+      "cutoff": 0,
+      "metallic": 0.47999998927116394,
+      "rough": 0.550000011920929,
+      "both": false,
+      "leaf": false,
+      "indices": 3660
+     },
+     {
+      "name": "K53 Fold",
+      "albedo": "5bad24ccbe5294abdb720344.bytes",
+      "normal": "3cd5c5f038188e06acb5fc70.bytes",
+      "cutoff": 0,
+      "metallic": 0.2800000011920929,
+      "rough": 0.47999998927116394,
+      "both": false,
+      "leaf": false,
+      "indices": 13428
+     },
+     {
+      "name": "K53 Oxide",
+      "albedo": "d3075914f2fa526e9250424a.bytes",
+      "normal": "19ef8a887f9f17737d30d26a.bytes",
+      "cutoff": 0,
+      "metallic": 0.33000001311302185,
+      "rough": 0.4300000071525574,
+      "both": false,
+      "leaf": false,
+      "indices": 9840
+     },
+     {
+      "name": "K53 Earth",
+      "albedo": "a3846b4e2f3b2261ee685428.bytes",
+      "normal": "9849b2a44a112e610bc9d96d.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9599999785423279,
+      "both": false,
+      "leaf": false,
+      "indices": 48
+     },
+     {
+      "name": "K53 Verge",
+      "albedo": "72cd91ff9b3e5e5491442a7c.bytes",
+      "normal": "8e427372b5a3e6e46d1766c3.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9100000262260437,
+      "both": false,
+      "leaf": false,
+      "indices": 18
+     },
+     {
+      "name": "K53 Blade",
+      "albedo": "40c3f11d66cdd9ac8b16985b.bytes",
+      "normal": "95111cb2b8f8b7d5f93304b5.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6899999976158142,
+      "both": true,
+      "leaf": false,
+      "indices": 31308
+     },
+     {
+      "name": "K53 Shoot",
+      "albedo": "9c830c24c2bcb7c3ce163875.bytes",
+      "normal": "c2437db960e1a6dda9593d1f.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6700000166893005,
+      "both": true,
+      "leaf": false,
+      "indices": 9732
+     }
+    ],
+    "low": [
+     -6.933035850524902,
+     -0.5899999737739563,
+     -13.89641284942627
+    ],
+    "high": [
+     17.43770408630371,
+     6.470000267028809,
+     14.318633079528809
+    ],
+    "source": "bbcf82a5989f43cb26059e10aafcb3afb42295abc4edcce0d183341b8a521ff6",
+    "sha256": "d5b3d19792cec5395dcae3245f1a5138e75984ef9014c7b312d11d39b71fbb8b",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
+    "file": "K53-274846187-solid.bytes",
+    "vertices": 504,
+    "triangles": 252,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 756
+     }
+    ],
+    "low": [
+     -6.8153977394104,
+     -0.5899999737739563,
+     -13.839091300964355
+    ],
+    "high": [
+     17.449600219726562,
+     3.259999990463257,
+     9.682730674743652
+    ],
+    "source": "afa457937162fba3c815871b95865e55ceff71a51eeeb17493ad45eee28f4159",
+    "sha256": "822ac1873957faa8c70ec9d001face7b57f1b4bd2e1a1cef046b035d09fcbf94",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "id": "K61-274846215",
+   "address": "61 Kirova Street, Tavda",
+   "epoch": "2019-06",
+   "world_xyz": [
+    -1085.7671368750002,
+    37.570039858205504,
+    -154.3834358
+   ],
+   "front_eye": [
+    -1097.2112024375065,
+    39.719847412109374,
+    -131.63388056476384
+   ],
+   "target": [
+    -1091.6653434958916,
+    40.3300398582055,
+    -151.92717957206457
+   ],
+   "cell": "Q02",
+   "replaces": 274846215,
+   "frame": 1,
+   "verticalFov": 39.6,
+   "glb": {
+    "file": "K61-274846215.bytes",
+    "vertices": 135003,
+    "triangles": 72900,
+    "materials": [
+     {
+      "name": "K61 Stone",
+      "albedo": "2e1ba157629455c5004b369b.bytes",
+      "normal": "feb617f1b544b74052a2321c.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9300000071525574,
+      "both": false,
+      "leaf": false,
+      "indices": 36
+     },
+     {
+      "name": "K61 Seam",
+      "albedo": "4d335a2251ba9dc54fc38f8e.bytes",
+      "normal": "feb617f1b544b74052a2321c.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9100000262260437,
+      "both": false,
+      "leaf": false,
+      "indices": 3468
+     },
+     {
+      "name": "K61 Flashing",
+      "albedo": "e29c5ec99596372f0094fccf.bytes",
+      "normal": "562a1b1b80182559350b70c4.bytes",
+      "cutoff": 0,
+      "metallic": 0.4000000059604645,
+      "rough": 0.699999988079071,
+      "both": false,
+      "leaf": false,
+      "indices": 8316
+     },
+     {
+      "name": "K61 End",
+      "albedo": "71a2e32ab0af9f164d33d8ff.bytes",
+      "normal": "85dcb90991f37faff3e97c59.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8500000238418579,
+      "both": false,
+      "leaf": false,
+      "indices": 6720
+     },
+     {
+      "name": "K61 LogWarm",
+      "albedo": "4a790ba40aaa34e8d60d4b16.bytes",
+      "normal": "8ebfd44f572581415123c39d.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8100000023841858,
+      "both": false,
+      "leaf": false,
+      "indices": 7440
+     },
+     {
+      "name": "K61 Log",
+      "albedo": "5801fea3aefa28cf95f1da20.bytes",
+      "normal": "a7d793a36de1c24808a38280.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7799999713897705,
+      "both": false,
+      "leaf": false,
+      "indices": 8052
+     },
+     {
+      "name": "K61 Fence",
+      "albedo": "8d2a423b4f980dc18dcd9cc6.bytes",
+      "normal": "95cf665b77c8dc9eb0590f6f.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8500000238418579,
+      "both": false,
+      "leaf": false,
+      "indices": 29652
+     },
+     {
+      "name": "K61 Ivory",
+      "albedo": "b60b73aedbd09057b70d1c3e.bytes",
+      "normal": "95379de397213bbd65aabd54.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6000000238418579,
+      "both": false,
+      "leaf": false,
+      "indices": 1836
+     },
+     {
+      "name": "K61 Glaze0",
+      "albedo": "0c3eb6372f8f0e6eb63c99b7.bytes",
+      "normal": "abb6c3b6acdd8797d0475472.bytes",
+      "cutoff": 0,
+      "metallic": 0.25,
+      "rough": 0.22499999403953552,
+      "both": false,
+      "leaf": false,
+      "indices": 180
+     },
+     {
+      "name": "K61 Enamel",
+      "albedo": "c76ab59eec0d117cbea01549.bytes",
+      "normal": "0544cb51bb492c2b3970448f.bytes",
+      "cutoff": 0,
+      "metallic": 0.12999999523162842,
+      "rough": 0.3700000047683716,
+      "both": false,
+      "leaf": false,
+      "indices": 1056
+     },
+     {
+      "name": "K61 Steel",
+      "albedo": "97ae6fbfa303cec31c6e6fa5.bytes",
+      "normal": "562a1b1b80182559350b70c4.bytes",
+      "cutoff": 0,
+      "metallic": 0.3199999928474426,
+      "rough": 0.49000000953674316,
+      "both": false,
+      "leaf": false,
+      "indices": 18564
+     },
+     {
+      "name": "K61 Glaze1",
+      "albedo": "270ffbf31428c0ed29ff335a.bytes",
+      "normal": "abb6c3b6acdd8797d0475472.bytes",
+      "cutoff": 0,
+      "metallic": 0.25,
+      "rough": 0.22499999403953552,
+      "both": false,
+      "leaf": false,
+      "indices": 288
+     },
+     {
+      "name": "K61 MossPaint",
+      "albedo": "07f83e560144ecea12df1ae1.bytes",
+      "normal": "12e989b4f7b1bf2f254e264d.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6800000071525574,
+      "both": false,
+      "leaf": false,
+      "indices": 4968
+     },
+     {
+      "name": "K61 Soffit",
+      "albedo": "2837cfce42f7965eda3c555c.bytes",
+      "normal": "0100c7841762eea159e3d441.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7699999809265137,
+      "both": false,
+      "leaf": false,
+      "indices": 864
+     },
+     {
+      "name": "K61 Board",
+      "albedo": "22e06098cd592bf96aa1e38d.bytes",
+      "normal": "8ab0a0c30c0db446119b6dad.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6399999856948853,
+      "both": false,
+      "leaf": false,
+      "indices": 5772
+     },
+     {
+      "name": "K61 Glaze2",
+      "albedo": "bec8fdf7989ea3272bb2b25d.bytes",
+      "normal": "abb6c3b6acdd8797d0475472.bytes",
+      "cutoff": 0,
+      "metallic": 0.25,
+      "rough": 0.22499999403953552,
+      "both": false,
+      "leaf": false,
+      "indices": 144
+     },
+     {
+      "name": "K61 Iron",
+      "albedo": "16e166aa591e8abe6b4b7e4b.bytes",
+      "normal": "562a1b1b80182559350b70c4.bytes",
+      "cutoff": 0,
+      "metallic": 0.699999988079071,
+      "rough": 0.5799999833106995,
+      "both": false,
+      "leaf": false,
+      "indices": 6612
+     },
+     {
+      "name": "K61 Lamp",
+      "albedo": "bbd7d38d9c8a46eb630c5da3.bytes",
+      "normal": "0544cb51bb492c2b3970448f.bytes",
+      "cutoff": 0,
+      "metallic": 0.07000000029802322,
+      "rough": 0.44999998807907104,
+      "both": false,
+      "leaf": false,
+      "indices": 108
+     },
+     {
+      "name": "K61 Sheet",
+      "albedo": "bbf99a5238ec2d8d776ed091.bytes",
+      "normal": "d2de88dd6fa33d9f33cb8538.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8600000143051147,
+      "both": false,
+      "leaf": false,
+      "indices": 34608
+     },
+     {
+      "name": "K61 Mortar",
+      "albedo": "7972a8003986ae3223008646.bytes",
+      "normal": "feb617f1b544b74052a2321c.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8700000047683716,
+      "both": false,
+      "leaf": false,
+      "indices": 252
+     },
+     {
+      "name": "K61 Brick",
+      "albedo": "9083642839636ddfed61353f.bytes",
+      "normal": "feb617f1b544b74052a2321c.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8700000047683716,
+      "both": false,
+      "leaf": false,
+      "indices": 540
+     },
+     {
+      "name": "K61 Wire",
+      "albedo": "50023f29dbac130d51b27d4b.bytes",
+      "normal": "562a1b1b80182559350b70c4.bytes",
+      "cutoff": 0,
+      "metallic": 0.20000000298023224,
+      "rough": 0.7099999785423279,
+      "both": false,
+      "leaf": false,
+      "indices": 396
+     },
+     {
+      "name": "K61 Lawn",
+      "albedo": "1910e854b70dbf96568023a8.bytes",
+      "normal": "2b03854d90e4bc9bf805ad49.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9100000262260437,
+      "both": false,
+      "leaf": false,
+      "indices": 93
+     },
+     {
+      "name": "K61 Apron",
+      "albedo": "76a00d3a7a74b28e08a62409.bytes",
+      "normal": "5054a8087d88e6143cc91a05.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8799999952316284,
+      "both": false,
+      "leaf": false,
+      "indices": 36
+     },
+     {
+      "name": "K61 Loam",
+      "albedo": "bf7679750d3168e2ef1b033c.bytes",
+      "normal": "b2953978e92bbc522963e80a.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9399999976158142,
+      "both": false,
+      "leaf": false,
+      "indices": 42
+     },
+     {
+      "name": "K61 Earth",
+      "albedo": "d4daae60675628e5e9034bcc.bytes",
+      "normal": "c3b3ed18d04c4d5dc7602de7.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9399999976158142,
+      "both": false,
+      "leaf": false,
+      "indices": 27
+     },
+     {
+      "name": "K61 Leaf",
+      "albedo": "62a8b4d1f2356583aca90f27.bytes",
+      "normal": "203ebffe902fc4165bfe045d.bytes",
+      "cutoff": 0.46,
+      "metallic": 0,
+      "rough": 0.7599999904632568,
+      "both": true,
+      "leaf": true,
+      "indices": 22848
+     },
+     {
+      "name": "K61 Dry",
+      "albedo": "11c7181be9810bd67b4f7987.bytes",
+      "normal": "27998cc44be4737cdfb250ec.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": true,
+      "leaf": false,
+      "indices": 11718
+     },
+     {
+      "name": "K61 Sedge",
+      "albedo": "b78c1a285067845ceb08045d.bytes",
+      "normal": "27998cc44be4737cdfb250ec.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": true,
+      "leaf": false,
+      "indices": 33453
+     },
+     {
+      "name": "K61 ShadowGrass",
+      "albedo": "4c4442480b062fe6e5ca8bd4.bytes",
+      "normal": "27998cc44be4737cdfb250ec.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": true,
+      "leaf": false,
+      "indices": 10611
+     }
+    ],
+    "low": [
+     -18.404634475708008,
+     -0.7889046669006348,
+     -23.46171760559082
+    ],
+    "high": [
+     9.712676048278809,
+     7.882999897003174,
+     12.559589385986328
+    ],
+    "source": "4a8638505ebf874b76609873f43ca5036022841f05be2f5dc51aaf9a7bce3817",
+    "sha256": "0847774c3831ad5f8488681775fda0f6e9a20dd2ad7908610b16f55b79150095",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
+    "file": "K61-274846215-solid.bytes",
+    "vertices": 1962,
+    "triangles": 980,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 2940
+     }
+    ],
+    "low": [
+     -16.912084579467773,
+     -0.6700000166893005,
+     -23.43862533569336
+    ],
+    "high": [
+     9.691889762878418,
+     7.190000057220459,
+     9.003445625305176
+    ],
+    "source": "3bc62ed7673d81258649a12ad02c80a9ad40e7cb965b3f2643f5ef698e53286a",
+    "sha256": "eecf6735314d59e66986f6f8390810c694be5481ffff8af72115d9292619fe1e",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "id": "K63-274846219",
+   "address": "63 Kirova, Tavda",
+   "epoch": "2024-09",
+   "world_xyz": [
+    -1047.1547117425,
+    37.87453857540521,
+    -141.926784785
+   ],
+   "front_eye": [
+    -1047.2934275733892,
+    39.71984733262841,
+    -120.9695827305431
+   ],
+   "target": [
+    -1042.6053247422167,
+    39.27988597525441,
+    -134.41062777340903
+   ],
+   "cell": "Q03",
+   "replaces": 274846219,
+   "frame": 0,
+   "edition": "Kirova63-67",
+   "verticalFov": 76.51833552797706,
+   "glb": {
+    "file": "K63-274846219.bytes",
+    "vertices": 351826,
+    "triangles": 138548,
+    "materials": [
+     {
+      "name": "K63 Parcel",
+      "albedo": "172b170b3dd82041175060ab.bytes",
+      "normal": "4d63d2e6510fcf9dc23cecc2.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.949999988079071,
+      "both": false,
+      "leaf": false,
+      "indices": 216
+     },
+     {
+      "name": "K63 Iron",
+      "albedo": "ffac6aae5257eee7f7a72070.bytes",
+      "normal": "5a7541bd1d3f03f7a5f78c99.bytes",
+      "cutoff": 0,
+      "metallic": 0.36000001430511475,
+      "rough": 0.7200000286102295,
+      "both": false,
+      "leaf": false,
+      "indices": 13320
+     },
+     {
+      "name": "K63 Tin",
+      "albedo": "5f4019f5e21090c5b825604c.bytes",
+      "normal": "6ece400b2a2f3397c68c8a66.bytes",
+      "cutoff": 0,
+      "metallic": 0.36000001430511475,
+      "rough": 0.5799999833106995,
+      "both": false,
+      "leaf": false,
+      "indices": 8856
+     },
+     {
+      "name": "K63 Chalk",
+      "albedo": "3ec1204f20bcb28892d4e760.bytes",
+      "normal": "b07c526d7d1a23c6a3809661.bytes",
+      "cutoff": 0,
+      "metallic": 0.12999999523162842,
+      "rough": 0.5799999833106995,
+      "both": false,
+      "leaf": false,
+      "indices": 17496
+     },
+     {
+      "name": "K63 Patina",
+      "albedo": "9721fdefe9fd6fafa42bf25d.bytes",
+      "normal": "a660ea10fe203a0781d4cc7e.bytes",
+      "cutoff": 0,
+      "metallic": 0.36000001430511475,
+      "rough": 0.5799999833106995,
+      "both": false,
+      "leaf": false,
+      "indices": 6948
+     },
+     {
+      "name": "K63 Cedar",
+      "albedo": "a02e4e6af1e6544e74b71689.bytes",
+      "normal": "fa093469158f5b51c2053dae.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8600000143051147,
+      "both": false,
+      "leaf": false,
+      "indices": 8640
+     },
+     {
+      "name": "K63 Ash",
+      "albedo": "6bbfdac122154871169e7d5b.bytes",
+      "normal": "caf7383ede57c92af831627c.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8600000143051147,
+      "both": false,
+      "leaf": false,
+      "indices": 11016
+     },
+     {
+      "name": "K63 Bark",
+      "albedo": "c08a4dc0927819d2282c0f3f.bytes",
+      "normal": "75e24809e33768127576979d.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8600000143051147,
+      "both": false,
+      "leaf": false,
+      "indices": 36708
+     },
+     {
+      "name": "K63 Shade",
+      "albedo": "4408e565719a5b343b1bd61a.bytes",
+      "normal": "c6ae02459a65badfa3fa37f1.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7900000214576721,
+      "both": true,
+      "leaf": false,
+      "indices": 79755
+     },
+     {
+      "name": "K63 Sunleaf",
+      "albedo": "5904efa1cc35325665b38db8.bytes",
+      "normal": "52c7e05ce2373607a37c0e91.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7900000214576721,
+      "both": true,
+      "leaf": false,
+      "indices": 47610
+     },
+     {
+      "name": "K63 Birch",
+      "albedo": "d3515bff8b03eb2c350654b6.bytes",
+      "normal": "ac33a2b29a63827de2c3d467.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7900000214576721,
+      "both": true,
+      "leaf": false,
+      "indices": 116994
+     },
+     {
+      "name": "K63 Stubble",
+      "albedo": "61b8c82184539e6c9d7c07a6.bytes",
+      "normal": "8585a228415496f2856a94c7.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7900000214576721,
+      "both": true,
+      "leaf": false,
+      "indices": 68085
+     }
+    ],
+    "low": [
+     -14.36404800415039,
+     -1.019930124282837,
+     -24.45111846923828
+    ],
+    "high": [
+     33.048065185546875,
+     9.088201522827148,
+     16.174314498901367
+    ],
+    "source": "1e694a1f0fbf64de0528f0beb8a052adef3499ba2d76706449846827cdaa9888",
+    "sha256": "b64ec88d17b9f5af37b89e1c402263ee4eee43b9f045ba8b7a4729214b902f10",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
+    "file": "K63-274846219-solid.bytes",
+    "vertices": 1016,
+    "triangles": 516,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 1548
+     }
+    ],
+    "low": [
+     -13.368683815002441,
+     -0.9205304384231567,
+     -24.425081253051758
+    ],
+    "high": [
+     33.048919677734375,
+     2.160665512084961,
+     11.379731178283691
+    ],
+    "source": "2e967d85b253fb7e82dbdc6e3f5852982fe4bfd5df960958baa30101f1192f9a",
+    "sha256": "9952518684a5ab3c3f90606ab40d98b69f924809533a884f8127f5b999561f2b",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "id": "K65-274846224",
+   "address": "65 Kirova Street, Tavda",
+   "epoch": "2024-09",
+   "world_xyz": [
+    -997.8025649175295,
+    36.99900816357671,
+    -127.57238176992325
+   ],
+   "front_eye": [
+    -1000.8181197413246,
+    38.719008163576945,
+    -108.52509117244756
+   ],
+   "target": [
+    -1001.521931096308,
+    39.11900816357671,
+    -124.4437374583789
+   ],
+   "cell": "Q03",
+   "replaces": 274846224,
+   "frame": 0,
+   "edition": "Kirova63-67",
+   "verticalFov": 61.207303090657035,
+   "glb": {
+    "file": "K65-274846224.bytes",
+    "vertices": 211771,
+    "triangles": 90064,
+    "materials": [
+     {
+      "name": "65 Lawn",
+      "albedo": "607ceb49281719a368af424e.bytes",
+      "normal": "c49261becdb9e11e524acbfc.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9300000071525574,
+      "both": false,
+      "leaf": false,
+      "indices": 270
+     },
+     {
+      "name": "65 Track",
+      "albedo": "56e921a009deeca26b04fa35.bytes",
+      "normal": "2ede535e30fefe4ae5191472.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9100000262260437,
+      "both": false,
+      "leaf": false,
+      "indices": 168
+     },
+     {
+      "name": "65 Loam",
+      "albedo": "a4827f02b08c43628dcf77ae.bytes",
+      "normal": "290a99e8e54003ba070d3df9.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9700000286102295,
+      "both": false,
+      "leaf": false,
+      "indices": 66
+     },
+     {
+      "name": "65 Footing",
+      "albedo": "8e1994b28852272f65872951.bytes",
+      "normal": "5f8d0f09ae458f824d82a913.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8899999856948853,
+      "both": false,
+      "leaf": false,
+      "indices": 36
+     },
+     {
+      "name": "65 Iron",
+      "albedo": "2301d6d4cea8c6f03e76bf76.bytes",
+      "normal": "856f35a2055c2c68a91bb7d8.bytes",
+      "cutoff": 0,
+      "metallic": 0.5,
+      "rough": 0.5199999809265137,
+      "both": false,
+      "leaf": false,
+      "indices": 30924
+     },
+     {
+      "name": "65 Larch",
+      "albedo": "3fe324a3d74f93845d8176f1.bytes",
+      "normal": "ead34f129be49901ae737391.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8700000047683716,
+      "both": false,
+      "leaf": false,
+      "indices": 18072
+     },
+     {
+      "name": "65 Pearl",
+      "albedo": "714c407c02f80618118e2575.bytes",
+      "normal": "57a9066082cda1054f973fc5.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.5299999713897705,
+      "both": false,
+      "leaf": false,
+      "indices": 9408
+     },
+     {
+      "name": "65 Chalk",
+      "albedo": "3d4ec32f7d94098940670ecc.bytes",
+      "normal": "bf5d9df2947774c74f4eb330.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.44999998807907104,
+      "both": false,
+      "leaf": false,
+      "indices": 11844
+     },
+     {
+      "name": "65 Night",
+      "albedo": "3ebb2f499f812161b971134a.bytes",
+      "normal": "ea3a7af1d3cb8e1ec7591059.bytes",
+      "cutoff": 0,
+      "metallic": 0.3199999928474426,
+      "rough": 0.20999999344348907,
+      "both": false,
+      "leaf": false,
+      "indices": 3888
+     },
+     {
+      "name": "65 Mist",
+      "albedo": "edbd091ca367eec28014054c.bytes",
+      "normal": "d491b0b8736bb701cd3f7529.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6899999976158142,
+      "both": false,
+      "leaf": false,
+      "indices": 21060
+     },
+     {
+      "name": "65 Flash",
+      "albedo": "4c3af5e254e0c44aa51a1547.bytes",
+      "normal": "ef355713e106a24423e7df21.bytes",
+      "cutoff": 0,
+      "metallic": 0.6800000071525574,
+      "rough": 0.38999998569488525,
+      "both": false,
+      "leaf": false,
+      "indices": 2520
+     },
+     {
+      "name": "65 Zinc",
+      "albedo": "bb773d6230de325f9d6e5789.bytes",
+      "normal": "978833c2d8b22a82dc6b2677.bytes",
+      "cutoff": 0,
+      "metallic": 0.3199999928474426,
+      "rough": 0.5899999737739563,
+      "both": false,
+      "leaf": false,
+      "indices": 2880
+     },
+     {
+      "name": "65 Ash",
+      "albedo": "45424ddf82280dc89564c2ac.bytes",
+      "normal": "5390ae2d23b9f79600308fb4.bytes",
+      "cutoff": 0,
+      "metallic": 0.10000000149011612,
+      "rough": 0.7599999904632568,
+      "both": false,
+      "leaf": false,
+      "indices": 540
+     },
+     {
+      "name": "65 Paling",
+      "albedo": "be9be6b76ccd92755e92bd76.bytes",
+      "normal": "2a84248a13e719fad9d8a9ef.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8199999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 28200
+     },
+     {
+      "name": "65 Marine",
+      "albedo": "1bb34350b83e03603e98290a.bytes",
+      "normal": "4c1036b01be75ca30f279122.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.550000011920929,
+      "both": false,
+      "leaf": false,
+      "indices": 12960
+     },
+     {
+      "name": "65 Bark",
+      "albedo": "e228610f4a04e32eb105666a.bytes",
+      "normal": "f53c9cd89c630d1b5bd1d7ca.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9100000262260437,
+      "both": false,
+      "leaf": false,
+      "indices": 45900
+     },
+     {
+      "name": "65 Shoot",
+      "albedo": "093c864236dcdbe8a0355f91.bytes",
+      "normal": "33c599bb73c0a010d9ebf1b4.bytes",
+      "cutoff": 0.5,
+      "metallic": 0,
+      "rough": 0.7900000214576721,
+      "both": true,
+      "leaf": true,
+      "indices": 38400
+     },
+     {
+      "name": "65 Needle",
+      "albedo": "cbafa7a8a09b5b544726704c.bytes",
+      "normal": "1692f00c63df14538b9871f7.bytes",
+      "cutoff": 0.5,
+      "metallic": 0,
+      "rough": 0.7900000214576721,
+      "both": true,
+      "leaf": true,
+      "indices": 24192
+     },
+     {
+      "name": "65 Tuft",
+      "albedo": "a94d6691209dac567e13a830.bytes",
+      "normal": "35bd838d0c5cbdf4071ac22f.bytes",
+      "cutoff": 0.5,
+      "metallic": 0,
+      "rough": 0.7900000214576721,
+      "both": true,
+      "leaf": true,
+      "indices": 18864
+     }
+    ],
+    "low": [
+     -24.97332763671875,
+     -0.5450757741928101,
+     -42.221092224121094
+    ],
+    "high": [
+     18.173364639282227,
+     7.031000137329102,
+     15.471454620361328
+    ],
+    "source": "733d034fcec106b27b0ca29ba15dc7e00919c6cfdea789db6da329a501c2ef9c",
+    "sha256": "63a3a904534c13fd3027ad067be569c70b52422b37dedd1c226ed613978848cc",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
+    "file": "K65-274846224-solid.bytes",
+    "vertices": 1584,
+    "triangles": 804,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 2412
+     }
+    ],
+    "low": [
+     -24.359886169433594,
+     -0.44927579164505005,
+     -42.19029235839844
+    ],
+    "high": [
+     18.111928939819336,
+     4.436049461364746,
+     10.80772590637207
+    ],
+    "source": "cb62407710f2d36aa567249f6741745fd6d2083a5d161f3dea8e7490a5412536",
+    "sha256": "bbde9b37d813cf7b9022fbb1e4d2efa04de3c1f7e091e2b99881f26a5e5c24d7",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "id": "K67-274846228",
+   "address": "67 Kirova Street, Tavda",
+   "epoch": "2024-09",
+   "world_xyz": [
+    -965.4066746323665,
+    36.99900816357671,
+    -118.05958640847984
+   ],
+   "front_eye": [
+    -970.7282116,
+    38.7190082,
+    -99.6977313
+   ],
+   "target": [
+    -969.1940982,
+    39.2690082,
+    -115.1137549
+   ],
+   "cell": "Q03",
+   "replaces": 274846228,
+   "frame": 0,
+   "edition": "Kirova63-67",
+   "verticalFov": 53.6893,
+   "glb": {
+    "file": "K67-274846228.bytes",
+    "vertices": 381770,
+    "triangles": 138580,
+    "materials": [
+     {
+      "name": "67 | Foot",
+      "albedo": "446e4ac65e331eea32fe1fed.bytes",
+      "normal": "1baa813e35fa552f410d59ba.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8700000047683716,
+      "both": false,
+      "leaf": false,
+      "indices": 216
+     },
+     {
+      "name": "67 | Shadow",
+      "albedo": "2dbc87d301b84eacb9a228c1.bytes",
+      "normal": "e8aa63c172224c762723dc4d.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9200000166893005,
+      "both": false,
+      "leaf": false,
+      "indices": 468
+     },
+     {
+      "name": "67 | Log",
+      "albedo": "175ff941a076419151350a50.bytes",
+      "normal": "dc0a86463723c469fcce1246.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": false,
+      "leaf": false,
+      "indices": 14616
+     },
+     {
+      "name": "67 | Heart",
+      "albedo": "9c0c516893ec7052f4e53459.bytes",
+      "normal": "9931c7da2fedaf97c1ad031e.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8500000238418579,
+      "both": false,
+      "leaf": false,
+      "indices": 8448
+     },
+     {
+      "name": "67 | Lath",
+      "albedo": "125986800b3e1dbaec8c4938.bytes",
+      "normal": "4efcef70fdff04f8cd73c56c.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8299999833106995,
+      "both": false,
+      "leaf": false,
+      "indices": 10788
+     },
+     {
+      "name": "67 | Glass",
+      "albedo": "e4277303ccbd4eb5b8e89449.bytes",
+      "normal": "bcb682656207feb374ad7df6.bytes",
+      "cutoff": 0,
+      "metallic": 0.23999999463558197,
+      "rough": 0.23000000417232513,
+      "both": false,
+      "leaf": false,
+      "indices": 144
+     },
+     {
+      "name": "67 | Paint",
+      "albedo": "1c7b13d5928329c962cb2c97.bytes",
+      "normal": "dba149cb3847ee09acd5ddc7.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.699999988079071,
+      "both": false,
+      "leaf": false,
+      "indices": 3996
+     },
+     {
+      "name": "67 | Porch",
+      "albedo": "a7aa2d2602f30953720fc6e4.bytes",
+      "normal": "db531464247a508f93ae7ba0.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8100000023841858,
+      "both": false,
+      "leaf": false,
+      "indices": 3672
+     },
+     {
+      "name": "67 | Zinc",
+      "albedo": "b12102890f1a299733588e59.bytes",
+      "normal": "3022176d71bebc3e308166fc.bytes",
+      "cutoff": 0,
+      "metallic": 0.44999998807907104,
+      "rough": 0.5400000214576721,
+      "both": false,
+      "leaf": false,
+      "indices": 8136
+     },
+     {
+      "name": "67 | Iron",
+      "albedo": "77e18c408b439c8f8a78d546.bytes",
+      "normal": "636badd59c257ba30ddd65c5.bytes",
+      "cutoff": 0,
+      "metallic": 0.6800000071525574,
+      "rough": 0.5299999713897705,
+      "both": false,
+      "leaf": false,
+      "indices": 15564
+     },
+     {
+      "name": "67 | Faded",
+      "albedo": "ef0ac9336a847676fd355de7.bytes",
+      "normal": "e89d7a4990ef5e481c253e46.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8299999833106995,
+      "both": false,
+      "leaf": false,
+      "indices": 5532
+     },
+     {
+      "name": "67 | Slate",
+      "albedo": "4cd5ef25179a02de3983cf91.bytes",
+      "normal": "0348c24bfd9e28017b02382a.bytes",
+      "cutoff": 0,
+      "metallic": 0.09000000357627869,
+      "rough": 0.7699999809265137,
+      "both": false,
+      "leaf": false,
+      "indices": 16008
+     },
+     {
+      "name": "67 | Blue",
+      "albedo": "009853033d3c11b219fc2211.bytes",
+      "normal": "71e5eb2d5888857a2651e3f9.bytes",
+      "cutoff": 0,
+      "metallic": 0.3499999940395355,
+      "rough": 0.5099999904632568,
+      "both": false,
+      "leaf": false,
+      "indices": 3576
+     },
+     {
+      "name": "67 | Dust",
+      "albedo": "dd33c558b1bc0c4aa824e269.bytes",
+      "normal": "8749debedca2154813e4bceb.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9100000262260437,
+      "both": false,
+      "leaf": false,
+      "indices": 1440
+     },
+     {
+      "name": "67 | Turf",
+      "albedo": "b52186ec31d05d586c6d955f.bytes",
+      "normal": "4e2c0eb65565b19dcab34c1f.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9599999785423279,
+      "both": false,
+      "leaf": false,
+      "indices": 1608
+     },
+     {
+      "name": "67 | Grit",
+      "albedo": "7b49696702ecb776094068b8.bytes",
+      "normal": "9595fd41f5544aa3466acc6c.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9399999976158142,
+      "both": false,
+      "leaf": false,
+      "indices": 720
+     },
+     {
+      "name": "67 | Loam",
+      "albedo": "b10645628748b91bfcb6ec39.bytes",
+      "normal": "2fe2b43ec9e1e5d4af971b80.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9399999976158142,
+      "both": false,
+      "leaf": false,
+      "indices": 1224
+     },
+     {
+      "name": "67 | Bark",
+      "albedo": "93f399e7996a3f7e380e6659.bytes",
+      "normal": "c4aa3808c588878668905553.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8999999761581421,
+      "both": false,
+      "leaf": false,
+      "indices": 30684
+     },
+     {
+      "name": "67 | Leaf",
+      "albedo": "7e1da6827b9fb84890e352af.bytes",
+      "normal": "ccefc6c0a69bd5620810805f.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8199999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 163464
+     },
+     {
+      "name": "67 | Olive",
+      "albedo": "5af1772854177e61b9abe0e0.bytes",
+      "normal": "f83ee13b756dd82bd2cac699.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8299999833106995,
+      "both": false,
+      "leaf": false,
+      "indices": 93312
+     },
+     {
+      "name": "67 | Straw",
+      "albedo": "98b8269740e0b7a63d09fe36.bytes",
+      "normal": "7eb2457de9a19a47277220e7.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8700000047683716,
+      "both": false,
+      "leaf": false,
+      "indices": 32124
+     }
+    ],
+    "low": [
+     -17.13936996459961,
+     -0.393986314535141,
+     -34.39577102661133
+    ],
+    "high": [
+     7.030020713806152,
+     6.062999725341797,
+     15.360146522521973
+    ],
+    "source": "38b24c2136dfe76240e9ebbe41d73b2f810ffa9596db4e3c0f2f4ea62a8ccd84",
+    "sha256": "38179b117ce8e2f369524ff884578de41c86f3ba6fc9118dc319968bb0f70646",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
+    "file": "K67-274846228-solid.bytes",
+    "vertices": 504,
+    "triangles": 252,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 756
+     }
+    ],
+    "low": [
+     -12.819747924804688,
+     -0.1899999976158142,
+     -9.726094245910645
+    ],
+    "high": [
+     6.3830695152282715,
+     3.3940000534057617,
+     10.594512939453125
+    ],
+    "source": "b9894b95583035bf383394da8284f9045662408e931d197b505573dadbdec116",
+    "sha256": "e1c60d2b3b1cefbf5fd1cb45b5c7e0461986147fcafdd2c5b4e4b4162a946889",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "id": "Q06-129704237",
+   "address": "60A 9 January Street",
+   "epoch": "2026-07",
+   "world_xyz": [
+    -1274.675,
+    29.952748358192995,
+    -653.49
+   ],
+   "front_eye": [
+    -1245.454058245252,
+    31.02676148162968,
+    -673.5081863305755
+   ],
+   "target": [
+    -1267.4528215012251,
+    33.230748358193,
+    -654.8703759385885
+   ],
+   "cell": "Q06",
+   "replaces": 129704237,
+   "frame": 0,
+   "verticalFov": 46,
+   "glb": {
+    "file": "Q06-129704237.bytes",
+    "vertices": 319818,
+    "triangles": 128716,
+    "materials": [
+     {
+      "name": "Q06.plinth",
+      "albedo": "81bd61948ff4440ad3cd8212.bytes",
+      "normal": "b7c2a1397dd5a446ef72f7b1.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.949999988079071,
+      "both": false,
+      "leaf": false,
+      "indices": 1932
+     },
+     {
+      "name": "Q06.putty",
+      "albedo": "e4665cd32eebd39b7ad0a5b6.bytes",
+      "normal": "d4d07b0ad8fefce1698c3e49.bytes",
+      "cutoff": 0,
+      "metallic": 0.029999999329447746,
+      "rough": 0.6600000262260437,
+      "both": false,
+      "leaf": false,
+      "indices": 5952
+     },
+     {
+      "name": "Q06.bluewash",
+      "albedo": "6dd21638e410ae969c2951e4.bytes",
+      "normal": "0dfcd0a389802509573e76b7.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": false,
+      "leaf": false,
+      "indices": 1704
+     },
+     {
+      "name": "Q06.reveal",
+      "albedo": "86203f49b1b82e494a65ec2c.bytes",
+      "normal": "70c77b99f689065a7dca03dd.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8899999856948853,
+      "both": false,
+      "leaf": false,
+      "indices": 852
+     },
+     {
+      "name": "Q06.iron",
+      "albedo": "1d89e7c537da873a94455725.bytes",
+      "normal": "e856d73e177eb6ffe3cafcd5.bytes",
+      "cutoff": 0,
+      "metallic": 0.5199999809265137,
+      "rough": 0.5799999833106995,
+      "both": false,
+      "leaf": false,
+      "indices": 7764
+     },
+     {
+      "name": "Q06.rubber",
+      "albedo": "18ae66212df08d558388e365.bytes",
+      "normal": "d4d07b0ad8fefce1698c3e49.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8899999856948853,
+      "both": false,
+      "leaf": false,
+      "indices": 2796
+     },
+     {
+      "name": "Q06.renderloss",
+      "albedo": "0afac61340dc1f82f79ddcbe.bytes",
+      "normal": "fcf0c8f76668afcec4c29143.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9599999785423279,
+      "both": false,
+      "leaf": false,
+      "indices": 186
+     },
+     {
+      "name": "Q06.cream",
+      "albedo": "caa324434d02d5b15f4ef1eb.bytes",
+      "normal": "d4d07b0ad8fefce1698c3e49.bytes",
+      "cutoff": 0,
+      "metallic": 0.009999999776482582,
+      "rough": 0.46000000834465027,
+      "both": false,
+      "leaf": false,
+      "indices": 8640
+     },
+     {
+      "name": "Q06.pane2",
+      "albedo": "f4157423780728b4dd2f13af.bytes",
+      "normal": "2caf3e52a13072eea4ca6387.bytes",
+      "cutoff": 0,
+      "metallic": 0.18000000715255737,
+      "rough": 0.23000000417232513,
+      "both": false,
+      "leaf": false,
+      "indices": 468
+     },
+     {
+      "name": "Q06.pewter",
+      "albedo": "e3206c0c946cd78d7924ab7d.bytes",
+      "normal": "e856d73e177eb6ffe3cafcd5.bytes",
+      "cutoff": 0,
+      "metallic": 0.47999998927116394,
+      "rough": 0.5299999713897705,
+      "both": false,
+      "leaf": false,
+      "indices": 7584
+     },
+     {
+      "name": "Q06.shade",
+      "albedo": "ff2dd7be2e1bf86d0064d17c.bytes",
+      "normal": "0cf7eb80766ea0ac1fc38eab.bytes",
+      "cutoff": 0,
+      "metallic": 0.18000000715255737,
+      "rough": 0.23000000417232513,
+      "both": false,
+      "leaf": false,
+      "indices": 468
+     },
+     {
+      "name": "Q06.pane",
+      "albedo": "bf2b8c40a90d74c28b73fc64.bytes",
+      "normal": "a540f0cd3b69ba2b48d92a29.bytes",
+      "cutoff": 0,
+      "metallic": 0.18000000715255737,
+      "rough": 0.23000000417232513,
+      "both": false,
+      "leaf": false,
+      "indices": 468
+     },
+     {
+      "name": "Q06.ash",
+      "albedo": "4bac81f4e555d056d100fdaa.bytes",
+      "normal": "55b866a534d3cfed384569ab.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8799999952316284,
+      "both": false,
+      "leaf": false,
+      "indices": 6762
+     },
+     {
+      "name": "Q06.woodwash",
+      "albedo": "f65de5350e7db6f60dc5b18f.bytes",
+      "normal": "a50b54b466117b2edb5408ce.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8799999952316284,
+      "both": false,
+      "leaf": false,
+      "indices": 7248
+     },
+     {
+      "name": "Q06.sage",
+      "albedo": "4956cf1237be0972d46a09d4.bytes",
+      "normal": "e856d73e177eb6ffe3cafcd5.bytes",
+      "cutoff": 0,
+      "metallic": 0.03999999910593033,
+      "rough": 0.6399999856948853,
+      "both": false,
+      "leaf": false,
+      "indices": 60
+     },
+     {
+      "name": "Q06.board",
+      "albedo": "33e1faf35b85d31c4ff88306.bytes",
+      "normal": "8c0beeaf300a2804150032f8.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8799999952316284,
+      "both": false,
+      "leaf": false,
+      "indices": 6114
+     },
+     {
+      "name": "Q06.panel",
+      "albedo": "d005432f7a73bd10b2cfff73.bytes",
+      "normal": "7fb2cfc1ac73bd2b2011322e.bytes",
+      "cutoff": 0,
+      "metallic": 0.05999999865889549,
+      "rough": 0.6800000071525574,
+      "both": false,
+      "leaf": false,
+      "indices": 6
+     },
+     {
+      "name": "Q06.oldred",
+      "albedo": "3cfc9477bb759307d513f1af.bytes",
+      "normal": "e856d73e177eb6ffe3cafcd5.bytes",
+      "cutoff": 0,
+      "metallic": 0.23000000417232513,
+      "rough": 0.6899999976158142,
+      "both": false,
+      "leaf": false,
+      "indices": 36
+     },
+     {
+      "name": "Q06.russet",
+      "albedo": "b82fd0af87ac71e7f4400dfa.bytes",
+      "normal": "e856d73e177eb6ffe3cafcd5.bytes",
+      "cutoff": 0,
+      "metallic": 0.23999999463558197,
+      "rough": 0.7400000095367432,
+      "both": false,
+      "leaf": false,
+      "indices": 48
+     },
+     {
+      "name": "Q06.tin",
+      "albedo": "6ae706ab9e2af3d528b8c9a9.bytes",
+      "normal": "e856d73e177eb6ffe3cafcd5.bytes",
+      "cutoff": 0,
+      "metallic": 0.49000000953674316,
+      "rough": 0.5600000023841858,
+      "both": false,
+      "leaf": false,
+      "indices": 1428
+     },
+     {
+      "name": "Q06.darkwood",
+      "albedo": "4a159c5507bfc36e3d7d3bac.bytes",
+      "normal": "933ad09704b9c424b2f2e76b.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8799999952316284,
+      "both": false,
+      "leaf": false,
+      "indices": 4806
+     },
+     {
+      "name": "Q06.fibre",
+      "albedo": "d824f572198ac764aba65b50.bytes",
+      "normal": "878aa67116cb2768eca6ddea.bytes",
+      "cutoff": 0,
+      "metallic": 0.09000000357627869,
+      "rough": 0.7699999809265137,
+      "both": false,
+      "leaf": false,
+      "indices": 18
+     },
+     {
+      "name": "Q06.grout",
+      "albedo": "9de024c1a48b665b5724c115.bytes",
+      "normal": "cc144c171baa17a98c251183.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9300000071525574,
+      "both": false,
+      "leaf": false,
+      "indices": 288
+     },
+     {
+      "name": "Q06.stack",
+      "albedo": "96f0755f86ef1de78af898f5.bytes",
+      "normal": "0a0a39bf7c44f170b48736e9.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8899999856948853,
+      "both": false,
+      "leaf": false,
+      "indices": 576
+     },
+     {
+      "name": "Q06.bleached",
+      "albedo": "cb5d2ed70dfa935277ace017.bytes",
+      "normal": "b0111976776f43d85c4896ac.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8100000023841858,
+      "both": false,
+      "leaf": false,
+      "indices": 216
+     },
+     {
+      "name": "Q06.zinc",
+      "albedo": "6a1e875dad28a168e6d00137.bytes",
+      "normal": "e413ea13e6568f4cdc1680d5.bytes",
+      "cutoff": 0,
+      "metallic": 0.5,
+      "rough": 0.5199999809265137,
+      "both": false,
+      "leaf": false,
+      "indices": 6
+     },
+     {
+      "name": "Q06.slate",
+      "albedo": "6075e77c1f6177b1b6da4ae5.bytes",
+      "normal": "e856d73e177eb6ffe3cafcd5.bytes",
+      "cutoff": 0,
+      "metallic": 0.10000000149011612,
+      "rough": 0.7599999904632568,
+      "both": false,
+      "leaf": false,
+      "indices": 12
+     },
+     {
+      "name": "Q06.marl",
+      "albedo": "539535c4d3e632675becc877.bytes",
+      "normal": "107950fb65c07387e26d32e8.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9599999785423279,
+      "both": false,
+      "leaf": false,
+      "indices": 720
+     },
+     {
+      "name": "Q06.field",
+      "albedo": "5dba8e31766594fe0cc1ae1c.bytes",
+      "normal": "fc8e28a9fd5e3b915cfe1e2c.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9800000190734863,
+      "both": false,
+      "leaf": false,
+      "indices": 810
+     },
+     {
+      "name": "Q06.bark",
+      "albedo": "8a5a0a240d61b97e995ae965.bytes",
+      "normal": "33d97695b96fa9bee6b2a9c1.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8799999952316284,
+      "both": false,
+      "leaf": false,
+      "indices": 39744
+     },
+     {
+      "name": "Q06.spray1",
+      "albedo": "2754c67d0e04143997cf46a3.bytes",
+      "normal": "254a46301e1d52cb338db5c3.bytes",
+      "cutoff": 0.419,
+      "metallic": 0,
+      "rough": 0.8600000143051147,
+      "both": true,
+      "leaf": true,
+      "indices": 63528
+     },
+     {
+      "name": "Q06.spray2",
+      "albedo": "1c087aae784d5a69617b9425.bytes",
+      "normal": "254a46301e1d52cb338db5c3.bytes",
+      "cutoff": 0.419,
+      "metallic": 0,
+      "rough": 0.8600000143051147,
+      "both": true,
+      "leaf": true,
+      "indices": 13824
+     },
+     {
+      "name": "Q06.spray3",
+      "albedo": "f879dfb83f433f21a1420262.bytes",
+      "normal": "254a46301e1d52cb338db5c3.bytes",
+      "cutoff": 0.419,
+      "metallic": 0,
+      "rough": 0.8600000143051147,
+      "both": true,
+      "leaf": true,
+      "indices": 45744
+     },
+     {
+      "name": "Q06.spray0",
+      "albedo": "94ed9f67646462bf22eade68.bytes",
+      "normal": "254a46301e1d52cb338db5c3.bytes",
+      "cutoff": 0.419,
+      "metallic": 0,
+      "rough": 0.8600000143051147,
+      "both": true,
+      "leaf": true,
+      "indices": 51912
+     },
+     {
+      "name": "Q06.blade0",
+      "albedo": "71dd90c2de5ec7c7e27dca79.bytes",
+      "normal": "462f42176e58e229fe948a6c.bytes",
+      "cutoff": 0.419,
+      "metallic": 0,
+      "rough": 0.8899999856948853,
+      "both": true,
+      "leaf": true,
+      "indices": 77976
+     },
+     {
+      "name": "Q06.blade1",
+      "albedo": "54a594cdcb77aca822113115.bytes",
+      "normal": "462f42176e58e229fe948a6c.bytes",
+      "cutoff": 0.419,
+      "metallic": 0,
+      "rough": 0.8899999856948853,
+      "both": true,
+      "leaf": true,
+      "indices": 25452
+     }
+    ],
+    "low": [
+     -33.03827667236328,
+     -1.1692909002304077,
+     -23.468957901000977
+    ],
+    "high": [
+     17.099964141845703,
+     10.28600025177002,
+     25.1630859375
+    ],
+    "source": "771a9e2af02808789cba15c80bae64ca0d64c50fdcc904621177dfbdfd0210b1",
+    "sha256": "73c11f48ccc105f901172ce830453574d7f905f82749f234f3effb618d536d8e",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
+    "file": "Q06-129704237-solid.bytes",
+    "vertices": 498,
+    "triangles": 256,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 768
+     }
+    ],
+    "low": [
+     -29.166973114013672,
+     -0.8465790152549744,
+     -12.878849029541016
+    ],
+    "high": [
+     12.230928421020508,
+     10.0,
+     24.782480239868164
+    ],
+    "source": "62fe42cc898d54cbc0482dd845153c4817baef027e3e890789cc4ab99ad6a355",
+    "sha256": "58a71b63a08c4faeeaf77440a3725cc800f4829adbe99a7690f6807b97137961",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "id": "P31A-274846130",
+   "address": "31A Pushkina",
+   "epoch": "2024-09",
+   "world_xyz": [
+    -1109.0,
+    36.0,
+    -282.18
+   ],
+   "front_eye": [
+    -1117.6855,
+    37.0741,
+    -263.8275
+   ],
+   "target": [
+    -1112.4234,
+    37.54,
+    -281.0485
+   ],
+   "cell": "Q01",
+   "replaces": 274846130,
+   "frame": 0,
+   "retained": [
+    {
+     "target": "Q01/q01_g3_ne_row",
+     "file": "P31A-274846130-q01_g3_ne_row.bytes",
+     "origin": [
+      -1140.698,
+      35.999,
+      -264.558
+     ],
+     "source": "858c566f60a209442d7d4a05871b8ac93dfaafe6a4fb93e768ef3d93bf8987c0",
+     "sha256": "4ab8032e522a585998a9c5ef77b3153467d4b58c883f7c967f8833eb92f79cab",
+     "triangles": 1640,
+     "physical": 704,
+     "previousFaces": 1836,
+     "previousSolid": 792
+    },
+    {
+     "target": "Q01/q01_static_details",
+     "file": "P31A-274846130-q01_static_details.bytes",
+     "origin": [
+      -1219.0,
+      35.626,
+      -356.0
+     ],
+     "source": "a3234c146b875af37c3f23a5a8abd1145673b4a7227a9499f2a55392341b3c98",
+     "sha256": "5895a8196ba93a2038d214100304d2df0960b4e973b93629dfbe61fd65f1fbf0",
+     "triangles": 11782,
+     "physical": 11758,
+     "previousFaces": 11958,
+     "previousSolid": 11934
+    },
+    {
+     "target": "Q01/q01_vegetation/plants-strip",
+     "file": "P31A-274846130-plants-strip.bytes",
+     "origin": [
+      -1219.0,
+      35.0,
+      -356.0
+     ],
+     "source": "dd5eb6fe9a48eb5a7ff3a5e71baab5925e225781687eac1038265a5c3decf4c7",
+     "sha256": "8f60db568e1cc1e691fd70c6a6dcb24c51e9811c4fbb52aedbb42792af1e721d",
+     "triangles": 35158,
+     "physical": 3952,
+     "previousFaces": 35732,
+     "previousSolid": 4028
+    }
+   ],
+   "verticalFov": 52.83042409199261,
+   "glb": {
+    "file": "P31A-274846130.bytes",
+    "vertices": 336219,
+    "triangles": 135671,
+    "materials": [
+     {
+      "name": "31A Plinth",
+      "albedo": "966934ab8991d81cdf3e0554.bytes",
+      "normal": "19611a776bf6427fa531090c.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.91,
+      "both": false,
+      "leaf": false,
+      "indices": 840
+     },
+     {
+      "name": "31A Flash",
+      "albedo": "e7d039b093a3a1a14eb8bd1a.bytes",
+      "normal": "2a5347512c930acd43ce6ab8.bytes",
+      "cutoff": 0,
+      "metallic": 0.54,
+      "rough": 0.46,
+      "both": false,
+      "leaf": false,
+      "indices": 15180
+     },
+     {
+      "name": "31A Gasket",
+      "albedo": "c2395516a2f080951b118e9c.bytes",
+      "normal": "90e826a6d970a0c94a403b86.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.73,
+      "both": false,
+      "leaf": false,
+      "indices": 1632
+     },
+     {
+      "name": "31A Chalk",
+      "albedo": "d8568ed09c0702a2e977331d.bytes",
+      "normal": "d1e68f107a4de7303760a297.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.66,
+      "both": false,
+      "leaf": false,
+      "indices": 2052
+     },
+     {
+      "name": "31A BirchWhite",
+      "albedo": "3188c55fe98ffcbea4d5e698.bytes",
+      "normal": "4272c423aeeb155f9fe165b1.bytes",
+      "cutoff": 0,
+      "metallic": 0.03,
+      "rough": 0.51,
+      "both": false,
+      "leaf": false,
+      "indices": 6528
+     },
+     {
+      "name": "31A Walnut",
+      "albedo": "af75d9531c784f7c86cd99ae.bytes",
+      "normal": "e4d27002833499727716df95.bytes",
+      "cutoff": 0,
+      "metallic": 0.22,
+      "rough": 0.51,
+      "both": false,
+      "leaf": false,
+      "indices": 4248
+     },
+     {
+      "name": "31A Oxide",
+      "albedo": "dcef1056d509f3cc75ede742.bytes",
+      "normal": "efdca872d3168c0c1c4ee375.bytes",
+      "cutoff": 0,
+      "metallic": 0.1,
+      "rough": 0.56,
+      "both": false,
+      "leaf": false,
+      "indices": 3168
+     },
+     {
+      "name": "31A Glass",
+      "albedo": "4c1bbd3cbec412d4c4b42dec.bytes",
+      "normal": "8d199cb939ebdcbe56ba2197.bytes",
+      "cutoff": 0,
+      "metallic": 0.35,
+      "rough": 0.18,
+      "both": false,
+      "leaf": false,
+      "indices": 360
+     },
+     {
+      "name": "31A Door",
+      "albedo": "3df0489105c020290b521136.bytes",
+      "normal": "79b13a21a8147f6fc0dfdd05.bytes",
+      "cutoff": 0,
+      "metallic": 0.1,
+      "rough": 0.54,
+      "both": false,
+      "leaf": false,
+      "indices": 420
+     },
+     {
+      "name": "31A Batten",
+      "albedo": "532bfdfb2cab19ba4f047ab2.bytes",
+      "normal": "09774fb4de434bd19bfee0b2.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.82,
+      "both": false,
+      "leaf": false,
+      "indices": 5916
+     },
+     {
+      "name": "31A Screen",
+      "albedo": "7a3cb7278f453cea4478b4cd.bytes",
+      "normal": "f676374daa47426c441ce7ef.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8,
+      "both": false,
+      "leaf": false,
+      "indices": 23292
+     },
+     {
+      "name": "31A Hip",
+      "albedo": "c792c5327a4642bbc49998f6.bytes",
+      "normal": "a5455b0352095555f2f100b2.bytes",
+      "cutoff": 0,
+      "metallic": 0.26,
+      "rough": 0.46,
+      "both": false,
+      "leaf": false,
+      "indices": 5400
+     },
+     {
+      "name": "31A Loam",
+      "albedo": "95bf8f60ac59741c7b1c15e0.bytes",
+      "normal": "d112dca0336140e47a25e6a4.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.93,
+      "both": false,
+      "leaf": false,
+      "indices": 5133
+     },
+     {
+      "name": "31A Path",
+      "albedo": "f2f60ebde23491de93ac36cc.bytes",
+      "normal": "9d27b869161142b1c91baec2.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.89,
+      "both": false,
+      "leaf": false,
+      "indices": 1422
+     },
+     {
+      "name": "31A Track",
+      "albedo": "4fb96d84ac0b63a4cb16637d.bytes",
+      "normal": "652f94b4675ba1488f7771af.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.91,
+      "both": false,
+      "leaf": false,
+      "indices": 750
+     },
+     {
+      "name": "31A Meadow",
+      "albedo": "026bc371ae6e5e26b448e32c.bytes",
+      "normal": "15a7ec4be6d72206e8fb5a85.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.91,
+      "both": false,
+      "leaf": false,
+      "indices": 3072
+     },
+     {
+      "name": "31A Shed",
+      "albedo": "74fb69e4995e0d03e6f85043.bytes",
+      "normal": "222482f35cc1aec21c019ba1.bytes",
+      "cutoff": 0,
+      "metallic": 0.24,
+      "rough": 0.54,
+      "both": false,
+      "leaf": false,
+      "indices": 36
+     },
+     {
+      "name": "31A Poly",
+      "albedo": "d003eebac6144eeeedc0aa1c.bytes",
+      "normal": "a9cb30a1ea20afd1fe200fa5.bytes",
+      "cutoff": 0,
+      "metallic": 0.08,
+      "rough": 0.43,
+      "both": false,
+      "leaf": false,
+      "indices": 216
+     },
+     {
+      "name": "31A Twig",
+      "albedo": "afe74486a44efb1a88afd469.bytes",
+      "normal": "91f91e1f75b55f5e78c07844.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.85,
+      "both": false,
+      "leaf": false,
+      "indices": 119508
+     },
+     {
+      "name": "31A Olive",
+      "albedo": "e6a799bcf53775241c3c8d6a.bytes",
+      "normal": "49b4397cec0510227a21da60.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.77,
+      "both": true,
+      "leaf": false,
+      "indices": 87396
+     },
+     {
+      "name": "31A Moss",
+      "albedo": "23c0aa293db052f1da1612fa.bytes",
+      "normal": "99524ed4f0788622f98ba517.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8,
+      "both": true,
+      "leaf": false,
+      "indices": 88728
+     },
+     {
+      "name": "31A Lime",
+      "albedo": "fc3c559753de7f06b1eca388.bytes",
+      "normal": "c9cdb373d416b7eea01cd2e0.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.75,
+      "both": true,
+      "leaf": false,
+      "indices": 31716
+     }
+    ],
+    "low": [
+     -16.83641242980957,
+     -2.05655574798584,
+     -38.365169525146484
+    ],
+    "high": [
+     14.525106430053711,
+     6.0329999923706055,
+     17.488239288330078
+    ],
+    "source": "39cc0c567aacbc5acefb62ee1007e0addec760e8c81766badb62d2769aec8fae",
+    "sha256": "582b9cc9db6e6206fd99aeb6b93f555f2ff9601ad9e9788e11404bda0500ea4a",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
+    "file": "P31A-274846130-solid.bytes",
+    "vertices": 1710,
+    "triangles": 960,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 2880
+     }
+    ],
+    "low": [
+     -15.716382026672363,
+     -1.840000033378601,
+     -14.717958450317383
+    ],
+    "high": [
+     13.196290016174316,
+     5.909999847412109,
+     13.264898300170898
+    ],
+    "source": "6dbc003bab50cacbd14f7ba57b19ae979c50becdfb6c75718b819b4f382870aa",
+    "sha256": "e1e1b4f6b599860d6465670085953f63161ae13c80cc05fbc88a5236b9bf179a",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "id": "P33-274846134",
+   "address": "33 Pushkina",
+   "epoch": "2024-09",
+   "world_xyz": [
+    -1083.2975000000001,
+    34.5,
+    -274.7175
+   ],
+   "front_eye": [
+    -1086.880005124208,
+    36.71947000837326,
+    -254.11032510786538
+   ],
+   "target": [
+    -1085.0673557315497,
+    37.7,
+    -268.98359987098644
+   ],
+   "cell": "Q01",
+   "replaces": 274846134,
+   "frame": 0,
+   "retained": [
+    {
+     "target": "Q01/q01_g3_ne_row",
+     "file": "P33-274846134-q01_g3_ne_row.bytes",
+     "origin": [
+      -1140.698,
+      35.999,
+      -264.558
+     ],
+     "source": "858c566f60a209442d7d4a05871b8ac93dfaafe6a4fb93e768ef3d93bf8987c0",
+     "sha256": "6ff07ee36bf33ac7c503f3ceaaebd36f9901f8c2353bdaa1a52e0a0b54035e6e",
+     "triangles": 1592,
+     "physical": 704,
+     "previousFaces": 1836,
+     "previousSolid": 792
+    },
+    {
+     "target": "Q01/q01_static_details",
+     "file": "P33-274846134-q01_static_details.bytes",
+     "origin": [
+      -1219.0,
+      35.626,
+      -356.0
+     ],
+     "source": "a3234c146b875af37c3f23a5a8abd1145673b4a7227a9499f2a55392341b3c98",
+     "sha256": "e615235828714cb4fe250f7eaeafa77cb9e8a218b4dec41c644f4b430a90bd88",
+     "triangles": 11862,
+     "physical": 11838,
+     "previousFaces": 11958,
+     "previousSolid": 11934
+    },
+    {
+     "target": "Q01/q01_vegetation/plants-strip",
+     "file": "P33-274846134-plants-strip.bytes",
+     "origin": [
+      -1219.0,
+      35.0,
+      -356.0
+     ],
+     "source": "dd5eb6fe9a48eb5a7ff3a5e71baab5925e225781687eac1038265a5c3decf4c7",
+     "sha256": "9f1f178e952fb52866d8cbbbee46251747438656e7cc946f3da6101b315e4714",
+     "triangles": 35490,
+     "physical": 3990,
+     "previousFaces": 35732,
+     "previousSolid": 4028
+    }
+   ],
+   "verticalFov": 46,
+   "glb": {
+    "file": "P33-274846134.bytes",
+    "vertices": 197677,
+    "triangles": 80458,
+    "materials": [
+     {
+      "name": "P33 Foot",
+      "albedo": "7a51f6ffb65f79a5a4af8ae0.bytes",
+      "normal": "2aaf47331f586ca69dd86d99.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9200000166893005,
+      "both": false,
+      "leaf": false,
+      "indices": 660
+     },
+     {
+      "name": "P33 BlackIron",
+      "albedo": "0d4a2a033bf9393327a0388a.bytes",
+      "normal": "b386258f97955beed8fa2cb3.bytes",
+      "cutoff": 0,
+      "metallic": 0.4399999976158142,
+      "rough": 0.6000000238418579,
+      "both": false,
+      "leaf": false,
+      "indices": 30072
+     },
+     {
+      "name": "P33 Fold",
+      "albedo": "60a48e3ecc58c4655531fda1.bytes",
+      "normal": "ea1b25cbb9d88ac75d6e3d64.bytes",
+      "cutoff": 0,
+      "metallic": 0.4699999988079071,
+      "rough": 0.5199999809265137,
+      "both": false,
+      "leaf": false,
+      "indices": 10212
+     },
+     {
+      "name": "P33 Clapboard",
+      "albedo": "031c6983f3891810637f541b.bytes",
+      "normal": "a7f9d12a3e20664a0308e13b.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6800000071525574,
+      "both": false,
+      "leaf": false,
+      "indices": 10848
+     },
+     {
+      "name": "P33 Heart",
+      "albedo": "d5b2d55909990954ff9e0352.bytes",
+      "normal": "99951a0f041a1ed17f185677.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8600000143051147,
+      "both": false,
+      "leaf": false,
+      "indices": 4536
+     },
+     {
+      "name": "P33 Larch",
+      "albedo": "39f3cbaee30f9dc1c3e5d5d2.bytes",
+      "normal": "6c590ef43df70bfeaa75a469.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7900000214576721,
+      "both": false,
+      "leaf": false,
+      "indices": 11016
+     },
+     {
+      "name": "P33 Teal",
+      "albedo": "95d044b2e6475eb89b496cee.bytes",
+      "normal": "1c5905a9237ccb837bff7a43.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.699999988079071,
+      "both": false,
+      "leaf": false,
+      "indices": 8448
+     },
+     {
+      "name": "P33 Glass",
+      "albedo": "4636c72141dcaac6de4aae8d.bytes",
+      "normal": "729741bdb0ed6202aa29e113.bytes",
+      "cutoff": 0,
+      "metallic": 0.12999999523162842,
+      "rough": 0.20999999344348907,
+      "both": false,
+      "leaf": false,
+      "indices": 792
+     },
+     {
+      "name": "P33 Chalk",
+      "albedo": "642cb24776077f9617ce8dcb.bytes",
+      "normal": "bcc9e5e8b2da7ca5e89172dc.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6200000047683716,
+      "both": false,
+      "leaf": false,
+      "indices": 18528
+     },
+     {
+      "name": "P33 Sheet",
+      "albedo": "99962972f8482dc2627de9bf.bytes",
+      "normal": "40f2c827969dee43eb3c46d7.bytes",
+      "cutoff": 0,
+      "metallic": 0.3400000035762787,
+      "rough": 0.6100000143051147,
+      "both": false,
+      "leaf": false,
+      "indices": 10296
+     },
+     {
+      "name": "P33 Slate",
+      "albedo": "b0699ff338bd35420ce05d5c.bytes",
+      "normal": "63213d94d85fc5a702ed6fd7.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": false,
+      "leaf": false,
+      "indices": 4044
+     },
+     {
+      "name": "P33 Ash",
+      "albedo": "3a3a10f64d5e5c71ce96406d.bytes",
+      "normal": "dfeaac4feae669d5c363aca2.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8899999856948853,
+      "both": false,
+      "leaf": false,
+      "indices": 38532
+     },
+     {
+      "name": "P33 Paling",
+      "albedo": "37a6ae068eaf6d81765a5384.bytes",
+      "normal": "e4df592ee9eb327de7c5a396.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": false,
+      "leaf": false,
+      "indices": 3012
+     },
+     {
+      "name": "P33 Cobalt",
+      "albedo": "7140a0e6020049e4ebd65d95.bytes",
+      "normal": "c05f9b768ce1633230c4b599.bytes",
+      "cutoff": 0,
+      "metallic": 0.28999999165534973,
+      "rough": 0.4399999976158142,
+      "both": false,
+      "leaf": false,
+      "indices": 936
+     },
+     {
+      "name": "P33 Verge",
+      "albedo": "4bb7d7e33d36352673771de3.bytes",
+      "normal": "b7effd81cab44fa4e552d1d4.bytes",
+      "cutoff": 0,
+      "metallic": 0.3199999928474426,
+      "rough": 0.5400000214576721,
+      "both": false,
+      "leaf": false,
+      "indices": 420
+     },
+     {
+      "name": "P33 Turf",
+      "albedo": "cb8bf797f37d872c529f8a91.bytes",
+      "normal": "aebaa7b2cf893b2dd62a125e.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9800000190734863,
+      "both": false,
+      "leaf": false,
+      "indices": 195
+     },
+     {
+      "name": "P33 Earth",
+      "albedo": "9c8506399284aa981141e396.bytes",
+      "normal": "39c76701fb429b6dd1a7b996.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9300000071525574,
+      "both": false,
+      "leaf": false,
+      "indices": 75
+     },
+     {
+      "name": "P33 Marl",
+      "albedo": "eae6ae8ae36fd365085c3b18.bytes",
+      "normal": "dc687865fcbff87a51b95446.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9100000262260437,
+      "both": false,
+      "leaf": false,
+      "indices": 36
+     },
+     {
+      "name": "P33 Reed",
+      "albedo": "f597cfe5c07a49fb3bb4d76d.bytes",
+      "normal": "ba2eb785fda7d60ea03e919d.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.949999988079071,
+      "both": false,
+      "leaf": false,
+      "indices": 183
+     },
+     {
+      "name": "P33 Umber",
+      "albedo": "7116097941b841edc1b29af6.bytes",
+      "normal": "e2038ce2c641d32ed783333a.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.949999988079071,
+      "both": false,
+      "leaf": false,
+      "indices": 2421
+     },
+     {
+      "name": "P33 Tip",
+      "albedo": "993e47b3cc6ad3514a4513f4.bytes",
+      "normal": "bc126a7febf03c2cde95dee7.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8500000238418579,
+      "both": true,
+      "leaf": false,
+      "indices": 20316
+     },
+     {
+      "name": "P33 Leaf",
+      "albedo": "cc75e7f6ec8f74abe9619b72.bytes",
+      "normal": "cd2d4ed7a63755e12fa486cd.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8600000143051147,
+      "both": true,
+      "leaf": false,
+      "indices": 39228
+     },
+     {
+      "name": "P33 Deep",
+      "albedo": "84b6a7f5735821288627cfd1.bytes",
+      "normal": "7ce1ddfa3967bd89ca95f979.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8999999761581421,
+      "both": true,
+      "leaf": false,
+      "indices": 26568
+     }
+    ],
+    "low": [
+     -14.663811683654785,
+     -0.5903099179267883,
+     -37.483463287353516
+    ],
+    "high": [
+     11.146306991577148,
+     7.285999774932861,
+     16.326772689819336
+    ],
+    "source": "9e1b36cb42b7dec4f7f2afae239d3c7e530560731dc407669d99ec90b076ed56",
+    "sha256": "ed89c18961cfbc75817a12b55a10affc178ca33a0b1fa255a40c7c1ddc327f84",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
+    "file": "P33-274846134-solid.bytes",
+    "vertices": 492,
+    "triangles": 248,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 744
+     }
+    ],
+    "low": [
+     -12.37277603149414,
+     -0.5903099179267883,
+     -32.738040924072266
+    ],
+    "high": [
+     9.752274513244629,
+     6.960000038146973,
+     13.380867004394531
+    ],
+    "source": "f6d95766fbe472af4ace08b9c34c4c9c9ce987e775f4ca9ed786fee79313aa50",
+    "sha256": "3dec86799c236041811e1e9579a25a8995a55f85db920135b4a3d05b245c25cb",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "id": "Q01P-274846184",
+   "address": "52 Pushkina",
+   "epoch": "2024-09",
+   "world_xyz": [
+    -1095.665,
+    35.5,
+    -238.405
+   ],
+   "front_eye": [
+    -1085.0062308682848,
+    36.71947000837326,
+    -254.69121013608734
+   ],
+   "target": [
+    -1094.489089238187,
+    38.15,
+    -242.2282491261037
+   ],
+   "cell": "Q01",
+   "replaces": 274846184,
+   "frame": 0,
+   "retained": [
+    {
+     "target": "Q01/q01_g3_ne_row",
+     "file": "Q01P-274846184-q01_g3_ne_row.bytes",
+     "origin": [
+      -1140.698,
+      35.999,
+      -264.558
+     ],
+     "source": "858c566f60a209442d7d4a05871b8ac93dfaafe6a4fb93e768ef3d93bf8987c0",
+     "sha256": "67338162ef148a0851fe620781b81330f6a9314f83a93e931ac0087b440f2c6f",
+     "triangles": 1664,
+     "physical": 704,
+     "previousFaces": 1836,
+     "previousSolid": 792
+    },
+    {
+     "target": "Q01/q01_static_details",
+     "file": "Q01P-274846184-q01_static_details.bytes",
+     "origin": [
+      -1219.0,
+      35.626,
+      -356.0
+     ],
+     "source": "a3234c146b875af37c3f23a5a8abd1145673b4a7227a9499f2a55392341b3c98",
+     "sha256": "44c7281d0854cf572081d386d598f90bac3af7525c10b79d1d906352c9958429",
+     "triangles": 11576,
+     "physical": 11552,
+     "previousFaces": 11958,
+     "previousSolid": 11934
+    },
+    {
+     "target": "Q01/q01_vegetation/plants-strip",
+     "file": "Q01P-274846184-plants-strip.bytes",
+     "origin": [
+      -1219.0,
+      35.0,
+      -356.0
+     ],
+     "source": "dd5eb6fe9a48eb5a7ff3a5e71baab5925e225781687eac1038265a5c3decf4c7",
+     "sha256": "1585055eca63d9758664d4fa25056a761c90eda2682b8d879f80eaed2f460840",
+     "triangles": 35702,
+     "physical": 4028,
+     "previousFaces": 35732,
+     "previousSolid": 4028
+    }
+   ],
+   "verticalFov": 46,
+   "glb": {
+    "file": "Q01P-274846184.bytes",
+    "vertices": 189542,
+    "triangles": 98289,
+    "materials": [
+     {
+      "name": "Q01P Foot",
+      "albedo": "a8c41ba3109c96507a0c4dfb.bytes",
+      "normal": "018e51321f42e71b117c5134.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9200000166893005,
+      "both": false,
+      "leaf": false,
+      "indices": 660
+     },
+     {
+      "name": "Q01P Heart",
+      "albedo": "4dc194f5f3b0d814b6f76079.bytes",
+      "normal": "0e1d25c21b386ee61ab9c40b.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8600000143051147,
+      "both": false,
+      "leaf": false,
+      "indices": 14904
+     },
+     {
+      "name": "Q01P BlackIron",
+      "albedo": "c3d12a466aa78055f44b4297.bytes",
+      "normal": "ebb55eaa26980ee95dacc823.bytes",
+      "cutoff": 0,
+      "metallic": 0.4399999976158142,
+      "rough": 0.6000000238418579,
+      "both": false,
+      "leaf": false,
+      "indices": 22560
+     },
+     {
+      "name": "Q01P Larch",
+      "albedo": "dde9cedb7d06acea07e9406c.bytes",
+      "normal": "8fb7beb28a46311bbd221aae.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7900000214576721,
+      "both": false,
+      "leaf": false,
+      "indices": 7680
+     },
+     {
+      "name": "Q01P Teal",
+      "albedo": "180f345e37cac5363b26205b.bytes",
+      "normal": "a65dcaf23bfc00ed99ddc944.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.699999988079071,
+      "both": false,
+      "leaf": false,
+      "indices": 1692
+     },
+     {
+      "name": "Q01P Clapboard",
+      "albedo": "cc555d8b2c27805d6498d3dc.bytes",
+      "normal": "4398d9d5037dbd2cf1e7ac6b.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6800000071525574,
+      "both": false,
+      "leaf": false,
+      "indices": 3480
+     },
+     {
+      "name": "Q01P Ash",
+      "albedo": "95cd7b5e33142e12e483c50a.bytes",
+      "normal": "a3a3371681bf207bcb61ff80.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8899999856948853,
+      "both": false,
+      "leaf": false,
+      "indices": 29832
+     },
+     {
+      "name": "Q01P Paling",
+      "albedo": "716e6a237f0670c609df5499.bytes",
+      "normal": "8c67bf7c6a1fae169aade52b.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": false,
+      "leaf": false,
+      "indices": 61512
+     },
+     {
+      "name": "Q01P Glass",
+      "albedo": "a3b1fed5703ca7b07b06702c.bytes",
+      "normal": "454f8691d24c7b9bd5996fc3.bytes",
+      "cutoff": 0,
+      "metallic": 0.12999999523162842,
+      "rough": 0.20999999344348907,
+      "both": false,
+      "leaf": false,
+      "indices": 396
+     },
+     {
+      "name": "Q01P Chalk",
+      "albedo": "014274fb868ebb16b5032839.bytes",
+      "normal": "b2d2d2ca8821b55158cab287.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6200000047683716,
+      "both": false,
+      "leaf": false,
+      "indices": 8580
+     },
+     {
+      "name": "Q01P Fold",
+      "albedo": "f7e85ba349acc0a70f0d6bc4.bytes",
+      "normal": "52e84b43efde034c9dcc02dd.bytes",
+      "cutoff": 0,
+      "metallic": 0.4699999988079071,
+      "rough": 0.5199999809265137,
+      "both": false,
+      "leaf": false,
+      "indices": 13860
+     },
+     {
+      "name": "Q01P Sheet",
+      "albedo": "46ed96404729f4afb80a05b8.bytes",
+      "normal": "be09b9eb77ec830be94ca5d2.bytes",
+      "cutoff": 0,
+      "metallic": 0.3400000035762787,
+      "rough": 0.6100000143051147,
+      "both": false,
+      "leaf": false,
+      "indices": 69468
+     },
+     {
+      "name": "Q01P Slate",
+      "albedo": "77a16e0f94e94052f23295fe.bytes",
+      "normal": "eab2f47eec482a768c53abfa.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": false,
+      "leaf": false,
+      "indices": 48816
+     },
+     {
+      "name": "Q01P Rust",
+      "albedo": "da66c50dbc8942621f29e40b.bytes",
+      "normal": "7961860765096b26d3560203.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8100000023841858,
+      "both": false,
+      "leaf": false,
+      "indices": 2376
+     },
+     {
+      "name": "Q01P Turf",
+      "albedo": "0f03a6b60ce1286b1883aeef.bytes",
+      "normal": "a6d431fe4ad1535b3d8b0864.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9800000190734863,
+      "both": false,
+      "leaf": false,
+      "indices": 219
+     },
+     {
+      "name": "Q01P Earth",
+      "albedo": "5d5511931c067006ac2a15cb.bytes",
+      "normal": "c5646e13295b340390250cbf.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9300000071525574,
+      "both": false,
+      "leaf": false,
+      "indices": 99
+     },
+     {
+      "name": "Q01P Reed",
+      "albedo": "ca8d04ea74651a9308ffe0dd.bytes",
+      "normal": "145d13671424aa5bf5a8f8d4.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.949999988079071,
+      "both": false,
+      "leaf": false,
+      "indices": 117
+     },
+     {
+      "name": "Q01P Umber",
+      "albedo": "65a2d20dee6b35f66eeaf69c.bytes",
+      "normal": "efd21706c441216a5eecce88.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.949999988079071,
+      "both": false,
+      "leaf": false,
+      "indices": 15
+     },
+     {
+      "name": "Q01P Marl",
+      "albedo": "4911039cc2d5f6c609e6f938.bytes",
+      "normal": "0686f79e75b26c09072b078b.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9100000262260437,
+      "both": false,
+      "leaf": false,
+      "indices": 8205
+     },
+     {
+      "name": "Q01P Tar",
+      "albedo": "49eae6e963c46096bcf23b8d.bytes",
+      "normal": "0bf801276366b63c026f67aa.bytes",
+      "cutoff": 0,
+      "metallic": 0.15000000596046448,
+      "rough": 0.7900000214576721,
+      "both": false,
+      "leaf": false,
+      "indices": 396
+     }
+    ],
+    "low": [
+     -32.04457092285156,
+     -0.6172223687171936,
+     -17.461196899414062
+    ],
+    "high": [
+     6.830295085906982,
+     5.826000213623047,
+     30.2479190826416
+    ],
+    "source": "e922536d5dea0e8f6977d25d66a0069ce28a444c7e7741edd187a80e3fb34d60",
+    "sha256": "dee294fc1654639b06887a802b233e1d235c8c36cc0680a92d757f645551bed6",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
+    "file": "Q01P-274846184-solid.bytes",
+    "vertices": 750,
+    "triangles": 376,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 1128
+     }
+    ],
+    "low": [
+     -27.476287841796875,
+     -0.48598381876945496,
+     -17.37801742553711
+    ],
+    "high": [
+     6.74710750579834,
+     5.375,
+     24.296859741210938
+    ],
+    "source": "30f687261f65812724f4cec4d6edc22eb10c8077503fc1d0f5a2647c26f4cf8d",
+    "sha256": "327504f325413b504b6df1405c4abf164c49019feecd4167ba410117fcdf496f",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "id": "P31-274846129",
+   "address": "31 Pushkina",
+   "epoch": "2024-09",
+   "world_xyz": [
+    -1138.0,
+    36.0,
+    -288.63
+   ],
+   "front_eye": [
+    -1139.9441,
+    37.494,
+    -271.8907
+   ],
+   "target": [
+    -1135.1266,
+    37.7247,
+    -284.7718
+   ],
+   "cell": "Q01",
+   "replaces": 274846129,
+   "frame": 0,
+   "retained": [
+    {
+     "target": "Q01/q01_g3_ne_row",
+     "file": "P31-274846129-q01_g3_ne_row.bytes",
+     "origin": [
+      -1140.698,
+      35.999,
+      -264.558
+     ],
+     "source": "858c566f60a209442d7d4a05871b8ac93dfaafe6a4fb93e768ef3d93bf8987c0",
+     "sha256": "1bdc5fe11fb1161e17cc9603d21e76a9f3a441ddb26e23213da4479cbb324b3f",
+     "triangles": 1664,
+     "physical": 704,
+     "previousFaces": 1836,
+     "previousSolid": 792
+    },
+    {
+     "target": "Q01/q01_static_details",
+     "file": "P31-274846129-q01_static_details.bytes",
+     "origin": [
+      -1219.0,
+      35.626,
+      -356.0
+     ],
+     "source": "a3234c146b875af37c3f23a5a8abd1145673b4a7227a9499f2a55392341b3c98",
+     "sha256": "df4e38239b8a5379df95b87b6d70e364ed6011723828dc2ab894bb243c2241f3",
+     "triangles": 11846,
+     "physical": 11822,
+     "previousFaces": 11958,
+     "previousSolid": 11934
+    },
+    {
+     "target": "Q01/q01_vegetation/plants-strip",
+     "file": "P31-274846129-plants-strip.bytes",
+     "origin": [
+      -1219.0,
+      35.0,
+      -356.0
+     ],
+     "source": "dd5eb6fe9a48eb5a7ff3a5e71baab5925e225781687eac1038265a5c3decf4c7",
+     "sha256": "543271c0ade997e665034f13deb85009487b5300d32f30f3909f95a84753255f",
+     "triangles": 35461,
+     "physical": 4009,
+     "previousFaces": 35732,
+     "previousSolid": 4028
+    }
+   ],
+   "verticalFov": 52.91519898948601,
+   "glb": {
+    "file": "P31-274846129.bytes",
+    "vertices": 187470,
+    "triangles": 78494,
+    "materials": [
+     {
+      "name": "P31 Plinth",
+      "albedo": "46ae4145ea2c3aeee9aaa399.bytes",
+      "normal": "8e6c564b022fb4f0593c2ec6.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.91,
+      "both": false,
+      "leaf": false,
+      "indices": 1680
+     },
+     {
+      "name": "P31 Gasket",
+      "albedo": "26ed01ff521a82fb1bbc80cb.bytes",
+      "normal": "a74b3e0d0b1c9f9c49a15acc.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.73,
+      "both": false,
+      "leaf": false,
+      "indices": 828
+     },
+     {
+      "name": "P31 Pear",
+      "albedo": "d47f2db2f3735fae8978fbdf.bytes",
+      "normal": "841a781361198b47fa5f0d77.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.64,
+      "both": false,
+      "leaf": false,
+      "indices": 792
+     },
+     {
+      "name": "P31 BirchWhite",
+      "albedo": "6e920c6b605d99f2a24d45e0.bytes",
+      "normal": "d51abca618a5646697bb9544.bytes",
+      "cutoff": 0,
+      "metallic": 0.03,
+      "rough": 0.51,
+      "both": false,
+      "leaf": false,
+      "indices": 8736
+     },
+     {
+      "name": "P31 CreamCourses",
+      "albedo": "80fcbb507415d479158c6fd7.bytes",
+      "normal": "99a7d84cb4195f4027a2bc26.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.66,
+      "both": false,
+      "leaf": false,
+      "indices": 1212
+     },
+     {
+      "name": "P31 Flash",
+      "albedo": "58c1f02ce7f6084acc7bae13.bytes",
+      "normal": "5042c7ddb7c5c8c1930103ec.bytes",
+      "cutoff": 0,
+      "metallic": 0.54,
+      "rough": 0.46,
+      "both": false,
+      "leaf": false,
+      "indices": 18756
+     },
+     {
+      "name": "P31 Glass",
+      "albedo": "b0312d178725b8c9ae3e0745.bytes",
+      "normal": "a4048346fbf2e100d9cd70b1.bytes",
+      "cutoff": 0,
+      "metallic": 0.35,
+      "rough": 0.18,
+      "both": false,
+      "leaf": false,
+      "indices": 468
+     },
+     {
+      "name": "P31 Iron",
+      "albedo": "7861bfe4dcf05a89168c1349.bytes",
+      "normal": "70761266286d65db28325e3e.bytes",
+      "cutoff": 0,
+      "metallic": 0.44,
+      "rough": 0.55,
+      "both": false,
+      "leaf": false,
+      "indices": 6780
+     },
+     {
+      "name": "P31 Door",
+      "albedo": "0854c6c4171ae5b5e6ea70d0.bytes",
+      "normal": "63129e457c98c88a9f33f949.bytes",
+      "cutoff": 0,
+      "metallic": 0.1,
+      "rough": 0.54,
+      "both": false,
+      "leaf": false,
+      "indices": 540
+     },
+     {
+      "name": "P31 Screen",
+      "albedo": "4743762e895995d5e0ca8660.bytes",
+      "normal": "91f4f8fd510c5f4cc616628f.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8,
+      "both": false,
+      "leaf": false,
+      "indices": 15348
+     },
+     {
+      "name": "P31 Bronze",
+      "albedo": "9d2ebe6420136f3a6f1bd00e.bytes",
+      "normal": "e600ad1d167d19209064e143.bytes",
+      "cutoff": 0,
+      "metallic": 0.63,
+      "rough": 0.39,
+      "both": false,
+      "leaf": false,
+      "indices": 180
+     },
+     {
+      "name": "P31 Slate",
+      "albedo": "660235857af8dda252e64ab0.bytes",
+      "normal": "cec325d60af3159f587012d1.bytes",
+      "cutoff": 0,
+      "metallic": 0.27,
+      "rough": 0.53,
+      "both": false,
+      "leaf": false,
+      "indices": 5832
+     },
+     {
+      "name": "P31 Walnut",
+      "albedo": "00fc2afa8e7baa15dd77048a.bytes",
+      "normal": "46b9472a2c20d96abf0326f6.bytes",
+      "cutoff": 0,
+      "metallic": 0.22,
+      "rough": 0.51,
+      "both": false,
+      "leaf": false,
+      "indices": 7044
+     },
+     {
+      "name": "P31 Zinc",
+      "albedo": "284a6eb28ca107326885b5e9.bytes",
+      "normal": "f083c714ed4e4373154e36e7.bytes",
+      "cutoff": 0,
+      "metallic": 0.26,
+      "rough": 0.46,
+      "both": false,
+      "leaf": false,
+      "indices": 2556
+     },
+     {
+      "name": "P31 Pine",
+      "albedo": "898a935a8b9a62049c54198e.bytes",
+      "normal": "c4d7e5c1ad9b8da3c1c7a768.bytes",
+      "cutoff": 0,
+      "metallic": 0.04,
+      "rough": 0.61,
+      "both": false,
+      "leaf": false,
+      "indices": 900
+     },
+     {
+      "name": "P31 Shed",
+      "albedo": "ac3253ecdf825b69a9789de2.bytes",
+      "normal": "24873dc4ea63e92cffa0046a.bytes",
+      "cutoff": 0,
+      "metallic": 0.34,
+      "rough": 0.64,
+      "both": false,
+      "leaf": false,
+      "indices": 2628
+     },
+     {
+      "name": "P31 Track",
+      "albedo": "9cf18deb0a7f679718e1fac0.bytes",
+      "normal": "ada909fed19388e5d28e79a0.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.91,
+      "both": false,
+      "leaf": false,
+      "indices": 1293
+     },
+     {
+      "name": "P31 Path",
+      "albedo": "683940bc4aa8e0655a837012.bytes",
+      "normal": "ac95febbafb88a716e759fce.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.89,
+      "both": false,
+      "leaf": false,
+      "indices": 2025
+     },
+     {
+      "name": "P31 Loam",
+      "albedo": "6d42c91a8494901228efa6cb.bytes",
+      "normal": "9968d7f7416b4bad7c8d7531.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.93,
+      "both": false,
+      "leaf": false,
+      "indices": 1632
+     },
+     {
+      "name": "P31 Meadow",
+      "albedo": "a330436f7dce94049c9731c0.bytes",
+      "normal": "3570ea196feaf8cb4d15800d.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.91,
+      "both": false,
+      "leaf": false,
+      "indices": 3756
+     },
+     {
+      "name": "P31 Fir",
+      "albedo": "a708db3975a4ab181164bb21.bytes",
+      "normal": "b5e5e77cb95463a9e8fa42c1.bytes",
+      "cutoff": 0,
+      "metallic": 0.27,
+      "rough": 0.51,
+      "both": false,
+      "leaf": false,
+      "indices": 11184
+     },
+     {
+      "name": "P31 Poly",
+      "albedo": "55b67f6ffe37e9d974aa4ea2.bytes",
+      "normal": "33f62bed26efc522b91406a5.bytes",
+      "cutoff": 0,
+      "metallic": 0.08,
+      "rough": 0.43,
+      "both": false,
+      "leaf": false,
+      "indices": 1776
+     },
+     {
+      "name": "P31 Twig",
+      "albedo": "1f71873555f10e38663ad80a.bytes",
+      "normal": "f5e88c9649db3050ae5a5717.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.85,
+      "both": false,
+      "leaf": false,
+      "indices": 47196
+     },
+     {
+      "name": "P31 Olive",
+      "albedo": "6744c0dbe4b4f55e2c4a85c3.bytes",
+      "normal": "07ebe0ef4681a72757389afd.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.77,
+      "both": true,
+      "leaf": false,
+      "indices": 37764
+     },
+     {
+      "name": "P31 Moss",
+      "albedo": "ba0a8324f37d98e16907563c.bytes",
+      "normal": "04f7010815de6d910f0c1333.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8,
+      "both": true,
+      "leaf": false,
+      "indices": 40044
+     },
+     {
+      "name": "P31 Lime",
+      "albedo": "f29947e2e0ea196832e4e773.bytes",
+      "normal": "a208533dca5d9178f3d1dabc.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.75,
+      "both": true,
+      "leaf": false,
+      "indices": 14532
+     }
+    ],
+    "low": [
+     -7.3981499671936035,
+     -1.8775302171707153,
+     -38.89875793457031
+    ],
+    "high": [
+     22.0342960357666,
+     6.236999988555908,
+     15.69156551361084
+    ],
+    "source": "b668b4059be266c2623b6a4f2fe5fad0785caac448878a7179d9ecf159bc66d7",
+    "sha256": "26581e1ab73770a4d645f5ab3cef91cc789adda3fe0ddd149c68d3a5048adf15",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
+    "file": "P31-274846129-solid.bytes",
+    "vertices": 3618,
+    "triangles": 1916,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 5748
+     }
+    ],
+    "low": [
+     -6.774796009063721,
+     -1.8775302171707153,
+     -38.883365631103516
+    ],
+    "high": [
+     21.927120208740234,
+     6.150000095367432,
+     11.429283142089844
+    ],
+    "source": "1df3a247abd6023d404d94344909240b6857bbb064461c8fdd7f479fff174735",
+    "sha256": "858a106eb410565f73cffb145152061d76967222871f1690a59c6ee0cbd8ff52",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "id": "Q01-274846178",
+   "address": "50 Pushkina",
+   "epoch": "2024-09",
+   "world_xyz": [
+    -1136.19,
+    36.0,
+    -249.92
+   ],
+   "front_eye": [
+    -1135.6554,
+    37.4882,
+    -272.009
+   ],
+   "target": [
+    -1138.6918,
+    38.9192,
+    -250.6279
+   ],
+   "cell": "Q01",
+   "replaces": 274846178,
+   "frame": 0,
+   "retained": [
+    {
+     "target": "Q01/q01_g3_ne_row",
+     "file": "Q01-274846178-q01_g3_ne_row.bytes",
+     "origin": [
+      -1140.698,
+      35.999,
+      -264.558
+     ],
+     "source": "858c566f60a209442d7d4a05871b8ac93dfaafe6a4fb93e768ef3d93bf8987c0",
+     "sha256": "aa12fd2ed0de0368bc5463a4b846f446af8676d0284ff037aa5f92d88ed9aaa2",
+     "triangles": 1664,
+     "physical": 704,
+     "previousFaces": 1836,
+     "previousSolid": 792
+    },
+    {
+     "target": "Q01/q01_static_details",
+     "file": "Q01-274846178-q01_static_details.bytes",
+     "origin": [
+      -1219.0,
+      35.626,
+      -356.0
+     ],
+     "source": "a3234c146b875af37c3f23a5a8abd1145673b4a7227a9499f2a55392341b3c98",
+     "sha256": "0e5d68762fe70d844338d6b3ff6e85f1d1e96bd79d0357979acf09f7808190ef",
+     "triangles": 11828,
+     "physical": 11804,
+     "previousFaces": 11958,
+     "previousSolid": 11934
+    },
+    {
+     "target": "Q01/q01_vegetation/plants-strip",
+     "file": "Q01-274846178-plants-strip.bytes",
+     "origin": [
+      -1219.0,
+      35.0,
+      -356.0
+     ],
+     "source": "dd5eb6fe9a48eb5a7ff3a5e71baab5925e225781687eac1038265a5c3decf4c7",
+     "sha256": "83b2d04b88b621a647c26c9a9b44d51eb079b18ef9fe74792a8b999028770cd9",
+     "triangles": 35621,
+     "physical": 4009,
+     "previousFaces": 35732,
+     "previousSolid": 4028
+    }
+   ],
+   "verticalFov": 57.004899888545694,
+   "glb": {
+    "file": "Q01-274846178.bytes",
+    "vertices": 224379,
+    "triangles": 96347,
+    "materials": [
+     {
+      "name": "50 Plinth",
+      "albedo": "9785e5084c4c4d2483cfadd8.bytes",
+      "normal": "d96df36135c03a38849304f5.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.91,
+      "both": false,
+      "leaf": false,
+      "indices": 1848
+     },
+     {
+      "name": "50 Flash",
+      "albedo": "efacf0a6b3e43a9e3521bcb3.bytes",
+      "normal": "205bf8900515b11faa7a62ac.bytes",
+      "cutoff": 0,
+      "metallic": 0.54,
+      "rough": 0.46,
+      "both": false,
+      "leaf": false,
+      "indices": 11436
+     },
+     {
+      "name": "50 Gasket",
+      "albedo": "8cdbf8f4b2e990ecd21a8f18.bytes",
+      "normal": "bd272cce8a9707a96a4a0ebd.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.73,
+      "both": false,
+      "leaf": false,
+      "indices": 20472
+     },
+     {
+      "name": "50 CreamCourses",
+      "albedo": "87ce58320269d963a16f52c9.bytes",
+      "normal": "a91c0e5501000672b9d73a17.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.66,
+      "both": false,
+      "leaf": false,
+      "indices": 16200
+     },
+     {
+      "name": "50 BirchWhite",
+      "albedo": "0986bf1aa09f7ac5443cd5a1.bytes",
+      "normal": "3bde44a431cc75b942d64f78.bytes",
+      "cutoff": 0,
+      "metallic": 0.03,
+      "rough": 0.51,
+      "both": false,
+      "leaf": false,
+      "indices": 16092
+     },
+     {
+      "name": "50 Walnut",
+      "albedo": "2d7f82e79677c85061dda429.bytes",
+      "normal": "da59d1646407b597f82d8b4c.bytes",
+      "cutoff": 0,
+      "metallic": 0.22,
+      "rough": 0.51,
+      "both": false,
+      "leaf": false,
+      "indices": 15888
+     },
+     {
+      "name": "50 Glass",
+      "albedo": "fd29aa13b1d3d70465ac2b17.bytes",
+      "normal": "a158f992811dbdd99e405a4f.bytes",
+      "cutoff": 0,
+      "metallic": 0.35,
+      "rough": 0.18,
+      "both": false,
+      "leaf": false,
+      "indices": 396
+     },
+     {
+      "name": "50 Door",
+      "albedo": "d165c8ecfb4ce2fb0d2cf44d.bytes",
+      "normal": "1af516b5a54b503391fa9f50.bytes",
+      "cutoff": 0,
+      "metallic": 0.1,
+      "rough": 0.54,
+      "both": false,
+      "leaf": false,
+      "indices": 252
+     },
+     {
+      "name": "50 Bronze",
+      "albedo": "2b3150bfa8a5d95d7fefe9f7.bytes",
+      "normal": "532d0ad5c5e12f0f905bdc4a.bytes",
+      "cutoff": 0,
+      "metallic": 0.63,
+      "rough": 0.39,
+      "both": false,
+      "leaf": false,
+      "indices": 252
+     },
+     {
+      "name": "50 Hip",
+      "albedo": "a1b69a31a2b8918e88680f07.bytes",
+      "normal": "41546e6de39df09701c9e3c6.bytes",
+      "cutoff": 0,
+      "metallic": 0.26,
+      "rough": 0.46,
+      "both": false,
+      "leaf": false,
+      "indices": 5580
+     },
+     {
+      "name": "50 Loam",
+      "albedo": "8168d97b98aacfcb0dc632fd.bytes",
+      "normal": "f37516f4aa9c81230a2d0823.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.93,
+      "both": false,
+      "leaf": false,
+      "indices": 1515
+     },
+     {
+      "name": "50 Path",
+      "albedo": "83bfa32faa60d6ee1a8e9b65.bytes",
+      "normal": "320de6bd9a9932510953c02d.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.89,
+      "both": false,
+      "leaf": false,
+      "indices": 2316
+     },
+     {
+      "name": "50 Track",
+      "albedo": "db08fd9a1db45e10a8555d51.bytes",
+      "normal": "b18014de7008eecf4911c3b7.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.91,
+      "both": false,
+      "leaf": false,
+      "indices": 1413
+     },
+     {
+      "name": "50 Meadow",
+      "albedo": "5ca30c2b3aea01d327b6c646.bytes",
+      "normal": "0f3136bb838d8877b39863e8.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.91,
+      "both": false,
+      "leaf": false,
+      "indices": 4917
+     },
+     {
+      "name": "50 Screen",
+      "albedo": "67e460a448bdbdb606b3eff6.bytes",
+      "normal": "f4406f1328b49d4b55245603.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8,
+      "both": false,
+      "leaf": false,
+      "indices": 28356
+     },
+     {
+      "name": "50 Shed",
+      "albedo": "3c9927a7eae5b8776640d535.bytes",
+      "normal": "cecfc577c446ad70696d0ab2.bytes",
+      "cutoff": 0,
+      "metallic": 0.34,
+      "rough": 0.64,
+      "both": false,
+      "leaf": false,
+      "indices": 36
+     },
+     {
+      "name": "50 Poly",
+      "albedo": "4f5b5a76bbb4aeaa0b850ee4.bytes",
+      "normal": "4d56bb787b03b98123e333ea.bytes",
+      "cutoff": 0,
+      "metallic": 0.08,
+      "rough": 0.43,
+      "both": false,
+      "leaf": false,
+      "indices": 240
+     },
+     {
+      "name": "50 Oxide",
+      "albedo": "7b062a58a52d272acb1c3f9b.bytes",
+      "normal": "eee36f00f6b19e8ad5f5a053.bytes",
+      "cutoff": 0,
+      "metallic": 0.19,
+      "rough": 0.56,
+      "both": false,
+      "leaf": false,
+      "indices": 2712
+     },
+     {
+      "name": "50 Twig",
+      "albedo": "0b16dc00577650b2023cc08d.bytes",
+      "normal": "61b2d71dd929123f5add73f9.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.85,
+      "both": false,
+      "leaf": false,
+      "indices": 53820
+     },
+     {
+      "name": "50 Lime",
+      "albedo": "2597dc14b505d13af51cdd83.bytes",
+      "normal": "6c4452f3f7097e9d95d206f4.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.75,
+      "both": true,
+      "leaf": false,
+      "indices": 15720
+     },
+     {
+      "name": "50 Olive",
+      "albedo": "06b1acbada3d3101095b37d3.bytes",
+      "normal": "2f5ee0884beec10db035ace9.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.77,
+      "both": true,
+      "leaf": false,
+      "indices": 42984
+     },
+     {
+      "name": "50 Moss",
+      "albedo": "71d87c8cfed50b3151982a09.bytes",
+      "normal": "6fa4d156bc39e9ccc47bcadc.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8,
+      "both": true,
+      "leaf": false,
+      "indices": 46596
+     }
+    ],
+    "low": [
+     -24.16881561279297,
+     -0.5100144743919373,
+     -20.83310890197754
+    ],
+    "high": [
+     13.288244247436523,
+     6.7870001792907715,
+     35.592201232910156
+    ],
+    "source": "f1954595e23ab6722db5664f96c2af806042d3c846caf78ca1c82f0d7fb163fd",
+    "sha256": "18b94ae8596e52cdf973cc841afe92bea0887a4edb765e762ec335d51edc087f",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
+    "file": "Q01-274846178-solid.bytes",
+    "vertices": 3186,
+    "triangles": 1780,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 5340
+     }
+    ],
+    "low": [
+     -20.872522354125977,
+     -0.5100144743919373,
+     -15.920425415039062
+    ],
+    "high": [
+     11.968658447265625,
+     6.650000095367432,
+     35.592201232910156
+    ],
+    "source": "b6f84e0c26df39d2bb814ceace8c93376a9eb63e4f71f6b35e88075191ef4c7f",
+    "sha256": "abe075d36006808cd175f684a5f7bd72fa3359ebb3953c8902be3b44bda7a436",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "id": "Q03-274846233",
+   "address": "69 Kirova Street, Tavda",
+   "epoch": "2024-09",
+   "world_xyz": [
+    -932.3225622343679,
+    36.99900816357671,
+    -109.21889304817745
+   ],
+   "front_eye": [
+    -940.9037082,
+    38.7190082,
+    -91.0923936
+   ],
+   "target": [
+    -936.3600997,
+    39.4290082,
+    -106.7088948
+   ],
+   "cell": "Q03",
+   "replaces": 274846233,
+   "frame": 0,
+   "verticalFov": 38.948,
+   "glb": {
+    "file": "Q03-274846233.bytes",
+    "vertices": 306256,
+    "triangles": 115172,
+    "materials": [
+     {
+      "name": "69 | Foot",
+      "albedo": "31b14c2196c0572bf8f40814.bytes",
+      "normal": "752d1ee5bf913664b700b01a.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8899999856948853,
+      "both": false,
+      "leaf": false,
+      "indices": 216
+     },
+     {
+      "name": "69 | Shadow",
+      "albedo": "fdf668394a7e76d07fe5dd21.bytes",
+      "normal": "b8f9ed4d64a893cf1b5683c7.bytes",
+      "cutoff": 0,
+      "metallic": 0.23999999463558197,
+      "rough": 0.6399999856948853,
+      "both": false,
+      "leaf": false,
+      "indices": 30084
+     },
+     {
+      "name": "69 | Lime",
+      "albedo": "c301655bc68ca71d25265f59.bytes",
+      "normal": "b08f8c4629c64b3295c36186.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8299999833106995,
+      "both": false,
+      "leaf": false,
+      "indices": 1332
+     },
+     {
+      "name": "69 | Fire",
+      "albedo": "0068b00a340c9c248deb2abd.bytes",
+      "normal": "56f9b8eaaecb784c38a6e8e6.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.800000011920929,
+      "both": false,
+      "leaf": false,
+      "indices": 17676
+     },
+     {
+      "name": "69 | Ivory",
+      "albedo": "d5f90892690d73f9a9ce9f1a.bytes",
+      "normal": "cf66baa3a01fd000370cd81d.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.550000011920929,
+      "both": false,
+      "leaf": false,
+      "indices": 12252
+     },
+     {
+      "name": "69 | Curtain",
+      "albedo": "4164eb7649eb114ddba26b22.bytes",
+      "normal": "3acb5442184fbfcf7a9619c5.bytes",
+      "cutoff": 0,
+      "metallic": 0.2199999988079071,
+      "rough": 0.27000001072883606,
+      "both": false,
+      "leaf": false,
+      "indices": 180
+     },
+     {
+      "name": "69 | Pane",
+      "albedo": "636f61b80069207dbba734ec.bytes",
+      "normal": "adaa895295f6c30b8e0f9a04.bytes",
+      "cutoff": 0,
+      "metallic": 0.25,
+      "rough": 0.20999999344348907,
+      "both": false,
+      "leaf": false,
+      "indices": 324
+     },
+     {
+      "name": "69 | Apron",
+      "albedo": "3cc38a8706745f3db76813d2.bytes",
+      "normal": "98416d47c3890c5575e16913.bytes",
+      "cutoff": 0,
+      "metallic": 0.4699999988079071,
+      "rough": 0.5400000214576721,
+      "both": false,
+      "leaf": false,
+      "indices": 4104
+     },
+     {
+      "name": "69 | Casing",
+      "albedo": "d0d690c9d177a5396e7a1ed1.bytes",
+      "normal": "aac7a95c4732331cded4a0b9.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7599999904632568,
+      "both": false,
+      "leaf": false,
+      "indices": 720
+     },
+     {
+      "name": "69 | Board",
+      "albedo": "cc455da61e9977e66086cb46.bytes",
+      "normal": "f4427c6a1d85b11bcef10a8c.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": false,
+      "leaf": false,
+      "indices": 13284
+     },
+     {
+      "name": "69 | Honey",
+      "albedo": "bc587ce7907deb7f909cc7d6.bytes",
+      "normal": "1556b4d4ac0100dd4b47f2d2.bytes",
+      "cutoff": 0,
+      "metallic": 0.1599999964237213,
+      "rough": 0.44999998807907104,
+      "both": false,
+      "leaf": false,
+      "indices": 5196
+     },
+     {
+      "name": "69 | Ochre",
+      "albedo": "b87f806678236e3ca1f22460.bytes",
+      "normal": "64190c7b43de089aec35e8c6.bytes",
+      "cutoff": 0,
+      "metallic": 0.1899999976158142,
+      "rough": 0.47999998927116394,
+      "both": false,
+      "leaf": false,
+      "indices": 5508
+     },
+     {
+      "name": "69 | Gate",
+      "albedo": "ecf5ceda5c379281b59dfde1.bytes",
+      "normal": "4a0954af95aed177be814510.bytes",
+      "cutoff": 0,
+      "metallic": 0.1599999964237213,
+      "rough": 0.5699999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 1656
+     },
+     {
+      "name": "69 | Worn",
+      "albedo": "8cb900cd88a006c93cd12250.bytes",
+      "normal": "803d7815c9f6fd2d51fb1c9c.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8199999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 26724
+     },
+     {
+      "name": "69 | Larch",
+      "albedo": "f290394c2d42a0fb0d2d067d.bytes",
+      "normal": "d67d5fd304f83c019b16be89.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7799999713897705,
+      "both": false,
+      "leaf": false,
+      "indices": 9900
+     },
+     {
+      "name": "69 | Tile",
+      "albedo": "d339553641645f96af13c9b6.bytes",
+      "normal": "c6599b97b6f37e61bbc6f102.bytes",
+      "cutoff": 0,
+      "metallic": 0.1899999976158142,
+      "rough": 0.5799999833106995,
+      "both": false,
+      "leaf": false,
+      "indices": 5520
+     },
+     {
+      "name": "69 | Turf",
+      "albedo": "601b5e78a03032dbd41963c3.bytes",
+      "normal": "b735330236f7e825074a16d3.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9100000262260437,
+      "both": false,
+      "leaf": false,
+      "indices": 1680
+     },
+     {
+      "name": "69 | Grit",
+      "albedo": "427ae5dc1e266a6a0d18518c.bytes",
+      "normal": "1fd02966038c13ded33ce0cd.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9100000262260437,
+      "both": false,
+      "leaf": false,
+      "indices": 1032
+     },
+     {
+      "name": "69 | Yard",
+      "albedo": "33b00b7a96c07c787255256b.bytes",
+      "normal": "341c9ee5194a97b5d6d72026.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9100000262260437,
+      "both": false,
+      "leaf": false,
+      "indices": 648
+     },
+     {
+      "name": "69 | Elm",
+      "albedo": "e55cae9f1574fcfed20b1ffa.bytes",
+      "normal": "247084b87a4517971997d554.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7799999713897705,
+      "both": false,
+      "leaf": false,
+      "indices": 72648
+     },
+     {
+      "name": "69 | Sage",
+      "albedo": "c3484b2bf569e4ea71bc4c88.bytes",
+      "normal": "3192ba573ba97e491af36e8c.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7900000214576721,
+      "both": false,
+      "leaf": false,
+      "indices": 78216
+     },
+     {
+      "name": "69 | Straw",
+      "albedo": "4ee12f7f52af6bef00e4f8bd.bytes",
+      "normal": "a1c942bffde487bee45e4288.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8100000023841858,
+      "both": false,
+      "leaf": false,
+      "indices": 56616
+     }
+    ],
+    "low": [
+     -16.518552780151367,
+     -0.18000000715255737,
+     -18.582155227661133
+    ],
+    "high": [
+     13.419051170349121,
+     7.71999979019165,
+     16.424802780151367
+    ],
+    "source": "ceb01471220e46a8662860118ee5ebb850d53205439dfed49eddfd243d127682",
+    "sha256": "f076dc44a67a4d63acbf9075d929e5a3ce19f7f681d5ae7ea5d0f840a03ace6c",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
+    "file": "Q03-274846233-solid.bytes",
+    "vertices": 502,
+    "triangles": 248,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 744
+     }
+    ],
+    "low": [
+     -12.599749565124512,
+     -0.18000000715255737,
+     -13.873390197753906
+    ],
+    "high": [
+     13.411569595336914,
+     6.449999809265137,
+     10.390900611877441
+    ],
+    "source": "6f35c8fcd7dc4cdb50f5ae4e716c07b81806b3c2e0385e03bac49535ae47325f",
+    "sha256": "0f2b8a4f377098ea5089e0c9e92c408db775278921fc864372e2927e0b1b1be7",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "id": "Q04-128848219",
+   "address": "6 Proletarskaya Street, Tavda",
+   "epoch": "2024-09",
+   "world_xyz": [
+    -822.6416854188942,
+    29.999542229343092,
+    -502.89509265462414
+   ],
+   "front_eye": [
+    -834.4891097942096,
+    31.719542236328124,
+    -508.6623307866231
+   ],
+   "target": [
+    -828.6675958848024,
+    32.03954222934309,
+    -505.0422834527334
+   ],
+   "cell": "Q04",
+   "replaces": 128848219,
+   "frame": 0,
+   "retained": [
+    {
+     "target": "Q04/East studies/Retained q04_homes.bytes",
+     "file": "Q04-128848219-q04_homes.bytes",
+     "origin": [
+      -919,
+      34,
+      -356
+     ],
+     "source": "f1f6a8af47400dc79630270d0922ddd219fbf60c2642beb1f6774d2d925d8d1e",
+     "sha256": "1b65763e0910cb701aa7297f166798ab0881cd086a3ff614cbed8aeeebf15a9d",
+     "triangles": 110,
+     "physical": 110,
+     "previousFaces": 179,
+     "previousSolid": 179
+    },
+    {
+     "target": "Q04/East studies/Retained q04_details.bytes",
+     "file": "Q04-128848219-q04_details.bytes",
+     "origin": [
+      -919,
+      34,
+      -356
+     ],
+     "source": "665219f738c015ac9ed46c3541b6a91ba98f1bd04e9e4f536012f2d190b32c4d",
+     "sha256": "2fc5b600a1922d9de2413a304cec9eb7feed712bf9be20cd60f9579c7ecad0f1",
+     "triangles": 246,
+     "physical": 246,
+     "previousFaces": 1206,
+     "previousSolid": 1206
+    }
+   ],
+   "verticalFov": 71.76798942476755,
+   "glb": {
+    "file": "Q04-128848219.bytes",
+    "vertices": 89587,
+    "triangles": 44884,
+    "materials": [
+     {
+      "name": "P6 Foundation",
+      "albedo": "65c5fcafe0b3dc4cb99e3182.bytes",
+      "normal": "0072d6ef1a897b835e23dd99.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8799999952316284,
+      "both": false,
+      "leaf": false,
+      "indices": 5472
+     },
+     {
+      "name": "P6 Screed",
+      "albedo": "2ee66047e548756ecee50e07.bytes",
+      "normal": "0072d6ef1a897b835e23dd99.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8600000143051147,
+      "both": false,
+      "leaf": false,
+      "indices": 12072
+     },
+     {
+      "name": "P6 Shadow",
+      "albedo": "e835754b4fcf54122bdc6639.bytes",
+      "normal": "ddeb32add1a72c89736b4545.bytes",
+      "cutoff": 0,
+      "metallic": 0.03999999910593033,
+      "rough": 0.7699999809265137,
+      "both": false,
+      "leaf": false,
+      "indices": 1476
+     },
+     {
+      "name": "P6 Steel",
+      "albedo": "3f12f469f065ac34d2c04131.bytes",
+      "normal": "ddeb32add1a72c89736b4545.bytes",
+      "cutoff": 0,
+      "metallic": 0.5199999809265137,
+      "rough": 0.41999998688697815,
+      "both": false,
+      "leaf": false,
+      "indices": 13572
+     },
+     {
+      "name": "P6 Marine",
+      "albedo": "4383e94fb29f209fbf2d5251.bytes",
+      "normal": "ddeb32add1a72c89736b4545.bytes",
+      "cutoff": 0,
+      "metallic": 0.25999999046325684,
+      "rough": 0.5899999737739563,
+      "both": false,
+      "leaf": false,
+      "indices": 9216
+     },
+     {
+      "name": "P6 Apricot",
+      "albedo": "957e00ddfdc63c8cd07f31de.bytes",
+      "normal": "b4e30b3a1da5da7956b135bd.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": false,
+      "leaf": false,
+      "indices": 7632
+     },
+     {
+      "name": "P6 Buff",
+      "albedo": "9fd27719412aa96ec49b10cc.bytes",
+      "normal": "b4e30b3a1da5da7956b135bd.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": false,
+      "leaf": false,
+      "indices": 1692
+     },
+     {
+      "name": "P6 Rubber",
+      "albedo": "6d428368035ae8c6834988ec.bytes",
+      "normal": "ddeb32add1a72c89736b4545.bytes",
+      "cutoff": 0,
+      "metallic": 0.05999999865889549,
+      "rough": 0.699999988079071,
+      "both": false,
+      "leaf": false,
+      "indices": 5040
+     },
+     {
+      "name": "P6 Glass4",
+      "albedo": "9e96de353659f8707f2bb6d3.bytes",
+      "normal": "f027f6cbaf8cde1db8d16235.bytes",
+      "cutoff": 0,
+      "metallic": 0.23999999463558197,
+      "rough": 0.23999999463558197,
+      "both": false,
+      "leaf": false,
+      "indices": 1404
+     },
+     {
+      "name": "P6 Envelope",
+      "albedo": "9ad8aebb01d71aefa89f15de.bytes",
+      "normal": "ddeb32add1a72c89736b4545.bytes",
+      "cutoff": 0,
+      "metallic": 0.07999999821186066,
+      "rough": 0.49000000953674316,
+      "both": false,
+      "leaf": false,
+      "indices": 23508
+     },
+     {
+      "name": "P6 Bone",
+      "albedo": "591bccbb2b96936747fc6e44.bytes",
+      "normal": "ddeb32add1a72c89736b4545.bytes",
+      "cutoff": 0,
+      "metallic": 0.10000000149011612,
+      "rough": 0.5799999833106995,
+      "both": false,
+      "leaf": false,
+      "indices": 26892
+     },
+     {
+      "name": "P6 Flashing",
+      "albedo": "e906337d4bf69884333e4be4.bytes",
+      "normal": "ddeb32add1a72c89736b4545.bytes",
+      "cutoff": 0,
+      "metallic": 0.47999998927116394,
+      "rough": 0.4099999964237213,
+      "both": false,
+      "leaf": false,
+      "indices": 8172
+     },
+     {
+      "name": "P6 Glass5",
+      "albedo": "ae1ee6f88fa29302f02f2882.bytes",
+      "normal": "f027f6cbaf8cde1db8d16235.bytes",
+      "cutoff": 0,
+      "metallic": 0.23999999463558197,
+      "rough": 0.23999999463558197,
+      "both": false,
+      "leaf": false,
+      "indices": 720
+     },
+     {
+      "name": "P6 Glass1",
+      "albedo": "cd9ef3ac68d91b58f1741a16.bytes",
+      "normal": "f027f6cbaf8cde1db8d16235.bytes",
+      "cutoff": 0,
+      "metallic": 0.23999999463558197,
+      "rough": 0.23999999463558197,
+      "both": false,
+      "leaf": false,
+      "indices": 1044
+     },
+     {
+      "name": "P6 Glass2",
+      "albedo": "934c9e1b02e749deab3d062e.bytes",
+      "normal": "f027f6cbaf8cde1db8d16235.bytes",
+      "cutoff": 0,
+      "metallic": 0.23999999463558197,
+      "rough": 0.23999999463558197,
+      "both": false,
+      "leaf": false,
+      "indices": 1044
+     },
+     {
+      "name": "P6 Glass3",
+      "albedo": "f2a8a395fb96abdc192dbbad.bytes",
+      "normal": "f027f6cbaf8cde1db8d16235.bytes",
+      "cutoff": 0,
+      "metallic": 0.23999999463558197,
+      "rough": 0.23999999463558197,
+      "both": false,
+      "leaf": false,
+      "indices": 864
+     },
+     {
+      "name": "P6 WhiteMetal",
+      "albedo": "64b947414b7d47cab35dc482.bytes",
+      "normal": "ddeb32add1a72c89736b4545.bytes",
+      "cutoff": 0,
+      "metallic": 0.27000001072883606,
+      "rough": 0.5199999809265137,
+      "both": false,
+      "leaf": false,
+      "indices": 5148
+     },
+     {
+      "name": "P6 Glass0",
+      "albedo": "40513a86805b7eaafe31a8df.bytes",
+      "normal": "f027f6cbaf8cde1db8d16235.bytes",
+      "cutoff": 0,
+      "metallic": 0.23999999463558197,
+      "rough": 0.23999999463558197,
+      "both": false,
+      "leaf": false,
+      "indices": 1080
+     },
+     {
+      "name": "P6 Salt",
+      "albedo": "95427a63b8baca748fd81a5a.bytes",
+      "normal": "0072d6ef1a897b835e23dd99.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.800000011920929,
+      "both": false,
+      "leaf": false,
+      "indices": 1332
+     },
+     {
+      "name": "P6 BlueGray",
+      "albedo": "1d42d5f404b615b0c04a9b75.bytes",
+      "normal": "ddeb32add1a72c89736b4545.bytes",
+      "cutoff": 0,
+      "metallic": 0.27000001072883606,
+      "rough": 0.5199999809265137,
+      "both": false,
+      "leaf": false,
+      "indices": 5544
+     },
+     {
+      "name": "P6 Amber",
+      "albedo": "96d12dda88bd8e02d6b8638f.bytes",
+      "normal": "b4e30b3a1da5da7956b135bd.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": false,
+      "leaf": false,
+      "indices": 288
+     },
+     {
+      "name": "P6 Felt",
+      "albedo": "62dec36e1225c37ec3bab9ca.bytes",
+      "normal": "0072d6ef1a897b835e23dd99.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9100000262260437,
+      "both": false,
+      "leaf": false,
+      "indices": 288
+     },
+     {
+      "name": "P6 Apron",
+      "albedo": "cfc2fbcc7e4a7112ab91e7ed.bytes",
+      "normal": "9f81e37a9850b2ec5c7fd31c.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9399999976158142,
+      "both": false,
+      "leaf": false,
+      "indices": 1152
+     }
+    ],
+    "low": [
+     -15.105844497680664,
+     -1.055409550666809,
+     -24.416139602661133
+    ],
+    "high": [
+     13.391210556030273,
+     17.141000747680664,
+     26.83194351196289
+    ],
+    "source": "173d59d3baba8187986a28eb8039860f032e6fc787b642563486cb09491d076b",
+    "sha256": "04bdb1b086cbd49d276d99bc935999e08743ec40f906df605a0c307e44eee2fb",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
+    "file": "Q04-128848219-solid.bytes",
+    "vertices": 13416,
+    "triangles": 6708,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 20124
+     }
+    ],
+    "low": [
+     -13.315610885620117,
+     -1.055409550666809,
+     -24.412744522094727
+    ],
+    "high": [
+     12.950363159179688,
+     16.276500701904297,
+     24.412744522094727
+    ],
+    "source": "a9d39b1233bd31d5682656e510cb90c2b22f6cf2a52983adfb4cbbfa6410f14b",
+    "sha256": "8a4b3b91dd030e528bc459271b29c7ee4f3cfea0ed131321e69237b8a2e67757",
+    "degenerate": 0,
+    "opposed": 0
+   }
   }
  ]
 }

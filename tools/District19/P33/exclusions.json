@@ -1,0 +1,884 @@
+{
+ "feature": "274846134",
+ "units": "metres",
+ "frame": "Unity XYZ",
+ "indexing": "Zero-based [first,stop) triangles before masks. Visual per submesh. Physical per cache after Solid(), null for visual-only.",
+ "modes": "One plant cache. Studies off uses q01_vegetation. Enabled frame 2 uses plants-gate, others plants-strip.",
+ "source": "OSM-derived geodata \u00a9 OpenStreetMap contributors, ODbL 1.0. Model16 P33 study, September 2024.",
+ "additional_sha256": {
+  "plants.csv": "44dd67137112860a7f5c8b7bac225d55f3851d76fadb8c99c60d830e0aa0283e",
+  "TavdaQuarterMesh.cs": "ba9bb5128ed615e6e5b9454be564ad79d83e38734b4e9e1212552d6e0a182baa",
+  "suppression.json": "0c4f769e06a48ec55ac41d990f2faaf0763b5a13738e4aa1d433ba0f54568970"
+ },
+ "G1_area_m2": 947.4834316189641,
+ "plants": {
+  "130": {
+   "csv_xz": [
+    -1073.26,
+    -295.79
+   ],
+   "center_to_G1_m": 0.618989969759088,
+   "bark_trunk_G1_overlap_m2": 0.0,
+   "foliage_olive_G1_overlap_m2": 2.9035794554045307
+  },
+  "247": {
+   "csv_xz": [
+    -1094.946,
+    -309.027
+   ],
+   "center_to_G1_m": 0.1141374208498722,
+   "bark_trunk_G1_overlap_m2": 0.005128533464825544,
+   "foliage_green_G1_overlap_m2": 7.311608245888163
+  }
+ },
+ "caches": {
+  "q01_g3_ne_row.bytes": {
+   "sha256": "858c566f60a209442d7d4a05871b8ac93dfaafe6a4fb93e768ef3d93bf8987c0",
+   "origin_world": [
+    -1140.698,
+    35.999,
+    -264.558
+   ],
+   "removed_visual_physical": [
+    244,
+    88
+   ],
+   "total_visual_physical": [
+    1836,
+    792
+   ],
+   "spans": [
+    {
+     "id": "274846134",
+     "submesh": 0,
+     "material": "brick_rooftop_vent",
+     "visual": [
+      20,
+      30
+     ],
+     "physical": [
+      20,
+      30
+     ]
+    },
+    {
+     "id": "274846134",
+     "submesh": 1,
+     "material": "canopy_metal",
+     "visual": [
+      24,
+      36
+     ],
+     "physical": [
+      114,
+      126
+     ]
+    },
+    {
+     "id": "274846134",
+     "submesh": 2,
+     "material": "door_dark",
+     "visual": [
+      20,
+      30
+     ],
+     "physical": [
+      218,
+      228
+     ]
+    },
+    {
+     "id": "274846134",
+     "submesh": 3,
+     "material": "fascia",
+     "visual": [
+      24,
+      36
+     ],
+     "physical": [
+      312,
+      324
+     ]
+    },
+    {
+     "id": "274846134",
+     "submesh": 4,
+     "material": "glass_s1",
+     "visual": [
+      32,
+      58
+     ],
+     "physical": null
+    },
+    {
+     "id": "274846134",
+     "submesh": 5,
+     "material": "plinth_s1_grey",
+     "visual": [
+      16,
+      24
+     ],
+     "physical": [
+      412,
+      420
+     ]
+    },
+    {
+     "id": "274846134",
+     "submesh": 6,
+     "material": "porch_concrete",
+     "visual": [
+      20,
+      30
+     ],
+     "physical": [
+      488,
+      498
+     ]
+    },
+    {
+     "id": "274846134",
+     "submesh": 10,
+     "material": "roof_red",
+     "visual": [
+      0,
+      6
+     ],
+     "physical": [
+      576,
+      582
+     ]
+    },
+    {
+     "id": "274846134",
+     "submesh": 11,
+     "material": "roof_ridge",
+     "visual": [
+      24,
+      36
+     ],
+     "physical": [
+      610,
+      622
+     ]
+    },
+    {
+     "id": "274846134",
+     "submesh": 13,
+     "material": "trim_window_white",
+     "visual": [
+      160,
+      290
+     ],
+     "physical": null
+    },
+    {
+     "id": "274846134",
+     "submesh": 14,
+     "material": "wall_brick_red",
+     "visual": [
+      10,
+      18
+     ],
+     "physical": [
+      716,
+      724
+     ]
+    }
+   ]
+  },
+  "q01_static_details.bytes": {
+   "sha256": "a3234c146b875af37c3f23a5a8abd1145673b4a7227a9499f2a55392341b3c98",
+   "origin_world": [
+    -1219.0,
+    35.626,
+    -356.0
+   ],
+   "removed_visual_physical": [
+    96,
+    96
+   ],
+   "total_visual_physical": [
+    11958,
+    11934
+   ],
+   "spans": [
+    {
+     "id": "93323567",
+     "submesh": 2,
+     "material": "fence_grey",
+     "visual": [
+      546,
+      570
+     ],
+     "physical": [
+      872,
+      896
+     ]
+    },
+    {
+     "id": "93323567",
+     "submesh": 3,
+     "material": "fence_steel",
+     "visual": [
+      984,
+      996
+     ],
+     "physical": [
+      2250,
+      2262
+     ]
+    },
+    {
+     "id": "93323567",
+     "submesh": 7,
+     "material": "metal_fence_dark",
+     "visual": [
+      5286,
+      5346
+     ],
+     "physical": [
+      8575,
+      8635
+     ]
+    }
+   ]
+  },
+  "q01_vegetation.bytes": {
+   "sha256": "b5ea636f6536c291261f0884c2c3dec88a9ba99c4e9ee2247c5e976233ade508",
+   "origin_world": [
+    -1219.0,
+    35.0,
+    -356.0
+   ],
+   "removed_visual_physical": [
+    242,
+    38
+   ],
+   "total_visual_physical": [
+    37362,
+    4218
+   ],
+   "spans": [
+    {
+     "id": "plants.csv:130",
+     "submesh": 0,
+     "material": "bark_trunk",
+     "visual": [
+      1444,
+      1463
+     ],
+     "physical": [
+      1444,
+      1463
+     ]
+    },
+    {
+     "id": "plants.csv:247",
+     "submesh": 0,
+     "material": "bark_trunk",
+     "visual": [
+      3667,
+      3686
+     ],
+     "physical": [
+      3667,
+      3686
+     ]
+    },
+    {
+     "id": "plants.csv:247",
+     "submesh": 3,
+     "material": "foliage_green",
+     "visual": [
+      5814,
+      5916
+     ],
+     "physical": null
+    },
+    {
+     "id": "plants.csv:130",
+     "submesh": 5,
+     "material": "foliage_olive",
+     "visual": [
+      2346,
+      2448
+     ],
+     "physical": null
+    }
+   ]
+  },
+  "plants-gate.bytes": {
+   "sha256": "2d4e511c676f06972931885bbf4a32fe97a84d715393816d057119a6c9667857",
+   "origin_world": [
+    -1219.0,
+    35.0,
+    -356.0
+   ],
+   "removed_visual_physical": [
+    242,
+    38
+   ],
+   "total_visual_physical": [
+    31203,
+    3477
+   ],
+   "spans": [
+    {
+     "id": "plants.csv:130",
+     "submesh": 0,
+     "material": "bark_trunk",
+     "visual": [
+      874,
+      893
+     ],
+     "physical": [
+      874,
+      893
+     ]
+    },
+    {
+     "id": "plants.csv:247",
+     "submesh": 0,
+     "material": "bark_trunk",
+     "visual": [
+      2945,
+      2964
+     ],
+     "physical": [
+      2945,
+      2964
+     ]
+    },
+    {
+     "id": "plants.csv:247",
+     "submesh": 3,
+     "material": "foliage_green",
+     "visual": [
+      4488,
+      4590
+     ],
+     "physical": null
+    },
+    {
+     "id": "plants.csv:130",
+     "submesh": 5,
+     "material": "foliage_olive",
+     "visual": [
+      1224,
+      1326
+     ],
+     "physical": null
+    }
+   ]
+  },
+  "plants-strip.bytes": {
+   "sha256": "dd5eb6fe9a48eb5a7ff3a5e71baab5925e225781687eac1038265a5c3decf4c7",
+   "origin_world": [
+    -1219.0,
+    35.0,
+    -356.0
+   ],
+   "removed_visual_physical": [
+    242,
+    38
+   ],
+   "total_visual_physical": [
+    35732,
+    4028
+   ],
+   "spans": [
+    {
+     "id": "plants.csv:130",
+     "submesh": 0,
+     "material": "bark_trunk",
+     "visual": [
+      1425,
+      1444
+     ],
+     "physical": [
+      1425,
+      1444
+     ]
+    },
+    {
+     "id": "plants.csv:247",
+     "submesh": 0,
+     "material": "bark_trunk",
+     "visual": [
+      3496,
+      3515
+     ],
+     "physical": [
+      3496,
+      3515
+     ]
+    },
+    {
+     "id": "plants.csv:247",
+     "submesh": 3,
+     "material": "foliage_green",
+     "visual": [
+      5508,
+      5610
+     ],
+     "physical": null
+    },
+    {
+     "id": "plants.csv:130",
+     "submesh": 5,
+     "material": "foliage_olive",
+     "visual": [
+      2346,
+      2448
+     ],
+     "physical": null
+    }
+   ]
+  }
+ },
+ "approach": {
+  "start_xz": [
+   -1086.5380162030087,
+   -247.37018834532287
+  ],
+  "end_xz": [
+   -1080.9992551686523,
+   -264.3075590445871
+  ],
+  "samples": 181,
+  "walk_y": [
+   34.9994660000084,
+   34.9994660000084
+  ],
+  "new_gap_m": 0.6319996580378061,
+  "retained_three_original_caches_gap_m": 1.893673492636695,
+  "steps": [
+   {
+    "top_xyz": [
+     -1080.7506014746295,
+     35.17900002002716,
+     -265.06793483355517
+    ],
+    "above_walk_m": 0.17953402001876384
+   },
+   {
+    "top_xyz": [
+     -1080.6418154834946,
+     35.35600000619888,
+     -265.4005992412287
+    ],
+    "above_walk_m": 0.35653400619048625
+   }
+  ]
+ },
+ "rays": {
+  "F01": {
+   "start": [
+    -1088.1241745135032,
+    35.8,
+    -261.5663322518226
+   ],
+   "end": [
+    -1086.8809060433894,
+    35.8,
+    -265.3682111966631
+   ],
+   "solid": [
+    "C F01 Blue court",
+    [
+     -1087.7302489931274,
+     35.8,
+     -262.77094507500084
+    ]
+   ],
+   "visible": [
+    "F01 Blue court pickets",
+    [
+     -1087.7293165467156,
+     35.8,
+     -262.7737964691005
+    ]
+   ],
+   "retained": null,
+   "removed_solid": null
+  },
+  "F02": {
+   "start": [
+    -1093.3697764462836,
+    35.8,
+    -266.4380527243877
+   ],
+   "end": [
+    -1090.5183672376534,
+    35.8,
+    -265.5056013718024
+   ],
+   "solid": [
+    "C F02 Western return",
+    [
+     -1092.335665640606,
+     35.8,
+     -266.0998837879339
+    ]
+   ],
+   "visible": [
+    "F02 Western return pickets",
+    [
+     -1092.3328136533353,
+     35.8,
+     -266.0989511475468
+    ]
+   ],
+   "retained": null,
+   "removed_solid": null
+  },
+  "F03": {
+   "start": [
+    -1081.665755178935,
+    35.8,
+    -263.6206982608083
+   ],
+   "end": [
+    -1083.5666946513552,
+    35.8,
+    -264.2423324958652
+   ],
+   "solid": [
+    "C F03 Eastern return",
+    [
+     -1082.2765555629671,
+     35.8,
+     -263.8204386707525
+    ]
+   ],
+   "visible": [
+    "F03 Eastern return pickets",
+    [
+     -1082.2794071487417,
+     35.8,
+     -263.8213711798447
+    ]
+   ],
+   "retained": null,
+   "removed_solid": null
+  },
+  "F04": {
+   "start": [
+    -1079.6354887580474,
+    35.8,
+    -261.94674537610194
+   ],
+   "end": [
+    -1078.7030374054623,
+    35.8,
+    -264.7981545847323
+   ],
+   "solid": [
+    "C F04 Dark east",
+    [
+     -1079.020443564471,
+     35.8,
+     -263.82753575066215
+    ]
+   ],
+   "visible": [
+    "F04 Dark east pickets",
+    [
+     -1079.0195071480525,
+     35.8,
+     -263.8303992849271
+    ]
+   ],
+   "retained": null,
+   "removed_solid": [
+    "q01_static_details.bytes/fence_grey",
+    [
+     -1078.9937232348834,
+     35.8,
+     -263.9092457440382
+    ]
+   ]
+  },
+  "F05": {
+   "start": [
+    -1082.6279368645012,
+    36.3,
+    -263.76700753584197
+   ],
+   "end": [
+    -1082.254956323467,
+    36.3,
+    -264.90757121929414
+   ],
+   "solid": null,
+   "visible": [
+    "F05 slender T fixture",
+    [
+     -1082.4121107675053,
+     36.3,
+     -264.42699748462627
+    ]
+   ],
+   "retained": null,
+   "removed_solid": [
+    "q01_static_details.bytes/fence_grey",
+    [
+     -1082.2604021749914,
+     36.3,
+     -264.89091796318337
+    ]
+   ]
+  },
+  "F06": {
+   "start": [
+    -1095.6015334420558,
+    35.8,
+    -262.95942358177683
+   ],
+   "end": [
+    -1093.4258136193569,
+    35.8,
+    -269.6127117352476
+   ],
+   "solid": [
+    "C F06 West joint",
+    [
+     -1093.8539863354604,
+     35.8,
+     -268.3033719802064
+    ]
+   ],
+   "visible": [
+    "F06 West joint pickets",
+    [
+     -1093.8530533097276,
+     35.8,
+     -268.3062251458529
+    ]
+   ],
+   "retained": null,
+   "removed_solid": [
+    "q01_static_details.bytes/fence_steel",
+    [
+     -1093.8326858861258,
+     35.8,
+     -268.36850813686743
+    ]
+   ]
+  },
+  "V1": {
+   "start": [
+    -1085.1946556118592,
+    35.8,
+    -263.57529193407373
+   ],
+   "end": [
+    -1083.6358852444746,
+    35.8,
+    -263.0655518613271
+   ],
+   "solid": [
+    "C V1 tree",
+    [
+     -1084.3985245042675,
+     35.8,
+     -263.31494574249155
+    ]
+   ],
+   "visible": [
+    "V1 scaffold",
+    [
+     -1084.4591139692047,
+     35.8,
+     -263.3347593589877
+    ]
+   ],
+   "retained": null,
+   "removed_solid": null
+  },
+  "east": {
+   "start": [
+    -1086.5380162030087,
+    35.8,
+    -247.37018834532287
+   ],
+   "end": [
+    -1080.8189812404858,
+    35.8,
+    -264.85883149158894
+   ],
+   "solid": null,
+   "visible": null,
+   "retained": null,
+   "removed_solid": [
+    "q01_static_details.bytes/metal_fence_dark",
+    [
+     -1080.9471085071252,
+     35.8,
+     -264.4670220240394
+    ]
+   ]
+  },
+  "west inside": {
+   "start": [
+    -1093.3877948299084,
+    35.8,
+    -269.6002790505465
+   ],
+   "end": [
+    -1089.6579894195672,
+    35.8,
+    -281.00591588506785
+   ],
+   "solid": null,
+   "visible": null,
+   "retained": null,
+   "removed_solid": null
+  },
+  "riser 1": {
+   "start": [
+    -1080.9992551686523,
+    35.09,
+    -264.3075590445871
+   ],
+   "end": [
+    -1080.7101952493508,
+    35.09,
+    -265.19149589926246
+   ],
+   "solid": [
+    "C E annex",
+    [
+     -1080.802818856662,
+     35.09,
+     -264.9082555928472
+    ]
+   ],
+   "visible": [
+    "H13 threshold estimate",
+    [
+     -1080.8028188605756,
+     35.09,
+     -264.90825558087954
+    ]
+   ],
+   "retained": null,
+   "removed_solid": [
+    "q01_static_details.bytes/metal_fence_dark",
+    [
+     -1080.9471085071252,
+     35.09,
+     -264.4670220240394
+    ]
+   ]
+  },
+  "riser 2": {
+   "start": [
+    -1080.7506014746295,
+    35.26,
+    -265.06793483355517
+   ],
+   "end": [
+    -1080.6169501140923,
+    35.26,
+    -265.4766368201255
+   ],
+   "solid": [
+    "C E annex",
+    [
+     -1080.6940328301737,
+     35.26,
+     -265.2409201086305
+    ]
+   ],
+   "visible": [
+    "H13 threshold estimate",
+    [
+     -1080.6940328327623,
+     35.26,
+     -265.2409201007141
+    ]
+   ],
+   "retained": null,
+   "removed_solid": null
+  },
+  "door": {
+   "start": [
+    -1080.9992551686523,
+    36.22,
+    -264.3075590445871
+   ],
+   "end": [
+    -1080.4460006994516,
+    36.22,
+    -265.99939517504106
+   ],
+   "solid": [
+    "C E annex",
+    [
+     -1080.556651617258,
+     36.22,
+     -265.6610278756621
+    ]
+   ],
+   "visible": [
+    "H11 east transom and closed panel",
+    [
+     -1080.5899088947403,
+     36.22,
+     -265.5593280851002
+    ]
+   ],
+   "retained": null,
+   "removed_solid": [
+    "q01_static_details.bytes/metal_fence_dark",
+    [
+     -1080.9471085071252,
+     36.22,
+     -264.4670220240394
+    ]
+   ]
+  },
+  "east post": {
+   "start": [
+    -1078.54,
+    35.8,
+    -263.3
+   ],
+   "end": [
+    -1078.54,
+    35.8,
+    -264.3
+   ],
+   "retained": [
+    "q01_static_details.bytes/metal_fence_dark",
+    [
+     -1078.54,
+     35.8,
+     -263.74365507180556
+    ]
+   ]
+  },
+  "west post": {
+   "start": [
+    -1095.74,
+    35.8,
+    -268.47
+   ],
+   "end": [
+    -1095.74,
+    35.8,
+    -269.47
+   ],
+   "retained": [
+    "q01_static_details.bytes/metal_fence_dark",
+    [
+     -1095.74,
+     35.8,
+     -268.9124420220477
+    ]
+   ]
+  }
+ }
+}

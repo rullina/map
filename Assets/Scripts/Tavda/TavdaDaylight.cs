@@ -16,6 +16,7 @@ namespace Tavda3D
         static readonly int[] Months = { 6, 9, 12 };
         int selected;
         int minute = 760;
+        internal event Action SkyChanged;
         public bool Active { get; private set; }
         public TavdaSolarPosition Position { get; private set; }
 
@@ -56,6 +57,7 @@ namespace Tavda3D
             RenderSettings.fogColor = Color.Lerp(new Color(.05f, .074f, .13f), fog, lightness);
             sky.SetVector("_SunDir", sun);
             sky.SetFloat("_SolarPreview", 1);
+            SkyChanged?.Invoke();
         }
 
         public void Restore()
@@ -75,6 +77,7 @@ namespace Tavda3D
             if (!sky) return;
             sky.SetVector("_SunDir", originalSun);
             sky.SetFloat("_SolarPreview", 0);
+            SkyChanged?.Invoke();
         }
 
         public void Draw()

@@ -49,7 +49,7 @@ add('parking','School parking',
   [shot('district/CarsMerged','Dated vehicle studies.'),shot('district/CarsOld','Earlier parking geometry.')],'Comparison','Q01','bike');
 add('overview','Tavda 1:1',
   'The route starts at School No. 1 and follows Kirova. The district contains 24 connected squares. Each square covers 300 × 300 metres.',
-  'The miniature shows spatial relationships. The model viewer opens nine game assets and five offline drafts. Only the Unity captures show the game renderer.',
+  'The miniature shows spatial relationships. Models opens the individual meshes under studio lights. Only Unity captures show the game renderer.',
   'Choose a branch. Check a place, find out why it matters, then collect a stamp on the field route.',
   [shot('district/MergedDistrict','The integrated district before this street revision.'),shot('roads/Kirova','Kirova street context.')],'Local edition','Q01','map');
 const labRows=[
@@ -78,10 +78,34 @@ add('E10','Thaw on Zavodskaya','The tested road edge in Q04 at Z −496 m is fla
   [shot('roads/Road','Dry surface reference. The thaw trial is pending.')],'Research','Q04','sun');
 labs.push('E09','E10');
 const models=['fire59','house57','motorcycle','tree','lenina57','lenina48','lenina77','kirova107','gorkogo92a'];
-const shortModel=['59 Kirova','57 Kirova','Sidecar','Gate tree','57 Lenina','48 Lenina','77 Lenina','107 Kirova','92A shop'];
-for(const c of ANNEX.homes){
-  cards[c.id]={...c,icon:'home',status:'Offline draft'};
-  models.push(c.id);shortModel.push(c.title.split(' · ')[0]);
+// A mesh key can also name a square. Keep square IDs and notes stable.
+const modelMeta=Object.create(null), modelCardFor=Object.create(null), cardBySource=new Map();
+const ledgerById=new Map(ANNEX.ledger.map(row=>[row.id,row]));
+const coreKeys=new Set(models);
+for(const [key,m] of Object.entries(TAVDA_MODELS)){
+  const row=ledgerById.get(m.sourceId);
+  if(m.kind==='property'&&(!row?.matched||row.cell!==m.cell||row.epoch!==m.epoch||cardBySource.has(m.sourceId)))
+    throw Error('Unmatched property '+m.sourceId);
+  const id=cards[key]?.kind==='square'?m.sourceId:key;
+  if(!coreKeys.has(key)){
+    const archive=ANNEX.homes.find(c=>c.id===key);
+    if(!row||cards[id]||archive&&(archive.cell!==row.cell||archive.epoch!==row.epoch))
+      throw Error('Conflicting property card '+key);
+    add(id,archive?.title||row.title,
+      archive?'Earlier draft notes · '+archive.summary:'Inspect the district mesh in isolation. The district view marks its location on the simplified map.',
+      archive?.why||row.why,archive?.next||row.next,
+      archive?archive.images.map(img=>({...img,caption:'Earlier draft · '+img.caption})):[],
+      'Unity inspection',row.cell,'home');
+    if(archive)cards[id].archivedImages=true;
+    models.push(id);
+  }
+  cards[id].modelKey=key;
+  modelMeta[id]=m;
+  modelCardFor[key]=id;
+  cardBySource.set(m.sourceId,id);
+}
+for(const row of ANNEX.ledger){
+  if(row.matched&&!cardBySource.has(row.id))throw Error('Missing property mesh '+row.id);
 }
 cards.A07={...ANNEX.tree,icon:'tree',status:'Mask on hold'};
 cards.school={...ANNEX.school,icon:'home',status:'Illustrative interior'};

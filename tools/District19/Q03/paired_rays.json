@@ -1,0 +1,167 @@
+{
+  "Q03-274846233-reference2024.fbx": [
+    "7178fa7636e9016ae81cfde7b9e7d5904249927447566b326cd2df666ce214c5",
+    163,
+    136756
+  ],
+  "Q03-274846233-garden2024.fbx": [
+    "3d98c9b9f82af5fcfd64ff7ea2feaf263887fb0fa769ca112f4f536b99d90ac9",
+    6,
+    21575
+  ],
+  "Q03-274846296-reference2024.fbx": [
+    "525cef85a9cddeaa7bd5921e30e73a8c77b4bd6fbaa9b0eaad7c3f5221429420",
+    43,
+    34970
+  ],
+  "Q03-274846296-garden2024.fbx": [
+    "6b622a72f23a6e6224a3ed0006d153a11068560e2e7427ea36de3ca059d0baea",
+    9,
+    22841
+  ],
+  "gate_to_storage_hulls_m": [
+    0.13513,
+    "Q03-274846296-reference2024/296 shallow roof EST Oxide.002"
+  ],
+  "front": [
+    [
+      "Q03-274846233-reference2024/69 corner masonry south wall Lime.002",
+      15.01279
+    ],
+    null
+  ],
+  "side": [
+    [
+      "Q03-274846233-reference2024/69 corner masonry east wall Lime.002",
+      14.865857
+    ],
+    [
+      "Q03-274846296-reference2024/296 timber rear EST Grey.002",
+      30.825695
+    ]
+  ],
+  "corner": [
+    [
+      "Q03-274846233-reference2024/69 corner masonry south wall Lime.002",
+      16.999176
+    ],
+    null
+  ],
+  "west": [
+    [
+      "Q03-274846233-reference2024/69 single window annex south quoins Terra.002",
+      17.694937
+    ],
+    null
+  ],
+  "detail": [
+    [
+      "Q03-274846233-reference2024/69 corner masonry south glass Glass.002",
+      6.272236
+    ],
+    null
+  ],
+  "rear": [
+    [
+      "Q03-274846233-reference2024/69 EST high weatherboards Grey.002",
+      18.822769
+    ],
+    null
+  ],
+  "overhead": [
+    [
+      "Q03-274846233-reference2024/69 standing seam planes Ochre.002",
+      42.912466
+    ],
+    null
+  ],
+  "elevation": [
+    [
+      "Q03-274846233-reference2024/69 corner masonry south wall Lime.002",
+      18.614349
+    ],
+    null
+  ],
+  "gate": [
+    [
+      "Q03-274846233-reference2024/69 steel drive gate Gate.002",
+      5.530102
+    ],
+    null
+  ],
+  "Main walls": [
+    [
+      "Q03-274846233-reference2024/69 corner masonry south wall Lime.002",
+      2.105
+    ],
+    null
+  ],
+  "Side": [
+    [
+      "Q03-274846233-reference2024/69 corner masonry east sash Ivory.002",
+      1.1235
+    ],
+    [
+      "Q03-274846296-reference2024/296 timber rear EST Grey.002",
+      16.961575
+    ]
+  ],
+  "Kirova pickets": [
+    [
+      "Q03-274846233-reference2024/69 corner masonry south wall Lime.002",
+      7.105
+    ],
+    null
+  ],
+  "East pickets": [
+    [
+      "Q03-274846233-reference2024/69 east pickets rails Beam.002",
+      2.18
+    ],
+    [
+      "Q03-274846296-reference2024/296 laid wood Bark.002",
+      21.271154
+    ]
+  ],
+  "Proletarskaya sheet": [
+    [
+      "Q03-274846233-reference2024/69 rear wing Crimson.002",
+      2.474
+    ],
+    [
+      "Q03-274846296-garden2024/296 EST crown 0 Green.002",
+      30.631197
+    ]
+  ],
+  "Drive west": [
+    [
+      "Q03-274846233-reference2024/69 steel drive gate Gate.002",
+      7.119
+    ],
+    null
+  ],
+  "Wicket": [
+    [
+      "Q03-274846233-reference2024/69 steel drive gate Gate.002",
+      7.119
+    ],
+    null
+  ],
+  "Transom": [
+    [
+      "Q03-274846233-reference2024/69 steel drive gate Gate.002",
+      7.119
+    ],
+    null
+  ],
+  "Storage": [
+    [
+      "Q03-274846233-reference2024/69 EST west return Grey.002",
+      1.189439
+    ],
+    [
+      "Q03-274846296-reference2024/296 timber rear EST Grey.002",
+      1.519241
+    ]
+  ]
+}

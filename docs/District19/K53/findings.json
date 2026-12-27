@@ -1,0 +1,507 @@
+{
+  "base": "308c627be6149702612258d82ec5e3fb83acad2b",
+  "inputs_sha256": {
+    "tools/District15/geometry.py": "11c5827f33d50cb9c5bd86e7eae2ccb9b59fa6b86b94d39d240b0c1109132dde",
+    "tools/District15/probe.py": "8d71d78b259bad21d6f52f38b37b82012a6524eec6c82755a5a6a45802d80735",
+    "tools/District15/common.py": "3fa5c449742aeccb05a9f0cb2ac30d114215a36b2db3e3f4af199c52cf4ebce9",
+    "Assets/StreamingAssets/quarters/district.json": "c168d987059ead2cc535713d340ab5ae0eec3892b2b63180f1745b42a09eaca5",
+    "Assets/StreamingAssets/quarters/q02_override.json": "4a16d41768bffdd6df89085f241796473a169c732c6f887acf0e13799ddbbbf2",
+    "Assets/StreamingAssets/quarters/q01_override.json": "a14722b5acf443df0b8a00ebd534e3036b33cce5905e39e8a20c6bb858257043",
+    "Assets/StreamingAssets/Kirova/sites.json": "ca126384fd8b30841738c40a9f4165339bc575a3847d77430a9e096d67d62cc5",
+    "Assets/StreamingAssets/Kirova/row.bytes": "9ec958aebe09e8aaa90703329217f746f5068e55d24f612717c897107c0efa0d",
+    "Assets/StreamingAssets/Details/index.json": "186fd482a563fcadb98de7b7e348f19c81d3496e9967d3754ac1d1b068937cfb",
+    "tools/Q02/strip.json": "301c06b61eae2cd7d93f70fb3e76a07c0fbfe264c5118bd377f6f27e565a6da1",
+    "source/checks.json": "159a13f113286daa3983a0f90f8137b19850ba4db76b65a803a943668bef92bf",
+    "source/READY.txt": "89b8249c100635e21582416302d74cc5c45ff0aa712a893fdbdbac772eea6b4b",
+    "source/poses.json": "374ad321ad19d486899a6ce5e4f37590e5a071a32f1dd3591cf02395d7fea676",
+    "source/finishes.json": "f39d11641d4b3a99291e9266130fa699d703aae372eb21aeba0c9099fea1ff68",
+    "source/evidence.md": "e29d38690c0865c4dbec12aac7ee61ff75e56b3a95cba9b0b0c94bd1038a844c",
+    "Assets/StreamingAssets/quarters/q02_ground.bytes": "8b2aaa5047f667cf9b7df48cd11fda382db0e8f3dccee87732e68ba5fb3d35d5",
+    "source/placement.json": "4f0c558bd5bd0102123c00d00f362159d9b39d487a7ab7d16a87ac213a7e92e7",
+    "source/K53-274846187.blend": "6a9d975657298f0e934a581051fe47dcb3c91a928a002aad5662a7168d9abc5b",
+    "source/K53-274846187.glb": "bbcf82a5989f43cb26059e10aafcb3afb42295abc4edcce0d183341b8a521ff6",
+    "source/K53-274846187-solid.glb": "2f187de0a1a3ab144e5d0665aabad6f2e243c515a5fefe72d67c92cd56fc05ce",
+    "source/front.png": "9addf8b2883fee5d241e8aaa8e53b225c446ea83d106dbccf7491867e6b1066c",
+    "source/side.png": "c4eed3ce909d35ce5bc0e05b276560df44f357d9213d478bc7fde70a06d07c9d",
+    "source/east.png": "ab085f339a2ecf3dc0a391fc813ecc01af56d4f96038b1ff12591dc887f7bbc4",
+    "source/rear.png": "fcca834e1e5a654e765744601b6b8dd48541795d21b394e389ee2b29a7e313a7",
+    "source/overhead.png": "6bcf97cc0711579af6ab39f7a101c923e8759da2e6522d55f1564616f28abb5d",
+    "source/joinery.png": "62a5df31e4abd14e090fd55a284fdc56df34ffa10b4dcc94887767553c027591",
+    "overlay/placement.json": "4f0c558bd5bd0102123c00d00f362159d9b39d487a7ab7d16a87ac213a7e92e7",
+    "overlay/K53-274846187.blend": "353165a2e8a85e0065f8297262eefd01a01462d1c0e3b13d955857740953328f",
+    "overlay/K53-274846187-solid.glb": "afa457937162fba3c815871b95865e55ceff71a51eeeb17493ad45eee28f4159",
+    "Assets/StreamingAssets/Kirova/q02_optional.bytes": "14ce73362271e41943d94ee83b924c30100a1e8d0d6dc29867e928abb17dce63",
+    "Assets/StreamingAssets/Kirova/q02_green.bytes": "f0bb713cb15accd6394cad3918bde123bc196b1c8db481934eaf8e4a149796f6",
+    "Assets/StreamingAssets/Kirova/q02_furniture.bytes": "f92ea07c811177bfe4a1087b507c26f5b7280dcc5c0e03867b796d90c950643c",
+    "Assets/StreamingAssets/quarters/q01_static_details.bytes": "a3234c146b875af37c3f23a5a8abd1145673b4a7227a9499f2a55392341b3c98",
+    "Assets/StreamingAssets/quarters/q01_vegetation.bytes": "b5ea636f6536c291261f0884c2c3dec88a9ba99c4e9ee2247c5e976233ade508"
+  },
+  "camera": {
+    "eye": [
+      -1209.7856486,
+      37.6482068,
+      -169.4409394
+    ],
+    "target": [
+      -1202.768633,
+      38.1053795,
+      -185.4346543
+    ],
+    "height_m": {
+      "front": 1.7200000179871608,
+      "side": 1.7200000368203447,
+      "east": 1.7200001,
+      "joinery": 1.7286195799682744
+    },
+    "front_correction": null,
+    "verticalFov": 42.49176342044996
+  },
+  "origin_m": [
+    -1202.7945718,
+    35.4453795,
+    -191.1216507
+  ],
+  "origin_walk_y_m": 35.4453795102323,
+  "K53-274846187": {
+    "triangles": 37250,
+    "materials": 14,
+    "sha256": "d5b3d19792cec5395dcae3245f1a5138e75984ef9014c7b312d11d39b71fbb8b",
+    "min_signed_dot": 0.9999999455398545,
+    "bounds_m": [
+      [
+        -1209.727607650525,
+        34.855379526226045,
+        -205.01806354942627
+      ],
+      [
+        -1185.3568677136964,
+        41.91537976702881,
+        -176.8030176204712
+      ]
+    ]
+  },
+  "K53-274846187-solid": {
+    "triangles": 252,
+    "materials": 1,
+    "sha256": "822ac1873957faa8c70ec9d001face7b57f1b4bd2e1a1cef046b035d09fcbf94",
+    "min_signed_dot": 0.9999999827665507,
+    "bounds_m": [
+      [
+        -1209.6099695394105,
+        34.855379526226045,
+        -204.96074200096436
+      ],
+      [
+        -1185.3449715802735,
+        38.70537949046326,
+        -181.43892002525635
+      ]
+    ]
+  },
+  "before": {
+    "triangles": 252,
+    "materials": 1,
+    "sha256": "dd4da777eecc967316f06c9296b00cc5e2b5cc6c3b2bb7bd7b807e4c87276700",
+    "min_signed_dot": 0.9999999827665507,
+    "bounds_m": [
+      [
+        -1209.6099695394105,
+        34.855379526226045,
+        -204.96074200096436
+      ],
+      [
+        -1185.3449715802735,
+        38.70537949046326,
+        -181.43892002525635
+      ]
+    ]
+  },
+  "gap_m_visual_solid": {
+    "gravel_road": [
+      158.02384871533093,
+      164.41878924698497
+    ],
+    "paving_asphalt": [
+      7.230772317438027,
+      13.601131594528425
+    ],
+    "road_shoulder": [
+      6.580771845433296,
+      11.544396213085541
+    ],
+    "sidewalk_grey": [
+      27.112208639581755,
+      33.548182988397485
+    ],
+    "unpaved_estimate": [
+      12.139830245213624,
+      12.194396195479571
+    ],
+    "Kirova/q02_optional.bytes": [
+      7.350772505677125,
+      13.721131901510292
+    ],
+    "Kirova/q02_green.bytes": [
+      21.452605667385903,
+      27.67709533829711
+    ],
+    "Kirova/q02_furniture.bytes": [
+      24.07745497951643,
+      30.626203014311052
+    ],
+    "Q01/q01_static_details.bytes": [
+      4.127057681553128,
+      4.179238626567682
+    ],
+    "Q01/q01_vegetation.bytes": [
+      1.838939192860572,
+      2.2835508271934697
+    ],
+    "point55": [
+      20.154567251754184,
+      20.150567442393665
+    ],
+    "274846179": [
+      26.5802953433839,
+      26.632627032116353
+    ],
+    "274846200": [
+      26.709994246203877,
+      26.705994238048145
+    ],
+    "274846201": [
+      38.47468434346725,
+      38.47068409308312
+    ]
+  },
+  "apron_gap_m": {
+    "paving_asphalt": 7.230772317438027,
+    "road_shoulder": 6.580771845433296
+  },
+  "terrain_skin_offset_m": [
+    0.012999992295235074,
+    0.013000062594322515
+  ],
+  "walk_skin_offset_m": [
+    0.012999964295474342,
+    0.013000106256086497
+  ],
+  "switch": {
+    "parent": "Q02/Kirova mixed dates",
+    "remove_root": "Q02 274846187",
+    "add_root": "K53-274846187",
+    "replaces": 274846187,
+    "frame": 1,
+    "epoch": "2019-06",
+    "prior_shapes": [
+      "Old wood",
+      "Added block",
+      "Foundation",
+      "Side",
+      "Side.001",
+      "Rear",
+      "Gate leaf",
+      "Gate post",
+      "Concrete service pole"
+    ],
+    "prior_triangles": 76312,
+    "new_colliders": 1,
+    "keep_modules": [
+      "q02_optional.bytes",
+      "q02_green.bytes",
+      "q02_furniture.bytes"
+    ]
+  },
+  "rays": {
+    "west_post": {
+      "origin": [
+        -1201.1989482868646,
+        36.6653795,
+        -177.998689844906
+      ],
+      "direction": [
+        0.30689538187013726,
+        0.0,
+        -0.9517432556035176
+      ],
+      "length": 8,
+      "old_m": 6.336806758528357,
+      "new_m": 6.339400018823742,
+      "visual_m": 6.3513998134289595
+    },
+    "west_leaf": {
+      "origin": [
+        -1200.3861595465794,
+        36.6653795,
+        -177.7366011887889
+      ],
+      "direction": [
+        0.30689538187013726,
+        0.0,
+        -0.9517432556035176
+      ],
+      "length": 8,
+      "old_m": 6.3688056352259315,
+      "new_m": 6.339399969666234,
+      "visual_m": 6.360400288041516
+    },
+    "latch": {
+      "origin": [
+        -1199.1907700175414,
+        36.6653795,
+        -177.35114058916002
+      ],
+      "direction": [
+        0.30689538187013726,
+        0.0,
+        -0.9517432556035176
+      ],
+      "length": 8,
+      "old_m": null,
+      "new_m": 6.339399897368905,
+      "visual_m": 6.331900188811807
+    },
+    "east_leaf": {
+      "origin": [
+        -1197.9972839750144,
+        36.6653795,
+        -176.96629378029488
+      ],
+      "direction": [
+        0.30689538187013726,
+        0.0,
+        -0.9517432556035176
+      ],
+      "length": 8,
+      "old_m": 6.3688021431153246,
+      "new_m": 6.339399782903425,
+      "visual_m": 6.360400108500981
+    },
+    "east_post": {
+      "origin": [
+        -1197.1825917482179,
+        36.6653795,
+        -176.70359133341404
+      ],
+      "direction": [
+        0.30689538187013726,
+        0.0,
+        -0.9517432556035176
+      ],
+      "length": 8,
+      "old_m": 6.336800887330569,
+      "new_m": 6.339399704767554,
+      "visual_m": 6.3513996884939194
+    },
+    "red_return": {
+      "origin": [
+        -1194.9612229896393,
+        36.6653795,
+        -175.98729751212915
+      ],
+      "direction": [
+        0.30689538187013726,
+        0.0,
+        -0.9517432556035176
+      ],
+      "length": 8,
+      "old_m": null,
+      "new_m": 6.379399795485854,
+      "visual_m": 6.4084002312555715
+    },
+    "wall": {
+      "origin": [
+        -1207.4290596380454,
+        36.6653795,
+        -180.00762701462793
+      ],
+      "direction": [
+        0.30689538187013726,
+        0.0,
+        -0.9517432556035176
+      ],
+      "length": 8,
+      "old_m": 6.595315965023728,
+      "new_m": 6.595399906824844,
+      "visual_m": 6.552440670619939
+    },
+    "post_gap": {
+      "origin": [
+        -1201.5948734811957,
+        36.6653795,
+        -178.12635832376398
+      ],
+      "direction": [
+        0.30689538187013726,
+        0.0,
+        -0.9517432556035176
+      ],
+      "length": 20,
+      "old_m": null,
+      "new_m": null,
+      "visual_m": null
+    },
+    "approach": {
+      "origin": [
+        -1200.725246926892,
+        36.6653795,
+        -172.59242431114242
+      ],
+      "direction": [
+        0.30689538187013726,
+        0.0,
+        -0.9517432556035176
+      ],
+      "length": 11,
+      "old_m": null,
+      "new_m": null,
+      "visual_m": null
+    },
+    "inner_lane": {
+      "origin": [
+        -1196.9903301295324,
+        36.6653795,
+        -184.17513973183725
+      ],
+      "direction": [
+        0.30689538187013726,
+        0.0,
+        -0.9517432556035176
+      ],
+      "length": 16,
+      "old_m": null,
+      "new_m": null,
+      "visual_m": null
+    },
+    "west": {
+      "origin": [
+        -1210.132679572951,
+        36.6653795,
+        -197.6906821592453
+      ],
+      "direction": [
+        0.9517432556035176,
+        0.0,
+        0.30689538187013726
+      ],
+      "length": 3,
+      "old_m": null,
+      "new_m": 2.345644505430267,
+      "visual_m": 2.293310378794184
+    },
+    "east": {
+      "origin": [
+        -1186.3390981828632,
+        36.6653795,
+        -190.01829761249186
+      ],
+      "direction": [
+        -0.9517432556035176,
+        -0.0,
+        -0.30689538187013726
+      ],
+      "length": 3,
+      "old_m": null,
+      "new_m": 1.8349999272878936,
+      "visual_m": 1.8640004319603969
+    },
+    "old_pole": {
+      "origin": [
+        -1213.958253060979,
+        37.0,
+        -182.8738324451187
+      ],
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "length": 2,
+      "old_m": 0.8916802266356261,
+      "new_m": null,
+      "visual_m": null
+    },
+    "corner_front": {
+      "origin": [
+        -1190.840325451469,
+        36.6653795,
+        -181.43552690156403
+      ],
+      "direction": [
+        -0.9517432556035176,
+        -0.0,
+        -0.30689538187013726
+      ],
+      "length": 0.45,
+      "old_m": null,
+      "new_m": 0.2300003202973587,
+      "visual_m": 0.18600057431502742,
+      "source_solid_m": 0.2300003202973587
+    },
+    "corner_slit": {
+      "origin": [
+        -1190.833604442606,
+        36.6653795,
+        -181.45637007886174
+      ],
+      "direction": [
+        -0.9517432556035176,
+        -0.0,
+        -0.30689538187013726
+      ],
+      "length": 0.45,
+      "old_m": null,
+      "new_m": 0.18500020933830194,
+      "visual_m": 0.1860005147373555,
+      "source_solid_m": null
+    },
+    "corner_side": {
+      "origin": [
+        -1190.8249806823753,
+        36.6653795,
+        -181.4831140643442
+      ],
+      "direction": [
+        -0.9517432556035176,
+        -0.0,
+        -0.30689538187013726
+      ],
+      "length": 0.45,
+      "old_m": null,
+      "new_m": 0.18500020646570253,
+      "visual_m": 0.18600043829298596,
+      "source_solid_m": 0.18500030741059392
+    }
+  },
+  "gate": {
+    "closed_samples": 39,
+    "gap_clear_samples": 4,
+    "lateral_gap_m": 0.7115,
+    "axis_xz": [
+      -1197.2191513262549,
+      -183.46551996045926
+    ]
+  },
+  "boundary_xz": {
+    "east": [
+      [
+        -1191.05173815294,
+        -181.52933537483088
+      ],
+      [
+        -1185.3877997432976,
+        -199.09432820294714
+      ]
+    ],
+    "west": [
+      [
+        -1209.5667368396687,
+        -191.0390088492695
+      ],
+      [
+        -1205.5491795173693,
+        -204.9482539460402
+      ]
+    ]
+  }
+}

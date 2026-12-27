@@ -1,0 +1,1406 @@
+{
+  "id": "Q03-274846233",
+  "epoch": "2024-09",
+  "world_xyz": [
+    -932.3225622,
+    36.9990082,
+    -109.218893
+  ],
+  "source_pins": {
+    "Q03": {
+      "glb": "ceb01471220e46a8662860118ee5ebb850d53205439dfed49eddfd243d127682",
+      "collision": "6f35c8fcd7dc4cdb50f5ae4e716c07b81806b3c2e0385e03bac49535ae47325f",
+      "blend": "dc67679c0665fb6337e7ea23ee180247509d49230855a0c023b01f0dd724a918",
+      "placement": "aae13a2387c1f5a9ef7e429ac9f892232362b2bba09003603eafaf60b58c87f8",
+      "terrain": "132d5c4498ab2c7a27b3d4b3d640d2db295025729985c3d9438c4cb17d715da9",
+      "geometry_only": true,
+      "verticalFov": 38.948
+    }
+  },
+  "district_sha256": "c168d987059ead2cc535713d340ab5ae0eec3892b2b63180f1745b42a09eaca5",
+  "parcel": {
+    "id": "Q03-274846233",
+    "address": "69 Kirova Street, Tavda",
+    "epoch": "2024-09",
+    "world_xyz": [
+      -932.3225622343679,
+      36.99900816357671,
+      -109.21889304817745
+    ],
+    "front_eye": [
+      -940.9037082,
+      38.7190082,
+      -91.0923936
+    ],
+    "target": [
+      -936.3600997,
+      39.4290082,
+      -106.7088948
+    ],
+    "cell": "Q03",
+    "replaces": 274846233,
+    "verticalFov": 38.948,
+    "glb": {
+      "file": "Q03-274846233.bytes",
+      "vertices": 306256,
+      "triangles": 115172,
+      "materials": [
+        {
+          "name": "69 | Foot",
+          "albedo": "31b14c2196c0572bf8f40814.bytes",
+          "normal": "752d1ee5bf913664b700b01a.bytes",
+          "cutoff": 0,
+          "metallic": 0,
+          "rough": 0.8899999856948853,
+          "both": false,
+          "leaf": false,
+          "indices": 216
+        },
+        {
+          "name": "69 | Shadow",
+          "albedo": "fdf668394a7e76d07fe5dd21.bytes",
+          "normal": "b8f9ed4d64a893cf1b5683c7.bytes",
+          "cutoff": 0,
+          "metallic": 0.23999999463558197,
+          "rough": 0.6399999856948853,
+          "both": false,
+          "leaf": false,
+          "indices": 30084
+        },
+        {
+          "name": "69 | Lime",
+          "albedo": "c301655bc68ca71d25265f59.bytes",
+          "normal": "b08f8c4629c64b3295c36186.bytes",
+          "cutoff": 0,
+          "metallic": 0,
+          "rough": 0.8299999833106995,
+          "both": false,
+          "leaf": false,
+          "indices": 1332
+        },
+        {
+          "name": "69 | Fire",
+          "albedo": "0068b00a340c9c248deb2abd.bytes",
+          "normal": "56f9b8eaaecb784c38a6e8e6.bytes",
+          "cutoff": 0,
+          "metallic": 0,
+          "rough": 0.800000011920929,
+          "both": false,
+          "leaf": false,
+          "indices": 17676
+        },
+        {
+          "name": "69 | Ivory",
+          "albedo": "d5f90892690d73f9a9ce9f1a.bytes",
+          "normal": "cf66baa3a01fd000370cd81d.bytes",
+          "cutoff": 0,
+          "metallic": 0,
+          "rough": 0.550000011920929,
+          "both": false,
+          "leaf": false,
+          "indices": 12252
+        },
+        {
+          "name": "69 | Curtain",
+          "albedo": "4164eb7649eb114ddba26b22.bytes",
+          "normal": "3acb5442184fbfcf7a9619c5.bytes",
+          "cutoff": 0,
+          "metallic": 0.2199999988079071,
+          "rough": 0.27000001072883606,
+          "both": false,
+          "leaf": false,
+          "indices": 180
+        },
+        {
+          "name": "69 | Pane",
+          "albedo": "636f61b80069207dbba734ec.bytes",
+          "normal": "adaa895295f6c30b8e0f9a04.bytes",
+          "cutoff": 0,
+          "metallic": 0.25,
+          "rough": 0.20999999344348907,
+          "both": false,
+          "leaf": false,
+          "indices": 324
+        },
+        {
+          "name": "69 | Apron",
+          "albedo": "3cc38a8706745f3db76813d2.bytes",
+          "normal": "98416d47c3890c5575e16913.bytes",
+          "cutoff": 0,
+          "metallic": 0.4699999988079071,
+          "rough": 0.5400000214576721,
+          "both": false,
+          "leaf": false,
+          "indices": 4104
+        },
+        {
+          "name": "69 | Casing",
+          "albedo": "d0d690c9d177a5396e7a1ed1.bytes",
+          "normal": "aac7a95c4732331cded4a0b9.bytes",
+          "cutoff": 0,
+          "metallic": 0,
+          "rough": 0.7599999904632568,
+          "both": false,
+          "leaf": false,
+          "indices": 720
+        },
+        {
+          "name": "69 | Board",
+          "albedo": "cc455da61e9977e66086cb46.bytes",
+          "normal": "f4427c6a1d85b11bcef10a8c.bytes",
+          "cutoff": 0,
+          "metallic": 0,
+          "rough": 0.8399999737739563,
+          "both": false,
+          "leaf": false,
+          "indices": 13284
+        },
+        {
+          "name": "69 | Honey",
+          "albedo": "bc587ce7907deb7f909cc7d6.bytes",
+          "normal": "1556b4d4ac0100dd4b47f2d2.bytes",
+          "cutoff": 0,
+          "metallic": 0.1599999964237213,
+          "rough": 0.44999998807907104,
+          "both": false,
+          "leaf": false,
+          "indices": 5196
+        },
+        {
+          "name": "69 | Ochre",
+          "albedo": "b87f806678236e3ca1f22460.bytes",
+          "normal": "64190c7b43de089aec35e8c6.bytes",
+          "cutoff": 0,
+          "metallic": 0.1899999976158142,
+          "rough": 0.47999998927116394,
+          "both": false,
+          "leaf": false,
+          "indices": 5508
+        },
+        {
+          "name": "69 | Gate",
+          "albedo": "ecf5ceda5c379281b59dfde1.bytes",
+          "normal": "4a0954af95aed177be814510.bytes",
+          "cutoff": 0,
+          "metallic": 0.1599999964237213,
+          "rough": 0.5699999928474426,
+          "both": false,
+          "leaf": false,
+          "indices": 1656
+        },
+        {
+          "name": "69 | Worn",
+          "albedo": "8cb900cd88a006c93cd12250.bytes",
+          "normal": "803d7815c9f6fd2d51fb1c9c.bytes",
+          "cutoff": 0,
+          "metallic": 0,
+          "rough": 0.8199999928474426,
+          "both": false,
+          "leaf": false,
+          "indices": 26724
+        },
+        {
+          "name": "69 | Larch",
+          "albedo": "f290394c2d42a0fb0d2d067d.bytes",
+          "normal": "d67d5fd304f83c019b16be89.bytes",
+          "cutoff": 0,
+          "metallic": 0,
+          "rough": 0.7799999713897705,
+          "both": false,
+          "leaf": false,
+          "indices": 9900
+        },
+        {
+          "name": "69 | Tile",
+          "albedo": "d339553641645f96af13c9b6.bytes",
+          "normal": "c6599b97b6f37e61bbc6f102.bytes",
+          "cutoff": 0,
+          "metallic": 0.1899999976158142,
+          "rough": 0.5799999833106995,
+          "both": false,
+          "leaf": false,
+          "indices": 5520
+        },
+        {
+          "name": "69 | Turf",
+          "albedo": "601b5e78a03032dbd41963c3.bytes",
+          "normal": "b735330236f7e825074a16d3.bytes",
+          "cutoff": 0,
+          "metallic": 0,
+          "rough": 0.9100000262260437,
+          "both": false,
+          "leaf": false,
+          "indices": 1680
+        },
+        {
+          "name": "69 | Grit",
+          "albedo": "427ae5dc1e266a6a0d18518c.bytes",
+          "normal": "1fd02966038c13ded33ce0cd.bytes",
+          "cutoff": 0,
+          "metallic": 0,
+          "rough": 0.9100000262260437,
+          "both": false,
+          "leaf": false,
+          "indices": 1032
+        },
+        {
+          "name": "69 | Yard",
+          "albedo": "33b00b7a96c07c787255256b.bytes",
+          "normal": "341c9ee5194a97b5d6d72026.bytes",
+          "cutoff": 0,
+          "metallic": 0,
+          "rough": 0.9100000262260437,
+          "both": false,
+          "leaf": false,
+          "indices": 648
+        },
+        {
+          "name": "69 | Elm",
+          "albedo": "e55cae9f1574fcfed20b1ffa.bytes",
+          "normal": "247084b87a4517971997d554.bytes",
+          "cutoff": 0,
+          "metallic": 0,
+          "rough": 0.7799999713897705,
+          "both": false,
+          "leaf": false,
+          "indices": 72648
+        },
+        {
+          "name": "69 | Sage",
+          "albedo": "c3484b2bf569e4ea71bc4c88.bytes",
+          "normal": "3192ba573ba97e491af36e8c.bytes",
+          "cutoff": 0,
+          "metallic": 0,
+          "rough": 0.7900000214576721,
+          "both": false,
+          "leaf": false,
+          "indices": 78216
+        },
+        {
+          "name": "69 | Straw",
+          "albedo": "4ee12f7f52af6bef00e4f8bd.bytes",
+          "normal": "a1c942bffde487bee45e4288.bytes",
+          "cutoff": 0,
+          "metallic": 0,
+          "rough": 0.8100000023841858,
+          "both": false,
+          "leaf": false,
+          "indices": 56616
+        }
+      ],
+      "low": [
+        -16.518552780151367,
+        -0.18000000715255737,
+        -18.582155227661133
+      ],
+      "high": [
+        13.419051170349121,
+        7.71999979019165,
+        16.424802780151367
+      ],
+      "source": "ceb01471220e46a8662860118ee5ebb850d53205439dfed49eddfd243d127682",
+      "sha256": "f076dc44a67a4d63acbf9075d929e5a3ce19f7f681d5ae7ea5d0f840a03ace6c",
+      "degenerate": 0,
+      "opposed": 0
+    },
+    "collision": {
+      "file": "Q03-274846233-solid.bytes",
+      "vertices": 502,
+      "triangles": 248,
+      "materials": [
+        {
+          "name": "Collision",
+          "albedo": "",
+          "normal": "",
+          "cutoff": 0,
+          "metallic": 0,
+          "rough": 1,
+          "both": false,
+          "leaf": false,
+          "indices": 744
+        }
+      ],
+      "low": [
+        -12.599749565124512,
+        -0.18000000715255737,
+        -13.873390197753906
+      ],
+      "high": [
+        13.411569595336914,
+        6.449999809265137,
+        10.390900611877441
+      ],
+      "source": "6f35c8fcd7dc4cdb50f5ae4e716c07b81806b3c2e0385e03bac49535ae47325f",
+      "sha256": "0f2b8a4f377098ea5089e0c9e92c408db775278921fc864372e2927e0b1b1be7",
+      "degenerate": 0,
+      "opposed": 0
+    }
+  },
+  "neighbor_boxes": 1020,
+  "cameras": {
+    "front": {
+      "eye": [
+        -940.903708,
+        38.719008,
+        -91.092394
+      ],
+      "target": [
+        -936.3601,
+        39.429008,
+        -106.708895
+      ],
+      "dimensions": [
+        1024,
+        640
+      ],
+      "vertical_fov": 38.948,
+      "heading_cw_north": 16.2223,
+      "pitch": 2.4996,
+      "sun_ray_blender": [
+        -0.3202044665813446,
+        1.1228842735290527,
+        -0.9300000071525574
+      ],
+      "unity_yaw": 163.77769,
+      "unity_pitch": -2.4996,
+      "standing": true,
+      "walk_y": 36.999008,
+      "material": "q03_ground/paving_asphalt",
+      "surface_minus_walk_m": 0.0,
+      "direction": [
+        0.2790992,
+        0.043613,
+        -0.9592714
+      ],
+      "center_hits": {
+        "visual": [
+          "04 Wall | Kirova",
+          15.01279
+        ],
+        "solid": [
+          "Solid | Main walls",
+          15.01279
+        ],
+        "context": null,
+        "legacy": [
+          "Q03-274846233/5924514612528098527",
+          15.012781
+        ],
+        "previous": [
+          "q03_houses/wall_plaster_blue",
+          15.013108
+        ],
+        "surface": null,
+        "floor": null
+      },
+      "min_plan_m": 2.05286,
+      "legacy_site_m": 10.57549
+    },
+    "side": {
+      "eye": [
+        -913.588475,
+        38.719008,
+        -106.254063
+      ],
+      "target": [
+        -929.374793,
+        39.119008,
+        -110.210437
+      ],
+      "dimensions": [
+        1024,
+        640
+      ],
+      "vertical_fov": 47.2712,
+      "heading_cw_north": 284.0697,
+      "pitch": 1.4079,
+      "sun_ray_blender": [
+        -0.3202044665813446,
+        1.1228842735290527,
+        -0.9300000071525574
+      ],
+      "unity_yaw": 255.9303,
+      "unity_pitch": -1.4079,
+      "standing": true,
+      "walk_y": 36.999008,
+      "material": "q03_ground/gravel_road",
+      "surface_minus_walk_m": 0.0,
+      "direction": [
+        -0.9697079,
+        0.0245708,
+        -0.2430286
+      ],
+      "center_hits": {
+        "visual": [
+          "04 Wall | Proletarskaya",
+          14.865858
+        ],
+        "solid": [
+          "Solid | Main walls",
+          14.865858
+        ],
+        "context": [
+          "Q03-274846296/7470091488183601831",
+          30.825719
+        ],
+        "legacy": [
+          "Q03-274846233/5924514612528098527",
+          14.865894
+        ],
+        "previous": [
+          "q03_houses/wall_plaster_blue",
+          14.862448
+        ],
+        "surface": null,
+        "floor": null
+      },
+      "min_plan_m": 6.83944,
+      "legacy_site_m": 10.2717
+    },
+    "corner": {
+      "eye": [
+        -925.97833,
+        38.719008,
+        -88.462036
+      ],
+      "target": [
+        -933.751297,
+        39.359008,
+        -107.074338
+      ],
+      "dimensions": [
+        1024,
+        640
+      ],
+      "vertical_fov": 41.1661,
+      "heading_cw_north": 337.3334,
+      "pitch": 1.8174,
+      "sun_ray_blender": [
+        -0.3202044665813446,
+        1.1228842735290527,
+        -0.9300000071525574
+      ],
+      "unity_yaw": 202.66665,
+      "unity_pitch": -1.8174,
+      "standing": true,
+      "walk_y": 36.999008,
+      "material": "q03_ground/paving_asphalt",
+      "surface_minus_walk_m": 0.0,
+      "direction": [
+        -0.3851751,
+        0.031714,
+        -0.9222984
+      ],
+      "center_hits": {
+        "visual": [
+          "04 Wall | Kirova",
+          16.999176
+        ],
+        "solid": [
+          "Solid | Main walls",
+          16.999176
+        ],
+        "context": null,
+        "legacy": [
+          "Q03-274846233/5924514612528098527",
+          16.999163
+        ],
+        "previous": [
+          "q03_houses/wall_plaster_blue",
+          16.999912
+        ],
+        "surface": null,
+        "floor": null
+      },
+      "min_plan_m": 3.74112,
+      "legacy_site_m": 10.16931
+    },
+    "west": {
+      "eye": [
+        -950.843123,
+        38.719008,
+        -93.987273
+      ],
+      "target": [
+        -937.161956,
+        39.359008,
+        -106.211374
+      ],
+      "dimensions": [
+        1024,
+        640
+      ],
+      "vertical_fov": 38.948,
+      "heading_cw_north": 48.2193,
+      "pitch": 1.9979,
+      "sun_ray_blender": [
+        1.078270673751831,
+        0.7024473547935486,
+        -0.47999998927116394
+      ],
+      "unity_yaw": 131.78074,
+      "unity_pitch": -1.9979,
+      "standing": true,
+      "walk_y": 36.999008,
+      "material": "q03_ground/paving_asphalt",
+      "surface_minus_walk_m": 0.0,
+      "direction": [
+        0.7452467,
+        0.0348624,
+        -0.6658768
+      ],
+      "center_hits": {
+        "visual": [
+          "04 Wall | Annex",
+          17.72623
+        ],
+        "solid": [
+          "Solid | West extension",
+          17.72623
+        ],
+        "context": null,
+        "legacy": [
+          "Q03-274846233/5726400896372809428",
+          17.726219
+        ],
+        "previous": [
+          "q03_houses/wall_plaster_blue",
+          17.89637
+        ],
+        "surface": null,
+        "floor": null
+      },
+      "min_plan_m": 3.06734,
+      "legacy_site_m": 12.34085
+    },
+    "detail": {
+      "eye": [
+        -934.680398,
+        38.719008,
+        -98.44383
+      ],
+      "target": [
+        -933.807179,
+        38.966008,
+        -104.475589
+      ],
+      "dimensions": [
+        1024,
+        640
+      ],
+      "vertical_fov": 42.6656,
+      "heading_cw_north": 8.2375,
+      "pitch": 2.3208,
+      "sun_ray_blender": [
+        1.078270673751831,
+        0.7024473547935486,
+        -0.47999998927116394
+      ],
+      "unity_yaw": 171.76251,
+      "unity_pitch": -2.3208,
+      "standing": true,
+      "walk_y": 36.999008,
+      "material": "q03_ground/terrain_grass",
+      "surface_minus_walk_m": 0.0,
+      "direction": [
+        0.143159,
+        0.0404942,
+        -0.9888709
+      ],
+      "center_hits": {
+        "visual": [
+          "07 Kirova | sash 2",
+          6.329598
+        ],
+        "solid": [
+          "Solid | Main walls",
+          6.175787
+        ],
+        "context": null,
+        "legacy": [
+          "Q03-274846233/5924514612528098527",
+          6.175777
+        ],
+        "previous": [
+          "q03_estimates/door_dark",
+          6.17628
+        ],
+        "surface": null,
+        "floor": null
+      },
+      "min_plan_m": 1.69,
+      "legacy_site_m": 1.66649
+    },
+    "rear": {
+      "eye": [
+        -918.439009,
+        43.329008,
+        -133.317169
+      ],
+      "target": [
+        -931.818051,
+        38.339008,
+        -115.59261
+      ],
+      "dimensions": [
+        1024,
+        640
+      ],
+      "vertical_fov": 41.9137,
+      "heading_cw_north": 217.0466,
+      "pitch": -12.6641,
+      "sun_ray_blender": [
+        -0.3202044665813446,
+        1.1228842735290527,
+        -0.9300000071525574
+      ],
+      "unity_yaw": 322.95337,
+      "unity_pitch": 12.6641,
+      "standing": false,
+      "walk_y": 36.999008,
+      "material": "q03_ground/terrain_grass",
+      "surface_minus_walk_m": 0.0,
+      "direction": [
+        -0.587808,
+        -0.2192356,
+        0.7787282
+      ],
+      "center_hits": {
+        "visual": [
+          "26 Outbuilding EST | Red return",
+          18.644307
+        ],
+        "solid": [
+          "Solid | Red return",
+          18.676311
+        ],
+        "context": null,
+        "legacy": [
+          "Q03-274846233/318335715354544512",
+          18.82278
+        ],
+        "previous": [
+          "q03_houses/wall_plaster_blue",
+          24.196945
+        ],
+        "surface": [
+          "q03_ground/paint_q3_yard",
+          28.873053
+        ],
+        "floor": [
+          "district",
+          28.873053
+        ]
+      }
+    },
+    "overhead": {
+      "eye": [
+        -934.225644,
+        84.999008,
+        -109.833938
+      ],
+      "target": [
+        -934.225644,
+        36.999008,
+        -109.833938
+      ],
+      "dimensions": [
+        1024,
+        640
+      ],
+      "vertical_fov": null,
+      "heading_cw_north": 17.91,
+      "pitch": -90.0,
+      "sun_ray_blender": [
+        -0.3202044665813446,
+        1.1228842735290527,
+        -0.9300000071525574
+      ],
+      "ortho_width_m": 58,
+      "standing": false,
+      "walk_y": 36.999008,
+      "material": "q03_ground/paint_q3_yard",
+      "surface_minus_walk_m": 0.0,
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "center_hits": {
+        "visual": [
+          "11 Hip | west EST",
+          42.873046
+        ],
+        "solid": [
+          "Solid | Roof",
+          42.913218
+        ],
+        "context": null,
+        "legacy": [
+          "Q03-274846233/5924514612528098527",
+          44.659998
+        ],
+        "previous": [
+          "q03_houses/roof_slate_dark",
+          43.774079
+        ],
+        "surface": [
+          "q03_ground/paint_q3_yard",
+          48.0
+        ],
+        "floor": [
+          "district",
+          48.0
+        ]
+      }
+    },
+    "elevation": {
+      "eye": [
+        -941.966549,
+        38.719008,
+        -87.670414
+      ],
+      "target": [
+        -936.252777,
+        39.929008,
+        -105.350042
+      ],
+      "dimensions": [
+        1024,
+        640
+      ],
+      "vertical_fov": 45.7174,
+      "heading_cw_north": 17.91,
+      "pitch": 3.7261,
+      "sun_ray_blender": [
+        -0.3202044665813446,
+        1.1228842735290527,
+        -0.9300000071525574
+      ],
+      "unity_yaw": 162.09,
+      "unity_pitch": -3.7261,
+      "standing": true,
+      "walk_y": 36.999008,
+      "material": "q03_ground/paving_asphalt",
+      "surface_minus_walk_m": 0.0,
+      "direction": [
+        0.3068726,
+        0.0649861,
+        -0.9495293
+      ],
+      "center_hits": {
+        "visual": [
+          "04 Wall | Kirova",
+          18.614348
+        ],
+        "solid": [
+          "Solid | Main walls",
+          18.614348
+        ],
+        "context": null,
+        "legacy": [
+          "Q03-274846233/5924514612528098527",
+          18.614339
+        ],
+        "previous": [
+          "q03_houses/wall_plaster_blue",
+          18.614693
+        ],
+        "surface": null,
+        "floor": null
+      },
+      "min_plan_m": 1.60148,
+      "legacy_site_m": 14.15849
+    },
+    "gate": {
+      "eye": [
+        -945.500545,
+        38.719008,
+        -102.684783
+      ],
+      "target": [
+        -942.647711,
+        38.539008,
+        -107.479837
+      ],
+      "dimensions": [
+        1024,
+        640
+      ],
+      "vertical_fov": 38.948,
+      "heading_cw_north": 30.7507,
+      "pitch": -1.8478,
+      "sun_ray_blender": [
+        -0.3202044665813446,
+        1.1228842735290527,
+        -0.9300000071525574
+      ],
+      "unity_yaw": 149.24932,
+      "unity_pitch": 1.8478,
+      "standing": true,
+      "walk_y": 36.999008,
+      "material": "q03_ground/terrain_grass",
+      "surface_minus_walk_m": 0.0,
+      "direction": [
+        0.5110374,
+        -0.032244,
+        -0.8589535
+      ],
+      "center_hits": {
+        "visual": [
+          "21 Gate | Drive stile",
+          5.510605
+        ],
+        "solid": [
+          "Solid | Drive stile",
+          5.510605
+        ],
+        "context": [
+          "Q03-274846108/275481701995458872",
+          48.984631
+        ],
+        "legacy": [
+          "Q03-274846233/8213394128155563728",
+          5.530093
+        ],
+        "previous": [
+          "q03_houses/wall_plaster_blue",
+          48.98589
+        ],
+        "surface": null,
+        "floor": null
+      },
+      "min_plan_m": 1.59853,
+      "legacy_site_m": 3.53012
+    }
+  },
+  "rays": {
+    "Main walls": {
+      "origin": [
+        -933.04791,
+        38.7190082,
+        -102.0968238
+      ],
+      "direction": [
+        0.3075227,
+        0.0,
+        -0.9515407
+      ],
+      "hits": {
+        "visual": [
+          "04 Wall | Kirova",
+          2.105
+        ],
+        "solid": [
+          "Solid | Main walls",
+          2.105
+        ],
+        "context": [
+          "Q03-274846108/275481701995458872",
+          44.442913
+        ],
+        "legacy": [
+          "Q03-274846233/5924514612528098527",
+          2.10499
+        ],
+        "previous": [
+          "q03_houses/wall_plaster_blue",
+          2.105566
+        ],
+        "surface": null,
+        "floor": null
+      }
+    },
+    "Side": {
+      "origin": [
+        -927.9830894,
+        38.3190082,
+        -106.3871841
+      ],
+      "direction": [
+        -0.9515407,
+        0.0,
+        -0.3075227
+      ],
+      "hits": {
+        "visual": [
+          "07 Proletarskaya | sash 2",
+          1.144
+        ],
+        "solid": [
+          "Solid | Main walls",
+          1.09
+        ],
+        "context": [
+          "Q03-274846296/7470091488183601831",
+          16.961598
+        ],
+        "legacy": [
+          "Q03-274846233/5924514612528098527",
+          1.090037
+        ],
+        "previous": [
+          "q03_houses/wall_plaster_blue",
+          1.089489
+        ],
+        "surface": null,
+        "floor": null
+      }
+    },
+    "Kirova pickets": {
+      "origin": [
+        -934.1097531,
+        37.6390082,
+        -97.1853587
+      ],
+      "direction": [
+        0.3075227,
+        0.0,
+        -0.9515407
+      ],
+      "hits": {
+        "visual": [
+          "24 Pickets | Kirova bay 5",
+          2.715
+        ],
+        "solid": [
+          "Solid | Kirova pickets",
+          2.712
+        ],
+        "context": [
+          "Q03-274846108/275481701995458872",
+          49.4334
+        ],
+        "legacy": [
+          "Q03-274846233/7903561429892621640",
+          2.68849
+        ],
+        "previous": [
+          "q03_estimates/q3_gate",
+          3.870595
+        ],
+        "surface": null,
+        "floor": null
+      }
+    },
+    "East pickets": {
+      "origin": [
+        -924.9887863,
+        37.8090082,
+        -102.6450258
+      ],
+      "direction": [
+        -0.9515407,
+        0.0,
+        -0.3075227
+      ],
+      "hits": {
+        "visual": [
+          "24 Pickets | East bay 2",
+          2.045
+        ],
+        "solid": [
+          "Solid | East pickets",
+          2.042
+        ],
+        "context": [
+          "Q03-274846296/8189354009129203394",
+          21.265458
+        ],
+        "legacy": [
+          "Q03-274846233/2278272908412102602",
+          2.148537
+        ],
+        "previous": [
+          "q03_houses/wall_plaster_blue",
+          5.091797
+        ],
+        "surface": null,
+        "floor": null
+      }
+    },
+    "Proletarskaya sheet": {
+      "origin": [
+        -919.3954325,
+        38.1990082,
+        -113.4484693
+      ],
+      "direction": [
+        -0.9515407,
+        0.0,
+        -0.3075227
+      ],
+      "hits": {
+        "visual": [
+          "25 Sheets | Proletarskaya",
+          2.506
+        ],
+        "solid": [
+          "Solid | Proletarskaya sheet",
+          2.4965
+        ],
+        "context": [
+          "Q03-274846228/7667600163490572300",
+          59.983132
+        ],
+        "legacy": [
+          "Q03-274846233/6219902748001363996",
+          2.448535
+        ],
+        "previous": null,
+        "surface": null,
+        "floor": null
+      }
+    },
+    "Drive west": {
+      "origin": [
+        -945.9564354,
+        38.2290082,
+        -101.0140163
+      ],
+      "direction": [
+        0.3075227,
+        0.0,
+        -0.9515407
+      ],
+      "hits": {
+        "visual": [
+          "21 Gate | Drive west",
+          7.1
+        ],
+        "solid": [
+          "Solid | Drive west",
+          7.1
+        ],
+        "context": null,
+        "legacy": [
+          "Q03-274846233/5808175400801902537",
+          7.118991
+        ],
+        "previous": null,
+        "surface": null,
+        "floor": null
+      }
+    },
+    "Wicket": {
+      "origin": [
+        -943.7964379,
+        38.2290082,
+        -100.3159398
+      ],
+      "direction": [
+        0.3075227,
+        0.0,
+        -0.9515407
+      ],
+      "hits": {
+        "visual": [
+          "21 Gate | Wicket",
+          7.1
+        ],
+        "solid": [
+          "Solid | Wicket",
+          7.1
+        ],
+        "context": null,
+        "legacy": [
+          "Q03-274846233/8213394128155563728",
+          7.118991
+        ],
+        "previous": null,
+        "surface": null,
+        "floor": null
+      }
+    },
+    "Transom": {
+      "origin": [
+        -943.7964379,
+        39.5890082,
+        -100.3159398
+      ],
+      "direction": [
+        0.3075227,
+        0.0,
+        -0.9515407
+      ],
+      "hits": {
+        "visual": [
+          "21 Gate | Transom",
+          7.1
+        ],
+        "solid": [
+          "Solid | Transom",
+          7.1
+        ],
+        "context": null,
+        "legacy": [
+          "Q03-274846233/8213394128155563728",
+          7.118991
+        ],
+        "previous": null,
+        "surface": null,
+        "floor": null
+      }
+    },
+    "Storage": {
+      "origin": [
+        -942.5736857,
+        38.4990082,
+        -111.4809645
+      ],
+      "direction": [
+        -0.9515407,
+        0.0,
+        -0.3075227
+      ],
+      "hits": {
+        "visual": null,
+        "solid": null,
+        "context": [
+          "Q03-274846296/7470091488183601831",
+          1.519265
+        ],
+        "legacy": [
+          "Q03-274846233/1361002200706297718",
+          1.116537
+        ],
+        "previous": [
+          "q03_houses/wall_wood_siding",
+          1.506132
+        ],
+        "surface": null,
+        "floor": null
+      }
+    }
+  },
+  "route": [
+    [
+      [
+        -946.3579945,
+        38.719008,
+        -96.5197143
+      ],
+      "q03_ground/terrain_grass",
+      0.0
+    ],
+    [
+      [
+        -946.2042332,
+        38.719008,
+        -96.9954847
+      ],
+      "q03_ground/terrain_grass",
+      0.0
+    ],
+    [
+      [
+        -946.0504718,
+        38.719008,
+        -97.4712551
+      ],
+      "q03_ground/terrain_grass",
+      0.0
+    ],
+    [
+      [
+        -945.8967105,
+        38.719008,
+        -97.9470254
+      ],
+      "q03_ground/terrain_grass",
+      0.0
+    ],
+    [
+      [
+        -945.7429491,
+        38.719008,
+        -98.4227958
+      ],
+      "q03_ground/terrain_grass",
+      0.0
+    ],
+    [
+      [
+        -945.5891878,
+        38.719008,
+        -98.8985662
+      ],
+      "q03_ground/terrain_grass",
+      0.0
+    ],
+    [
+      [
+        -945.4354264,
+        38.719008,
+        -99.3743366
+      ],
+      "q03_ground/terrain_grass",
+      0.0
+    ],
+    [
+      [
+        -945.2816651,
+        38.719008,
+        -99.8501069
+      ],
+      "q03_ground/terrain_grass",
+      0.0
+    ],
+    [
+      [
+        -945.1279037,
+        38.719008,
+        -100.3258773
+      ],
+      "q03_ground/terrain_grass",
+      0.0
+    ],
+    [
+      [
+        -944.9741424,
+        38.719008,
+        -100.8016477
+      ],
+      "q03_ground/terrain_grass",
+      0.0
+    ],
+    [
+      [
+        -944.820381,
+        38.719008,
+        -101.277418
+      ],
+      "q03_ground/terrain_grass",
+      0.0
+    ],
+    [
+      [
+        -944.6666197,
+        38.719008,
+        -101.7531884
+      ],
+      "q03_ground/terrain_grass",
+      0.0
+    ],
+    [
+      [
+        -944.5128583,
+        38.719008,
+        -102.2289588
+      ],
+      "q03_ground/terrain_grass",
+      0.0
+    ],
+    [
+      [
+        -944.359097,
+        38.719008,
+        -102.7047292
+      ],
+      "q03_ground/terrain_grass",
+      0.0
+    ],
+    [
+      [
+        -944.2053356,
+        38.719008,
+        -103.1804995
+      ],
+      "q03_ground/terrain_grass",
+      0.0
+    ],
+    [
+      [
+        -944.0515743,
+        38.719008,
+        -103.6562699
+      ],
+      "q03_ground/terrain_grass",
+      0.0
+    ],
+    [
+      [
+        -943.8978129,
+        38.719008,
+        -104.1320403
+      ],
+      "q03_ground/terrain_grass",
+      0.0
+    ],
+    [
+      [
+        -943.7440516,
+        38.719008,
+        -104.6078107
+      ],
+      "q03_ground/paint_q3_yard",
+      0.0
+    ],
+    [
+      [
+        -943.5902902,
+        38.719008,
+        -105.083581
+      ],
+      "q03_ground/paint_q3_yard",
+      0.0
+    ],
+    [
+      [
+        -943.4365289,
+        38.719008,
+        -105.5593514
+      ],
+      "q03_ground/paint_q3_yard",
+      0.0
+    ],
+    [
+      [
+        -943.2827675,
+        38.719008,
+        -106.0351218
+      ],
+      "q03_ground/paint_q3_yard",
+      0.0
+    ],
+    [
+      [
+        -943.1290062,
+        38.719008,
+        -106.5108921
+      ],
+      "q03_ground/paint_q3_yard",
+      0.0
+    ],
+    [
+      [
+        -942.9752448,
+        38.719008,
+        -106.9866625
+      ],
+      "q03_ground/paint_q3_yard",
+      0.0
+    ]
+  ],
+  "modes": {
+    "J_previous": [
+      "previous",
+      "surface",
+      "floor"
+    ],
+    "J_studied": [
+      "legacy",
+      "context",
+      "surface",
+      "floor"
+    ],
+    "J_studied_inspection": [
+      "visual",
+      "solid",
+      "context",
+      "surface",
+      "floor"
+    ]
+  },
+  "route_min_plan_m": 0.5
+}

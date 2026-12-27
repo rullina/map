@@ -1,0 +1,12 @@
+{
+  "Q15": {
+    "placement": "058c087ad5da97d3fe5b5f29ca5398edb017e5248bc7f5b934785f3c8e0cdd0d",
+    "glb": "bfccf4159897a7e398e8de875bd9a1148f7803258e8f23caa72b7813d96bc482",
+    "collision": "d557db53b0cd1d44ca5c7fdd406daa754cd96b082ed77b34fe308541e7e4e131",
+    "blend": "30c89322fe1afd0bdbd57d9bcfc4f07c76ab773e1a7145cb92b729b8f2142558",
+    "terrain": "76c7780b2719ef3f0de6a4b25b8dc8247e55debe57d637176de899b67170eb18",
+    "geometry_only": true,
+    "leaf_masks": ["63 | needles"],
+    "verticalFov": 48.53017689535997
+  }
+}

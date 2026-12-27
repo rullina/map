@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Tavda · District walkthrough</title>
+<style>
+:root{--ink:#172e30;--sub:#506565;--green:#106553;--mint:#d6f2df;--line:#d5ded9;--paper:#f4f6f2;--dark:#123739}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Segoe UI",Arial,sans-serif;min-width:990px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,2.25vw,35px);letter-spacing:-.04em;line-height:1.2;margin:4px 0 9px}h2{font-size:19px;letter-spacing:-.02em}h3{font-size:16px}
+a{color:var(--green);text-underline-offset:3px}small,.sub{color:var(--sub);font-size:13px}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid #bccdc5;background:white;border-radius:7px;padding:8px 11px;min-width:0}
+button,select,summary{cursor:pointer}button{font-weight:600;font-size:14px;white-space:nowrap}
+button:hover{background:#e3efe8}button:disabled{opacity:.45;cursor:default}
+button.primary{color:white;background:var(--green);border-color:var(--green)}button.primary:hover{background:#074839}
+:focus-visible{outline:3px solid #e99822;outline-offset:2px}
+input,select,textarea{width:100%;font-weight:400;font-size:14px}textarea{resize:vertical;display:block}
+label{display:block;font-size:13px;font-weight:600}label :is(input,textarea,select){margin-top:5px}
+header,.row,nav,.brand{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}
+header{background:white;border-bottom:1px solid var(--line);padding:14px 2.5%;gap:24px}
+.brand{font-weight:750;font-size:19px;letter-spacing:-.03em}.brand span{color:var(--sub);font-size:14px;font-weight:500;letter-spacing:0}
+header nav{margin:auto;gap:2px}nav button{border:0;background:none;color:var(--sub);padding:10px 14px}nav [aria-current]{background:#e4f2e9;color:var(--green)}
+main{margin:20px auto 30px;width:95%;max-width:1420px;display:grid;grid-template-columns:clamp(275px,24vw,342px) minmax(0,1fr);gap:22px;align-items:start}
+aside{background:var(--dark);color:#f4fff9;padding:20px;border-radius:15px}
+.eyebrow{font-size:11px;text-transform:uppercase;font-weight:750;letter-spacing:.125em;color:var(--green)}
+aside .eyebrow,aside small{color:#b3d0c9}#map{margin:10px 0 4px;width:100%;display:block}
+#map text{font:600 12px "Segoe UI",sans-serif}aside button{color:inherit;background:none;border:1px solid #59817b}
+aside button:hover{background:#254f4f}#browse{margin:14px 0 20px;width:100%}
+#list{margin:10px -7px 2px;max-height:52vh;overflow:auto;overflow-wrap:anywhere}#list button{display:flex;align-items:center;width:100%;border:none;text-align:left;gap:10px;white-space:normal;padding:10px 9px;font-weight:500}
+#list button[aria-current]{background:#c5f2d5;color:#102e2d;font-weight:650}
+.num{font:12px Consolas,monospace;opacity:.8}#list .flag{margin-left:auto;font-size:12px}
+#pane,.stack{display:grid;gap:15px;min-width:0}
+.card{background:white;border:1px solid var(--line);border-radius:13px;padding:19px 22px}
+.run{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.15fr;gap:12px;padding:14px 20px}
+.run label{color:var(--sub)}.run input{color:var(--ink)}
+.tag{font-size:12px;font-weight:650;padding:4px 9px;background:#e8efe9;border-radius:5px}
+.pose{background:#edf5ef;border-left:3px solid #399372;padding:11px 14px;margin:14px 0;border-radius:0 6px 6px 0}
+.mono{font:13px/1.6 Consolas,monospace;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.full{grid-column:1/-1}
+.check{display:grid;grid-template-columns:minmax(100px,1fr) 116px;gap:8px;border-top:1px solid #e4ebe6;padding:10px 0;align-items:center}
+.check small{display:block;font-weight:400;line-height:1.35;margin-top:2px}
+.check select{font-size:13px;padding:7px;margin:0}
+select[data-v="Checked"]{background:var(--mint)}select[data-v="Problem"],.warn{background:#ffedcd;color:#813e02}
+section+section{margin-top:14px}summary{font-weight:600;font-size:14px;color:var(--green)}
+details[open] summary{margin-bottom:10px}.links{display:flex;flex-wrap:wrap;gap:6px 15px;margin-top:9px}
+footer{grid-column:1/-1;font-size:13px;color:var(--sub)}
+dialog{width:min(780px,90vw);border:0;border-radius:15px;padding:25px;color:var(--ink);max-height:90vh}
+dialog::backdrop{background:#0b2628a3}
+#results{overflow:auto;max-height:52vh;display:grid;gap:6px}
+#results button{display:flex;justify-content:space-between;white-space:normal;text-align:left;gap:10px;align-items:center}
+#results small{white-space:nowrap}
+#library .grid{grid-template-columns:1.6fr 1.1fr .8fr;gap:12px}
+pre{margin:0;font:14px/1.55 "Segoe UI",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+#live{font-size:13px;color:var(--sub);line-height:1.4}#live.error{color:#922b0b;font-weight:650}
+.finding{padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.finding p{white-space:pre-wrap;margin-top:5px}
+dialog .grid{row-gap:13px}.footerNote{margin-top:10px}
+@media(max-width:1150px){header{gap:12px}.brand span{display:none}main{gap:14px}.card{padding:15px}.grid{column-gap:12px}.check{grid-template-columns:1fr 102px}}
+@media print{#questions{display:none}body{min-width:0;background:white}header,aside,footer,button,#live,.run,#controls{display:none}main,#pane{display:block;width:auto}.card{border:none;padding:0;margin-bottom:20px}pre{font-size:11pt}}
+</style>
+<header>
+<div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#123739" rx="10"/><path d="M7 28 20 6 33 28 20 23Z" fill="#bcf4d2"/><circle cx="20" cy="30" r="2.5" fill="#f4b85d"/></svg>Tavda <span>District 19</span></div>
+<nav aria-label="Notebook"><button id="guide">Walkthrough</button><button id="findings">Findings (0)</button><button id="summary">Summary</button></nav>
+<div class="row"><button id="load">Open JSON</button><input hidden id="file" type="file" accept=".json,application/json"><button class="primary" id="export">↓ Export JSON</button></div>
+</header>
+<main>
+<aside>
+<div class="row between"><h2>District route</h2><span class="eyebrow">N ↑</span></div>
+<svg id="map" viewBox="-5 -5 310 210" role="img" aria-label="North-up map of the district"></svg>
+<small>24 cells · 300 m each · dots mark 164 exits</small>
+<button id="browse">Browse all stops  ↗</button>
+<button id="properties" style="width:100%;margin:-8px 0 16px"></button>
+<div class="row between"><span class="eyebrow">Guided stops</span><small id="count"></small></div>
+<div id="list"></div>
+
+</aside>
+<div id="pane">
+<div id="run" class="card run">
+<label>Windows build / revision<input id="build" maxlength="120" placeholder="Enter tested build"></label>
+<label>Resolution (px)<input id="resolution" maxlength="30" placeholder="e.g. 1600 × 900"></label>
+<label>Review date<input id="date" type="date"></label>
+<label>Light / variant<input id="light" maxlength="120" placeholder="Record settings"></label>
+</div>
+<div id="live" role="status"></div>
+<div id="page" class="stack"></div>
+<details class="card" id="controls"><summary>Player controls &amp; original evidence</summary>
+<p>Start Tavda.exe normally, without -verifyTavda. Use Tab, click a group and scroll to the exact view. Groups rotate the list. If only the school is loaded, press M for the district. Hold the right mouse button and drag to look. Use WASD, left Ctrl for slow movement and left Shift for speed. G switches terrain following at 1.72 m and free flight. Q descends and E rises in flight.</p>
+<p class="footerNote">The exterior camera can pass through obstacles. Only a physical controller can test contact. F6 opens isolated interiors. Home resets the room and Esc returns to the district. I selects separate school sketches. Lighting does not date the geometry.</p>
+<h3 class="footerNote">Scripted reference · District 18 · 27 Dec 2026</h3>
+<p>Unity 6000.3.30f1 · 9b64ed4 plus desktop fixes · 208 views · 38 borders · 328 Editor legs over 78,720 steps · 0 failures · worst XZ miss 0.0001 m. Editor and Win64 scripts visited 105 interior views. Manual input, appearance, complete walks and owner acceptance remain open.</p>
+<h3 class="footerNote">Property inspections · post-merge review</h3>
+<p id="provenance" class="mono"></p>
+<p>The manifest lists selectable views. It contains no test outcomes. Enter the merged build revision and review date. The property list stays selected between inspections. Record each owner decision only after confirmation.</p>
+<div class="links">
+<a href="../../Assets/StreamingAssets/Details/parcels.json">Inspection manifest</a>
+<a href="../../Assets/Scripts/Tavda/TavdaParcels.cs">Property cameras</a>
+<a href="../District18/Desktop.md">Desktop report</a>
+<a href="../../Assets/StreamingAssets/quarters/district.json">Route manifest</a>
+<a href="../District15/borders.csv">Border checks</a>
+<a href="../../map/cells.csv">Grid bounds</a>
+<a href="../../Assets/Scripts/Tavda/Editor/TavdaDistrictCheck.cs">Traversal code</a>
+<a href="../../Assets/Scripts/Tavda/TavdaWorldBootstrap.cs">Preset definitions</a>
+<a href="../../Assets/Scripts/Tavda/TavdaFreeCameraController.cs">Camera controls</a>
+<a href="../../Assets/Scripts/Tavda/TavdaDesktopReview.cs">Capture script</a>
+<a href="../Interiors/README.md">Interior limits</a>
+<a href="../../Assets/StreamingAssets/interiors.json">Room poses</a>
+<a href="../District18/captures/Desktop/Screen.png">Player screen</a>
+<a href="../District18/captures/Desktop/Later.png">June 2024 render</a>
+<a href="../District18/captures/Desktop/SchoolCars.png">Parking render</a>
+<a href="../District18/captures/Desktop/Gate.png">Gate render (custom pose)</a>
+<a href="../District18/captures/Desktop/District.png">District render</a>
+</div>
+<p class="sub footerNote">Links open local originals in an extracted repository. The sheet works alone. Map data © OpenStreetMap contributors, ODbL 1.0. <a href="../../README.md">Credits and license</a> · <a href="../District18/TERRAIN_ATTRIBUTION.md">Terrain</a></p>
+</details>
+</div>
+<footer>Issue 46 · Windows desktop · Map review only. No telemetry or shared storage. Exclude private details, people and plates. Review exports before sharing.</footer>
+</main>
+<dialog id="library" aria-labelledby="libTitle"><div class="stack">
+<div class="row between"><h2 id="libTitle">Choose a review stop</h2><button id="closeLib">Close</button></div>
+<div class="grid"><label>Find a street, ID or way<input id="query" type="search"></label>
+<label>Route type<select id="kind"><option value="">All stops</option><option>Street</option><option>Survey</option><option>Grade</option><option>School</option><option>Kirova</option><option>Interior</option><option>Property</option><option>Crossing</option></select></label>
+<label>Cell<select id="cell"><option value="">All cells</option></select></label></div>
+<div id="matches" class="sub"></div><div id="results" style="overflow-wrap:anywhere"></div>
+<small>Opening a stop adds it to this review. A crossing is a reference line, with no direct Player teleport. Directions + and − follow the Editor probe order.</small>
+</div></dialog>
+<dialog id="editor" aria-labelledby="editTitle"><form id="entry" class="stack">
+<h2 id="editTitle">Record a finding</h2>
+<p class="sub" id="anchor"></p>
+<div class="grid">
+<label>Category<select name="category"><option>Movement</option><option>Visual</option></select></label>
+<label>Reviewer priority<select name="priority"><option>P1 · High</option><option selected>P2 · Medium</option><option>P3 · Low</option></select></label>
+<label class="full">Location / object<input name="location" maxlength="250" required></label>
+<label class="full">Reproduce from the selected view<textarea name="steps" required rows="2" maxlength="2000" placeholder="Keys, direction, time, exact end pose or landmark, variant and light"></textarea></label>
+<label>What happened<textarea name="actual" maxlength="2000" rows="3" required></textarea></label>
+<label>Expected result<textarea name="expected" maxlength="2000" rows="3" required></textarea></label>
+<label class="full">Local evidence reference (optional)<input name="evidence" maxlength="250" placeholder="Filename or timecode only"></label>
+</div><div class="row between"><button id="cancel" type="button">Cancel</button><button class="primary">Save finding</button></div>
+</form></dialog>
+<noscript>Enable local JavaScript to use the walkthrough.</noscript>
+<script id="inspections" type="application/json">{"sha256":"494dea9243a4da024cabd204d2cd9524ae3c857a1665b745dfc81854a274ad73","objects":[{"id":"Q18-129302144","cell":"Q18","address":"57 Lenina Street, Tavda","epoch":"2026-07","front_eye":[-974.8581260148852,24.719008178710936,-827.2504382885509],"target":[-965.49917,26.05,-858.89945],"edition":"","verticalFov":46},{"id":"Q36-144903977","cell":"Q36","address":"92A Maksima Gorkogo Street, Tavda","epoch":"2018-07","front_eye":[-334.10623,18.24807,-844.56879],"target":[-339.43676,19.069,-829.80142],"edition":"","verticalFov":46},{"id":"Q16-128848227","cell":"Q16","address":"48 Lenina Street, Tavda","epoch":"unknown","front_eye":[-621.0301424472618,23.646183410662417,-694.5716869315071],"target":[-614.1420145349307,27.41,-678.1088015870916],"edition":"","verticalFov":51},{"id":"Q33-128818913","cell":"Q33","address":"107 Kirova Street, Tavda","epoch":"2026-07","front_eye":[-303.283426,40.458308,92.319195],"target":[-325.781289,44.96,81.314942],"edition":"","verticalFov":60},{"id":"Q35-129401382","cell":"Q35","address":"77 Lenina Street, Tavda","epoch":"2019-06","front_eye":[-389.2818571825975,21.719694824218752,-659.6544000653352],"target":[-380.0615086247837,23.09,-684.7317538426463],"edition":"","verticalFov":49},{"id":"Q02-274846201","cell":"Q02","address":"57 Kirova Street, Tavda","epoch":"2024-06","front_eye":[-1144.2345849670685,38.719008178710936,-146.12543254639917],"target":[-1144.8359280548036,38.910945038186526,-167.57235277963622],"edition":"","verticalFov":31.4},{"id":"Q14-274846259","cell":"Q14","address":"81 Kirova Street, Tavda","epoch":"2026-07","front_eye":[-708.5104751714642,38.719008,-18.432642459931415],"target":[-703.30485524343,39.789008,-37.179485425210984],"edition":"","verticalFov":47},{"id":"Q15-273447653","cell":"Q15","address":"63 Kalinina Street, Tavda","epoch":"unknown","front_eye":[-656.264617,32.952381,-375.901833],"target":[-642.894594,32.592091,-385.900602],"edition":"","verticalFov":48.53017689535997},{"id":"Q17-129176945","cell":"Q17","address":"67 Lenina Street, north block","epoch":"2024-09","front_eye":[-765.5900958103537,21.08129383898399,-929.0568618713825],"target":[-751.6300042550128,26.577378,-915.1872604435657],"edition":"","verticalFov":60.44038501164302},{"id":"Q20-129176850","cell":"Q20","address":"22 Lenina Street, Tavda","epoch":"2026-07","front_eye":[-1461.1205841928725,20.719923706054686,-986.8344958330529],"target":[-1468.2870779507812,23.93,-962.7793224348449],"edition":"","verticalFov":64.19737972741585},{"id":"Q22-274846127","cell":"Q22","address":"30 Kuybysheva","epoch":"2014-09","front_eye":[-1902.1075173277218,23.30556242237181,-619.2107739419478],"target":[-1907.959784201536,23.30556242237181,-597.3807883158038],"edition":"","verticalFov":80.5045437945552},{"id":"Q23-274254813","cell":"Q23","address":"19 Bazhova Street, Tavda","epoch":"2026-07","front_eye":[-1714.2638341063778,38.35145338079606,-218.21965993895532],"target":[-1699.182367328393,40.069008000000004,-212.17794993064268],"edition":"","verticalFov":52.91519898948601},{"id":"Q34-336079959","cell":"Q34","address":"8 Srednyaya Street","epoch":"2014-09","front_eye":[-343.32281899855207,28.087400180498847,-340.9594022719458],"target":[-356.8716202572727,28.5652,-345.3094464615708],"edition":"","verticalFov":44.09589492712077},{"id":"K53-274846187","cell":"Q02","address":"53 Kirova Street, Tavda","epoch":"2019-06","front_eye":[-1209.7856486,37.6482068,-169.4409394],"target":[-1202.768633,38.1053795,-185.4346543],"edition":"","verticalFov":42.49176342044996},{"id":"K61-274846215","cell":"Q02","address":"61 Kirova Street, Tavda","epoch":"2019-06","front_eye":[-1097.2112024375065,39.719847412109374,-131.63388056476384],"target":[-1091.6653434958916,40.3300398582055,-151.92717957206457],"edition":"","verticalFov":39.6},{"id":"K63-274846219","cell":"Q03","address":"63 Kirova, Tavda","epoch":"2024-09","front_eye":[-1047.2934275733892,39.71984733262841,-120.9695827305431],"target":[-1042.6053247422167,39.27988597525441,-134.41062777340903],"edition":"Kirova63-67","verticalFov":76.51833552797706},{"id":"K65-274846224","cell":"Q03","address":"65 Kirova Street, Tavda","epoch":"2024-09","front_eye":[-1000.8181197413246,38.719008163576945,-108.52509117244756],"target":[-1001.521931096308,39.11900816357671,-124.4437374583789],"edition":"Kirova63-67","verticalFov":61.207303090657035},{"id":"K67-274846228","cell":"Q03","address":"67 Kirova Street, Tavda","epoch":"2024-09","front_eye":[-970.7282116,38.7190082,-99.6977313],"target":[-969.1940982,39.2690082,-115.1137549],"edition":"Kirova63-67","verticalFov":53.6893},{"id":"Q06-129704237","cell":"Q06","address":"60A 9 January Street","epoch":"2026-07","front_eye":[-1245.454058245252,31.02676148162968,-673.5081863305755],"target":[-1267.4528215012251,33.230748358193,-654.8703759385885],"edition":"","verticalFov":46},{"id":"P31A-274846130","cell":"Q01","address":"31A Pushkina","epoch":"2024-09","front_eye":[-1117.6855,37.0741,-263.8275],"target":[-1112.4234,37.54,-281.0485],"edition":"","verticalFov":52.83042409199261},{"id":"P33-274846134","cell":"Q01","address":"33 Pushkina","epoch":"2024-09","front_eye":[-1086.880005124208,36.71947000837326,-254.11032510786538],"target":[-1085.0673557315497,37.7,-268.98359987098644],"edition":"","verticalFov":46},{"id":"Q01P-274846184","cell":"Q01","address":"52 Pushkina","epoch":"2024-09","front_eye":[-1085.0062308682848,36.71947000837326,-254.69121013608734],"target":[-1094.489089238187,38.15,-242.2282491261037],"edition":"","verticalFov":46},{"id":"P31-274846129","cell":"Q01","address":"31 Pushkina","epoch":"2024-09","front_eye":[-1139.9441,37.494,-271.8907],"target":[-1135.1266,37.7247,-284.7718],"edition":"","verticalFov":52.91519898948601},{"id":"Q01-274846178","cell":"Q01","address":"50 Pushkina","epoch":"2024-09","front_eye":[-1135.6554,37.4882,-272.009],"target":[-1138.6918,38.9192,-250.6279],"edition":"","verticalFov":57.004899888545694},{"id":"Q03-274846233","cell":"Q03","address":"69 Kirova Street, Tavda","epoch":"2024-09","front_eye":[-940.9037082,38.7190082,-91.0923936],"target":[-936.3600997,39.4290082,-106.7088948],"edition":"","verticalFov":38.948},{"id":"Q04-128848219","cell":"Q04","address":"6 Proletarskaya Street, Tavda","epoch":"2024-09","front_eye":[-834.4891097942096,31.719542236328124,-508.6623307866231],"target":[-828.6675958848024,32.03954222934309,-505.0422834527334],"edition":"","verticalFov":71.76798942476755}]}</script>
+<script id="evidence" type="application/json">{"cells":["Q01","Q02","Q03","Q04","Q06","Q05","Q07","Q08","Q14","Q09","Q15","Q16","Q17","Q18","Q20","Q22","Q23","Q19","Q21","Q24","Q33","Q34","Q35","Q36"],"exits":[["Q01","Q04","46033690",-1069.0,-250.2481792,106.965526],
+["Q01","Q04","129834803",-1069.0,-372.0377834,106.902363],
+["Q01","Q04","129876268",-1069.0,-484.563763,106.524417],
+["Q01","Q04","168349910",-1069.0,-500.6482678,107.532974],
+["Q01","Q06","93323493",-1135.2644023,-506.0,16.589463],
+["Q01","Q06","129101940",-1303.6420904,-506.0,16.503141],
+["Q01","Q06","132737931",-1294.7147596,-506.0,16.629535],
+["Q01","Q06","168349910",-1085.9309711,-506.0,287.53468],
+["Q01","Q02","93323493",-1220.9826112,-206.0,193.002639],
+["Q01","Q02","245779802",-1333.6639014,-206.0,106.808361],
+["Q01","Q08","46033690",-1369.0,-338.4016115,287.832325],
+["Q01","Q08","129101940",-1369.0,-285.4850808,198.386424],
+["Q01","Q08","129834803",-1369.0,-461.278925,285.709521],
+["Q01","Q08","132737931",-1369.0,-255.0353032,197.267783],
+["Q01","Q08","245779802",-1369.0,-216.6742238,286.808361],
+["Q01","Q08","1562536892",-1369.0,-353.6983572,285.445824],
+["Q02","Q03","95543832",-1069.0,-140.9465553,17.57518],
+["Q02","Q03","132733471",-1069.0,-127.9319712,106.7372],
+["Q02","Q03","132737938",-1069.0,-90.2738107,106.225],
+["Q02","Q03","128818929",-1069.0,-108.7174915,106.78506],
+["Q02","Q03","46033689",-1069.0,29.7402319,107.39103],
+["Q02","Q09","132737938",-1369.0,-178.6321255,286.4458],
+["Q02","Q09","128818929",-1369.0,-197.7613003,286.42042],
+["Q02","Q09","46033689",-1369.0,-58.6832082,286.10826],
+["Q02","Q09","46033688",-1369.0,62.3508228,285.63485],
+["Q03","Q04","46033690",-922.43479274,-206.0,286.75338081],
+["Q03","Q04","46033695",-878.53834137,-206.0,14.32791562],
+["Q03","Q04","95543832",-1048.39484677,-206.0,17.57517767],
+["Q03","Q14","46033690",-769.0,-161.1335618,106.13497],
+["Q03","Q14","128818929",-769.0,-20.09873357,105.73754175],
+["Q03","Q14","128848235",-769.0,-20.17489654,15.63218307],
+["Q03","Q14","132733471",-769.0,-40.01745136,105.9299675],
+["Q03","Q14","132737938",-769.0,-1.92225008,105.80015916],
+["Q04","Q05","46033695",-795.477269,-506.0,13.7942],
+["Q04","Q05","130410552",-958.26621,-506.0,13.5678],
+["Q04","Q05","132400847",-921.379694,-506.0,288.8055],
+["Q04","Q05","132400848",-835.40378,-506.0,14.0715],
+["Q04","Q05","132400849",-913.840929,-506.0,15.4699],
+["Q04","Q05","132644215",-806.508195,-506.0,16.5453],
+["Q04","Q15","129834803",-769.0,-284.193764,106.2227],
+["Q04","Q15","129876268",-769.0,-396.320824,106.4121],
+["Q04","Q15","168349910",-769.0,-412.639694,106.7053],
+["Q06","Q19","129125296",-1194.412967,-806.0,16.9075],
+["Q06","Q19","129286275",-1105.434566,-806.0,14.9856],
+["Q06","Q19","135152562",-1355.803488,-806.0,52.3984],
+["Q06","Q19","135152562",-1300.893571,-806.0,282.3481],
+["Q06","Q19","135152562",-1268.593956,-806.0,58.6808],
+["Q06","Q19","172869994",-1204.823412,-806.0,16.8254],
+["Q06","Q19","205086720",-1143.153615,-806.0,17.165],
+["Q06","Q19","273447666",-1238.29602,-806.0,16.3534],
+["Q06","Q19","274779424",-1082.998566,-806.0,350.3356],
+["Q06","Q19","274779426",-1078.784932,-806.0,312.2619],
+["Q06","Q19","274900724",-1216.224527,-806.0,16.0929],
+["Q06","Q07","129834809",-1369.0,-705.670631,284.8446],
+["Q06","Q07","135152563",-1369.0,-796.446187,285.8112],
+["Q06","Q07","135152564",-1369.0,-799.27875,319.4397],
+["Q06","Q07","235577375",-1369.0,-719.424254,286.2237],
+["Q05","Q18","129125289",-870.7940209954713,-806.0,36.03407690292637],
+["Q05","Q18","129297456",-865.9887454152843,-806.0,284.8218640555588],
+["Q05","Q18","153353798",-994.0072317506392,-806.0,15.491158537717137],
+["Q05","Q18","153353799",-1008.4997159104215,-806.0,285.3548972735952],
+["Q05","Q18","153361125",-945.3252854142139,-806.0,286.6928650742668],
+["Q05","Q18","219023124",-813.3912315561113,-806.0,287.164964292223],
+["Q05","Q16","46033695",-769.0,-602.0113764808139,15.926565136715489],
+["Q05","Q16","129297456",-769.0,-778.395229380069,106.38730388657768],
+["Q05","Q16","129872624",-769.0,-615.1219698904443,71.5838236095247],
+["Q05","Q16","129881381",-769.0,-647.1145510025879,112.99025282927907],
+["Q05","Q16","153361125",-769.0,-754.240212981146,106.53166546378759],
+["Q05","Q16","219023124",-769.0,-792.2883585509326,107.16496429222296],
+["Q05","Q16","231316186",-769.0,-529.558865814626,106.03573187736816],
+["Q05","Q06","231316186",-1069.0,-618.0531491953024,287.14600050446353],
+["Q05","Q06","274779426",-1069.0,-796.7345987654322,334.68619252259975],
+["Q05","Q06","274779426",-1069.0,-753.4434076433117,195.6214274614379],
+["Q07","Q20","129101945",-1665.822772415,-806.0,286.744443046],
+["Q07","Q20","135152563",-1402.737174245,-806.0,285.81124924],
+["Q07","Q20","135152564",-1374.752724841,-806.0,319.439747039],
+["Q07","Q20","135291615",-1543.176539902,-806.0,17.654454114],
+["Q07","Q08","37414141",-1626.777468066,-506.0,195.781636978],
+["Q07","Q08","129088395",-1472.845078822,-506.0,197.878123587],
+["Q07","Q08","129102447",-1618.719219111,-506.0,195.702433253],
+["Q07","Q08","129834803",-1519.945298843,-506.0,107.871564073],
+["Q07","Q22","129834803",-1669.0,-551.809440654,286.453434893],
+["Q07","Q22","135291613",-1669.0,-793.83110665,286.70616736],
+["Q07","Q22","186249228",-1669.0,-672.177801195,284.404140756],
+["Q08","Q23","37414139",-1669.0,-269.566422136,286.936219003],
+["Q08","Q23","37414141",-1669.0,-358.251687309,196.163343724],
+["Q08","Q23","46033690",-1669.0,-428.484316848,286.961005415],
+["Q08","Q09","95543825",-1384.078670122,-206.0,196.65025136],
+["Q08","Q09","128818929",-1397.245869591,-206.0,106.698980277],
+["Q08","Q23","128818929",-1669.0,-287.606204706,286.731503536],
+["Q08","Q09","129094969",-1549.691123556,-206.0,196.87400479],
+["Q08","Q09","129101940",-1395.597002146,-206.0,198.907440347],
+["Q08","Q23","129102447",-1669.0,-329.083413543,196.017579987],
+["Q08","Q23","132756183",-1669.0,-304.851770853,286.21245021],
+["Q08","Q09","245779803",-1459.325313943,-206.0,106.75720871],
+["Q14","Q15","46033708",-712.321994957,-206.0,12.127547558],
+["Q14","Q15","129834803",-507.645019537,-206.0,291.60973897],
+["Q14","Q15","132733484",-546.660251568,-206.0,17.318298483],
+["Q14","Q15","336242254",-555.903264729,-206.0,10.818028538],
+["Q14","Q33","46033690",-469.0,-71.459371056,108.155768988],
+["Q14","Q33","128818929",-469.0,63.807460255,105.504731143],
+["Q14","Q33","129211911",-469.0,44.872425911,106.136854259],
+["Q14","Q33","129834803",-469.0,-194.165556513,104.652015981],
+["Q14","Q33","132733476",-469.0,83.060730345,105.831971922],
+["Q09","Q24","46033688",-1669.0,-23.290391593,286.065329222],
+["Q09","Q24","46033689",-1669.0,-145.566301128,286.803593061],
+["Q15","Q34","132733484",-469.0,-473.1388564326783,16.609927688827096],
+["Q15","Q34","168349910",-469.0,-329.0630105083416,106.94506039264205],
+["Q15","Q34","231316186",-469.0,-441.45883124968395,105.69385679438297],
+["Q15","Q34","238270808",-469.0,-207.7793656506775,106.87728845870743],
+["Q15","Q34","274779462",-469.0,-313.3715061025795,104.35913640853289],
+["Q15","Q16","129749841",-618.7617742442674,-506.0,8.271862620590774],
+["Q15","Q16","132401373",-470.09479639209036,-506.0,16.184583196448216],
+["Q15","Q16","182193359",-625.6001843322373,-506.0,31.295117486111696],
+["Q15","Q16","231316186",-692.1996114919717,-506.0,287.15780478427916],
+["Q16","Q17","142907021",-611.5520245206487,-806.0,16.754477366156294],
+["Q16","Q35","132401373",-469.0,-509.77210204525096,16.184583194228203],
+["Q16","Q35","153361123",-469.0,-679.9373494531168,107.04812367893636],
+["Q16","Q35","172869996",-469.0,-687.3450934160842,106.92451497505498],
+["Q16","Q35","210239789",-469.0,-678.3719367588892,75.31000209852094],
+["Q16","Q35","219023124",-469.0,-703.331779746592,107.44809401377293],
+["Q16","Q35","226669313",-469.0,-566.0121337053911,107.88829526011433],
+["Q17","Q36","129088224",-469.0,-894.68739551765,105.28350123129144],
+["Q17","Q18","129088224",-769.0,-970.5784361469513,287.64720249474016],
+["Q17","Q18","275893981",-769.0,-1102.0698713336244,292.6873519238453],
+["Q18","Q19","129088224",-1069.0,-1078.1937293408325,287.2348901564664],
+["Q18","Q19","129088428",-1069.0,-1039.706557939277,284.86590916811093],
+["Q18","Q19","129297456",-1069.0,-864.6426034569458,286.0381594816109],
+["Q18","Q19","153353799",-1069.0,-822.6133271077776,285.3548972735952],
+["Q18","Q19","153361125",-1069.0,-843.1451036840043,286.73138312759124],
+["Q18","Q19","219023124",-1069.0,-874.6929482428842,286.54992951554664],
+["Q18","Q19","273934387",-1069.0,-1100.877543614559,287.29358411359055],
+["Q20","Q21","129101942",-1669.0,-1025.579179568,286.316271317],
+["Q20","Q21","129101945",-1669.0,-806.955900914,286.744443047],
+["Q20","Q21","219023124",-1669.0,-1052.530110691,286.074834194],
+["Q20","Q21","355674619",-1669.0,-1039.517610233,286.603212515],
+["Q22","Q23","46033681",-1964.9044231171247,-506.0,195.90142448429606],
+["Q22","Q23","46033690",-1928.1606955624927,-506.0,106.30497847691367],
+["Q22","Q23","46033697",-1796.0804834485134,-506.0,195.34711906358473],
+["Q23","Q24","46033689",-1875.617317805134,-206.0,106.20828764171462],
+["Q23","Q24","46033697",-1880.7383065355007,-206.0,193.968617019071],
+["Q23","Q24","46033701",-1713.5916669527214,-206.0,196.61071681767422],
+["Q23","Q24","129102447",-1705.2584749114692,-206.0,196.40466742192092],
+["Q19","Q20","129101942",-1369.0,-939.0402747647922,285.7695877561481],
+["Q19","Q20","129213367",-1369.0,-951.9331609833806,286.3479446767013],
+["Q19","Q20","219023124",-1369.0,-962.8317871253726,286.2239252638799],
+["Q19","Q20","1583910392",-1369.0,-989.6326998281144,287.4650229058513],
+["Q19","Q20","1583910394",-1369.0,-1035.4014277031715,289.3917635867708],
+["Q19","Q20","1583910394",-1369.0,-1005.3539855207464,195.13845846308504],
+["Q19","Q20","1583910395",-1369.0,-1093.0792200315507,285.6758082322284],
+["Q19","Q20","1583910397",-1369.0,-911.70366637372,280.2982027567214],
+["Q21","Q22","46033681",-1869.7847044353398,-806.0,196.86803877540248],
+["Q21","Q22","135291613",-1709.5225381037312,-806.0,107.15086705069724],
+["Q33","Q34","128818952",-226.33730448895,-206.0,15.084869504083942],
+["Q33","Q34","128818998",-371.55699674787775,-206.0,13.663071934439635],
+["Q33","Q34","238270808",-463.13506085383136,-206.0,286.8772884587074],
+["Q34","Q35","128818998",-302.3293174732088,-506.0,14.957976537244619],
+["Q34","Q35","128819008",-279.41541214082537,-506.0,286.9539557058534],
+["Q34","Q35","132733484",-459.1974674084166,-506.0,16.609927688827096],
+["Q34","Q35","236035112",-386.713416032386,-506.0,15.131684507902595],
+["Q35","Q36","129088224",-281.52630151872086,-806.0,309.0560354348282],
+["Q35","Q36","132401373",-382.595988560903,-806.0,16.10415981023894],
+["Q35","Q36","132733486",-369.8613573510913,-806.0,19.009919329598763],
+["Q35","Q36","194431806",-371.6108238847904,-806.0,284.4567655913168]],"bounds":{"Q01":[-1369,-506],"Q02":[-1369,-206],"Q03":[-1069,-206],"Q04":[-1069,-506],"Q05":[-1069,-806],"Q06":[-1369,-806],"Q07":[-1669,-806],"Q08":[-1669,-506],"Q09":[-1669,-206],"Q14":[-769,-206],"Q15":[-769,-506],"Q16":[-769,-806],"Q17":[-769,-1106],"Q18":[-1069,-1106],"Q19":[-1369,-1106],"Q20":[-1669,-1106],"Q21":[-1969,-1106],"Q22":[-1969,-806],"Q23":[-1969,-506],"Q24":[-1969,-206],"Q33":[-469,-206],"Q34":[-469,-506],"Q35":[-469,-806],"Q36":[-469,-1106]},"presets":[["Kirova · Q01 to Q02",-1357.0,-213.05,-1230.0,-174.7],
+["Kirova · Q02 to Q03",-1124.0,-143.95,-929.0,-85.9],
+["Uritskogo · Q02 to Q03",-1090.0,23.23,-976.0,58.05],
+["Pushkina · Q01 to Q04",-1112.0,-263.38,-988.0,-225.7],
+["Kalinina · Q04 to Q01",-1028.0,-487.7,-1080.0,-504.1],
+["Rabochaya · Q01 to Q06",-1310.0,-454.4,-1247.0,-665.0],
+["Q06 · Northern descent",-1352.005,-713.552,-1345.41,-737.666],
+["Proletarskaya · Q03 to Q04",-889.0,-168.2,-857.0,-286.0]],"survey":[["Full district",-1069.0,1400.0,-504.0,-1069.0,34.0,-506.0,54.0],
+["60 Kirova trees",-1186.0,44.0,-127.0,-1166.0,46.0,-111.0,51.0],
+["School parking",-1209.0,51.0,-283.0,-1223.0,36.0,-309.0,42.0],
+["School trees · July 2020",-1214.0,42.0,-318.0,-1195.0,44.5,-336.0,42.0],
+["Kirova median",-917.0,43.0,-44.0,-894.0,43.0,-51.0,46.0],
+["Junction across Q15, Q16 and Q35",-472.0,56.0,-495.0,-469.0,29.0,-510.0,48.0],
+["57 Kirova · June 2019",-1158.0,38.95,-160.0,-1151.44,36.9,-167.02,36.0],
+["Northern grade",-1360.0,102.0,-555.0,-1210.0,28.0,-878.0,49.0],
+["Bazhova 17",-1702.0,52.0,-241.0,-1681.0,38.0,-251.0,50.0],
+["Lenina 46",-717.0,80.0,-545.0,-689.0,27.0,-651.0,46.0],
+["Kirova west",-1480.0,94.0,-100.0,-1381.0,37.0,-184.0,54.0],
+["Uritskogo link",-1410.0,54.0,-67.0,-1343.0,38.0,-52.0,51.0],
+["Sverdlova link",-1416.0,59.0,42.0,-1350.0,38.0,68.0,52.0],
+["79 Kirova",-750.0,39.0,-28.0,-741.0,39.0,-52.0,44.0],
+["79 Kirova garden",-727.0,65.0,-96.0,-740.0,37.0,-62.0,54.0],
+["Northeast corner",-1069.69,32.96,-493.0,-1063.89,33.65,-511.13,36.0],
+["Northeast grade",-1028.0,76.0,-531.0,-943.0,25.0,-703.0,52.0],
+["West of school",-1344.0,43.0,-344.0,-1371.0,36.0,-323.0,40.0],
+["Western plot",-1410.0,60.0,-300.0,-1379.0,35.0,-318.0,50.0],
+["Northwest corner",-1402.0,46.0,-676.0,-1425.0,28.0,-700.0,54.0],
+["Northwest grade",-1490.0,92.0,-594.0,-1413.0,24.0,-724.0,52.0]],"room":{"id":"souvenir-585-zolotoy-lenina-48-01","venue":"585 Zolotoy","room":"Central display aisle facing the three-part window","address":"Lenina 48","cell":"Q16","eye":{"x":0,"y":1.51,"z":0},"yaw":7,"pitch":5,"fov":64,"east":-600.2778,"south":-628.7222}}</script>
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const E=JSON.parse($('evidence').textContent), stops=new Map();
+const base="308c627be6149702612258d82ec5e3fb83acad2b";
+const manifest=JSON.parse($('inspections').textContent);
+const schema="tavda-walkthrough-v2", num=(n,d=2)=>String(n).padStart(d,'0');
+const cellAt=(x,z)=>E.cells.find(c=>{const [a,b]=E.bounds[c];return x>=a&&x<a+300&&z>=b&&z<b+300});
+const point=(x,z)=>[+x.toFixed(4),+z.toFixed(4)];
+const bearing=(x,z)=>(Math.atan2(x,-z)*180/Math.PI+360)%360;
+function add(id,kind,name,menu,pose,task,xy,end=xy,cells=[],source={}){
+  const area=[...new Set([...cells,cellAt(...xy),cellAt(...end)].filter(Boolean))];
+  if(stops.has(id))throw Error("Duplicate stop ID");
+  stops.set(id,{id,kind,name,menu,pose,task,xy,end,cells:area,source});
+}
+const guided=['R01','R02','G01','S03','S04','A01','I01'];
+const titles=['Kirova crossing','Kirova eastbound','School approach','Parked vehicle','School trees','School entrance','Interior & return'];
+const fallback='Look across the view and back. Move slowly toward a landmark, reverse and reselect the preset. Check edges, occlusion, scale and camera jumps.';
+function ground([name,x,z,u,v],i,grade){
+  const id=(grade?'G':'R')+num(i+1), fov=grade?42:50;
+  const row=grade?0:[10,18,21,1,4,7,0,27][i];
+  let task='Hold left Ctrl + W along the grade, then S to return. Watch the horizon and ground readout for abrupt steps. Right-drag to inspect both sides.';
+  if(grade&&i===0) task+=' Check the school approach along Narodnaya and the scale of the frontage.';
+  if(row){
+    const [a,b,way,cx,cz]=E.exits[row-1],dist=Math.hypot(cx-x,cz-z).toFixed(1);
+    task='Keep the preset heading. Hold left Ctrl + W past the '+a+' / '+b+' border, about '+dist+' m ahead (estimate, exit '+num(row,3)+', way '+way+'). Reverse with S. Try A/D and right-drag both ways. Watch for jumps, gaps and flicker.';
+  }
+  add(id,grade?'Grade':'Street',name,'Tab → '+(grade?'School':'Routes')+' → '+name,
+    'XZ '+x+', '+z+' → '+u+', '+v+' m · '+bearing(u-x,v-z).toFixed(2)+'° from north · level · terrain +1.72 m · vFOV '+fov+'°',
+    task,[x,z],[u,v],[],{exitRow:row||null});
+}
+E.presets.forEach((r,i)=>ground(r,i,false));
+[['Narodnaya · Downhill',-1165.3,-404.8,-1136.2,-502.8],['Narodnaya · Uphill',-1136.2,-502.8,-1165.3,-404.8],['Rabochaya · Uphill',-1296.2,-501,-1337.6,-357.8]].forEach((r,i)=>ground(r,i,true));
+E.survey.forEach(([name,x,y,z,u,v,w,f],i)=>{
+  const task=i===2?'Choose one parked car and record its position in the row. Use G to reach eye height, then circle it slowly. Check wheels, underside, body scale and gaps.':
+    i===3?'Keep the July 2020 study separate. Move past the trunks and look back. Check crown scale, contact with the ground and visibility of the school.':fallback;
+  add('S'+num(i+1),'Survey',name,'Tab → Survey → Survey · '+name,'XYZ '+[x,y,z].join(', ')+' → '+[u,v,w].join(', ')+' m · flight · vFOV '+f+'°',task,[x,z],[u,w]);
+});
+add('A01','School','Pushkina · Gate','Tab → School → Pushkina · Gate',
+  'XZ −1229.36, −317.85 m · terrain +1.72 m · aim at school local (43.15, 1, 2.34) · flight · scene vFOV 60°',
+  'Press G, then ease toward the entrance with left Ctrl + W. Inspect both posts, the sign, opening and threshold from each side. Record any visible gap or clipping.',[-1229.36,-317.85],[-1225.08,-331.64]);
+['June 2019','June 2024'].forEach((date,i)=>{
+  const name='Kirova · 59 · '+date;
+  add('K0'+(i+1),'Kirova',name,'Tab → Kirova → '+name,
+    'XZ −1133, −148 m · terrain +1.72 m · bearing 20° · Unity pitch −5° · flight · vFOV 46°',
+    'Compare the roof and openings from the same pose in each dated view. Record each date separately. The fire date is unknown.',[-1133,-148]);
+});
+const r=E.room;
+add('I01','Interior',r.venue+' · '+r.address,'F6 → '+r.venue+' / '+r.room+' → Home',
+  'Room XYZ '+[r.eye.x,r.eye.y,r.eye.z].join(', ')+' m · yaw '+r.yaw+'° · pitch '+r.pitch+'° · vFOV '+r.fov+'° · '+r.id,
+  'From the gate, open this separate study. Right-drag and use WASD toward a solid counter, then back away. Check contact and room scale. Home resets. Esc should restore the gate view. The address is a candidate. There is no verified street entrance.',[r.east,r.south]);
+E.exits.forEach(([a,b,way,x,z,angle],i)=>{
+  for(const sign of [1,-1]){
+    const t=angle*Math.PI/180,dx=sign*6*Math.sin(t),dz=-sign*6*Math.cos(t);
+    const p=point(x-dx,z-dz),q=point(x+dx,z+dz),h=(angle+(sign===1?0:180))%360;
+    const near=[...stops.values()].filter(s=>['Survey','Street','Grade'].includes(s.kind)).sort((s,t)=>Math.hypot(s.xy[0]-x,s.xy[1]-z)-Math.hypot(t.xy[0]-x,t.xy[1]-z))[0];
+    add('X'+num(i+1,3)+(sign>0?'+':'-'),'Crossing',a+' / '+b+' · way '+way,
+      'Nearest listed start by XZ · '+near.menu,
+      'Reference XZ (m) · '+cellAt(...p)+' '+p.join(', ')+' → '+cellAt(...q)+' '+q.join(', ')+' · '+h.toFixed(4)+'° from north · center '+x+', '+z,
+      'No direct teleport. Navigate from the suggested view and use G if in flight. Trace the 12 m line with left Ctrl + W. Record the actual pose or landmark and approach. Leave unlocated checks untested. The Editor probe starts 6 m either side of the seam.',p,q,[a,b],{row:i+1,sign,way,center:[x,z],bearing:h,nearest:near.id});
+  }
+});
+const parcelIds=[];
+for(const p of manifest.objects){
+  const id='P-'+p.id;
+  if(!/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/.test(p.id)||!E.cells.includes(p.cell))
+    throw Error('Invalid parcel key');
+  const label=p.address.replaceAll(' Street, Tavda','')+'  /  '+p.epoch+(p.edition?'  /  63–67':'');
+  const xyz=v=>v.map(n=>Number(n.toFixed(4))).join(', ');
+  const task=(p.edition?'63–67 load together. Record this frontage separately. ':'')+
+    'Inspect the entrance and ground contact. Use Tab → Return to district at this position and compare from the same pose. Choose Back to district views for other presets.';
+  add(id,'Property',label,'Tab → Inspect properties → '+label,
+      'World XYZ '+xyz(p.front_eye)+' → '+xyz(p.target)+' m · flight · vFOV '+p.verticalFov+'°',
+      task,[p.front_eye[0],p.front_eye[2]],[p.target[0],p.target[2]],[p.cell],p);
+  parcelIds.push(id);
+}
+const outcomes=['Untested','Checked','Problem','Blocked'];
+const checks=['Keyboard','Mouse','Scale','Visibility','Transition','Collision'];
+const hints=['WASD, left Ctrl / Shift','Right-drag and release','Eye height and proportions','Clipping, gaps or flicker','Cross and return','Exterior camera bypasses obstacles'];
+const empty=()=>({checks:checks.map(()=>outcomes[0]),notes:'',ownerDecision:''});
+const runFields=['build','resolution','date','light'];
+let book={run:Object.fromEntries(runFields.map(k=>[k,''])),route:guided.map(id=>({id,...empty()})),findings:[],priority:'',gaps:''};
+let current='R01',tab='guide',dirty=false,editing=-1;
+const record=()=>book.route.find(s=>s.id===current);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const say=(s,error=false)=>{$('live').textContent=s;$('live').classList.toggle('error',error)};
+function changed(){
+  dirty=true;
+  say('Unsaved edits in this tab · Export JSON before closing. Use a separate file for each build.');
+}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+runFields.forEach(k=>$(k).oninput=()=>{book.run[k]=$(k).value;changed();if(tab==='summary')report()});
+document.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
+const count=s=>s.checks.filter(x=>x==='Checked'||x==='Problem').length;
+function sidebar(){
+  const s=stops.get(current);
+  const project=([x,z])=>[(x+1969)/6,(z+1106)/6];
+  const [x,z]=project(s.xy),[u,v]=project(s.end);
+  $('map').setAttribute('aria-label','North up · selected '+s.cells.join(', '));
+  $('map').innerHTML=E.cells.map(c=>{
+    const [a,b]=project(E.bounds[c]),active=s.cells.includes(c);
+    return '<g><rect x="'+(a+1)+'" y="'+(b+1)+'" width="48" height="48" rx="4" fill="'+(active?'#a3e6c1':'#21494b')+'"/><text x="'+(a+25)+'" y="'+(b+29)+'" text-anchor="middle" fill="'+(active?'#123739':'#c7ded8')+'">'+c+'</text></g>';
+  }).join('')+E.exits.map(e=>{const [a,b]=project(e.slice(3));return '<circle cx="'+a+'" cy="'+b+'" r="1.1" fill="#8bb5ab"/>'}).join('')+
+   '<path d="M'+x+' '+z+'L'+u+' '+v+'" stroke="#96391b" stroke-width="2.4"/><circle cx="'+x+'" cy="'+z+'" r="4" fill="#ffad44" stroke="#502e13"/>';
+  $('count').textContent=book.route.slice(0,guided.length).filter(count).length+' / '+guided.length+' started';
+  const items=book.route.map((row,i)=>{
+    const name=titles[i]||row.id+' · '+stops.get(row.id).name;
+    return '<button data-stop="'+esc(row.id)+'" '+(row.id===current?'aria-current="step"':'')+'><span class="num">'+num(i+1)+'</span>'+esc(name)+'<span class="flag">'+(row.checks.includes('Problem')?'!':count(row)||'–')+'</span></button>';
+  });
+  $('list').innerHTML=items.slice(0,7).join('')+(items.length>7?'<p class="eyebrow" style="margin:14px 8px 4px">Added stops</p>'+items.slice(7).join(''):'');
+  const active=$('list').querySelector('[aria-current]');
+  if(active)$('list').scrollTop=Math.max(0,active.offsetTop-$('list').firstElementChild.offsetTop-90);
+  $('findings').textContent='Findings ('+book.findings.length+')';
+}
+function appendProperties(){
+  const known=new Set(book.route.map(row=>row.id));
+  const extra=parcelIds.filter(id=>!known.has(id));
+  for(const id of extra)book.route.push({id,...empty()});
+  return extra;
+}
+$('properties').textContent='Review properties ('+parcelIds.length+')';
+$('properties').onclick=()=>{
+  const extra=appendProperties();
+  if(extra.length)changed();
+  selectStop(extra[0]||parcelIds[0]);
+};
+$('provenance').textContent=parcelIds.length+' property views · parcels.json SHA-256 '+manifest.sha256;
+function selectStop(id){
+  if(!stops.has(id))return;
+  if(!book.route.some(s=>s.id===id)){book.route.push({id,...empty()});changed()}
+  current=id;show('guide');
+}
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)selectStop(b.dataset.stop)};
+function show(where){
+  tab=where;
+  for(const el of document.querySelectorAll('nav button')){
+    if(el.id===tab)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
+  }
+  sidebar();
+  if(tab==='guide')guide();else if(tab==='findings')findings();else summary();
+  window.scrollTo(0,0);
+}
+for(const k of ['guide','findings','summary'])$(k).onclick=()=>show(k);
+function guide(){
+  const row=record(),s=stops.get(current),i=book.route.indexOf(row),indoor=current==='I01';
+  $('page').innerHTML=`
+  <div class="card">
+    <div class="row between"><div class="eyebrow">Stop ${num(i+1)} / ${num(book.route.length)} &nbsp; · &nbsp; ${esc(s.kind)} &nbsp; ${esc(s.id)}</div><div class="tag">${esc(s.cells.join(' · '))}</div></div>
+    <h1>${esc(s.name)}</h1>
+    <p>${esc(s.task)}</p>
+    <div class="pose"><strong>${esc(s.menu)}</strong><div class="mono">${esc(s.pose)}</div></div>
+    <div class="row between"><span class="sub">${i===0?'Start Tavda.exe normally. Use Tab, then click Routes and scroll to the preset.':'World axes in metres · +X east, +Y up, +Z south'}</span>
+    <div class="row"><button id="prev" ${i===0?'disabled':''}>← Back</button><button id="next">${i+1===book.route.length?'Summary':'Next stop'} →</button></div></div>
+  </div>
+  <div class="card stack">
+    <div class="row between"><h2>Human observations</h2><button class="primary" id="new">＋ Add finding</button></div>
+    <div class="grid">${checks.map((k,j)=>{
+      const hint=indoor?['WASD into the aisle',hints[1],hints[2],hints[3],'Esc restores district pose','Solid contact vs study bounds'][j]:hints[j];
+      return `<label class="check"><span>${k}<small>${hint}</small></span><select aria-label="${k}" data-v="${row.checks[j]}" ${!indoor&&j===5?'disabled':''}>${outcomes.map(v=>'<option '+(row.checks[j]===v?'selected':'')+'>'+v+'</option>').join('')}</select></label>`;
+    }).join('')}</div>
+    <label>Stop notes<textarea id="notes" rows="2" maxlength="2500" placeholder="Record the path, landmark, actual view and any blocked checks."></textarea></label>
+    <small id="status"></small>
+  </div>`;
+  if(s.kind==='Property'){
+    const label=document.createElement('label');
+    label.textContent='Owner decision after merge · leave blank if pending';
+    const input=document.createElement('textarea');
+    input.rows=2;input.maxLength=1500;input.id='ownerDecision';
+    input.placeholder='Record the owner’s wording, decision date and merged build. A test result cannot approve this property.';
+    input.value=row.ownerDecision;
+    input.oninput=()=>{row.ownerDecision=input.value;changed()};
+    label.append(input);
+    $('status').before(label);
+  }
+  const status=()=>{
+    const n=book.findings.filter(f=>f.id===current).length;
+    $('status').textContent=row.checks.includes('Problem')&&!n?'Add a finding to describe and rank the problem.':count(row)+' checks observed · '+n+' findings here · No script results count as human checks.';
+  };
+  status();
+  $('notes').value=row.notes;
+  $('notes').oninput=e=>{row.notes=e.target.value;changed()};
+  document.querySelectorAll('.check select').forEach((el,j)=>el.onchange=()=>{row.checks[j]=el.value;el.dataset.v=el.value;changed();sidebar();status()});
+  $('prev').onclick=()=>selectStop(book.route[i-1].id);
+  $('next').onclick=()=>i+1<book.route.length?selectStop(book.route[i+1].id):show('summary');
+  $('new').onclick=()=>edit(-1);
+}
+function search(){
+  const q=$('query').value.trim().toLowerCase(),k=$('kind').value,c=$('cell').value;
+  const results=[...stops.values()].filter(s=>(!k||s.kind===k)&&(!c||s.cells.includes(c))&&[s.name,s.id,s.kind,...s.cells].join(' ').toLowerCase().includes(q));
+  $('matches').textContent=results.length+' matches · '+parcelIds.length+' properties, 36 other presets and 328 one-way crossing references';
+  $('results').innerHTML=results.map(s=>'<button data-id="'+esc(s.id)+'"><span>'+esc(s.id)+' &nbsp; '+esc(s.name)+'</span><small>'+esc(s.cells.join(' · '))+'</small></button>').join('');
+  $('results').scrollTop=0;
+}
+for(const c of E.cells.slice().sort())$('cell').add(new Option(c,c));
+$('browse').onclick=()=>{search();$('library').showModal();$('query').focus()};
+$('closeLib').onclick=()=>$('library').close();
+for(const k of ['query','kind','cell'])$(k).oninput=search;
+$('results').onclick=e=>{const b=e.target.closest('button');if(b){$('library').close();selectStop(b.dataset.id)}};
+const form=$('entry'), fields=[...form.elements].filter(el=>el.name);
+function edit(i){
+  editing=i;
+  const f=book.findings[i],s=stops.get(f?.id||current);
+  form.reset();
+  $('editTitle').textContent=i<0?'Record a finding':'Edit finding';
+  $('anchor').textContent=s.id+' · '+s.menu+' · '+s.pose;
+  for(const el of fields){
+    el.setCustomValidity('');
+    if(f)el.value=f[el.name];
+    else if(el.name==='location')el.value=s.cells.join(' / ')+' · '+s.name;
+    el.oninput=()=>el.setCustomValidity('');
+  }
+  $('editor').showModal();
+}
+$('cancel').onclick=()=>$('editor').close();
+form.onsubmit=e=>{
+  e.preventDefault();
+  const f={id:book.findings[editing]?.id||current};
+  for(const el of fields){
+    if(el.required&&!el.value.trim()){el.setCustomValidity('Enter a value.');el.reportValidity();return}
+    f[el.name]=el.value.trim();
+  }
+  if(editing<0)book.findings.push(f);else book.findings[editing]=f;
+  $('editor').close();changed();show(tab);
+};
+const ranked=()=>book.findings.map((f,i)=>({f,i})).sort((a,b)=>a.f.priority.localeCompare(b.f.priority));
+function findings(){
+  $('page').innerHTML='<div class="card stack"><div class="row between"><h1>Ranked findings</h1><button id="new" class="primary">＋ Add at '+esc(current)+'</button></div><p class="sub">Reviewer priorities · P1 first, then entry order within each tier. Use the Summary for the owner’s decision.</p><div id="cards"></div></div>';
+  $('new').onclick=()=>edit(-1);
+  $('cards').innerHTML=ranked().map(({f,i},n)=>`
+    <article class="finding">
+      <div class="row wrap"><span class="tag">${n+1} · ${f.priority}</span><b>${f.category}</b><button data-view="${esc(f.id)}">${esc(f.id)} ↗</button><button data-edit="${i}">Edit</button><button data-delete="${i}">Delete</button></div>
+      <h3 class="footerNote">${esc(f.location)}</h3><p>${esc(f.actual)}</p>
+      <p><b>Expected</b> · ${esc(f.expected)}</p><p><b>Replay</b> · ${esc(f.steps)}</p>
+      <p class="sub">${esc(stops.get(f.id).menu)} · ${esc(stops.get(f.id).pose)}</p>
+      <p class="sub">${esc(f.evidence)}</p>
+    </article>`).join('')||'<p>No findings recorded. Choose a stop to report a movement or visual issue.</p>';
+  $('cards').onclick=e=>{
+    const d=e.target.dataset;
+    if(d.edit!==undefined)edit(+d.edit);
+    if(d.view)selectStop(d.view);
+    if(d.delete!==undefined&&confirm('Delete this finding?')){book.findings.splice(+d.delete,1);changed();show(tab)}
+  };
+}
+function summary(){
+  $('page').innerHTML=`<div class="card stack">
+    <div class="row between"><h1>Review summary</h1><button id="print">Print summary</button></div>
+    <div class="grid" id="questions">
+    <label>Which issue matters most to the owner?<textarea id="priority" maxlength="2000" rows="3" placeholder="Ask the owner. Record their decision and next map priority only when given."></textarea></label>
+    <label>Other gaps and follow-up<textarea id="gaps" maxlength="2000" rows="3" placeholder="Unvisited areas, blocked conditions or next test"></textarea></label></div>
+    <pre id="report"></pre></div>`;
+  for(const k of ['priority','gaps']){$(k).value=book[k];$(k).oninput=()=>{book[k]=$(k).value;changed();report()} }
+  $('print').onclick=()=>window.print();report();
+}
+function describe(){
+  const a=book.run, entered=book.route.filter(count),observed=entered.filter(s=>s.id.startsWith('X'));
+  const lines=['HUMAN REVIEW  /  WINDOWS','Build '+(a.build.trim()||'unrecorded')+'  ·  '+(a.resolution.trim()||'resolution unrecorded')+'  ·  '+(a.date||'date unrecorded')+'  ·  '+(a.light.trim()||'light / variant unrecorded'),
+    'Owner priority · '+(book.priority.trim()||'Pending owner input'),'Other gaps · '+(book.gaps.trim()||'None entered'),
+    '', 'ROUTE  /  '+entered.length+' of '+book.route.length+' stops with observed checks',
+    observed.length+' of 328 exact reference legs with any human check. Other legs remain untested as individual references.',
+    'Camera checks exclude physical walking and continuous street-to-room routes.'];
+  for(const item of book.route){
+    const s=stops.get(item.id);
+    lines.push('',item.id+'  ·  '+s.cells.join('/')+'  ·  '+s.menu,s.pose);
+    for(const v of outcomes){
+      const names=checks.filter((k,i)=>item.checks[i]===v);
+      if(names.length)lines.push(v+' — '+names.join(', '));
+    }
+    if(item.checks.includes('Problem')&&!book.findings.some(f=>f.id===item.id))lines.push('Missing ranked finding for this stop.');
+    if(item.notes)lines.push(item.notes);
+  }
+  lines.push('','RANKED FINDINGS  /  reviewer priorities');
+  if(!book.findings.length)lines.push('None recorded.');
+  ranked().forEach(({f},n)=>lines.push('',(n+1)+'. '+f.priority+' · '+f.category+' · '+f.id+' · '+f.location,
+    'Observed — '+f.actual,'Expected — '+f.expected,'Replay — '+f.steps,...(f.evidence?['Evidence — '+f.evidence]:[])));
+  const rows=new Map(book.route.map(row=>[row.id,row]));
+  lines.push('','POST-MERGE OWNER DECISIONS  /  independent of checks and reviewer priorities');
+  for(const id of parcelIds){
+    const decision=rows.get(id)?.ownerDecision.trim();
+    lines.push(id+' · '+stops.get(id).name+' — '+(decision||'Pending'));
+  }
+  lines.push('','MANIFEST ONLY  /  '+parcelIds.length+' inspections · SHA-256 '+manifest.sha256,
+    'Unobserved property views — '+(parcelIds.filter(id=>!rows.has(id)||!count(rows.get(id))).join(', ')||'none'));
+  lines.push('','SCRIPTED REFERENCE ONLY  /  District 18 · docs/District18/Desktop.md','24 cells, 38 borders, 164 exits, 328 Editor traversal legs, 105 interior views. Human controls and owner acceptance remain separate.');
+  return lines.join('\n');
+}
+function report(){$('report').textContent=describe()}
+function snapshot(){
+  return {schema,base,book,
+    inspectionManifest:{path:'Assets/StreamingAssets/Details/parcels.json',sha256:manifest.sha256,count:parcelIds.length},
+    reference:{report:'docs/District18/Desktop.md',source:'Assets/StreamingAssets/quarters/district.json',scriptedLegs:328,scriptedInteriorViews:105},
+    stops:book.route.map(row=>stops.get(row.id)),checkOrder:checks,rankedFindings:ranked().map(({f},n)=>({rank:n+1,...f})),summary:describe()};
+}
+$('export').onclick=()=>{
+  const data=new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'});
+  const link=document.createElement('a');link.href=URL.createObjectURL(data);
+  link.download='Tavda-review-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  dirty=false;say('Download requested. Verify the file before closing. Open JSON restores the editable review.');
+};
+function requireValue(ok){if(!ok)throw Error('Invalid review')}
+function str(x,n){requireValue(typeof x==='string'&&x.length<=n);return x}
+function validate(data){
+  const legacy=data.schema==='tavda-walkthrough-v1';
+  requireValue((legacy||data.schema===schema)&&data.base===base);
+  requireValue(JSON.stringify(data.checkOrder)===JSON.stringify(checks));
+  if(!legacy)requireValue(data.inspectionManifest?.sha256===manifest.sha256&&
+    data.inspectionManifest.count===parcelIds.length);
+  const b=data.book,run={};
+  for(const k of runFields){
+    const el=$(k).cloneNode();
+    run[k]=str(b.run[k],k==='date'?10:el.maxLength);
+    el.value=run[k];requireValue(el.value===run[k]);
+  }
+  const ids=new Set();
+  requireValue(Array.isArray(b.route)&&b.route.length>=guided.length&&b.route.length<=stops.size);
+  requireValue(Array.isArray(data.stops)&&data.stops.length===b.route.length);
+  const route=b.route.map(({id,checks:values,notes,ownerDecision},i)=>{
+    requireValue(stops.has(id)&&!ids.has(id)&&(i>=guided.length||guided[i]===id));
+    const property=stops.get(id).kind==='Property';
+    requireValue(data.stops[i].id===id);
+    if(legacy){
+      requireValue(!property&&ownerDecision===undefined);
+      ownerDecision='';
+    }else{
+      str(ownerDecision,1500);
+      requireValue(property||ownerDecision==='');
+    }
+    if(property){
+      const saved=data.stops[i], canonical=stops.get(id);
+      requireValue(saved.kind==='Property'&&saved.pose===canonical.pose&&saved.menu===canonical.menu&&
+        saved.name===canonical.name&&JSON.stringify(saved.cells)===JSON.stringify(canonical.cells)&&
+        Object.keys(canonical.source).every(k=>JSON.stringify(saved.source[k])===JSON.stringify(canonical.source[k])));
+    }
+    ids.add(id);
+    requireValue(Array.isArray(values)&&values.length===checks.length&&values.every(v=>outcomes.includes(v))&&(id==='I01'||values[5]==='Untested'));
+    return {id,checks:values,notes:str(notes,2500),ownerDecision};
+  });
+  requireValue(Array.isArray(b.findings));
+  const findings=b.findings.map(f=>{
+    requireValue(ids.has(f.id));
+    const clean={id:f.id};
+    for(const el of fields){
+      const v=f[el.name];
+      if(el.options)requireValue([...el.options].some(o=>o.value===v));else str(v,el.maxLength);
+      requireValue(!el.required||v.trim());clean[el.name]=v;
+    }
+    return clean;
+  });
+  return {run,route,findings,priority:str(b.priority,2000),gaps:str(b.gaps,2000)};
+}
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';
+  if(!file)return;
+  let next;
+  try{next=validate(JSON.parse(await file.text()))}
+  catch{say('Could not open this review. Check the file format, baseline and property snapshot. Your current edits are unchanged.',true);return}
+  if(!confirm('Replace this tab with '+next.route.length+' stops and '+next.findings.length+' findings? Export current edits first to keep them.'))return;
+  book=next;current=guided[0];dirty=false;
+  runFields.forEach(k=>$(k).value=book.run[k]);
+  say('Review loaded in this tab. Export a new copy after editing.');show('guide');
+};
+say('Local session only · Enter the build you are testing. Export JSON before closing to keep your work.');
+show('guide');
+</script>
+</html>
