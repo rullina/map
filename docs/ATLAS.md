@@ -65,7 +65,7 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ### E-36 · Q01 · 2026-12-27 · Citywide interior studies
 
-Playable prototype. 105 partial views at 62 of 325 listed venues. 39 candidate building matches. No verified street connections or complete 1:1 interiors. Use F6. Work paused. [Materials](../docs/Interiors/README.md)
+Playable prototype with placeholder art. 105 partial views at 62 of 325 listed venues. 39 candidate building matches. No verified street connections, complete 1:1 interiors or final art approval. Use F6. Visual refinement deferred. [Materials](../docs/Interiors/README.md)
 
 ### E-28 · Q01 · 2026-12-26 · English Atlas and tools
 

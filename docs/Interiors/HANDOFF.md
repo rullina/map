@@ -2,7 +2,7 @@
 
 27 December 2026 · **32 of 32 handoffs received.** Six teams supplied closing reports after an earlier interruption. Handoff confirms the saved work and records gaps. It does not certify complete buildings.
 
-**Playable prototype.** [Coverage and controls](README.md) · [Venue evidence](../../Studies/Interiors/venues.json) · [Access log](../../Studies/Interiors/access.json)
+**Playable prototype with placeholder art.** The owner deferred visual refinement. Track art approval separately from the movement tests. [Coverage and controls](README.md) · [Venue evidence](../../Studies/Interiors/venues.json) · [Access log](../../Studies/Interiors/access.json)
 
 The integration contains 325 research records and 105 partial views at 62 venues. All 105 passed the viewer checks. None has an accepted 1:1 floor plan or a verified continuous street route. The reviews below overlap. Do not add their view counts.
 
