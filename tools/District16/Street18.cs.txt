@@ -1,0 +1,90 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+using Tavda3D;
+var c=Camera.main;
+var f=c.GetComponent<TavdaFreeCameraController>();
+var world=f.Source;
+var dir=Path.Combine(Application.temporaryCachePath,"Street18");
+Directory.CreateDirectory(dir);
+var results=new List<string>();
+void Require(bool v,string message){ if(!v)throw new InvalidDataException(message); }
+void Snap(string name,int w=1920,int h=1080,int aa=4)
+{
+ var prev=RenderTexture.active;var old=c.targetTexture;
+ var target=RenderTexture.GetTemporary(w,h,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB,aa);
+ var resolved=RenderTexture.GetTemporary(w,h,0,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB,1);
+ var tex=new Texture2D(w,h,TextureFormat.RGB24,false);
+ try{
+  c.targetTexture=target;c.aspect=(float)w/h;
+  c.Render();
+  Graphics.Blit(target,resolved);
+  RenderTexture.active=resolved;tex.ReadPixels(new Rect(0,0,w,h),0,0);tex.Apply();
+  var path=Path.Combine(dir,name+".png");
+  File.WriteAllBytes(path,tex.EncodeToPNG());
+  results.Add($"{name} {w}x{h} target {target.antiAliasing}x camera MSAA allowed {c.allowMSAA} position {c.transform.position.ToString("F4")} rotation {c.transform.eulerAngles.ToString("F3")} vertical FOV {c.fieldOfView:F2}");
+ }finally{
+  c.targetTexture=old;c.ResetAspect();RenderTexture.active=prev;
+  RenderTexture.ReleaseTemporary(target);RenderTexture.ReleaseTemporary(resolved);UnityEngine.Object.Destroy(tex);
+ }
+}
+void View(string name){
+ var v=f.teleportPoints.Find(p=>p.Name==name);
+ Require(v.Name==name,"Missing view "+name);
+ f.MoveTo(v);
+}
+void Shot(string name,Vector3 eye,Vector3 point,float angle) {
+ f.MoveTo(new TavdaTeleportPoint {Name=name,Position=eye,LookTarget=point,VerticalFieldOfView=angle});Snap(name);
+}
+Require(QualitySettings.activeColorSpace==ColorSpace.Linear,"Color space");
+Require(UnityEditor.PlayerSettings.colorSpace==ColorSpace.Linear,"Player color space");
+Require(world.ActiveGroup.childCount==24,"Tiles");
+var street=world.Kirova;
+var studies=world.Studies;
+var old=street.Lots[274846201].gameObject;
+var next=street.Lots[274846205].gameObject;
+Require(studies.ParcelCount==6 && old.activeInHierarchy,"Default 57");
+world.SetStudy(true,3);
+var eye=new Vector3(-1148.6663f,38.09018f,-160.7943f);
+var center=new Vector3(-1146.1138f,39.04995f,-167.6956f);
+Shot("OldCourt",eye,center,72.3f);
+var view=studies.InspectParcel(5);
+var lot=street.transform.Find("Q02-274846201");
+Require(lot && lot.gameObject.activeInHierarchy && !old.activeInHierarchy && next.activeInHierarchy && studies.Current==3,"Root suppression");
+var solid=lot.GetComponentInChildren<MeshCollider>();
+Require(solid && solid.sharedMesh.triangles.Length==628*3,"57 solid");
+Require(solid.Raycast(new Ray(new Vector3(-1141.2657f,60,-170.42457f),Vector3.down),out var hit,40),"57 roof");
+results.Add("57 Kirova roof "+hit.point.ToString("F4"));
+foreach(var name in new[]{"T02-E01","T02-E02","T02-E03","V02-274846201-201906-M01","V02-274846208-20260708-T01"})
+ Require(!studies.Models[name].activeInHierarchy,"Date conflict "+name);
+Require(studies.Models["T02-N01"].activeInHierarchy,"59 missing");
+Shot("Warm",eye,center,72.3f);
+Shot("front",new Vector3(-1144.234585f,38.719008f,-146.125433f),new Vector3(-1144.835928f,38.910945f,-167.572353f),31.4f);
+Shot("court",new Vector3(-1148.666288f,38.090178f,-160.794319f),new Vector3(-1146.113754f,39.049945f,-167.695621f),72.3f);
+Shot("side",new Vector3(-1131.189547f,38.719008f,-150.235629f),new Vector3(-1140.886530f,38.946945f,-169.736032f),28.5f);
+Shot("west",new Vector3(-1161.759689f,37.719237f,-159.826857f),new Vector3(-1146.996280f,38.647945f,-169.830028f),30.7f);
+Shot("back",new Vector3(-1134.504338f,38.534470f,-185.135833f),new Vector3(-1143.580152f,38.812945f,-173.405526f),42.315f);
+Shot("rear",new Vector3(-1148.832882f,45.936945f,-199.221668f),new Vector3(-1143.662227f,38.062945f,-175.672387f),34.3f);
+Shot("joinery",new Vector3(-1143.535637f,38.534274f,-156.920781f),new Vector3(-1142.957192f,38.613945f,-166.543263f),25.45f);
+Shot("entry",new Vector3(-1153.750764f,37.831606f,-160.951772f),new Vector3(-1149.955103f,37.742945f,-168.576614f),32.48f);
+Shot("stationC",new Vector3(-1141.574371f,38.077945f,-144.853035f),new Vector3(-1143.483973f,38.077945f,-166.639348f),24f);
+Shot("Lane",new Vector3(-1134f,38.719f,-145f),new Vector3(-1140.8f,39.5f,-170.4f),37f);
+Shot("CourtWide",new Vector3(-1148.8f,38.36f,-159.6f),new Vector3(-1145.9f,39.45f,-168.5f),59f);
+Shot("Door",new Vector3(-1146.4f,38.25f,-161.15f),new Vector3(-1144.5f,38.8f,-166.65f),54f);
+world.ShowKirova(false);
+Require(!solid.gameObject.activeInHierarchy && !old.activeInHierarchy,"Fallback overlap");
+world.ShowKirova(true);
+Require(solid.gameObject.activeInHierarchy && !old.activeInHierarchy,"Switch back");
+world.SetStudy(true,1);
+Require(old.activeInHierarchy && !lot.gameObject.activeInHierarchy && studies.Models["V02-274846201-201906-M01"].activeInHierarchy,"Historical reset");
+studies.InspectParcel(5);
+f.MoveTo(studies.InspectParcel(4));
+Require(old.activeInHierarchy && !lot.gameObject.activeInHierarchy,"Switch parcels");
+Shot("Lenina77",new Vector3(-395.05f,21.72f,-664.3f),new Vector3(-380f,23.7f,-686f),42f);
+world.SetStudy(true,0);
+View("Survey · School parking"); Snap("School");
+File.WriteAllLines(Path.Combine(dir,"capture.txt"),results);
+return String.Join("\n",results);

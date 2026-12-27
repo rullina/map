@@ -1,4 +1,4 @@
-# Tavda Atlas · Q01.15-interiors.1
+# Tavda Atlas · Q01.18
 
 2026-12-27 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -17,7 +17,7 @@ Unity **6000.3.30f1** · URP 17.3.0
 - [ ] **Facades and rooms**. Official facade photos and area figures are available. Verify window axes, finish color, roof and room layout. Distinguish numbers 27 and 29.
 - [ ] **Yards and street details**. Q01.15 keeps dated vegetation, vehicle and garden comparisons separate. The 57–59 Kirova strip has 24 exact exclusions. Outer parcels and individual identities remain under review.
 - [ ] **Neighbor seams**. Five loaded borders passed both mesh and traversal checks. Q08, property boundaries and detailed streetscape continuity remain open.
-- [ ] **Unity checks**. Q01.15 passed 207 Editor viewpoints and 328 crossing runs. No fresh Windows launch, physical controls, profile or owner acceptance.
+- [ ] **Unity checks**. Q01.15 passed 207 Editor viewpoints and 328 crossing runs. Q01.18 loaded 24 cells and checked the Kirova views and light restoration in the Editor. A fresh Windows launch, physical controls, profiling and owner review remain open.
 ### Q02 · 0 of 10
 
 - [ ] **Bounds and scale**. Check ID and shared grid bounds. Verify 1 m per Unity unit.
@@ -297,9 +297,29 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Plan
 
-### T-10 · P0 · Q01 · Later
+### T-15 · P0 · Q01 · Later
 
 **Register interior views with the district**. Confirm each entrance, floor level, orientation, room scale and walkable route before connecting it to the street. [Source](../docs/Interiors/README.md)
+
+### T-12 · P0 · Q02 · In progress
+
+**Review 57 and 59 Kirova**. Compare the June 2019 opening at 59 with the later street from the same pose. Check the gate, east barrier, hedge and garage against dated views. Inspect 57 independently and verify the return to the opening view. Ask the owner to assess the damage. [Source](../docs/District18/README.md)
+
+### T-13 · P1 · Q02 · Next
+
+**Playtest the independent sun clock**. Open Tab and vary local time on 21 June, 20 September and 21 December 2026. Check that only lighting changes. Restore the original inspection light and compare the same camera and property selection. [Source](../docs/District18/README.md)
+
+### T-14 · P1 · Q02 · Needs review
+
+**Review the separate offline Field Atlas**. The desktop run opened 24 square selectors, nine game assets and five offline drafts. Inspect Kirova, test the five-beacon flight and export notes. Owner review remains open. [Source](../docs/District18/README.md)
+
+### T-11 · P0 · Q33 · In progress
+
+**Inspect new frontages and district limits**. Check the open southern edge at 107 Kirova, gate and asphalt contact at 48 Lenina, and screen at 77 Lenina. Profile first-use uploads. [Source](../docs/District17/README.md)
+
+### T-10 · P0 · Q01 · In progress
+
+**Review new properties and terrain lighting**. Check rear walls, yard evidence and missing neighbors at 57 Lenina and 92A Maksima Gorkogo. Keep 40 Lenina on hold. Distant Kirova tree silhouettes need individual checks. [Source](../docs/District16/README.md)
 
 ### T-09 · P0 · Q01 · Needs review
 
@@ -331,7 +351,7 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ### T-06 · P1 · Q01 · Needs review
 
-**Check boundary seams**. 38 internal borders and 164 exits passed. Outer links remain open. No new assignments. [Source](../docs/District15/README.md)
+**Check boundary seams**. 38 internal borders and 164 exits passed. Outer links remain open. [Source](../docs/District15/README.md)
 
 ### T-07 · P1 · Q01 · Done
 
@@ -339,13 +359,33 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Journal
 
-### E-37 · Q01 · 2026-12-27 · Interior team handoff
+### E-42 · Q01 · 2026-12-27 · Close the map wave
+
+Joined the district and the interior prototype. Keep draft models and unregistered entrances separate. See the Field Atlas for the evidence and interactive tests. [Materials](../docs/District18/Closeout.md)
+
+### E-41 · Q01 · 2026-12-27 · Interior team handoff
 
 32 reports received. 105 playable studies remain provisional. Recovered 28 access checks. Hotel No. 1 needs a layout comparison. No new acceptance. [Materials](../docs/Interiors/HANDOFF.md)
 
-### E-36 · Q01 · 2026-12-27 · Citywide interior studies
+### E-40 · Q01 · 2026-12-27 · Citywide interior studies
 
 Playable prototype with placeholder art. 105 partial views at 62 of 325 listed venues. 39 candidate building matches. No verified street connections, complete 1:1 interiors or final art approval. Use F6. Visual refinement deferred. [Materials](../docs/Interiors/README.md)
+
+### E-39 · Q02 · 2026-12-27 · Connect models, experiments and review notes
+
+The offline Three.js edition connects 24 squares, selected Unity model data, local imagery and environment research. The field route and drone flight are review activities. They do not certify reconstruction quality. [Materials](../docs/District18/FieldAtlas.md)
+
+### E-38 · Q02 · 2026-12-26 · Restore the fire-damaged house at 59 Kirova and add a sun clock
+
+The opening view replaces only the historical model of 59 (K59-274846205) with its June 2019 appearance. The June 2024 comparison remains available. The sixth optional inspection opens 57 Kirova (Q02-274846201, June 2024, index 5). Unity 6000.3.30f1 (PID 39784) passed the 24-cell check with one collider at 59, a fixed camera, independent selection of 57, historical rollback, six lighting snapshots, original light restoration and no console issues. Playtesting and owner review remain open. [Materials](../docs/District18/README.md)
+
+### E-37 · Q33 · 2026-12-26 · Review five properties in Unity
+
+Added 107 Kirova, 48 and 77 Lenina. All five roof probes and direct switches passed. No new height data or owner approval. [Materials](../docs/District17/README.md)
+
+### E-36 · Q01 · 2026-12-26 · Resume work on the 24 joined cells
+
+Play Mode verified continuous terrain lighting and two optional parcel views with separate collision. No changes to heights or acceptance. [Materials](../docs/District16/README.md)
 
 ### E-35 · Q01 · 2026-12-26 · Freeze incoming work
 

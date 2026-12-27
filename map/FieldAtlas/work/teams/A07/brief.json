@@ -1,0 +1,23 @@
+{
+  "id": "A07",
+  "title": "57 Kirova | What the roadside tree hides",
+  "cell": "Q02",
+  "epoch": "2024-06",
+  "summary": "Two offline renders show the June 2024 yard at 57 Kirova (Q02-274846201) from the same Street18 Lane camera. The second view hides only N2, an illustrative tree on the north verge. The H24 hedge remains.",
+  "why": "The mask follows the modeled tree within one pixel at 41 sampled edges. June records support the hedge but cannot confirm a mature trunk at this spot or establish its removal. Lighting is approximate. No Unity changes or collision tests were made in this review.",
+  "next": "Keep the mask for comparison only. Check a dated view from another angle against the garage and gate before deciding whether to model a tree here.",
+  "images": [
+    {
+      "path": "D:/Unity/Projects/Tavda-Map/Model16/T57/Lane-before.jpg",
+      "caption": "Before. N2 obscures part of the turquoise garage and hedge at the left edge of the Lane view."
+    },
+    {
+      "path": "D:/Unity/Projects/Tavda-Map/Model16/T57/Lane-after.jpg",
+      "caption": "After. Hiding N2 reveals the garage and hedge. The house, dish and gate stay in place."
+    },
+    {
+      "path": "D:/Unity/Projects/Tavda-Map/Model16/T57/Lane-mask.png",
+      "caption": "T57 mask. White marks the visible crown and trunk of N2, covering 197,410 pixels (9.52% of the frame)."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+using Tavda3D;
+var c=Camera.main;
+var f=c.GetComponent<TavdaFreeCameraController>();
+var world=f.Source;
+var dir=@"D:/Unity/Projects/Tavda-District-Checks/District16/Fire59";
+Directory.CreateDirectory(dir);
+var results=new List<string>();
+void Require(bool v,string message){ if(!v)throw new InvalidDataException(message); }
+void Snap(string name,int w=1920,int h=1080,int aa=4)
+{
+ var prev=RenderTexture.active;var old=c.targetTexture;
+ var target=RenderTexture.GetTemporary(w,h,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB,aa);
+ var resolved=RenderTexture.GetTemporary(w,h,0,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB,1);
+ var tex=new Texture2D(w,h,TextureFormat.RGB24,false);
+ try{
+  c.targetTexture=target;c.aspect=(float)w/h;
+  c.Render();
+  Graphics.Blit(target,resolved);
+  RenderTexture.active=resolved;tex.ReadPixels(new Rect(0,0,w,h),0,0);tex.Apply();
+  var path=Path.Combine(dir,name+".png");
+  File.WriteAllBytes(path,tex.EncodeToPNG());
+  results.Add($"{name} {w}x{h} target {target.antiAliasing}x camera MSAA allowed {c.allowMSAA} position {c.transform.position.ToString("F4")} rotation {c.transform.eulerAngles.ToString("F3")} vertical FOV {c.fieldOfView:F2}");
+ }finally{
+  c.targetTexture=old;c.ResetAspect();RenderTexture.active=prev;
+  RenderTexture.ReleaseTemporary(target);RenderTexture.ReleaseTemporary(resolved);UnityEngine.Object.Destroy(tex);
+ }
+}
+void View(string name){
+ var v=f.teleportPoints.Find(p=>p.Name==name);
+ Require(v.Name==name,"Missing view "+name);
+ f.MoveTo(v);
+}
+void Shot(string name,Vector3 eye,Vector3 point,float angle) {
+ f.MoveTo(new TavdaTeleportPoint {Name=name,Position=eye,LookTarget=point,VerticalFieldOfView=angle});Snap(name);
+}
+Require(QualitySettings.activeColorSpace==ColorSpace.Linear,"Color space");
+Require(UnityEditor.PlayerSettings.colorSpace==ColorSpace.Linear,"Player color space");
+Require(world.ActiveGroup.childCount==24,"Tiles");
+var street=world.Kirova;
+var studies=world.Studies;
+var hist=street.transform.Find("2019 Q02 274846205");
+var later=street.Lots[274846205].gameObject;
+var old=street.Lots[274846201].gameObject;
+Snap("Warm");Snap("Opening");
+var start=studies.Current;
+var live=hist && hist.gameObject.activeInHierarchy && !later.activeInHierarchy && old.activeInHierarchy;
+var startPos=c.transform.position;
+var startRot=c.transform.rotation;
+Shot("front",new Vector3(-1134.969583f,38.719008f,-144.503829f),new Vector3(-1128.331884f,40.178008f,-162.320775f),35f);
+Shot("stationB",new Vector3(-1131.375300f,38.849008f,-147.482125f),new Vector3(-1128.488632f,37.792008f,-162.335202f),48f);
+Shot("west",new Vector3(-1144.464679f,38.657555f,-153.491388f),new Vector3(-1128.077015f,40.229008f,-162.491578f),35.1f);
+Shot("side",new Vector3(-1117.652297f,38.719008f,-145.395570f),new Vector3(-1125.097621f,40.333008f,-163.418515f),38f);
+Shot("rear",new Vector3(-1132.319152f,46.309008f,-186.491066f),new Vector3(-1125.223109f,39.822008f,-167.321471f),39f);
+Shot("entry",new Vector3(-1137.960510f,38.719008f,-156.366832f),new Vector3(-1135.417418f,38.297008f,-164.708586f),25.8f);
+Shot("court",new Vector3(-1134.941302f,38.719008f,-154.086844f),new Vector3(-1127.183619f,41.631008f,-161.889577f),36.3f);
+Shot("yard",new Vector3(-1111.390047f,56.509008f,-174.843898f),new Vector3(-1124.345498f,37.208008f,-178.927568f),76f);
+Shot("damage",new Vector3(-1131.375300f,38.849008f,-147.482125f),new Vector3(-1127.240740f,42.312031f,-161.901051f),23f);
+Shot("Facade",new Vector3(-1131.38f,38.72f,-147.48f),new Vector3(-1125.86f,40.25f,-166.66f),36);
+Shot("Detail",new Vector3(-1131.38f,38.72f,-147.48f),new Vector3(-1125.86f,41.95f,-166.66f),23);
+Shot("Roof",new Vector3(-1113.3f,46.42f,-153.2f),new Vector3(-1126.32f,41.84f,-166.85f),36);
+View("Kirova · 57 and 59");Snap("Street");
+world.SetStudy(true,3);View("Kirova · 59 · June 2024");Snap("Later");
+var matched=Vector3.Distance(startPos,c.transform.position)<.001f && Quaternion.Angle(startRot,c.transform.rotation)<.04f;
+var switched=later.activeInHierarchy && hist && !hist.gameObject.activeInHierarchy;
+studies.InspectParcel(5);
+var inspect=street.transform.Find("Q02-274846201");
+var works=inspect.gameObject.activeInHierarchy && !old.activeInHierarchy && later.activeInHierarchy;
+world.OpenKirova59(f);
+var restored=hist && hist.gameObject.activeInHierarchy && !inspect.gameObject.activeInHierarchy && old.activeInHierarchy && !later.activeInHierarchy;
+world.ShowKirova(false);
+var hidden=hist && !hist.gameObject.activeInHierarchy && !later.activeInHierarchy;
+world.ShowKirova(true);
+var sun=RenderSettings.sun?RenderSettings.sun:UnityEngine.Object.FindFirstObjectByType<Light>();
+var savedLight=sun.transform.rotation;
+var savedSky=RenderSettings.skybox.GetVector("_SunDir");
+var clock=world.Daylight;
+var angles=true;
+if(clock!=null) {
+ foreach(var test in new[]{("Early",0,355),("Summer",0,760),("Autumn",1,750),("Winter",2,757),("Evening",0,1250),("Night",2,45)})
+ {
+  clock.Set(test.Item2,test.Item3);
+  var position=clock.Position;
+  results.Add($"{test.Item1} az {position.AzimuthDegrees:F4} el {position.ElevationDegrees:F4} intensity {sun.intensity:F4}");
+  var ray=new Vector3((float)position.X,(float)position.Y,(float)position.Z);
+  angles &= Vector3.Dot(-sun.transform.forward,ray)>.99999f && (ray-(Vector3)RenderSettings.skybox.GetVector("_SunDir")).sqrMagnitude<.0000001f && (position.Y>0 ? sun.intensity>0 : sun.intensity==0);
+  Snap(test.Item1);
+ }
+ clock.Restore();
+ Snap("Restored");
+}
+File.WriteAllLines(Path.Combine(dir,"capture.txt"),results);
+Require(start==1 && live && switched && restored && works && hidden && matched,"Date comparison "+start+" "+live+" "+switched+" "+restored+" "+works+" "+hidden+" "+matched);
+Require(hist.gameObject.activeInHierarchy && hist.GetComponentsInChildren<MeshCollider>().Length==1 && hist.GetComponentInChildren<MeshCollider>().sharedMesh.triangles.Length==1224*3,"Collider");
+Require(!studies.Models["T02-N01"].activeInHierarchy && studies.Models["V02-274846201-201906-M01"].activeInHierarchy,"Epoch conflict");
+Require(clock!=null && !clock.Active && angles && Quaternion.Angle(savedLight,sun.transform.rotation)<.04f && RenderSettings.skybox.GetVector("_SunDir")==savedSky && studies.Current==1,"Light controls");
+results.Add("PASS 24 tiles, 59 replacement, one collider, same camera, 57 isolation, historical rollback, six local sun samples and original light restoration.");
+File.WriteAllLines(Path.Combine(dir,"capture.txt"),results);
+return results.Last();

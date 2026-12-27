@@ -1,0 +1,185 @@
+{
+  "terrain_sha256": "3a4b7547799e758abf12a2ad9432ae3d0e2ed0c2f1b83bd69da079f92fa20cab",
+  "origin": [
+    -919,
+    20,
+    -956
+  ],
+  "center": [
+    -965.49917,
+    22.0,
+    -858.89945
+  ],
+  "base": "6f08a3ecb2239390b780d198279c8937df56f6bd",
+  "owned": true,
+  "replace": [],
+  "existing_proxy": {
+    "house_ids": [],
+    "detail_id_present": false
+  },
+  "blend_sha256": "1f201022353610da0e6a91f5afb0cc050d94356e7ec4c73e5526bdfd350c4f33",
+  "glb": {
+    "sha256": "bd7c456965d2da0c0d35e188bcb7f1194185803ae53dcdca75c5e8b553000907",
+    "nodes": 68,
+    "textures": 52,
+    "materials": 26,
+    "triangles": 63174,
+    "min_normal_dot": 0.9999998148361505,
+    "world_min": [
+      -983.2288834399415,
+      21.75,
+      -875.6155831176758
+    ],
+    "world_max": [
+      -941.6391941851807,
+      32.89792823791504,
+      -834.9793755371094
+    ],
+    "errors": []
+  },
+  "ground": {
+    "front_SW": 22.03890558772999,
+    "front_SE": 22.332869025952313,
+    "back_NW": 21.999237060546875,
+    "back_NE": 21.999237060546875,
+    "lane_mouth": 22.939572859707102,
+    "lane_rear": 21.999237060546875,
+    "dressing_lift": [
+      0.005999488663369523,
+      0.006000519630581236
+    ],
+    "foundation_embed": [
+      0.249237060546875,
+      0.5810217332782622
+    ],
+    "road_overlap_m2": 3.7336766242164557e-06,
+    "sidewalk_overlap_m2": 1.512247660721722e-05,
+    "stacks": 8
+  },
+  "collision": {
+    "sha256": "e87c167a972b1e7b70cac282125df546f6f3899b2e6cd59ce1a0c1fe29055367",
+    "nodes": 4,
+    "textures": 8,
+    "materials": 4,
+    "triangles": 72,
+    "min_normal_dot": 0.9999999477885111,
+    "world_min": [
+      -978.2159630603028,
+      21.75499999523163,
+      -870.132604296875
+    ],
+    "world_max": [
+      -952.7823769396973,
+      32.59000015258789,
+      -839.7304913360596
+    ],
+    "errors": []
+  },
+  "clearance_m": {
+    "overhead_projection_all_heights": 1.1082868075023256,
+    "roof_min_local_y": 7.27,
+    "road": 1.510990028658907,
+    "walk": 0.7075364934706156,
+    "lane_center": 2.0452248466006386,
+    "lane_clear_3m": true,
+    "front_eye_local_z": 2.7190081787109373
+  },
+  "collider_closed": true,
+  "tested": "Source terrain and exported static meshes only. Unity and owner review pending.",
+  "replay": {
+    "mesh_bounds_compared": 72,
+    "max_abs_delta_m": 8.645899534087675e-07,
+    "pixel_identical_maps": 52,
+    "previews": {
+      "front": {
+        "size": [
+          1120,
+          706
+        ],
+        "heading": 16.474,
+        "pitch": 2.309,
+        "vertical_fov": 36.91,
+        "height_above_terrain": 1.72,
+        "sha256": "90a9a58db8063a4050a84fa1cf1149e4451063a671c51bb5cd7b3af758a6119a"
+      },
+      "side": {
+        "size": [
+          900,
+          567
+        ],
+        "heading": 319.169,
+        "pitch": 2.384,
+        "vertical_fov": 40.186,
+        "height_above_terrain": 1.72,
+        "sha256": "476770de07f935cc25a82606a7d42e41397fccf3059447d3c03b6a0226d83c2c"
+      },
+      "rear": {
+        "size": [
+          900,
+          567
+        ],
+        "heading": 162.207,
+        "pitch": -15.571,
+        "vertical_fov": 40.186,
+        "height_above_terrain": 13.001,
+        "sha256": "15bdfdf396ec96f29f9a2484c89bb12e9dbe00f788c3f17efef4b0cf9d267e9d"
+      },
+      "overhead": {
+        "size": [
+          900,
+          900
+        ],
+        "heading": 180.0,
+        "pitch": -90.0,
+        "vertical_fov": null,
+        "height_above_terrain": 55.001,
+        "sha256": "3bc95b4661f8dd510067a45a034204f6524250ccaab2a7b886f809f377d60c7e"
+      },
+      "approach": {
+        "size": [
+          900,
+          567
+        ],
+        "heading": 325.943,
+        "pitch": 2.446,
+        "vertical_fov": 42.714,
+        "height_above_terrain": 1.72,
+        "sha256": "3f2432913ad08a553c1e0c7dc84c7862d1c0add0bf2b8a0592446cb9f342a6a1"
+      },
+      "east_source": {
+        "size": [
+          900,
+          567
+        ],
+        "heading": 314.437,
+        "pitch": 1.875,
+        "vertical_fov": 24.154,
+        "height_above_terrain": 1.72,
+        "sha256": "bf5aa04c94546ab24e722e9ead37726e314b462808cf02e48da55d504abc07e0"
+      },
+      "west": {
+        "size": [
+          900,
+          567
+        ],
+        "heading": 65.068,
+        "pitch": 3.481,
+        "vertical_fov": 42.714,
+        "height_above_terrain": 1.72,
+        "sha256": "ad154358f9977810538524578db5d548974131b0594c2f6a76b926634f1c4815"
+      },
+      "detail": {
+        "size": [
+          900,
+          567
+        ],
+        "heading": 355.697,
+        "pitch": 2.762,
+        "vertical_fov": 33.232,
+        "height_above_terrain": 1.72,
+        "sha256": "576778584ff60233b7a7190ac59327f068b62cdb6d4864ac375df6faa4d89a34"
+      }
+    },
+    "collider_wall_hip_gap": 0.0
+  }
+}

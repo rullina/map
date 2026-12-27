@@ -1,4 +1,4 @@
-# Pages to check locally · Q01.15-interiors.1
+# Pages to check locally · Q01.18
 
 2026-12-27 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -6,217 +6,217 @@
 
 No entry below proves an image exists. Keep each ID until closure.
 
-### WEB-15 · Q01 · P2 · [Citywide interiors · culture · www.kinoafisha.info](https://www.kinoafisha.info/russia/tavda/cinema/8325349/)
+### WEB-288 · Q01 · P2 · [Citywide interiors · culture · www.kinoafisha.info](https://www.kinoafisha.info/russia/tavda/cinema/8325349/)
 
 2026-12-27 · Web search could not open the full page on 2026-12-26. Indexed text is available.
 
 Check Rossiya cinema photos and equipment.
 
-### WEB-16 · Q01 · P2 · [Citywide interiors · culture · ekb.burocultura.ru](https://ekb.burocultura.ru/sverdlovsk-oblast/tavda)
+### WEB-289 · Q01 · P2 · [Citywide interiors · culture · ekb.burocultura.ru](https://ekb.burocultura.ru/sverdlovsk-oblast/tavda)
 
 2026-12-27 · Web search could not open the full page on 2026-12-26. Indexed text is available.
 
 Cross-check the municipal venue list and look for hall photos.
 
-### WEB-17 · Q01 · P2 · [Citywide interiors · culture · yandex.com](https://yandex.com/maps/org/dom_kultury_imeni_lenina/153245234519/)
+### WEB-290 · Q01 · P2 · [Citywide interiors · culture · yandex.com](https://yandex.com/maps/org/dom_kultury_imeni_lenina/153245234519/)
 
 2026-12-27 · Web search could not open the full page on 2026-12-26. Indexed text is available.
 
 Look for the Lenin House of Culture stage and auditorium in the gallery.
 
-### WEB-18 · Q01 · P2 · [Citywide interiors · culture · www.google.com](https://www.google.com/maps/search/?api=1&query=Rossiya+Tavda+Lenina+91A+cinema)
+### WEB-291 · Q01 · P2 · [Citywide interiors · culture · www.google.com](https://www.google.com/maps/search/?api=1&query=Rossiya+Tavda+Lenina+91A+cinema)
 
 2026-12-27 · Web search could not open the full page on 2026-12-26.
 
 Check Google Maps photos for the cinema at Lenina 91A.
 
-### WEB-19 · Q01 · P2 · [Citywide interiors · culture · 2gis.ru](https://2gis.ru/tavda/search/Rossiya)
+### WEB-292 · Q01 · P2 · [Citywide interiors · culture · 2gis.ru](https://2gis.ru/tavda/search/Rossiya)
 
 2026-12-27 · Web search could not open the full page on 2026-12-26.
 
 Check 2GIS for Rossiya cinema photos and its address.
 
-### WEB-20 · Q01 · P2 · [Citywide interiors · culture · xn--80aaagk1bh4blgjc9i.xn--p1ai](https://xn--80aaagk1bh4blgjc9i.xn--p1ai/)
+### WEB-293 · Q01 · P2 · [Citywide interiors · culture · xn--80aaagk1bh4blgjc9i.xn--p1ai](https://xn--80aaagk1bh4blgjc9i.xn--p1ai/)
 
 2026-12-27 · Search returned indexed program descriptions, but the live page request failed on 2026-12-26.
 
 Check the municipal gallery for public halls.
 
-### WEB-21 · Q01 · P2 · [Citywide interiors · culture · xn--80aafivlwi2a.xn--p1ai](https://xn--80aafivlwi2a.xn--p1ai/)
+### WEB-294 · Q01 · P2 · [Citywide interiors · culture · xn--80aafivlwi2a.xn--p1ai](https://xn--80aafivlwi2a.xn--p1ai/)
 
 2026-12-27 · Search service connection failed on 2026-12-26.
 
 Check the Rossiya site for more indoor photographs and seating.
 
-### WEB-22 · Q01 · P2 · [Citywide interiors · faith · tavda.cerkov.ru](https://tavda.cerkov.ru/)
+### WEB-295 · Q01 · P2 · [Citywide interiors · faith · tavda.cerkov.ru](https://tavda.cerkov.ru/)
 
 2026-12-27 · Web open returned inaccessible.
 
 Check whether the parish retains older interior photos.
 
-### WEB-23 · Q01 · P2 · [Citywide interiors · faith · xn----7sbbajmxqjrn2bo.xn--p1ai](https://xn----7sbbajmxqjrn2bo.xn--p1ai/)
+### WEB-296 · Q01 · P2 · [Citywide interiors · faith · xn----7sbbajmxqjrn2bo.xn--p1ai](https://xn----7sbbajmxqjrn2bo.xn--p1ai/)
 
 2026-12-27 · The diocesan listing links this parish site. HTTPS open failed.
 
 Inspect parish photos and distinguish the two St Nicholas sites.
 
-### WEB-24 · Q01 · P2 · [Citywide interiors · faith · alapaevsk-eparchy.ru](https://alapaevsk-eparchy.ru/novosti/1807-moleben-s-lichnym-sostavom-mchs-proshel-v-tavde)
+### WEB-297 · Q01 · P2 · [Citywide interiors · faith · alapaevsk-eparchy.ru](https://alapaevsk-eparchy.ru/novosti/1807-moleben-s-lichnym-sostavom-mchs-proshel-v-tavde)
 
 2026-12-27 · Indexed diocesan report returned inaccessible on direct open.
 
 Check for a wider September 2026 view of St Nicholas.
 
-### WEB-25 · Q01 · P2 · [Citywide interiors · faith · rdums.ru](https://rdums.ru/istoriya/mestnaya_musulmanskaya_religioznaya_organizaciya_m_13/)
+### WEB-298 · Q01 · P2 · [Citywide interiors · faith · rdums.ru](https://rdums.ru/istoriya/mestnaya_musulmanskaya_religioznaya_organizaciya_m_13/)
 
 2026-12-27 · The index names the mosque and address. The search tool did not open the original page and a desktop HTTPS read failed.
 
 Check whether its image shows a prayer room or only the minaret.
 
-### WEB-26 · Q01 · P2 · [Citywide interiors · faith · tavda.pravorg.ru](https://tavda.pravorg.ru/)
+### WEB-299 · Q01 · P2 · [Citywide interiors · faith · tavda.pravorg.ru](https://tavda.pravorg.ru/)
 
 2026-12-27 · The architecture catalog points to this parish host. HTTPS failed during negotiation.
 
 Verify the parish and seek a dated public nave image at Gertsena 11.
 
-### WEB-27 · Q01 · P2 · [Citywide interiors · faith · xfirm.ru](https://xfirm.ru/company/6634009100)
+### WEB-300 · Q01 · P2 · [Citywide interiors · faith · xfirm.ru](https://xfirm.ru/company/6634009100)
 
 2026-12-27 · The index reports a different road type for Vestnik. Direct page unavailable.
 
 Check the service address against local street records. A registration address alone cannot establish a meeting room.
 
-### WEB-28 · Q01 · P2 · [Citywide interiors · floral · 2gis.ru](https://2gis.ru/tavda/search/flowers)
+### WEB-301 · Q01 · P2 · [Citywide interiors · floral · 2gis.ru](https://2gis.ru/tavda/search/flowers)
 
 2026-12-27 · Access denied in desktop Chrome.
 
 Look for florist galleries tied to a house number.
 
-### WEB-29 · Q01 · P2 · [Citywide interiors · floral · yandex.com](https://yandex.com/maps/org/raduga_tsvetov/69654327102/gallery/)
+### WEB-302 · Q01 · P2 · [Citywide interiors · floral · yandex.com](https://yandex.com/maps/org/raduga_tsvetov/69654327102/gallery/)
 
 2026-12-27 · Photo gallery returned HTTP 429.
 
 Look for a wide shot of the sales floor at 117A Kirova.
 
-### WEB-30 · Q01 · P2 · [Citywide interiors · food · yandex.com](https://yandex.com/maps/geo/tavda/53156275/where-to-eat/)
+### WEB-303 · Q01 · P2 · [Citywide interiors · food · yandex.com](https://yandex.com/maps/geo/tavda/53156275/where-to-eat/)
 
 2026-12-27 · Indexed results readable. Direct web reader could not open the category on 2026-12-26.
 
 Check organization galleries in Yandex Maps for dated interior views.
 
-### WEB-31 · Q01 · P2 · [Citywide interiors · food · 2gis.ru](https://2gis.ru/tavda/search/Cafes)
+### WEB-304 · Q01 · P2 · [Citywide interiors · food · 2gis.ru](https://2gis.ru/tavda/search/Cafes)
 
 2026-12-27 · Only a loading screen in the public web response. No businesses verified from this result.
 
 Check Tavda coverage and venue galleries in the desktop map.
 
-### WEB-32 · Q01 · P2 · [Citywide interiors · food · fr.restaurantguru.com](https://fr.restaurantguru.com/Elena-Tavda)
+### WEB-305 · Q01 · P2 · [Citywide interiors · food · fr.restaurantguru.com](https://fr.restaurantguru.com/Elena-Tavda)
 
 2026-12-27 · Indexed venue reviews accessible. The direct page returned HTTP 403 with a browser check.
 
 Review banquet photos and check the street number against other listings.
 
-### WEB-33 · Q01 · P2 · [Citywide interiors · food · vk.ru](https://vk.ru/hotey_tavda)
+### WEB-306 · Q01 · P2 · [Citywide interiors · food · vk.ru](https://vk.ru/hotey_tavda)
 
 2026-12-27 · Map-linked business page returned a generic VK shell. No dated album was visible.
 
 Check the public business album for a dated view and compare with its map entry.
 
-### WEB-34 · Q01 · P2 · [Citywide interiors · food · vk.ru](https://vk.ru/fantoriarestoran)
+### WEB-307 · Q01 · P2 · [Citywide interiors · food · vk.ru](https://vk.ru/fantoriarestoran)
 
 2026-12-27 · Map-linked business page returned a generic VK shell. No dated album was visible.
 
 Check the public business album for a dated view and compare with its map entry.
 
-### WEB-35 · Q01 · P2 · [Citywide interiors · food · vk.ru](https://vk.ru/public201786826)
+### WEB-308 · Q01 · P2 · [Citywide interiors · food · vk.ru](https://vk.ru/public201786826)
 
 2026-12-27 · Map-linked business page returned a generic VK shell. No dated album was visible.
 
 Check the public business album for a dated view and compare with its map entry.
 
-### WEB-36 · Q01 · P2 · [Citywide interiors · food · vk.com](https://vk.com/kafebaku2016)
+### WEB-309 · Q01 · P2 · [Citywide interiors · food · vk.com](https://vk.com/kafebaku2016)
 
 2026-12-27 · Map-linked business page returned a generic VK shell. No dated album was visible.
 
 Check the public business album for a dated view and compare with its map entry.
 
-### WEB-37 · Q01 · P2 · [Citywide interiors · food · yandex.com](https://yandex.com/maps/org/vasil_ki/117462884978/gallery/)
+### WEB-310 · Q01 · P2 · [Citywide interiors · food · yandex.com](https://yandex.com/maps/org/vasil_ki/117462884978/gallery/)
 
 2026-12-27 · The public gallery returned its title without a browsable photo grid in the reader. Individual listing previews reviewed separately.
 
 Check for additional dated dining views in the full desktop gallery.
 
-### WEB-38 · Q01 · P2 · [Citywide interiors · food · yandex.com](https://yandex.com/maps/org/khotey/1736723183/gallery/)
+### WEB-311 · Q01 · P2 · [Citywide interiors · food · yandex.com](https://yandex.com/maps/org/khotey/1736723183/gallery/)
 
 2026-12-27 · The public gallery returned its title without a browsable photo grid in the reader. Individual listing previews reviewed separately.
 
 Check for additional dated dining views in the full desktop gallery.
 
-### WEB-39 · Q01 · P2 · [Citywide interiors · food · yandex.com](https://yandex.com/maps/org/aristol/1302557400/gallery/)
+### WEB-312 · Q01 · P2 · [Citywide interiors · food · yandex.com](https://yandex.com/maps/org/aristol/1302557400/gallery/)
 
 2026-12-27 · The public gallery returned its title without a browsable photo grid in the reader. Individual listing previews reviewed separately.
 
 Check for additional dated dining views in the full desktop gallery.
 
-### WEB-40 · Q01 · P2 · [Citywide interiors · food · yandex.com](https://yandex.com/maps/org/ogonyok/119174419488/gallery/)
+### WEB-313 · Q01 · P2 · [Citywide interiors · food · yandex.com](https://yandex.com/maps/org/ogonyok/119174419488/gallery/)
 
 2026-12-27 · The public gallery returned its title without a browsable photo grid in the reader. Individual listing previews reviewed separately.
 
 Check for additional dated dining views in the full desktop gallery.
 
-### WEB-41 · Q01 · P2 · [Citywide interiors · food · yandex.com](https://yandex.com/maps/org/bronzovy_vek/1400023858/gallery/)
+### WEB-314 · Q01 · P2 · [Citywide interiors · food · yandex.com](https://yandex.com/maps/org/bronzovy_vek/1400023858/gallery/)
 
 2026-12-27 · The public gallery returned its title without a browsable photo grid in the reader. Individual listing previews reviewed separately.
 
 Check for additional dated dining views in the full desktop gallery.
 
-### WEB-42 · Q01 · P2 · [Citywide interiors · health · tavdastom.ru](https://tavdastom.ru/)
+### WEB-315 · Q01 · P2 · [Citywide interiors · health · tavdastom.ru](https://tavdastom.ru/)
 
 2026-12-27 · TLS certificate error.
 
 The ordinary HTTP clinic site confirmed the address. Recheck its secure gallery if available.
 
-### WEB-43 · Q01 · P2 · [Citywide interiors · health · stomatologija72.ru](https://stomatologija72.ru/)
+### WEB-316 · Q01 · P2 · [Citywide interiors · health · stomatologija72.ru](https://stomatologija72.ru/)
 
 2026-12-27 · HTTP 555 at the dental website linked by Yandex.
 
 Identify photos assigned specifically to Tavda, Lenina 50.
 
-### WEB-44 · Q01 · P2 · [Citywide interiors · health · prodoctorov.ru](https://prodoctorov.ru/tavda/lpu/)
+### WEB-317 · Q01 · P2 · [Citywide interiors · health · prodoctorov.ru](https://prodoctorov.ru/tavda/lpu/)
 
 2026-12-27 · HTTP 403 on direct directory access.
 
 Check individual clinic profiles and photos separately.
 
-### WEB-45 · Q01 · P2 · [Citywide interiors · health · 2gis.ru](https://2gis.ru/tavda/search/Pharmacy)
+### WEB-318 · Q01 · P2 · [Citywide interiors · health · 2gis.ru](https://2gis.ru/tavda/search/Pharmacy)
 
 2026-12-27 · Initial map page returned a short HTML shell without listings.
 
 Load the interactive map and inspect verified Tavda branches.
 
-### WEB-46 · Q01 · P2 · [Citywide interiors · health · www.google.com](https://www.google.com/maps/search/Pharmacy+Tavda+Russia)
+### WEB-319 · Q01 · P2 · [Citywide interiors · health · www.google.com](https://www.google.com/maps/search/Pharmacy+Tavda+Russia)
 
 2026-12-27 · The initial map page did not return inspectable branch images.
 
 Review Tavda pharmacy photo galleries in an interactive desktop tab.
 
-### WEB-47 · Q01 · P2 · [Citywide interiors · health · yandex.com](https://yandex.com/maps/org/zhivika/224036949223/photos/)
+### WEB-320 · Q01 · P2 · [Citywide interiors · health · yandex.com](https://yandex.com/maps/org/zhivika/224036949223/photos/)
 
 2026-12-27 · HTTP 404 for this gallery path.
 
 Resolved through the branch gallery tab. Four exterior photos, no indoor view. Preserve this failed route in the attempt history only.
 
-### WEB-48 · Q01 · P2 · [Citywide interiors · health · xn--80adjmkwhnm.xn--p1ai](https://xn--80adjmkwhnm.xn--p1ai/tavda)
+### WEB-321 · Q01 · P2 · [Citywide interiors · health · xn--80adjmkwhnm.xn--p1ai](https://xn--80adjmkwhnm.xn--p1ai/tavda)
 
 2026-12-27 · HTTP 403 on the official local page.
 
 Compare direct branch imagery against the two Vse Optika views.
 
-### WEB-49 · Q01 · P2 · [Citywide interiors · health · clinikakamenskoy.tilda.ws](https://clinikakamenskoy.tilda.ws/)
+### WEB-322 · Q01 · P2 · [Citywide interiors · health · clinikakamenskoy.tilda.ws](https://clinikakamenskoy.tilda.ws/)
 
 2026-12-27 · HTTP 403.
 
 Check for an unobstructed Kirova 128 reception photo.
 
-### WEB-50 · Q01 · P2 · [Citywide interiors · health · viktorimed.ru](https://viktorimed.ru/)
+### WEB-323 · Q01 · P2 · [Citywide interiors · health · viktorimed.ru](https://viktorimed.ru/)
 
 2026-12-27 · Hosting setup page only.
 
@@ -1724,6 +1724,222 @@ Missing a dated unobstructed side or rear view.
 
 ### WEB-14 · Q01 · P1 · [Kirova rear vegetation · Yandex](https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=1593141440&mrc%5BsegmentIndex%5D=100&z=18)
 
-2026-12-26 · The direct view was rate limited. No reliable stem identities at the rear edge.
+2026-12-26 · The direct link was limited. A localized viewer opened frame 1593141440 for 59 Kirova. Rear stems remain unidentified.
 
-Missing a dated unobstructed side or rear view.
+Find a dated side or rear view that separates the stems.
+
+### WEB-15 · Q01 · P1 · [World Imagery · Pushkina canopy](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=65.25410,58.04538,65.25643,58.04699&bboxSR=4326&size=1050,1375&imageSR=3857&format=jpg&f=image)
+
+2026-12-26 · Desktop browser returned HTTP 500 for this extent. The wider Q01 view loaded.
+
+Check canopy positions against ground control.
+
+### WEB-16 · Q05 · P1 · [Yandex Mirrors](https://yandex.ru/maps/20685/tavda/?ll=65.25792%2C58.04939&z=17&l=mrc&lang=en_US)
+
+2026-12-26 · Map shows Lenina coverage, house 40 and no blue line along 9 Yanvarya. Limited on road view request.
+
+Check both Lenina approaches at 40.
+
+### WEB-17 · Q05 · P1 · [Yandex Mirrors](https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.258685%2C58.050950&mrc%5Bid%5D=3026252860&mrc%5BsegmentIndex%5D=100&z=18)
+
+2026-12-26 · 2026-07-22 L1 direct frame limited
+
+Inspect south side and west approach if available
+
+### WEB-18 · Q05 · P1 · [OSSdoc](https://ossdoc.ru/mkd/sverdlovskaya-oblast/tavda/ul-lenina-40)
+
+2026-12-26 · 403
+
+Check wall type and construction year
+
+### WEB-19 · Q05 · P1 · [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.04868,65.25804&heading=197&pitch=0&fov=75)
+
+2026-12-26 · No imagery returned at Zavodskaya and 9 Yanvarya
+
+Check candidate 70 separately
+
+### WEB-20 · Q05 · P1 · [Street View](https://www.google.com/maps/@58.0508128,65.2587265,83a,90y,204h,84t/data=!3m4!1e1!3m2!1spzCm_0wo9NuTXONjIKYOMQ!2e0?hl=en)
+
+2026-12-26 · Street layer confirmed. Viewer blank at 204 degrees, thumbnail HTTP 403.
+
+Check north elevation with dated frame.
+
+### WEB-21 · Q05 · P1 · [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.050822,65.25852&heading=197&pitch=0&fov=94&hl=en)
+
+2026-12-26 · Coordinate viewer blank
+
+Check both approaches to 40
+
+### WEB-22 · Q05 · P1 · [Street View](https://www.google.com/maps/@58.0506774,65.2596337,3a,75y,293.27h,90t/data=!3m4!1e1!3m2!1sd59-ueI4bpV9K2wJZdPRfA!2e0)
+
+2026-12-26 · Junction blank
+
+Check east end and balconies
+
+### WEB-23 · Q05 · P1 · [Housing index](https://dom.mingkh.ru/sverdlovskaya-oblast/tavda/)
+
+2026-12-26 · Verification challenge
+
+Confirm construction and wall type
+
+### WEB-24 · Q05 · P1 · [Yandex Mirrors](https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.259650%2C58.050694&z=19)
+
+2026-12-26 · Junction map shows route, selected viewer returned image unavailable
+
+Look for westbound sightline on left
+
+### WEB-25 · Q05 · P1 · [2GIS](https://2gis.ru/tavda/search/Lenina%2040/geo/65.25847%2C58.05049?m=65.25847%2C58.05049%2F18)
+
+2026-12-26 · Forbidden
+
+Check facade photos for 40 Lenina
+
+### WEB-26 · Q05 · P1 · [Yandex Mirrors](https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.258685%2C58.050950&z=18)
+
+2026-12-26 · Westbound map limited
+
+Check date and view to south from Lenina
+
+### WEB-27 · Q05 · P1 · [Panoramax](https://api.panoramax.xyz/api/search?bbox=65.2574,58.0501,65.2599,58.0512&limit=4)
+
+2026-12-26 · No features returned in the frontage box
+
+Check for later additions.
+
+### WEB-28 · Q05 · P1 · [KartaView](https://api.openstreetcam.org/2.0/photo/?lat=58.05075&lng=65.25868&radius=90&itemsPerPage=4)
+
+2026-12-26 · SSL connection failed
+
+Check public coverage on Lenina.
+
+### WEB-29 · Q18 · P1 · [Google Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.05094%2C65.25778&heading=17&pitch=6&fov=85)
+
+2026-12-26 · No street image at selected pin.
+
+Recheck coverage on Lenina.
+
+### WEB-30 · Q18 · P1 · [Google Maps](https://www.google.com/maps/@58.05096,65.25750,3a,80y,52h,95t/data=!3m1!1e3?hl=en)
+
+2026-12-26 · Satellite redirected to 55 instead of street imagery.
+
+Seek west facade photo.
+
+### WEB-31 · Q36 · P1 · [Google Street View](https://www.google.com/maps/@?api=1&map_action=pano&pano=yNuTTfGGf8JuqQ9sJj-ziA&heading=156&pitch=-5&fov=49&hl=en)
+
+2026-12-26 · First direct Maps link returned unavailable in headless Chrome.
+
+Recheck public coverage at the junction and along each approach.
+
+### WEB-32 · Q36 · P1 · [Google Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.05079,65.26904&heading=278&pitch=-2&fov=44&hl=en)
+
+2026-12-26 · Image stayed black in the available viewing interval.
+
+Seek a clearer corridor view if accessible.
+
+### WEB-33 · Q16 · P1 · [Cian](https://hmao.cian.ru/dom/sverdlovskaya-oblast-tavda-ulica-lenina-dom-48-2430562/)
+
+2026-12-26 · CAPTCHA, no image checked
+
+Look for dated courtyard and rear views of 48 Lenina.
+
+### WEB-34 · Q16 · P1 · [Yandex Mirrors](https://yandex.ru/maps/20685/tavda/?l=mrc&lang=en_US&ll=65.263980%2C58.049560&mrc%5Bid%5D=3169249818&mrc%5BsegmentIndex%5D=15&z=18)
+
+2026-12-26 · 10 October 2026 frame viewed from map. Direct replay limited.
+
+Check closer westbound frame at 48 and eastbound return when available.
+
+### WEB-35 · Q16 · P1 · [Housing listing](https://ekaterinburg.n1.ru/view/120759562/)
+
+2026-12-26 · Unavailable via web reviewer, facade not confirmed
+
+Look for rear and east end photos. Exclude private material.
+
+### WEB-36 · Q16 · P1 · [Housing listing](https://ekb.cian.ru/sale/flat/333423217/)
+
+2026-12-26 · CAPTCHA, no image checked
+
+Look for rear and east end photos. Exclude private material.
+
+### WEB-37 · Q33 · P1 · [Google Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.042906,65.26686&heading=17&pitch=6&fov=80)
+
+2026-12-26 · No image at requested coordinate
+
+Try nearby blue line
+
+### WEB-38 · Q33 · P1 · [Yandex Maps](https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.267053%2C58.042904&mrc%5Bid%5D=2996865369&mrc%5BsegmentIndex%5D=100&z=19)
+
+2026-12-26 · New session limited. Prior frame 2996865369 looks past 99.
+
+Inspect preceding westbound photos for No. 99
+
+### WEB-39 · Q33 · P1 · [Google Maps](https://www.google.com/maps/@58.0428604,65.2668689,3a,92y,8h,93t/data=!3m5!1e1!3m3!1seIjbbst7ytVUS0qoYg76EA!2e0?hl=en)
+
+2026-12-26 · Black viewport then map on direct link
+
+Check coverage from west or Srednyaya
+
+### WEB-40 · Q33 · P1 · [Google Maps](https://www.google.com/maps/@58.0428862,65.2667032,3a,75y,340.72h,90t/data=!3m5!1e1!3m3!1sKH_bn9RryJMCWYmdjo0v2w!2e0)
+
+2026-12-26 · No Street View imagery displayed
+
+Check west side from Srednyaya
+
+### WEB-41 · Q33 · P1 · [Google Maps](https://www.google.com/maps/@58.0432081,65.2667421,3a,75y,173.75h,90t/data=!3m5!1e1!3m3!1sQY7Rs3yCnGPmOr9-jRoO2Q!2e0)
+
+2026-12-26 · Side street did not display imagery
+
+Recheck 99 from Srednyaya before modeling it
+
+### WEB-42 · Q33 · P1 · [Yandex Maps](https://yandex.com/maps/org/notarius_nikitina/139428887912/)
+
+2026-12-26 · Gallery unreviewed. Listing moved, image location and date unconfirmed.
+
+Check for exterior photos matching eight entrances before use
+
+### WEB-43 · Q35 · P1 · [Google Street View](https://www.google.com/maps/@?api=1&map_action=pano&pano=XvNakm56Iz0e1CR0_SKJ2w&heading=310)
+
+2026-12-26 · First frame black, retry loaded. East concealed by foliage or earlier season.
+
+Review corner vegetation and side wall
+
+### WEB-44 · Q35 · P1 · [Google Street View](https://www.google.com/maps/@?api=1&map_action=pano&pano=gRaHC6E-e-kXFUF_n3dpSQ&heading=43)
+
+2026-12-26 · First frame black, retry loaded. East concealed by foliage or earlier season.
+
+Review corner vegetation and side wall
+
+### WEB-45 · Q02 · P1 · [OpenStreetMap](https://www.openstreetmap.org/way/274846205)
+
+2026-12-26 · Web reader inaccessible, local district extraction used
+
+Compare current tags with district strip before any source update
+
+### WEB-46 · Q02 · P1 · [Yandex Mirrors](https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=1593141438&mrc%5BsegmentIndex%5D=99&z=18)
+
+2026-12-26 · Limited response
+
+See existing GROUND59 observations, check extent of east steel
+
+### WEB-47 · Q02 · P1 · [Yandex Mirrors](https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=1593141251&mrc%5BsegmentIndex%5D=98&z=18)
+
+2026-12-26 · Limited response
+
+See existing GROUND59 observations, check extent of east steel
+
+### WEB-48 · Q02 · P1 · [OpenStreetMap](https://www.openstreetmap.org/way/274846200)
+
+2026-12-26 · Search connector cannot load way. Frozen OSM extraction available.
+
+Compare live address tags and fixme with district capture.
+
+### WEB-49 · Q02 · P1 · [OpenStreetMap](https://www.openstreetmap.org/way/274846201)
+
+2026-12-26 · Search connector cannot load way. Frozen OSM extraction available.
+
+Compare live address tags and fixme with district capture.
+
+### WEB-50 · Q02 · P1 · [Yandex Mirrors](https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=1593141443&mrc%5BsegmentIndex%5D=101&z=18)
+
+2026-12-26 · Service returned limited. Prior frame observation available in GROUND59.
+
+Check 11 June 2024 hedge and garage.

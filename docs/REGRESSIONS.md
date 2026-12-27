@@ -54,3 +54,13 @@ Use `python tools/verify.py --final` for the geometry portion only. This tests t
 | MAP-15 | Q01.15, rear view from (−1125.6,38.53,−195.4) | T12 and T15 leaf-only studies were suspended above the surface. Isolate unsupported volumes in the explicitly labeled diagnostic state and exclude them from ordinary walking. | PASS for isolation and rollback, BLOCKED for ground supports and stem identity. |
 | MAP-16 | Q06 approaches 274846137 and 274900707 | Six hits are stair risers. Six additional hits intersect the side fence, with no evidence for cutting an opening. | BLOCKED at 35 Kalinina. PASS for reproducing all 119 diagnostic predictions, including two retained detail contacts. |
 | MAP-17 | Q01.15, Survey · Full district | Camera Y 1590 exceeded the 1500 m far range. Use Y 1400 and VFOV 54°. | PASS, [all 24 tiles visible](District15/captures/MergedDistrict.png). |
+
+## 2026-12-27 · Q01.18 · c25ce93 with e555fe9
+
+Windows desktop, Unity 6000.3.30f1 compiler and URP 17.3.0. See [closeout](District18/Closeout.md). Geometry checks ran with `python tools/verify.py --final`. The previous district Play run predates the interior merge.
+
+- PASS MAP-04/05/09/10/14 for road coverage, 0.09 m door error, outward school faces, six closed outward car bodies and all 38 terrain joins. Combined Player visuals remain unverified.
+- BLOCKED MAP-01/02/03/06/07/08/11/13/17 for fresh combined runtime checks. The editor and player C# configurations compile. The offline checks cover 40 footprints, the sign glyphs and 164 shared exits. They do not replay controls, the complete walking route, camera visibility or build startup.
+- BLOCKED MAP-12/15/16 for individual foliage evidence, support geometry and fence contacts at 35 Kalinina. Retain the diagnostic states and collision holds.
+- MAP-18 · K65 stopped the draft export at texture 607ceb49281719a368af424e. The packer assumed PNG. Preserve PNG for cutout albedo, allow verified JPEG on other channels and select the matching browser MIME type. PASS after re-export. All 14 models decoded offline, including 90,064 triangles at K65.
+- MAP-19 · The 57 Kirova comparison implied two dates. Both images use June 2024. The labels now distinguish previous and detailed models. PASS for the saved camera pair and revised labels. Fence details at 59 remain interpretive.

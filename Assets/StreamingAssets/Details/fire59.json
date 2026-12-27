@@ -1,0 +1,395 @@
+{
+ "id": "K59-274846205",
+ "address": "59 Kirova Street, Tavda",
+ "epoch": "2019-06",
+ "world_xyz": [
+  -1125.861369475,
+  36.99900817871094,
+  -166.65919267499999
+ ],
+ "front_eye": [
+  -1134.969583008148,
+  38.719008178710936,
+  -144.50382884962846
+ ],
+ "target": [
+  -1128.3318843146808,
+  40.17800817871094,
+  -162.32077494189545
+ ],
+ "cell": "Q02",
+ "replaces": 274846205,
+ "frame": 1,
+ "glb": {
+  "file": "K59-274846205.bytes",
+  "vertices": 225863,
+  "triangles": 120381,
+  "materials": [
+   {
+    "name": "K59 Foot",
+    "albedo": "f5027adb3d429aff1d2b4af3.bytes",
+    "normal": "ce00d23881e7f207bcfbf40f.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.8399999737739563,
+    "both": false,
+    "leaf": false,
+    "indices": 2700
+   },
+   {
+    "name": "K59 Smoke",
+    "albedo": "a9c44482ac002d3fb1bc5a9d.bytes",
+    "normal": "931f5615f477750128ede708.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.8700000047683716,
+    "both": false,
+    "leaf": false,
+    "indices": 6960
+   },
+   {
+    "name": "K59 Plank",
+    "albedo": "5ce8471b9209cb7d1009c866.bytes",
+    "normal": "de3b92a7c558f599734f0fc4.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.8700000047683716,
+    "both": false,
+    "leaf": false,
+    "indices": 9024
+   },
+   {
+    "name": "K59 Coal",
+    "albedo": "513b735d776475a7d6f3ee92.bytes",
+    "normal": "82eec1d1477d9c068795fb7b.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.8700000047683716,
+    "both": false,
+    "leaf": false,
+    "indices": 5280
+   },
+   {
+    "name": "K59 End",
+    "albedo": "b6e20377076df9a3be030d3e.bytes",
+    "normal": "a63747d47cc4cdcff6aa48d9.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.8700000047683716,
+    "both": false,
+    "leaf": false,
+    "indices": 1440
+   },
+   {
+    "name": "K59 Ash",
+    "albedo": "8407b504af4a52057d83b15c.bytes",
+    "normal": "3398c470400eb975f5f80682.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.8700000047683716,
+    "both": false,
+    "leaf": false,
+    "indices": 3528
+   },
+   {
+    "name": "K59 Pine",
+    "albedo": "d775f6a4c3c9b65127e23c06.bytes",
+    "normal": "df838c22482c967426169042.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.8700000047683716,
+    "both": false,
+    "leaf": false,
+    "indices": 444
+   },
+   {
+    "name": "K59 Paint",
+    "albedo": "d5382ade32f25bd71e2273f0.bytes",
+    "normal": "3c9a39467c99c7e2ef3b03b3.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.6299999952316284,
+    "both": false,
+    "leaf": false,
+    "indices": 3540
+   },
+   {
+    "name": "K59 Glass",
+    "albedo": "f3a531130c1f31d8886cdb87.bytes",
+    "normal": "fafb69160da37cf3955e9590.bytes",
+    "cutoff": 0,
+    "metallic": 0.2199999988079071,
+    "rough": 0.3199999928474426,
+    "both": false,
+    "leaf": false,
+    "indices": 108
+   },
+   {
+    "name": "K59 Seam",
+    "albedo": "451db6c60abb02a63c93f8ff.bytes",
+    "normal": "2fd748f61d93f797d5529050.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.8899999856948853,
+    "both": false,
+    "leaf": false,
+    "indices": 72
+   },
+   {
+    "name": "K59 Slate",
+    "albedo": "20686834fb2aa310f09f7bed.bytes",
+    "normal": "5ffbe960bcbdc11eac8460a8.bytes",
+    "cutoff": 0,
+    "metallic": 0.38999998569488525,
+    "rough": 0.6499999761581421,
+    "both": false,
+    "leaf": false,
+    "indices": 2628
+   },
+   {
+    "name": "K59 Clay",
+    "albedo": "3f4e5d8e8ebfb4989a752618.bytes",
+    "normal": "ce00d23881e7f207bcfbf40f.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.8399999737739563,
+    "both": false,
+    "leaf": false,
+    "indices": 47664
+   },
+   {
+    "name": "K59 Iron",
+    "albedo": "876be834496bf89a0d9def53.bytes",
+    "normal": "350b4e51a25b3d90bf3bc7a3.bytes",
+    "cutoff": 0,
+    "metallic": 0.6499999761581421,
+    "rough": 0.4699999988079071,
+    "both": false,
+    "leaf": false,
+    "indices": 3132
+   },
+   {
+    "name": "K59 Fibre",
+    "albedo": "15869e006de734d3dbc07f72.bytes",
+    "normal": "e24370bc3913deb8b3ab3cdb.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.8700000047683716,
+    "both": false,
+    "leaf": false,
+    "indices": 936
+   },
+   {
+    "name": "K59 Stone",
+    "albedo": "193bc2b88102d5461d317a47.bytes",
+    "normal": "ce00d23881e7f207bcfbf40f.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.8399999737739563,
+    "both": false,
+    "leaf": false,
+    "indices": 7632
+   },
+   {
+    "name": "K59 Silver",
+    "albedo": "f6fe2b637a2d9bbd683e169f.bytes",
+    "normal": "90045ae89e9809a97f046de5.bytes",
+    "cutoff": 0,
+    "metallic": 0.3199999928474426,
+    "rough": 0.5600000023841858,
+    "both": false,
+    "leaf": false,
+    "indices": 2124
+   },
+   {
+    "name": "K59 Oxide",
+    "albedo": "217cb0172552801e82418525.bytes",
+    "normal": "695da2b694652204cc2f7473.bytes",
+    "cutoff": 0,
+    "metallic": 0.5099999904632568,
+    "rough": 0.6899999976158142,
+    "both": false,
+    "leaf": false,
+    "indices": 1140
+   },
+   {
+    "name": "K59 Steel",
+    "albedo": "ab6b95acdab45f26feddfff2.bytes",
+    "normal": "54b1a861126bf93437f2e62c.bytes",
+    "cutoff": 0,
+    "metallic": 0.27000001072883606,
+    "rough": 0.5699999928474426,
+    "both": false,
+    "leaf": false,
+    "indices": 672
+   },
+   {
+    "name": "K59 Cast",
+    "albedo": "8d6b9ea6c28a858e58759c6e.bytes",
+    "normal": "ce00d23881e7f207bcfbf40f.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.8399999737739563,
+    "both": false,
+    "leaf": false,
+    "indices": 15840
+   },
+   {
+    "name": "K59 Lime",
+    "albedo": "9bcc7e648918eeeea2f8f030.bytes",
+    "normal": "fec536756e68c9d02c4d7f26.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.8399999737739563,
+    "both": false,
+    "leaf": false,
+    "indices": 118776
+   },
+   {
+    "name": "K59 Lawn",
+    "albedo": "82bdc63532a761e4e700231a.bytes",
+    "normal": "6aa2752a506a29e5d119b9dc.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.8999999761581421,
+    "both": false,
+    "leaf": false,
+    "indices": 93
+   },
+   {
+    "name": "K59 Apron",
+    "albedo": "eadb5d071b72c3cfbe9bd50f.bytes",
+    "normal": "9a459fa164c3a5615b811308.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.8799999952316284,
+    "both": false,
+    "leaf": false,
+    "indices": 72
+   },
+   {
+    "name": "K59 Earth",
+    "albedo": "a0a79be1a6f29fdcf40e1a7f.bytes",
+    "normal": "adf98e9174dfcc2f0a2f3885.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.949999988079071,
+    "both": false,
+    "leaf": false,
+    "indices": 69
+   },
+   {
+    "name": "K59 Meadow",
+    "albedo": "1dc9541f9ee0a0cc0b665f63.bytes",
+    "normal": "4a49438d79c4c19ad2808a38.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.9399999976158142,
+    "both": false,
+    "leaf": false,
+    "indices": 36
+   },
+   {
+    "name": "K59 ShadowGrass",
+    "albedo": "9a10b5e6388c20f4d3545823.bytes",
+    "normal": "7036e0eeb1a90e223c6b9227.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.8399999737739563,
+    "both": true,
+    "leaf": false,
+    "indices": 31023
+   },
+   {
+    "name": "K59 Sedge",
+    "albedo": "e447d7f6e27b700c70467bc6.bytes",
+    "normal": "7036e0eeb1a90e223c6b9227.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.8399999737739563,
+    "both": true,
+    "leaf": false,
+    "indices": 63207
+   },
+   {
+    "name": "K59 Dry",
+    "albedo": "9644f3fbf8a203f8c1261295.bytes",
+    "normal": "7036e0eeb1a90e223c6b9227.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.8399999737739563,
+    "both": true,
+    "leaf": false,
+    "indices": 30267
+   },
+   {
+    "name": "K59 Bark",
+    "albedo": "15ce9c49d79fa548d01ec15e.bytes",
+    "normal": "88634b75aef48f909330288c.bytes",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 0.8799999952316284,
+    "both": false,
+    "leaf": false,
+    "indices": 912
+   },
+   {
+    "name": "K59 Leaf",
+    "albedo": "e67a16270118453a510a68fa.bytes",
+    "normal": "e0aab3b5fb2a4bc8efd5cd3a.bytes",
+    "cutoff": 0.46,
+    "metallic": 0,
+    "rough": 0.7599999904632568,
+    "both": true,
+    "leaf": true,
+    "indices": 1824
+   }
+  ],
+  "low": [
+   -14.58913516998291,
+   -0.4657222032546997,
+   -37.7327995300293
+  ],
+  "high": [
+   15.286638259887695,
+   7.4829230308532715,
+   14.920244216918945
+  ],
+  "source": "05eb140e12a210017f741f1a69ecd8702f6190eb960a96cb76d92b5637196d58",
+  "sha256": "3779e9a90aaeb3090baaa9df13ca9dc54e54d7943ff34b4549f2032dea447240",
+  "degenerate": 0,
+  "opposed": 0
+ },
+ "collision": {
+  "file": "K59-274846205-solid.bytes",
+  "vertices": 2448,
+  "triangles": 1224,
+  "materials": [
+   {
+    "name": "Collision",
+    "albedo": "",
+    "normal": "",
+    "cutoff": 0,
+    "metallic": 0,
+    "rough": 1,
+    "both": false,
+    "leaf": false,
+    "indices": 3672
+   }
+  ],
+  "low": [
+   -13.604473114013672,
+   -0.4657222032546997,
+   -6.104247093200684
+  ],
+  "high": [
+   9.645959854125977,
+   7.437411308288574,
+   9.94249439239502
+  ],
+  "source": "43d3e96e45d4fa4efb147a71e183e4657eb46b3bab5aaf9e0c0f5303aa195d24",
+  "sha256": "a415f66f1a9347d31d264b011f6d43a97a4c27a72573ed9bf62dcf106e442489",
+  "degenerate": 0,
+  "opposed": 0
+ }
+}

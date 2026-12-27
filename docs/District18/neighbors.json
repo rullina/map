@@ -1,0 +1,25 @@
+{
+  "source": "Q01.15 Kirova/row.bytes",
+  "replace": "274846201",
+  "prior_triangles": 137362,
+  "prior_solids": 12,
+  "neighbors": {
+    "274846200": {
+      "min_solid_plan_distance_m": 0.007029242645224088,
+      "nearest_pair": [
+        "05 Boundary and wood stack / Split timber post / Log",
+        "S.Garage canopy"
+      ],
+      "touching_projected_hulls": []
+    },
+    "274846205": {
+      "min_solid_plan_distance_m": 0.047102428601836416,
+      "nearest_pair": [
+        "05 Ornamental street boundary / Pier / Ash",
+        "S.F3 East screen"
+      ],
+      "touching_projected_hulls": []
+    }
+  },
+  "restriction": "Component plan hulls. Shared 59 short panel belongs to 59. No tested activation or dormant fallback."
+}

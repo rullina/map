@@ -1,0 +1,30 @@
+parent,id,group,source,epoch,local_u_v_m,review
+144903977,F01,01-05,OSM+Direct,2018-07,"[-7 to 7] x [-4.182 to 4.182]",Wall shell anchored to four OSM corners. Level foundation sunk into walk mesh
+144903977,F02,06,Back+I24,2018-07,"v 4.182",Rear occluded. Closed material continuation provisional
+144903977,F03,07,East2,2018-07,"7 0.53",Blue side door with barred transom. Bottom and operability unknown
+144903977,F04,08,NW2+Side,2018-07,"-7 -0.8",West advertising field. Later banner content excluded
+144903977,F05,10-12,Direct+Detail,2018-07,"centers -4.02 and 4.005 at -4.18",Recessed six-pane shop displays. West header yellow with address plate. Graphics withheld
+144903977,F06,13-15,Direct+Detail+NE,2018-07,"0 -5.34",Enclosed shallow projecting vestibule. Barrel hood. Closed opaque unequal leaves. Handle and notice field
+144903977,F07,16-19,Direct+NE+Side+I24,2018-07,"pipe 2.45 -0.16",Three blue courses. Pale center and fall assumed. Pipe depth and back edge uncertain
+144903977,Y01,20,Detail+NE,2018-07,"0 -7.495",Short lower step within 3.66 m landing width. Narrower clear two-step approach
+144903977,Y02,21,Direct+NE+NW2+I24,2018-07,"cuts.json",Open granular forecourt. No marked stalls established. Road contact reserved for lead
+144903977,Y03,22,Direct+Detail,2018-07,"-7.58 -6.57",West terminal upright. No globe resolved
+144903977,Y04,22,Direct+Detail,2018-07,"-4.79 -6.57",West intact opal globe
+144903977,Y05,22,Direct+Detail,2018-07,"-2.01 -6.57",West inner post. Small pale fitting. Globe unresolved
+144903977,Y06,22,Direct+Detail,2018-07,"2.01 -6.57",East inner intact opal globe
+144903977,Y07,22,Direct+NE,2018-07,"4.79 -6.57",East intact opal globe
+144903977,Y08,22,Direct+NE,2018-07,"7.58 -6.57",East terminal upright. No globe resolved
+144903977,Y09,23,NE+Detail,2018-07,"-2.224 -6.787",West angular bin
+144903977,Y10,23,NE+Detail,2018-07,"2.224 -6.787",East angular bin
+144903977,Y11,24,East2,2018-07,"7.04 to 10.49 at -4.157",Gray ribbed transverse screen. Gate extent unknown
+144903977,Y12,24,East2,2018-07,"10.516 from -4.124 to -0.135",Gray screen return. End estimated
+144903977,Y13,25,NW2+West+Side,2018-07,"-7.05 to -11 at -4.19",Ornamental west frontal return
+144903977,Y14,25,NW2+Side,2018-07,"-11 from -4.19 to 4.08",Iron side rail stopped before adjacent brick gate
+144903977,Y15,26,NW2+Side,2018-07,"u near -10.3 v -0.48 to 2.47",Merged low greenery. Four modeling patches. Exact 2018 extent and count unresolved
+144903977,Y16,27,Direct+Detail,2018-07,"u -6.57 to 6.01 near v -6.27",Weed bands with clear central passage. Stem count unknown
+144903977,Y17,28,NW2+West,2018-07,"-11.54 3.072 and -10.272 3.545",Braced support. Height fittings and exact base position tentative. Wire destinations unknown
+144903977,H01,omitted,NW2+Side,unknown,"west beyond strip",Unresolved overlapping canopy. No isolated supported tree base here
+144903977,H02,omitted,I24,2024-09,"aerial 570 1054",Possible light vehicle-like object. Status and identity unknown
+144903977,H03,omitted,I24,2024-09,"aerial 575 1068",Second uncertain object. Later date excluded
+144903977,H04,omitted,Back+I24,unknown,"rear and screened side",Garden unresolved. Visible apron and strip lack identifiable beds
+144903977,H05,omitted,NW2+West+Back,unknown,"road and neighboring frontage",Exclude signs loose rubble neighboring gates and drainage pending independent registration

@@ -1,0 +1,365 @@
+{
+  "visual": {
+    "glb": "05eb140e12a210017f741f1a69ecd8702f6190eb960a96cb76d92b5637196d58",
+    "nodes": 49,
+    "triangles": 120381,
+    "vertices": 225863,
+    "materials": 29,
+    "embedded_verified": 58,
+    "masks": [
+      "Leaf"
+    ],
+    "zero_area": {},
+    "reversed_or_zero_normals": {},
+    "zero_uv_area": {},
+    "world_bounds": [
+      [
+        -1140.4505046449829,
+        36.53328597545624,
+        -204.39199220502928
+      ],
+      [
+        -1110.5747312151123,
+        44.48193120956421,
+        -151.73894845808104
+      ]
+    ],
+    "road_edge_clearance_m": 2.661107068395019,
+    "north_margin_m": 1.6080077949707174
+  },
+  "collision": {
+    "glb": "43d3e96e45d4fa4efb147a71e183e4657eb46b3bab5aaf9e0c0f5303aa195d24",
+    "nodes": 26,
+    "triangles": 1224,
+    "vertices": 2448,
+    "materials": 1,
+    "embedded_verified": 2,
+    "masks": [],
+    "zero_area": {},
+    "reversed_or_zero_normals": {},
+    "zero_uv_area": {},
+    "world_bounds": [
+      [
+        -1139.4658425890136,
+        36.53328597545624,
+        -172.76343976820067
+      ],
+      [
+        -1116.215409620874,
+        44.43641948699951,
+        -156.71669828260497
+      ]
+    ],
+    "road_edge_clearance_m": 8.600550489814507,
+    "north_margin_m": 33.23656023179933
+  },
+  "tangent_dot_normal": {
+    "K59-274846205.glb": 0.00013554096221923828,
+    "K59-274846205-solid.glb": 9.462237358093262e-05
+  },
+  "topology": {
+    "components": 3549,
+    "unbalanced_edges_or_nonpositive_volume": {},
+    "exceptions": "Terrain-aligned draped surfaces 40-46. Two-sided foliage and blades 50-51."
+  },
+  "tests": {
+    "West": {
+      "closed_hits": 160,
+      "clear_paths_with_leaves_hidden": 160,
+      "nominal_width": 2.619999999999999
+    },
+    "Garage": {
+      "closed_hits": 160,
+      "clear_paths_with_leaves_hidden": 160,
+      "nominal_width": 3.2600000000000007
+    },
+    "panel0": 3,
+    "panel1": 3,
+    "panel2": 3,
+    "panel3": 3,
+    "panel4": 3,
+    "panel5": 3,
+    "panel6": 3,
+    "legacy -9.156": {
+      "S.West leaves": 7.018
+    },
+    "legacy -7.846": {
+      "S.West leaves": 7.018
+    },
+    "legacy -5.395": {
+      "S.West wing": 7.043,
+      "S.Panel 1": 3.302
+    },
+    "legacy 4.155": {
+      "S.Panel 6": 3.302
+    },
+    "legacy 6.8": {
+      "S.Garage leaves": 6.9355
+    },
+    "(0, 1.44)": {
+      "solid": {
+        "S.Wall body": 0.862
+      },
+      "visual": {
+        "01 Backing | body": 0.862,
+        "02 Corner logs | exposed faces": 0.8087
+      }
+    },
+    "(2.45, 1.56)": {
+      "solid": {
+        "S.Infill": 0.978
+      },
+      "visual": {
+        "04 Lower casement east": 1.0415
+      }
+    },
+    "(-2.512, 1.45)": {
+      "solid": {
+        "S.Infill": 0.8475
+      },
+      "visual": {
+        "04 Lower casement west": 0.8475
+      }
+    },
+    "(0.04, 4.752)": {
+      "solid": {},
+      "visual": {}
+    },
+    "(-1.359, 4.96)": {
+      "solid": {},
+      "visual": {}
+    },
+    "(3.181, 3.71)": {
+      "solid": {},
+      "visual": {}
+    },
+    "(2.105, 4.666)": {
+      "solid": {
+        "S.Upper brick": 0.7135
+      },
+      "visual": {
+        "07 Salvaged brick face | stepped losses": 0.722,
+        "08 Broken upper shoulders": 0.772
+      }
+    },
+    "(-7.851, 1.12)": {
+      "solid": {
+        "S.West leaves": 0.779
+      },
+      "visual": {
+        "21 West right": 0.798
+      }
+    },
+    "front_drive_gap": {}
+  },
+  "lowest_vertex_over_grade_m": {
+    "31 Garage | west leaf": 0.052,
+    "32 Garage | east leaf": 0.052,
+    "21 West left": 0.13832,
+    "21 West right": 0.05655,
+    "18 Piers | shared west": -0.19831,
+    "40 Verge | meadow": 0.013,
+    "41 Two worn tracks | west drive": 0.017,
+    "42 Rear green | use unknown": 0.016,
+    "43 Diagonal trace | date and surface uncertain": 0.024,
+    "44 Court | provisional": 0.015,
+    "S.Flanks": -0.28,
+    "S.Wall rear provisional": -0.21,
+    "S.Wall body": -0.31,
+    "S.Garage masonry": -0.185,
+    "S.Garage leaves": 0.052,
+    "S.Garage returns": -0.16,
+    "S.West jambs": -0.21452,
+    "S.West leaves": 0.0725,
+    "S.Garage rear estimate": -0.185,
+    "S.Panel 0": -0.14784,
+    "S.Panel 1": -0.15,
+    "S.Panel 2": -0.15,
+    "S.Panel 3": -0.15,
+    "S.Panel 4": -0.15,
+    "S.Panel 5": -0.15,
+    "S.Panel 6": -0.15,
+    "S.Piers": -0.2022
+  },
+  "native_road_clearance_m": {
+    "visual": {
+      "road_shoulder": 2.0111068519860544,
+      "paving_asphalt": 2.6611066696339414,
+      "sidewalk_grey": 23.13009098595505
+    },
+    "solid": {
+      "road_shoulder": 7.950551310586202,
+      "paving_asphalt": 8.600551121190426,
+      "sidewalk_grey": 29.1025983109826
+    }
+  },
+  "nearest_projected_colliders_m": {
+    "274846201": [
+      0.31286240749655453,
+      "S.Piers",
+      "5306 Garden and hedge / Fence uprights / Log"
+    ],
+    "274846208": [
+      3.864870798327113,
+      "S.Lean roofs",
+      "3303 West run and gates / Gate stile / Iron"
+    ],
+    "new57": [
+      0.07507532783067128,
+      "S.Piers",
+      "S.F3 East screen"
+    ]
+  },
+  "neighbor57_hash": "e1fee6d9e55f65ce74f106afd76f1d7e30ef83b756c4546eaf81410975c57bf3",
+  "prior_2019_sha": "3dfeefe36d2d7dc29bd1432f81eb7d120e4343b3e898c1a990d2576e15a3b005",
+  "placement_sha256": "83ba8ecb14af7308efa38d559d4304716ef5f44ad075f7da057510a491d17619",
+  "blend_sha256": "1086d12687447d10689fb20e7fe28e0c7d1cfd3d2fa8a6443b2c8e26074eafa7",
+  "terrain_sha256": "8b2aaa5047f667cf9b7df48cd11fda382db0e8f3dccee87732e68ba5fb3d35d5",
+  "engine": "Not run",
+  "owner": "Pending",
+  "crosscheck": {
+    "slot": [
+      {
+        "utc": "2026-12-26T20:02:16.426426+00:00",
+        "cell": "K59",
+        "pid": 53240,
+        "event": "start",
+        "script": "build.py",
+        "queue_s": 0.0
+      },
+      {
+        "utc": "2026-12-26T20:02:18.528502+00:00",
+        "cell": "K59",
+        "pid": 53240,
+        "event": "closed",
+        "code": 0,
+        "seconds": 2.11
+      }
+    ],
+    "source_bounds_max_delta_m": 1.6904647281990037e-06,
+    "rear_hits_per_buffer": 36,
+    "front_open_rays_per_buffer": 17,
+    "roof_bearing_lines": 4,
+    "thin_groups": [
+      "51 Verge blades | height envelope",
+      "50 Tall shoots | west first panel"
+    ],
+    "front_eye_height_m": 1.72,
+    "stage_raw_sha256": "1da84df24111953fe9a8f24b10391d1df5447b4b1e435336b2985cd36007a81b"
+  },
+  "near_picket_render_gap_m": 0.01646922253878347,
+  "historical": {
+    "geometry": "District Details/historical-59.bytes",
+    "batches": 122,
+    "solid_batches": 19,
+    "triangles": 201062,
+    "old_peak": 7.999151214724179,
+    "new_peak": 7.4829230308532715,
+    "pose": "stationB",
+    "notes": "Old only orange, new only teal. Two-sided triangle coverage without scene or alpha test. No texture or acceptance comparison."
+  },
+  "west_seam": {
+    "before_visual": "b3e34dd3622c2720d78485ba574376129492f49fb00dc57ede7b340b3922c0d9",
+    "prior_overlap_m2": 0.000546893628190075,
+    "changed": [
+      "18 Piers | shared west/K59 Oxide"
+    ],
+    "unchanged": 175,
+    "same_solid_sha": true,
+    "after_distance_m": 0.01646922253878347
+  },
+  "previews": {
+    "front": {
+      "resolution": [
+        1248,
+        740
+      ],
+      "sha256": "010e836cfbae920f456a3fec297e97843dc5722cdfad191704d66161c702e0d2"
+    },
+    "stationB": {
+      "resolution": [
+        1360,
+        800
+      ],
+      "sha256": "3e16c47b5c59f790e11879c5a761834ad85070057e0119a09e0076c4b037eb6a"
+    },
+    "west": {
+      "resolution": [
+        1248,
+        740
+      ],
+      "sha256": "53a3bc8f35dd1ddd8984497c1b386c6ead14246337f177e6971380b11e24b227"
+    },
+    "side": {
+      "resolution": [
+        1248,
+        740
+      ],
+      "sha256": "9f505315a54eec1a1b3915588492c07e6d575fe7a62b247885d247dbd7260038"
+    },
+    "rear": {
+      "resolution": [
+        1248,
+        740
+      ],
+      "sha256": "7def6803641238278a69d6db6fe44dc5759c5943a00a42843d2bd60fbc2f07c9"
+    },
+    "back": {
+      "resolution": [
+        1248,
+        740
+      ],
+      "sha256": "79fd3dc1060b224a7ff4cf0fcaa4083ae4aec18c99b50b6a332bc2d807beee95"
+    },
+    "overhead": {
+      "resolution": [
+        788,
+        1116
+      ],
+      "sha256": "c7f4a7cd26c6c08dd95297da35befef12e354933f066409f270f655df90ceefb"
+    },
+    "precast": {
+      "resolution": [
+        1192,
+        650
+      ],
+      "sha256": "7aa920c77f1e245a4be55ae2a524821082cbe7cd7a0c88b14812ca4d9ce07098"
+    },
+    "entry": {
+      "resolution": [
+        1192,
+        650
+      ],
+      "sha256": "48a7c1f8bf4f80f78c2fcf47d5d81982af2118135c96e6a19718f850cceec687"
+    },
+    "court": {
+      "resolution": [
+        1456,
+        768
+      ],
+      "sha256": "10a75f0fe54b646233206488eb950e707bfe024df6b36304511ea596c70ab86d"
+    },
+    "yard": {
+      "resolution": [
+        1248,
+        740
+      ],
+      "sha256": "cbb3e1e1e4167063a5d3e1fc06c734cd5d53673b0d16cf9c411a63ca90b289b6"
+    },
+    "damage": {
+      "resolution": [
+        1360,
+        800
+      ],
+      "sha256": "4bb1fd4e7bb9f6ff92e772de1ae30d8f00873e614f4956e126a3f281f20fe18b"
+    },
+    "map12": {
+      "resolution": [
+        1248,
+        740
+      ],
+      "sha256": "a7bacec3de78100eb7ee70c4f61429c9e7a42943106107b2c59f9b84e2f540e9"
+    }
+  },
+  "review": "Local GLB and CPU review complete. Historical June 2019 only. House, yard and vegetable garden remain open for owner review."
+}

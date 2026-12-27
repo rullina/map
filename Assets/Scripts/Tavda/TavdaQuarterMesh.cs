@@ -108,16 +108,22 @@ namespace Tavda3D
                 mesh.SetTriangles(data.indices[i], i, false);
                 string key = data.names[i];
                 if (colliders && Solid(key)) physical.AddRange(data.indices[i]);
-                string cacheKey = "Q01M|" + key;
+                bool ground = name.EndsWith("_ground", StringComparison.Ordinal) || name == "q01_roads_seams_nw";
+                string cacheKey = (ground ? "ground|" : "Q01M|") + key;
                 if (!cache.TryGetValue(cacheKey, out var mat) || mat == null)
                 {
+                    mat = ground ? TavdaGround.Create(key) : null;
+                    if (mat)
+                    {
+                        cache[cacheKey] = mats[i] = mat;
+                        continue;
+                    }
                     string file = key.StartsWith("roof_") ? "roof_albedo.png" :
                         key == "paving_asphalt" || key == "sidewalk_grey" || key.Contains("concrete") ? "asphalt_albedo.png" :
                         key.Contains("road") || key == "unpaved_estimate" ? "soil_rock_albedo.png" :
                         key == "wall_brick_red" ? "wall_brick_albedo.png" :
                         key == "yard_green" || key == "yard_olive" || key == "yard_edge" ? "grass_ground_diff_1k.jpg" :
                         key.StartsWith("yard_") ? "soil_rock_albedo.png" :
-                        key == "terrain_grass" ? "grass_ground_diff_1k.jpg" :
                         key == "stadium_grass" ? "grass_albedo.png" : null;
                     Texture2D albedo = file != null && tri != null ? TavdaTextureLoader.LoadTexture(file) : null;
                     mat = new Material(albedo != null ? tri : lit) { name = "Q01_" + key };
@@ -128,13 +134,6 @@ namespace Tavda3D
                         mat.SetTexture("_BaseMap", albedo);
                         mat.SetFloat("_TileScale", key.Contains("road") ? .21f : .31f);
                         mat.SetFloat("_TexStrength", .35f);
-                        if (key=="terrain_grass")
-                        {
-                            mat.SetColor("_BaseColor", new Color(.675f,.79f,.53f,1));
-                            mat.SetFloat("_TileScale",1f / 2.51f);
-                            mat.SetFloat("_TexStrength",.935f);
-                            mat.SetFloat("_GrassVariation",1f);
-                        }
                     }
                     cache[cacheKey] = mat;
                 }
