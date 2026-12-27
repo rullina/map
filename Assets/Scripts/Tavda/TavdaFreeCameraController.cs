@@ -70,6 +70,19 @@ namespace Tavda3D
             return true;
         }
 
+        // Direct placement may jump between cells. G movement and the grade
+        // readout must also have continuous ground along the segment.
+        internal bool GroundAlong(Vector3 target, out float y) =>
+            GroundAt(target, out y) && TavdaWalk.GroundBetween(Ground, transform.position, target);
+
+        internal bool StepAlongGround(Vector3 target)
+        {
+            if (!FollowingGround || !GroundAlong(target, out float y)) return false;
+            target.y = y + EyeHeight;
+            transform.position = target;
+            return true;
+        }
+
         void DrawTerrainReadout()
         {
             if (Event.current.type != EventType.Repaint) return;
@@ -91,7 +104,7 @@ namespace Tavda3D
             Vector3 forward = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
             float y = p.y - EyeHeight;
             string drop = "Map edge within 50 m";
-            if (GroundAt(p + forward * 50f, out float ahead))
+            if (GroundAlong(p + forward * 50f, out float ahead))
             {
                 float diff = ahead - y;
                 drop = $"50 m ahead  {diff:+0.00;-0.00;0.00} m   ({diff * 2:+0.0;-0.0;0.0}%)";
@@ -190,7 +203,7 @@ namespace Tavda3D
             {
                 move.y = 0;
                 if (move.sqrMagnitude > 0)
-                    PlaceOnGround(transform.position + move.normalized * spd);
+                    StepAlongGround(transform.position + move.normalized * spd);
             }
             else transform.position += move * spd;
         }

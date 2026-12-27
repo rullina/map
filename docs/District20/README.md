@@ -37,7 +37,7 @@ Review [the planning Atlas](../../index.html), then rebuild [the separate Field 
 
 The desktop browser opened all 25 cells, selected the seven crossings, restored a District 20 walkthrough and rejected a mismatched route fingerprint. The historical sheet retained its 328 directions. The planning Atlas exported Q32 with an empty checklist. The separate Field Atlas passed its 29-model desktop replay and five-beacon flight. Its 41 ledger records include 26 inspections, one Unity source and 14 holds.
 
-The school entrance retained 4.300 m gate clearance and passed 1,374 sampled approaches per floor. The 24 tire contacts matched rendered gravel and the joined ground within 1 mm. The canopy geometry passed twice with identical vertices and indices. All 116 TVD1 shapes passed the material audit. The walking fixture passed 1,791 assertions on the projected district, including corner rejection. The Editor and Windows C# sources compiled using Unity 6000.3.30f1 references.
+The school entrance retained 4.300 m gate clearance and passed 1,374 sampled approaches per floor. The 24 tire contacts matched rendered gravel and the joined ground within 1 mm. The canopy geometry passed twice with identical vertices and indices. All 116 TVD1 shapes passed the material audit. The walking fixture passed 1,803 assertions on the projected district, including both directions of the ground camera and grade segments at Q13. The Editor and Windows C# sources compiled using Unity 6000.3.30f1 references.
 
 ## Native review still required
 

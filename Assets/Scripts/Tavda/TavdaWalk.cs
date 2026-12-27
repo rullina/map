@@ -104,7 +104,7 @@ namespace Tavda3D
         // A footprint narrower than a map cell needs only its corners for coverage.
         // Between two supported poses, a corner can still clip an unloaded cell
         // by crossing two adjacent grid lines in one resolved substep.
-        static bool GroundBetween(MeshCollider floor, Vector3 a, Vector3 b)
+        internal static bool GroundBetween(MeshCollider floor, Vector3 a, Vector3 b)
         {
             const double size = 300, originX = -469, originZ = 94; // map/cells.csv, world XZ
             double dx = (double)b.x - a.x, dz = (double)b.z - a.z;

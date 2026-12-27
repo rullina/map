@@ -29,3 +29,30 @@ PASS rim (-169.34009, 200.00000) retreat 0.4949 m
 PASS rim (-319.00000, 93.65991) retreat 0.4949 m
 PASS rim (-1200.00000, -206.34009) retreat 0.4949 m
 PASS 1791 offline walk assertions
+
+Ground camera and grade segments + existing cases, 25-cell grid
+PASS G segment checks for a 0.2 m step and two 50 m grades
+PASS 121 diagonal pairs in both directions (64 cuts, 57 clear)
+PASS 14 Q33/Q32 centerline legs (12 m each)
+PASS rim (-392.59909, 393.65991) retreat 0.4949 m
+PASS rim (-225.35771, 393.67584) retreat 0.1428 m
+PASS rim (-468.65991, 108.35977) retreat 0.4949 m
+PASS rim (-470.00000, 93.65991) retreat 0.4949 m
+PASS rim (-169.34009, 200.00000) retreat 0.4949 m
+PASS rim (-319.00000, 93.65991) retreat 0.4949 m
+PASS rim (-1200.00000, -206.34009) retreat 0.4949 m
+PASS 1290 offline walk assertions
+Ground camera and grade segments + existing cases, projected floor
+Projected floor SHA256 053f455f56633e875db79be2968176c9f232762c476f65a33e114475b4d38bcd
+PASS 513 projected floor footprints at 171 exits
+PASS G segment checks for a 0.2 m step and two 50 m grades
+PASS 121 diagonal pairs in both directions (64 cuts, 57 clear)
+PASS 14 Q33/Q32 centerline legs (12 m each)
+PASS rim (-392.59909, 393.65991) retreat 0.4949 m
+PASS rim (-225.35771, 393.67584) retreat 0.1428 m
+PASS rim (-468.65991, 108.35977) retreat 0.4949 m
+PASS rim (-470.00000, 93.65991) retreat 0.4949 m
+PASS rim (-169.34009, 200.00000) retreat 0.4949 m
+PASS rim (-319.00000, 93.65991) retreat 0.4949 m
+PASS rim (-1200.00000, -206.34009) retreat 0.4949 m
+PASS 1803 offline walk assertions

@@ -52,6 +52,24 @@ static class RimCheck
         Check(walk.Active, "Walk dropped");
     }
 
+    static void GroundMode()
+    {
+        // Probe the point camera and the 50 m grade line separately from
+        // the square footprint used in physical walking mode.
+        var ground = new MeshCollider();
+        var diagonal = At(1, 1).normalized;
+        foreach (var p in new[] { At(-469.1f, 93.95f), At(-490, 90), At(-440, 90) })
+        {
+            var end = p + diagonal * (p.z > 93 ? .2f : 50f);
+            bool clear = p.x > -469;
+            Check(Contains(p) && Contains(end), "Ground mode endpoints");
+            Check(Contains((p+end)*.5f) == clear, "Ground mode midpoint");
+            Check(TavdaWalk.GroundBetween(ground, p, end) == clear, "Ground mode forward");
+            Check(TavdaWalk.GroundBetween(ground, end, p) == clear, "Ground mode reverse");
+        }
+        Console.WriteLine("PASS G segment checks for a 0.2 m step and two 50 m grades");
+    }
+
     static void Cut()
     {
         // SW corner starts 20 mm west and 8 mm north of Q13's NE vertex.
@@ -212,6 +230,7 @@ static class RimCheck
                 Console.WriteLine("PASS 513 projected floor footprints at 171 exits");
             }
             Cut();
+            GroundMode();
             Diagonals();
             Approaches();
             Rims();
