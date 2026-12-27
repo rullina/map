@@ -4,7 +4,9 @@
 
 ## Readiness on 27 December 2026
 
-**Playable prototype.** The offline tour and Unity Play Mode catalogue are ready for desktop review. City integration remains at the research stage. Work stopped after the review pass. No new venues or registrations are in progress.
+**Playable prototype with placeholder art.** The offline tour and Unity Play Mode catalogue are ready for desktop review. The owner considers the current shapes too blocky for the finished city. The models use simple boxes and cylinders, approximate finishes and inspection lighting. Visual refinement is deferred. No venue has final art approval or a verified street connection.
+
+For the next art pass, start with one measured room. Compare the camera and proportions with dated photographs, refine furniture silhouettes and edges, then match material detail and lighting. Check the same view with the owner before applying the approach to other venues.
 
 | Check | Result | Interpretation |
 |---|---:|---|
