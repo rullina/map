@@ -14,7 +14,7 @@
 | Views checked in Chrome and Unity Play Mode | 105 / 105 | Start, collision and movement checks cover each partial view. They do not test an entire indoor route. |
 | Verified street entrances and complete measured interiors | 0 / 62 | No venue meets the 1:1 acceptance criteria. |
 
-The 105 views have independent origins. A detail such as a shelf can count as a view. No citywide completion percentage is available. The four withheld records are Domovoy, Invitro, Magnit at Kirova 109 and Monetka at Pavlika Morozova 6. The access log preserves 245 follow-ups. Of 32 specialist chats, 26 completed and six ended with an interruption. Only saved evidence and checked models count here.
+The 105 views have independent origins. A detail such as a shelf can count as a view. No citywide completion percentage is available. The four withheld records are Domovoy, Invitro, Magnit at Kirova 109 and Monetka at Pavlika Morozova 6. The [team handoff](HANDOFF.md) records all 32 reports, including six recovered after interruption. The access log preserves 273 follow-ups. The single-room study at Hotel No. 1 has an unresolved wall and furniture mismatch. Only saved evidence and checked models count here.
 
 If work resumes, first verify one continuous public route from a signed street entrance to an existing view. Record two measured spans, floor height and orientation, then test both directions in a desktop Player. Keep the venue provisional until the owner compares the matched photographs and accepts the result.
 

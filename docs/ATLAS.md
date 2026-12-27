@@ -59,6 +59,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Journal
 
+### E-37 · Q01 · 2026-12-27 · Interior team handoff
+
+32 reports received. 105 playable studies remain provisional. Recovered 28 access checks. Hotel No. 1 needs a layout comparison. No new acceptance. [Materials](../docs/Interiors/HANDOFF.md)
+
 ### E-36 · Q01 · 2026-12-27 · Citywide interior studies
 
 Playable prototype. 105 partial views at 62 of 325 listed venues. 39 candidate building matches. No verified street connections or complete 1:1 interiors. Use F6. Work paused. [Materials](../docs/Interiors/README.md)
