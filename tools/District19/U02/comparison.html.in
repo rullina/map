@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Tavda · Frame times</title>
+<style>
+:root{color-scheme:dark;--a:#9be8ca;--b:#f5ce8b;--p:#1a2421;--muted:#b6c4bd}
+*{box-sizing:border-box}body{margin:0;background:#121817;color:#f2f5ef;font:16px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{min-width:1000px;max-width:1530px;margin:0 auto;padding:32px 5vw}header,.controls,nav,.stats,legend{display:flex;align-items:center;gap:18px}
+header{justify-content:space-between;letter-spacing:.08em;font-size:14px}a{color:var(--a);text-underline-offset:4px}
+h1{font-size:42px;letter-spacing:-.04em;margin:24px 0 4px}p{color:var(--muted);max-width:96ch;margin:4px 0 22px}
+nav{gap:8px}.controls{justify-content:space-between;flex-wrap:wrap;padding:16px 0}
+button,select{cursor:pointer;color:inherit;border:1px solid #566963;border-radius:6px;background:var(--p);padding:9px 14px;font:inherit}
+button[aria-pressed=true]{color:#11231d;background:var(--a);border-color:var(--a)}
+button:hover,select:hover{border-color:#fff}table{border-spacing:0;width:100%;text-align:right}th,td{padding:11px 14px;border-bottom:1px solid #34453d}
+th{color:#dce6e0;background:#22312a;font-size:14px;position:sticky;top:0;z-index:1}td:first-child,th:first-child{text-align:left}
+td:nth-child(3),th:nth-child(3){width:126px;color:var(--a)}td:nth-child(4),th:nth-child(4){width:126px;color:var(--b)}
+td:last-child,th:last-child{width:142px}td:nth-child(2),th:nth-child(2){width:35%;text-align:left}
+td a{color:inherit;text-decoration:none}td a:hover{text-decoration:underline}small{display:block;color:var(--muted);font-size:12px}
+tr:hover td{background:#1d2824}.bar{height:8px;background:var(--a);border-radius:0 3px 3px 0}.bar+.bar{background:var(--b);margin-top:5px}
+.stats{gap:0;margin:22px 0 8px;border-block:1px solid #42564b}.stats div{flex:1;padding:16px 0}.stats b{display:block;font-size:24px;font-weight:600}
+.stats span{font-size:14px;color:var(--muted)}.stats i{font-style:normal;color:var(--a)}.stats em{font-style:normal;color:var(--b)}
+footer{margin:20px 0 34px;max-width:101ch;color:var(--muted)}:focus-visible{outline:2px solid white;outline-offset:4px}
+</style>
+<main>
+<header><strong>TAVDA 1:1 &nbsp; / &nbsp; DISTRICT 19</strong><a id="studio" href="Review.html" hidden>Back to camera review ↗</a></header>
+<h1>Where frames take longer</h1>
+<p>Compare the same @VIEWS@ views with contact shadows on and off. A shorter bar means less time. All pairs show on first and off second. <span id="help" hidden>Open a location to inspect its Windows camera render.</span></p>
+<div class="stats">@STATS@</div>
+<section class="controls">
+<nav aria-label="Wall time in milliseconds"><button aria-pressed="true">95th percentile</button><button aria-pressed="false">Median</button><button aria-pressed="false">First frame</button></nav>
+<label>Order &nbsp;<select><option value="on">Slowest with shadows</option><option value="diff">Largest difference</option><option value="index">Recorded route</option></select></label>
+</section>
+<table><thead><tr><th>View</th><th id="scale">Wall time</th><th>On · ms</th><th>Off · ms</th><th>On − off · ms</th></tr></thead><tbody></tbody></table>
+<footer><p id="note"></p>Windows x64 · D3D11 · 1600 × 900 window<br>
+First frames can include loading, selection and scheduling. Each steady distribution uses 300 intervals per view after eight initial and 60 settling intervals. The overview pools @COUNT@ steady intervals per pass. A difference can include cache effects and background work. No pass threshold was set.</footer>
+</main>
+<script>
+const data=@ROWS@,buttons=[...document.querySelectorAll('button')],sort=document.querySelector('select'),body=document.querySelector('tbody')
+const gallery=@GALLERY@
+for(const id of ['studio','help']) document.getElementById(id).hidden=!gallery
+let metric=0
+function update(){
+ const rows=data.map(([id,name,kind,on,off],index)=>({id,name,kind,a:on[metric],b:off[metric],index}))
+ const order=({on:x=>x.a,diff:x=>Math.abs(x.a-x.b),index:x=>-x.index})[sort.value]
+ const max=Math.max(...rows.flatMap(x=>[x.a,x.b]))
+ document.getElementById('scale').textContent='0 – '+max.toFixed(2)+' ms'
+ document.getElementById('note').textContent=['95% of steady intervals were at or below the shown time, rounded to hundredths of a millisecond.','Half the steady intervals were at or below the median, rounded to hundredths of a millisecond.','The first frame includes a view change. The first selection on the 63–67 Kirova row also loads its neighbors.'][metric]
+ body.replaceChildren()
+ for(const {id,name,kind,a,b} of rows.sort((u,v)=>order(v)-order(u))){
+  const tr=body.insertRow(),link=document.createElement(gallery?'a':'span'),sub=document.createElement('small')
+  link.textContent=gallery?name+' ↗':name
+  if(gallery){link.href='Player/'+id+'.png';link.target='_blank';link.rel='noopener'}
+  sub.textContent=kind
+  tr.insertCell().append(link,sub)
+  const bars=tr.insertCell()
+  for(const value of [a,b]){
+   const bar=document.createElement('div');bar.className='bar';bar.style.width=(value/max*100)+'%';bars.append(bar)
+  }
+  for(const value of [a,b,a-b])tr.insertCell().textContent=value.toFixed(2)
+ }
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===metric))
+}
+buttons.forEach((b,i)=>b.onclick=()=>{metric=i;update()})
+sort.onchange=update
+update()
+</script>
+</html>

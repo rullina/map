@@ -1,0 +1,36 @@
+frame,name,x_px,y_px,topic,observation_and_next_check
+Opening.png,59 Kirova,819,764,Verge,Tall grass forms a straight band across the foreground. Check the density and height against the June 2019 view before breaking up the edge.
+Later.png,59 Kirova,1381,658,Planting,Foliage in front of the dark gate has no visible stem. Check its support from the side and compare with June 2024 evidence.
+K53-274846187.png,53 Kirova,314,351,Tree crowns,The tree behind the left roof has solid polygonal faces. Check the nearby tree model at walking distance and match the branching to dated views.
+House57.png,57 Kirova,1202,737,Hedge and lawn,Grass tufts stop beside the hedge while the next strip is bare. Check where the ground cover changes in the June 2024 reference.
+K61-274846215.png,61 Kirova,477,666,Driveway,Two dark tracks stop well short of the road. Check the photographed wheel paths and feather the ends where wear fades.
+K63-274846219.png,63 Kirova,415,471,Metal fence,Rust spots repeat across adjoining corrugated panels. Check the panel sequence and vary the weathering where the reference supports it.
+K65-274846224.png,65 Kirova,630,809,Shoulder,A small notch interrupts the strip between gravel and lawn. Inspect it from both directions at walking height before adjusting the edge.
+K67-274846228.png,67 Kirova,1571,619,Neighboring lot,A pale strip under the red fence stands out from the lawn. Inspect the join with 69 Kirova from the street and inside each study.
+Q03-274846233.png,69 Kirova,1170,809,Front path,A sharply bounded pale strip meets the pickets. Verify its surface and alignment from dated photographs before changing either.
+Q14-274846259.png,81 Kirova,75,470,Conifers,"The left conifers have stacked, triangular crowns. Check the visible branches and gaps against dated photographs."
+Q33-128818913.png,107 Kirova,220,755,District boundary,The verge at 107 Kirova ends in open sky. Q32 lies across the cut. Match the measured border before extending the road and replay this camera.
+P31-274846129.png,31 Pushkina,1050,330,Tree crowns,Solid polygonal crowns rise above the roof. Match branch gaps and silhouettes to dated views.
+P31A-274846130.png,31A Pushkina,800,745,Verge,A straight seam divides two grass textures across the frontage. Check the photographed verge and blend only the continuous ground.
+P33-274846134.png,33 Pushkina,1550,620,Gate junction,A plain gray panel meets the more detailed wooden gate. Verify its finish and how the panels join.
+Q01-274846178.png,50 Pushkina,1190,690,Driveway,The driveway edge cuts into the grass in small steps. Check the gravel line and grass overlap from street level.
+Q01P-274846184.png,52 Pushkina,830,470,Paint wear,Paint chips recur in a pattern on the blue boards. Compare the boards with the facade photograph before varying the texture.
+Q06-129704237.png,60A 9 January,487,433,Tree crowns,A diamond-shaped crown sits next to detailed foliage. Check which model appears at this distance and compare its outline with dated views.
+Q23-274254813.png,19 Bazhova,1420,492,Branching,Several straight branches converge at one angular fork. Check branch thickness and fork heights against street photographs.
+Q15-273447653.png,63 Kalinina,216,875,Gravel,The shoulder tapers to a sharp point. Check the junction and blend worn gravel into the verge only where supported. The date is unknown.
+Q22-274846127.png,30 Kuybysheva,380,606,Wheel tracks,A diagonal seam crosses the grass near the tracks. Check the photographed boundary before adjusting the ground material.
+Q20-129176850.png,22 Lenina,795,650,Road edge,The asphalt meets the lawn in a hard line. Check gravel and wear along the street edge separately from the rear landing.
+Q16-128848227.png,48 Lenina,995,750,Entrance paving,A narrow grass seam interrupts the approach. Verify where the entrance paving meets the sidewalk before joining the surfaces.
+Q18-129302144.png,57 Lenina,170,540,Horizon,Grass meets open sky beside the house. Check neighboring coverage and dated silhouettes from this street angle.
+Q17-129176945.png,"67 Lenina, north block",550,600,Balcony glazing,Large panes read as nearly black across multiple floors. Check reflections at a second angle before adjusting glass or adding interior depth.
+Q35-129401382.png,77 Lenina,225,600,Tree base,Angular roots meet a flat patch of ground. Check how the root flare and soil meet from walking height.
+Q36-144903977.png,92A Maksima Gorkogo,800,755,Pavement,The lower third repeats the same mottled surface. Check the scale of wear and any repairs against street photographs.
+Q04-128848219.png,6 Proletarskaya,465,399,Windows,Dark vertical stripes repeat behind the glazing. Compare curtains and reflections from two directions.
+Q34-336079959.png,8 Srednyaya,1450,475,Background building,A plain beige block rises behind the gate. Verify the building and its visible walls before adding detail.
+WinterLight.png,December light,1041,600,Seasonal light,Low sunlight changes the shadows on the concrete panels. This is a solar study. Vegetation and ground cover retain the original state.
+RearSchool.png,Rear school facade,720,435,Upper wall,The wall over the lower roof is unbroken. Verify openings and finishes with a dated view from this side before modeling them.
+SchoolCars.png,School parking,916,550,Parked cars,"The six vehicles have simplified shells, flat glazing and little wheel detail. Check scale, tire contact and body profiles against dated evidence."
+Gate.png,School entrance,675,394,School sign,"The plaque uses stepped lettering. Check the actual letterforms, scale and mounting against a close photograph before refining the mesh."
+Interior.png,Interior study,1375,530,Cutaway,The stage room ends at an open side. This isolated study cannot establish a connection to the street or a walkable entrance.
+District.png,District overview,1182,557,Coverage,Buildings cluster near the center while outer roads cross sparse ground. The 24 connected cells have uneven coverage.
+Restored.png,Return to 59 Kirova,840,279,Light reset,"The restored roof, boards and panes match the first render byte for byte. This verifies the lighting reset. The date of the fire remains unknown."

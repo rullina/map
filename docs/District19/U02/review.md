@@ -13,6 +13,7 @@ $tools = 'tools/District19/U02'
 $run = (New-Item -ItemType Directory -Path ("../TavdaPerf-" + [guid]::NewGuid().ToString("N"))).FullName
 & $exe -perfTavda -screen-fullscreen 0 -screen-width 1600 -screen-height 900 -job-worker-count 2 -force-d3d11 -logFile "$run/player.log" | Out-Null
 $code = $LASTEXITCODE
+$code | Set-Content -Encoding ascii "$run/exit.txt"
 if ($code -ne 0) { throw "Inspect $run/player.log" }
 & $python -B "$tools/validate.py" . $run --player-exit $code --input-mode unattended | Set-Content -Encoding utf8 "$run/summary.json"
 if ($LASTEXITCODE -ne 0) { throw 'Discard invalid capture' }
@@ -35,9 +36,25 @@ Run the following from the integrated repository. The optional PowerShell prefli
 
 ```powershell
 & $python -B "$tools/test_metrics.py" -v
+& $python -B "$tools/test_compare.py" -v
+& $python -B "$tools/test_integrity.py" .
+pwsh -NoProfile -File "$tools/test_gates.ps1" -Map .
 pwsh -NoProfile -File "$tools/preflight.ps1" -Data D:/Unity/Editors/6000.3.30f1/Editor/Data -Scratch ("D:/TavdaCheck-" + [guid]::NewGuid().ToString('N'))
 ```
 
 At cfc1ff6 the [desktop check](../Desktop.md) passed alone and with both flags. Each run exited 0, saved 35 identical camera views plus a separate HUD framebuffer and produced no performance report. Keep ordinary interactive startup and a deliberate loss of focus as separate manual checks.
 
-For a paired comparison, repeat the command with a fresh directory and append -noTavdaSSAO. Check the contact shadow marker in player.log. Require True for the default run and False for the comparison. Keep the same build, route and display mode.
+## Compare contact shadows
+
+Keep the default run folder as `$on`. Repeat the command with a fresh directory and append `-noTavdaSSAO`. Keep the second folder as `$off`. Confirm the window stayed visible and the desktop was unattended during both runs. Keep player.log, exit.txt and TavdaPerformance.json together in each folder.
+
+```powershell
+& $python -B "$tools/compare.py" $on $off ./Frame-times.html --unattended
+if ($LASTEXITCODE) { throw 'No valid pair. Inspect both runs.' }
+```
+
+The [report generator](../../../tools/District19/U02/compare.py) recalculates both distributions from the raw intervals. It requires opposite shadow markers, successful exits, distinct start times and matching build, hardware, settings and camera poses. A locked, interrupted or incomplete capture cannot support a comparison. Supply a new output path. Add `--gallery` beside Review.html in the Windows archive to enable links to the [verified renders](../frames.json).
+
+The report shows first-frame, median and 95th percentile wall times for each view. Sort by time with shadows on, absolute difference or original route order. The summary pools the steady windows, giving all views equal weight. A single pair can include background activity and cache effects. The report omits hardware and build identifiers. Keep the full logs locally.
+
+The first two attempts at cfc1ff6 exited 1. The first detected a focus, input or display change. The second detected focus loss or input. Both processes closed without a completed sample. The paired comparison passed synthetic data and browser tests. Those checks provide no measured frame rate.

@@ -19,6 +19,8 @@ No map edits, claims or publishing. Keep Kvartal gameplay and destruction trials
 
 ## Street detail still to verify
 
+See [35 marked Windows views](District19/visual-review.csv) and the [ranked checks](District19/Desktop.md#what-to-inspect). The southern cut at [107 Kirova](District19/Edge/review.md) is visible from the inspection camera. Check the Q32 border profile before an extension. The district still has 24 loaded cells.
+
 At the school, compare the [entrance](District19/captures/Gate.png), [parking](District19/captures/SchoolCars.png) and [rear facade](District19/captures/RearSchool.png) with dated photographs from matching angles. The lettering, cars, wall finishes and faceted tree crowns remain simplified. Check the road shoulder at 65 Kirova in motion. Keep unseen yard details provisional.
 
 ## Completion criteria

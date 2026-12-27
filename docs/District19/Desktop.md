@@ -19,6 +19,12 @@ The two Player runs used the same executable. The second also supplied the perfo
 
 ## What to inspect
 
+Open Review.html in the Windows archive. **Show detail** marks one location in the current frame. [The 35 review notes](visual-review.csv) use approximate pixel coordinates from the upper left of each 1600 × 900 Player PNG in [the manifest](frames.json). A note describes the render and a check to make next. It does not confirm a physical feature.
+
+1. At [107 Kirova](Edge/review.md) the southern verge ends in open sky. The camera is only 1.681 m inside coverage. Q32 is the proposed next tile. Preserve the measured border and inspect Q13 at the west corner.
+2. At 31 Pushkina and 53 Kirova the trees above the roofs have solid facets. Match branch gaps to dated photos before replacing the models. Revisit from the street and the school.
+3. At 67 Lenina the balcony glass reads as nearly black across several floors. Compare two viewing angles, then rerun the lighting reset before changing the material.
+
 Compare [June 2019](captures/Opening.png) and [June 2024](captures/Later.png) at 59 Kirova. Both images use the same camera. [57 Kirova](captures/House57.png) has its own hedge study. The [22 Lenina street view](captures/Q20-129176850.png) cannot establish rear-entry clearance.
 
 Check the [school gate lettering](captures/Gate.png), [upper rear wall](captures/RearSchool.png), [parked cars](captures/SchoolCars.png) and [district perimeter](captures/District.png). The gate uses the close-up pose in the capture script.

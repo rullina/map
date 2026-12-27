@@ -5,6 +5,7 @@ Run with Python 3.10+. For a staged sheet use --base PATH_TO_REPOSITORY.
 
 import argparse
 import csv
+import hashlib
 import json
 import re
 from collections import Counter
@@ -92,6 +93,32 @@ def check_presets(base, presets):
         require(row == [name, *coords], f"Street preset differs from {BOOTSTRAP} {name}")
 
 
+def check_frames(base):
+    folder = base / SHEET.parent
+    manifest = json.loads((folder / "frames.json").read_text(encoding="utf-8"))
+    w, h = manifest["width"], manifest["height"]
+    views = manifest["views"]
+    require((w, h) == (1600, 900) and len(views) == 35, "Unexpected review profile")
+    for runtime in ("player", "editor"):
+        require(views["Opening.png"][runtime] == views["Restored.png"][runtime], f"{runtime} lighting reset")
+        require(views["Opening.png"][runtime] != views["Later.png"][runtime], f"{runtime} date comparison")
+    with (folder / "visual-review.csv").open(encoding="utf-8-sig", newline="") as f:
+        notes = list(csv.DictReader(f))
+    require(Counter(r["frame"] for r in notes) == Counter(views.keys()), "Missing or repeated frame note")
+    for row in notes:
+        name = row["frame"]
+        require(0 <= int(row["x_px"]) < w and 0 <= int(row["y_px"]) < h, f"Marker outside {name}")
+        require(all(row[k].strip() for k in ("name", "topic", "observation_and_next_check")),
+                f"Incomplete note for {name}")
+    captures = folder / "captures"
+    names = ("District", "Gate", "House57", "Later", "Opening", "Q20-129176850",
+             "RearSchool", "SchoolCars", "Screen")
+    for name in names:
+        image = captures / (name + ".png")
+        expected = manifest["screen"] if name == "Screen" else views[image.name]["player"]
+        require(hashlib.sha256(image.read_bytes()).hexdigest() == expected, f"Wrong Player capture {image.name}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", default=ROOT, type=Path, help="Repository containing original evidence")
@@ -104,7 +131,8 @@ def main():
     data = json.loads(sheet.payloads["evidence"])
     check_routes(base, data["cells"], data["exits"])
     check_presets(base, data["presets"])
-    print(f"PASS: 24 cells, 38 borders, 164 exits, 8 presets, {count} local evidence links")
+    check_frames(base)
+    print(f"PASS: 24 cells, 38 borders, 164 exits, 8 presets, {count} local evidence links, 35 frame notes, 9 Player captures")
 
 
 if __name__ == "__main__":
