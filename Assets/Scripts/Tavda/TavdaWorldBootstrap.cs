@@ -24,6 +24,7 @@ namespace Tavda3D
 
             Debug.Log($"[Q01] Unity {Application.unityVersion}. Starting Q01.");
             Rebuild();
+            if (!GetComponent<TavdaInteriors>()) gameObject.AddComponent<TavdaInteriors>();
         }
 
         void Update()

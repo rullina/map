@@ -1,6 +1,6 @@
-# Tavda Atlas · Q01.9
+# Tavda Atlas · Q01.9-interiors.1
 
-2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
+2026-12-27 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 Unity **6000.3.30f1** · URP 17.3.0
 
@@ -20,6 +20,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 - [ ] **Unity checks**. At 0c8ed0f the initial frames matched byte for byte at 1344 × 814. A/D worked in Game and Player. The Q01.9 sign passed cache validation. Check the lettering in Game and Player and test the right mouse button separately in Player.
 
 ## Plan
+
+### T-10 · P0 · Q01 · Later
+
+**Register interior views with the district**. Confirm each entrance, floor level, orientation, room scale and walkable route before connecting it to the street. [Source](../docs/Interiors/README.md)
 
 ### T-01 · P0 · Q01 · In progress
 
@@ -54,6 +58,14 @@ Unity **6000.3.30f1** · URP 17.3.0
 **Isolate the first cell**. One cell remains in the project. The map background moved outside Unity. [Source](../docs/Q01/validation.txt)
 
 ## Journal
+
+### E-37 · Q01 · 2026-12-27 · Interior team handoff
+
+32 reports received. 105 playable studies remain provisional. Recovered 28 access checks. Hotel No. 1 needs a layout comparison. No new acceptance. [Materials](../docs/Interiors/HANDOFF.md)
+
+### E-36 · Q01 · 2026-12-27 · Citywide interior studies
+
+Playable prototype with placeholder art. 105 partial views at 62 of 325 listed venues. 39 candidate building matches. No verified street connections, complete 1:1 interiors or final art approval. Use F6. Visual refinement deferred. [Materials](../docs/Interiors/README.md)
 
 ### E-28 · Q01 · 2026-12-26 · English Atlas and tools
 
