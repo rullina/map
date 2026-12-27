@@ -4,6 +4,8 @@ The local merge joins street revision c25ce93 with interiors e555fe9. The street
 
 ## Worker receipts
 
+Three additional map reviews outside the worker groups brought the total to 97. [T1](../../tools/District18/T1/result.md) exercises seam diagnostics on synthetic inputs. [T3](../../tools/District18/T3/result.md) shows why a snow-covered curb can disappear despite unchanged mean contrast. Neither fixture establishes a real curb. [T6](../../tools/District18/T6/result.md) exposed three mislabeled Q03 views. The integration fixed the K and Z prefixes without moving the cameras. F6 interiors and Kvartal gameplay reviews remain under their respective leads.
+
 94 map chats closed. Of these, 90 ended normally, including stopped work and a superseded P50 assignment. A01 and A03 supplied their validator and profile extractor. Integration completed the ledger and the interactive graphs. E11 supplied a working snow experiment. E16 left no executable trial. Integration built the isolated pool demonstration from E10. Separate interiors work retains its own register of 32 reports.
 
 - [Joined cells and prior street handoffs](../District15/handoffs.csv) · 24 active squares, 38 internal borders, 164 shared exits.

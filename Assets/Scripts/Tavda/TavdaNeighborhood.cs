@@ -111,6 +111,8 @@ namespace Tavda3D
                 {
                     if (label.StartsWith("P")) label="Proletarskaya "+label.Substring(1);
                     else if (label.StartsWith("U")) label="Uritskogo "+label.Substring(1);
+                    else if (label.StartsWith("K")) label="Pushkina "+label.Substring(1);
+                    else if (label.StartsWith("Z")) label="Zavodskaya "+label.Substring(1);
                     else label="Kirova "+label;
                 }
                 list.Add(new TavdaTeleportPoint { Name=title+" · "+label, Position=p+new Vector3(-14,33,19),

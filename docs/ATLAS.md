@@ -359,6 +359,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Journal
 
+### E-43 · Q03 · 2026-12-27 · Correct the three side-street menu entries
+
+The Kirova east group now decodes two Pushkina labels and one Zavodskaya label. Destinations and geometry are unchanged. Five source records and three prefix controls checked offline. [Materials](../docs/District18/Closeout.md)
+
 ### E-42 · Q01 · 2026-12-27 · Close the map wave
 
 Joined the district and the interior prototype. Keep draft models and unregistered entrances separate. See the Field Atlas for the evidence and interactive tests. [Materials](../docs/District18/Closeout.md)
