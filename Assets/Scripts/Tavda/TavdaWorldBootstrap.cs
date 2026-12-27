@@ -61,6 +61,7 @@ namespace Tavda3D
                 if (part && part.activeSelf != visible) part.SetActive(visible);
         }
         Material sky, previousSky;
+        public TavdaDaylight Daylight { get; private set; }
 
         void Start()
         {
@@ -71,7 +72,10 @@ namespace Tavda3D
             // Match the fixed sky for inspection lighting. No capture time is implied.
             var sun = RenderSettings.sun ? RenderSettings.sun : FindFirstObjectByType<Light>();
             if (sun && sun.type==LightType.Directional && sky)
+            {
                 sun.transform.rotation = Quaternion.LookRotation(-(Vector3)sky.GetVector("_SunDir"));
+                Daylight = new TavdaDaylight(sun, sky);
+            }
             if (Kirova)
             {
                 var cam = Camera.main.GetComponent<TavdaFreeCameraController>();
@@ -89,8 +93,15 @@ namespace Tavda3D
                     cam.MoveTo(opening);
                     StartCoroutine(ComparePlayer(cam));
                 }
-                else cam.MoveTo(opening);
+                else OpenKirova59(cam);
             }
+        }
+
+        public void OpenKirova59(TavdaFreeCameraController cam)
+        {
+            if (!Kirova) return;
+            SetStudy(true,1);
+            cam.MoveTo(cam.teleportPoints.Find(p=>p.Name=="Kirova · 59 · June 2019"));
         }
 
         // Explicit desktop QA mode only. Save matched Player views beside the build log.
@@ -128,6 +139,7 @@ namespace Tavda3D
                 loadDistrict = !loadDistrict;
                 try { Rebuild(); }
                 catch { loadDistrict = !loadDistrict; throw; }
+                if (loadDistrict && Kirova) OpenKirova59(Camera.main.GetComponent<TavdaFreeCameraController>());
             }
         }
 
@@ -369,6 +381,7 @@ namespace Tavda3D
                     View("57 and 59",-1134,-145,4,45,-5);
                     View("57 west · uncertain",-1164.5f,-157,16.2f,36);
                     View("57 east · candidate",-1146.8f,-152,16.7f,37);
+                    View("59 · June 2019",-1133,-148,20,46,-5);
                     View("59 · June 2024",-1133,-148,20,46,-5);
                     View("Behind 57 and 59",-1135,-192,197,55,4,2);
                     View("Roof lines",-1142,-171,0,56,81,40);
@@ -443,6 +456,7 @@ namespace Tavda3D
         void OnDestroy()
         {
             Studies?.Release();
+            Daylight?.Restore();
             if (sky && RenderSettings.skybox==sky) RenderSettings.skybox=previousSky;
             if (sky) Destroy(sky);
             foreach (var m in meshes) if(m) Destroy(m);

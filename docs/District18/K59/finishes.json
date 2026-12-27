@@ -1,0 +1,292 @@
+{
+  "Stone": {
+    "tile_m": [
+      0.93,
+      0.93
+    ],
+    "roughness": 0.84,
+    "metallic": 0,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Lime": {
+    "tile_m": [
+      0.93,
+      0.93
+    ],
+    "roughness": 0.84,
+    "metallic": 0,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Cast": {
+    "tile_m": [
+      0.93,
+      0.93
+    ],
+    "roughness": 0.84,
+    "metallic": 0,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Foot": {
+    "tile_m": [
+      0.93,
+      0.93
+    ],
+    "roughness": 0.84,
+    "metallic": 0,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Clay": {
+    "tile_m": [
+      0.93,
+      0.93
+    ],
+    "roughness": 0.84,
+    "metallic": 0,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Steel": {
+    "tile_m": [
+      1.45,
+      1.45
+    ],
+    "roughness": 0.57,
+    "metallic": 0.27,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Silver": {
+    "tile_m": [
+      1.45,
+      1.45
+    ],
+    "roughness": 0.56,
+    "metallic": 0.32,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Oxide": {
+    "tile_m": [
+      1.45,
+      1.45
+    ],
+    "roughness": 0.69,
+    "metallic": 0.51,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Iron": {
+    "tile_m": [
+      1.45,
+      1.45
+    ],
+    "roughness": 0.47,
+    "metallic": 0.65,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Slate": {
+    "tile_m": [
+      1.45,
+      1.45
+    ],
+    "roughness": 0.65,
+    "metallic": 0.39,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Seam": {
+    "tile_m": [
+      0.768,
+      0.768
+    ],
+    "roughness": 0.89,
+    "metallic": 0,
+    "pixels": 256,
+    "cutout": false
+  },
+  "Bark": {
+    "tile_m": [
+      0.58,
+      0.24
+    ],
+    "roughness": 0.88,
+    "metallic": 0,
+    "pixels": 256,
+    "cutout": false
+  },
+  "Earth": {
+    "tile_m": [
+      3.32,
+      3.32
+    ],
+    "roughness": 0.95,
+    "metallic": 0,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Lawn": {
+    "tile_m": [
+      3.32,
+      3.32
+    ],
+    "roughness": 0.9,
+    "metallic": 0,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Apron": {
+    "tile_m": [
+      3.32,
+      3.32
+    ],
+    "roughness": 0.88,
+    "metallic": 0,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Meadow": {
+    "tile_m": [
+      3.32,
+      3.32
+    ],
+    "roughness": 0.94,
+    "metallic": 0,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Leaf": {
+    "tile_m": [
+      0.39,
+      0.39
+    ],
+    "roughness": 0.76,
+    "metallic": 0,
+    "pixels": 512,
+    "cutout": true
+  },
+  "Sedge": {
+    "tile_m": [
+      0.41,
+      0.41
+    ],
+    "roughness": 0.84,
+    "metallic": 0,
+    "pixels": 256,
+    "cutout": false
+  },
+  "Dry": {
+    "tile_m": [
+      0.41,
+      0.41
+    ],
+    "roughness": 0.84,
+    "metallic": 0,
+    "pixels": 256,
+    "cutout": false
+  },
+  "ShadowGrass": {
+    "tile_m": [
+      0.41,
+      0.41
+    ],
+    "roughness": 0.84,
+    "metallic": 0,
+    "pixels": 256,
+    "cutout": false
+  },
+  "Pine": {
+    "tile_m": [
+      1.96,
+      0.394
+    ],
+    "roughness": 0.87,
+    "metallic": 0,
+    "pixels": 512,
+    "cutout": false
+  },
+  "Plank": {
+    "tile_m": [
+      1.96,
+      0.394
+    ],
+    "roughness": 0.87,
+    "metallic": 0,
+    "pixels": 512,
+    "cutout": false
+  },
+  "Smoke": {
+    "tile_m": [
+      1.96,
+      0.394
+    ],
+    "roughness": 0.87,
+    "metallic": 0,
+    "pixels": 512,
+    "cutout": false
+  },
+  "Coal": {
+    "tile_m": [
+      1.96,
+      0.394
+    ],
+    "roughness": 0.87,
+    "metallic": 0,
+    "pixels": 512,
+    "cutout": false
+  },
+  "Ash": {
+    "tile_m": [
+      1.96,
+      0.394
+    ],
+    "roughness": 0.87,
+    "metallic": 0,
+    "pixels": 512,
+    "cutout": false
+  },
+  "Paint": {
+    "tile_m": [
+      1.96,
+      0.394
+    ],
+    "roughness": 0.63,
+    "metallic": 0,
+    "pixels": 512,
+    "cutout": false
+  },
+  "End": {
+    "tile_m": [
+      0.26,
+      0.26
+    ],
+    "roughness": 0.87,
+    "metallic": 0,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Glass": {
+    "tile_m": [
+      0.48,
+      1.24
+    ],
+    "roughness": 0.32,
+    "metallic": 0.22,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Fibre": {
+    "tile_m": [
+      1.63,
+      1.63
+    ],
+    "roughness": 0.87,
+    "metallic": 0,
+    "pixels": 384,
+    "cutout": false
+  }
+}

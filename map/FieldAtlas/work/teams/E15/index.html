@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snow tracks · Tavda Field Atlas E15</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#76d7be;--gold:#ffbe63;--rule:#304751;--sub:#adc2cb;--ink:#0c181f;--mono:Consolas,monospace}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--ink);color:#f0f4ef;font:14px/1.4 "Segoe UI",sans-serif}
+main{width:860px;height:560px;padding:0 18px}
+header,footer,.row,.key,.numbers,.tag{display:flex;align-items:center}
+header{height:74px;gap:14px}
+h1,h2,p{margin:0}h1{font-size:24px;line-height:1.24;letter-spacing:-.6px}h2{font-size:19px;letter-spacing:-.3px}
+svg{color:var(--mint)}
+.eyebrow,.tag,.mono{font:12px var(--mono);letter-spacing:1.1px}
+.eyebrow{color:var(--mint);margin-bottom:3px}
+.tag{color:var(--gold);border:1px solid #70553a;border-radius:20px;padding:7px 12px;gap:9px;margin-left:auto;background:#29261f}
+.tag:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+section{display:grid;grid-template-columns:550px 258px;gap:16px;height:444px}
+figure{margin:0;position:relative;overflow:hidden;border-radius:13px;background:#1a303d}
+canvas{display:block;width:550px;height:444px;cursor:crosshair}
+figure:after{content:"";position:absolute;inset:0;border:1px solid #cfe7f32b;border-radius:inherit;pointer-events:none}
+aside{padding:15px 14px;background:#12242e;border:1px solid var(--rule);border-radius:13px;display:flex;flex-direction:column}
+.row{justify-content:space-between}
+.small,small,footer{font-size:12px;color:var(--sub)}
+button{cursor:pointer;color:inherit;background:#203844;border:1px solid #39515c;font:600 14px "Segoe UI",sans-serif;border-radius:8px;transition:background .12s}
+button:hover:enabled{background:#31505f}button:focus-visible,canvas:focus-visible{outline:2px solid white;outline-offset:-3px}
+button:disabled{opacity:.42;cursor:default}
+.key{width:100%;text-align:left;background:transparent;border:0;border-radius:6px;padding:6px 5px;gap:11px;margin-top:3px}
+.key[aria-pressed=true]{background:#304551}
+.key b{border-radius:50%;color:var(--gold);font:700 14px var(--mono);border:1px solid #b48c56;width:26px;height:26px;display:grid;place-items:center}
+.key small{display:block;font:12px var(--mono);margin-top:3px}.key i{font:19px var(--mono);margin-left:auto;color:var(--mint)}
+.numbers{margin:10px 0;padding:9px 0;justify-content:space-around;border-block:1px solid var(--rule)}
+.numbers span{flex:1;text-align:center;color:var(--sub);font-size:12px}
+.numbers span+span{border-left:1px solid var(--rule)}
+strong{display:block;color:#f0f4ef;font:600 21px var(--mono)}
+#status{font-size:13px;line-height:1.45;color:#c6d6dc}
+#result{color:var(--mint);font-size:14px;font-weight:600;display:block;margin-bottom:3px}
+.controls{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:38px;gap:7px}
+button.next{color:#0a2522;background:var(--mint);border-color:var(--mint)}button.next:hover:enabled{background:#a6f1dc}
+#reset{background:transparent}#reset:hover{background:#263c49}
+footer{height:42px;justify-content:space-between;font-size:11.5px}
+#away{position:absolute;inset:0;background:#152b37;place-content:center;text-align:center;color:var(--sub);line-height:1.7}
+#away:not([hidden]){display:grid}#away h2{color:white;margin:8px}
+#away svg{margin:auto}
+</style>
+<main>
+<header>
+<svg width="37" height="42" viewBox="-20 -21 40 42" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+<path id="arm" d="M0 -19V19M-5 -14L0 -9L5 -14M-5 14L0 9L5 14"/>
+<use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(-60)"/>
+</svg>
+<div><div class="eyebrow">TAVDA FIELD ATLAS &nbsp; / &nbsp; E15</div><h1>Snow tracks across three cells</h1></div>
+<span class="tag">SYNTHETIC SNOW</span>
+</header>
+<section>
+<figure>
+<canvas id="map" width="1100" height="888" tabindex="0" aria-label="North-up map of footway 132401373. Click near a crossing to zoom. Select again or press Escape to return.">The path runs northeast from Q15 through Q16 into Q35.</canvas>
+<div id="away" hidden>
+<svg width="76" height="64" viewBox="0 0 76 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 18L38 2 71 18 38 34Z" stroke-dasharray="4 4"/><path d="M5 31L38 47 71 31M5 44L38 60 71 44"/></svg>
+<h2>Patch unloaded</h2>60 simulated seconds away · Snowfall off<br>Revisit to rebuild the prints from world coordinates.
+</div>
+</figure>
+<aside>
+<div class="eyebrow">FOOTWAY 132401373</div>
+<div class="row"><h2>Two crossings</h2><span class="small">3.93 m apart</span></div>
+<button class="key" id="a" aria-pressed="false" title="Zoom to crossing A"><b>A</b><span>Q15 → Q16<small>X −470.095 &nbsp; Z −506</small></span><i>+</i></button>
+<button class="key" id="b" aria-pressed="false" title="Zoom to crossing B"><b>B</b><span>Q16 → Q35<small>X −469 &nbsp; Z −509.772</small></span><i>+</i></button>
+<div class="numbers"><span><strong id="active">13</strong>Visible</span><span><strong id="erased">0</strong>Erased</span><span><strong id="ghosts">–</strong>Returned</span></div>
+<div id="status" role="status"><span id="result"></span><span id="note"></span></div>
+<div class="controls">
+<button id="clear" class="next">Clear strip</button><button id="leave">Leave</button>
+<button id="walk">Walk back</button><button id="reset">Reset</button>
+</div>
+</aside>
+</section>
+<footer><span>E04 · Modeled ground &nbsp; / &nbsp; Simulated tracks and clearing &nbsp; / &nbsp; Session only</span><span>© OpenStreetMap contributors · ODbL 1.0</span></footer>
+</main>
+<script>
+'use strict';
+// Tavda-Stitch 169e02075bb5. Ground triangles clipped in world XZ. The remainder is terrain_grass.
+// Map data © OpenStreetMap contributors, ODbL 1.0, www.openstreetmap.org/copyright
+const surfaces = {"sidewalk_grey":[[[-470.299881,-502.2438812],[-470.9798737,-506.0],[-472.7543524,-499.886051],[-472.6569037,-499.886051]],[[-470.9798737,-506.0],[-470.299881,-502.2438812],[-469.2097168,-506.0]],[[-470.9842066,-499.886051],[-470.299881,-502.2438812],[-472.6569037,-499.886051]],[[-469.0,-510.6190033],[-469.0,-512.8216248],[-469.6392822,-510.6190033]],[[-469.0,-506.72258],[-469.0,-510.6190033],[-469.6392822,-510.6190033]],[[-469.0,-506.72258],[-470.9798737,-506.0],[-469.2097168,-506.0]],[[-470.9798737,-506.0],[-469.0,-506.72258],[-469.6392822,-510.6190033]],[[-469.0,-510.6190033],[-469.0,-506.72258],[-467.8691254,-510.6190033]],[[-469.0,-512.8216248],[-469.0,-510.6190033],[-467.8691254,-510.6190033]],[[-467.8691254,-510.6190033],[-466.3404444,-515.886051],[-466.8672283,-515.886051]],[[-468.110596,-515.886051],[-469.0,-512.8216248],[-467.8691254,-510.6190033],[-466.8672283,-515.886051]]],"paving_asphalt":[[[-461.5473982,-508.6171332],[-461.9275665,-507.3426819],[-461.5473982,-507.2555861]],[[-461.5473982,-507.2555861],[-461.9275665,-507.3426819],[-461.9275665,-506.0],[-461.5473982,-506.0]],[[-462.3280945,-506.0],[-461.9275665,-506.0],[-461.9275665,-507.3426819]],[[-462.1716769,-499.886051],[-462.3280945,-506.0],[-464.1518974,-499.886051]],[[-462.3280945,-506.0],[-462.1716769,-499.886051],[-461.9275665,-499.886051],[-461.9275665,-506.0]],[[-461.5473982,-502.873184],[-461.9275665,-506.0],[-461.9275665,-499.886051],[-461.5473982,-499.886051]],[[-461.9275665,-506.0],[-461.5473982,-502.873184],[-461.5473982,-506.0]]],"road_shoulder":[[[-463.0064087,-506.0],[-462.3280945,-506.0],[-461.9275665,-507.3426819]],[[-461.9275665,-507.3426819],[-461.9275665,-509.6165771],[-463.0064087,-506.0]],[[-461.5473982,-510.891011],[-461.62854,-510.6190033],[-461.5473982,-510.6190033]],[[-461.5473982,-510.6190033],[-461.62854,-510.6190033],[-461.9275665,-509.6165771],[-461.5473982,-510.0065094]],[[-461.9275665,-509.6165771],[-461.9275665,-507.3426819],[-461.5473982,-508.6171332],[-461.5473982,-510.0065094]],[[-464.5653106,-499.886051],[-463.0064087,-506.0],[-464.8302057,-499.886051]],[[-463.0064087,-506.0],[-464.5653106,-499.886051],[-464.1518974,-499.886051],[-462.3280945,-506.0]]]};
+const A=[-470.09479639209036,-506], B=[-469,-509.77210204525096];
+const C=[(A[0]+B[0])/2,(A[1]+B[1])/2], span=Math.hypot(B[0]-A[0],B[1]-A[1]);
+const dx=(B[0]-A[0])/span,dz=(B[1]-A[1])/span;
+const point=(s,w)=>[A[0]+s*dx-w*dz,A[1]+s*dz+w*dx];
+const along=(x,z)=>(x-C[0])*dx+(z-C[1])*dz;
+const across=(x,z)=>-(x-C[0])*dz+(z-C[1])*dx;
+const size=1024,ppm=64,origin=C.map(v=>v-8);
+const world=(n,k)=>origin[k]+(n+.5)/ppm;
+const tex=(v,k)=>Math.floor((v-origin[k])*ppm);
+const inStrip=(x,z)=>Math.abs(along(x,z))<.9 && Math.abs(across(x,z))<.85;
+function inside(poly,x,z){
+  let hit=false;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const [a,b]=poly[i],[c,d]=poly[j];
+    if((b>z)!=(d>z) && x<(c-a)*(z-b)/(d-b)+a) hit=!hit;
+  }
+  return hit;
+}
+function trail(direction,time){
+  const list=[];
+  for(let j=0;j<13;j++){
+    const i=direction===1?j-3:9-j;
+    const side=i%2===0?1:-1;
+    const stagger=(i===0||i===6) ? .035 : Math.abs(i-6)===1 ? .067 : .14;
+    const [x,z]=point(i*span/6,direction*stagger*side);
+    list.push({x,z,side,direction,time:time+j*.55});
+  }
+  return list;
+}
+// Quantize only when stamping. Each sole owns one set of samples, even at a cell edge.
+function stamp(p,write){
+  const ix=tex(p.x,0),iz=tex(p.z,1);
+  for(let j=iz-12;j<=iz+12;j++) for(let i=ix-12;i<=ix+12;i++){
+    const x=world(i,0),z=world(j,1),u=x-p.x,v=z-p.z;
+    const h=(dx*u+dz*v)*p.direction;
+    const w=(-dz*u+dx*v)*p.direction-.085*h*p.side;
+    const toe=(w/.063)**2+((h-.054)/.101)**2;
+    const heel=(w/.053)**2+((h+.099)/.056)**2;
+    if(Math.min(toe,heel)>1) continue;
+    const tread=Math.sin((h+Math.abs(w)*.36)*188)>.25;
+    write(j*size+i,x,z,tread?255:184);
+  }
+}
+function fresh(){
+  return {contacts:[],passes:[],time:0,trips:0,bare:false};
+}
+function walk(state){
+  if(state.trips>=2||state.passes.length) return;
+  state.contacts.push(...trail(state.trips===0?1:-1,state.time));
+  state.trips++; state.time+=8;
+}
+function plow(state){
+  if(!state.contacts.length||state.passes.length) return;
+  state.passes.push(++state.time); state.bare=true;
+}
+function refill(state){state.bare=false;state.time++}
+function rebuild(state){
+  const mask=new Uint8Array(size*size);
+  let live=0;
+  for(const p of state.contacts){
+    let marked=false;
+    stamp(p,(key,x,z,value)=>{
+      if(state.passes.some(t=>t>=p.time && inStrip(x,z))) return;
+      mask[key]=Math.max(mask[key],value);
+      marked=true;
+    });
+    if(marked) live++;
+  }
+  return {mask,live,removed:state.contacts.length-live};
+}
+function snapshot(frame){
+  const expected=new Map();
+  frame.mask.forEach((v,i)=>{if(v)expected.set(i,v)});
+  return expected;
+}
+function verify(expected,frame,state){
+  let changed=0,returned=0;
+  const ghosts=new Set();
+  frame.mask.forEach((v,i)=>{
+    if(v!==(expected.get(i)||0)) changed++;
+  });
+  if(state.passes.length) for(const p of state.contacts){
+    stamp(p,(i,x,z)=>{
+      if(inStrip(x,z)&&frame.mask[i]) ghosts.add(p);
+    });
+  }
+  returned=ghosts.size;
+  return {changed,returned,ok:changed===0 && returned===0};
+}
+
+// Deterministic snow grain. This layer illustrates cover and does not encode observed weather.
+function snowfield(){
+  const layer=document.createElement('canvas');
+  layer.width=layer.height=size;
+  const g=layer.getContext('2d');
+  g.fillStyle='#496672';g.fillRect(0,0,size,size);
+  for(const [name,polys] of Object.entries(surfaces)){
+    g.fillStyle={sidewalk_grey:'#dbe9ed',road_shoulder:'#687e88',paving_asphalt:'#384f59'}[name];
+    g.beginPath();
+    for(const poly of polys){
+      poly.forEach(([x,z],i)=>g[i?'lineTo':'moveTo']((x-origin[0])*ppm,(z-origin[1])*ppm));
+      g.closePath();
+    }
+    g.fill();
+  }
+  let seed=132401373;
+  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  const grid=Float32Array.from({length:65536},()=>random()-.5);
+  function noise(x,z){
+    const i=Math.floor(x),j=Math.floor(z),u=x-i,v=z-j,k=j*256+i;
+    return (grid[k]*(1-u)+grid[k+1]*u)*(1-v)+(grid[k+256]*(1-u)+grid[k+257]*u)*v;
+  }
+  const pixels=g.getImageData(0,0,size,size),data=pixels.data;
+  for(let j=0;j<size;j++) for(let i=0;i<size;i++){
+    const k=4*(j*size+i),w=across(world(i,0),world(j,1));
+    const sidewalk=data[k]>170;
+    const edge=Math.abs(w)-.85+.064*noise(i/14,j/14);
+    const relief=42*noise(i/100,j/100)+25*noise(i/25,j/25)+22*noise(i/6,j/6);
+    let light=(random()-.5)*(sidewalk?30:49)+relief*(sidewalk ? .36 : 1);
+    if(edge>0 && edge<.28) light+=(w>0?-36:48)*(1-edge/.28);
+    if(Math.abs(edge)<.045) light+=30;
+    if(!sidewalk && random()<.013) light+=70;
+    for(let n=0;n<3;n++) data[k+n]+=light;
+  }
+  g.putImageData(pixels,0,0);
+  return layer;
+}
+const el=id=>document.getElementById(id);
+const canvas=el('map'),ctx=canvas.getContext('2d'),W=550,H=444;
+const base=snowfield();
+let state=fresh(),frame=null,focusIndex=-1,expected=null,lastCheck=null,preview=false;
+const scale=()=>focusIndex<0?45:155;
+const center=()=>[C,A,B][focusIndex+1];
+const X=x=>W/2+(x-center()[0])*scale();
+const Z=z=>H/2+(z-center()[1])*scale();
+const screen=p=>[X(p[0]),Z(p[1])];
+function line(x,z,x2,z2,color,width=1,dash=[]){
+  ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=width;
+  ctx.moveTo(x,z);ctx.lineTo(x2,z2);ctx.stroke();ctx.setLineDash([]);
+}
+function label(text,x,y,w,color='#eff7f8',bg='#0b1c28e0'){
+  ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect(x-w/2,y-12,w,24,5);ctx.fill();
+  ctx.fillStyle=color;ctx.font='bold 13px Consolas, monospace';ctx.textAlign='center';
+  ctx.textBaseline='middle';ctx.fillText(text,x,y+.5);
+}
+function strip(){
+  ctx.save();ctx.translate(...screen(C));ctx.rotate(Math.atan2(dx,-dz));ctx.scale(scale(),scale());
+  ctx.fillStyle=state.bare?'#405563':'#ffb44c80';
+  ctx.fillRect(-.85,-.9,1.7,1.8);
+  if(state.bare){
+    for(let i=-16;i<=16;i++)line(i*.05,-.9,i*.05,.9,'#bcd5e32b',.012);
+  }
+  for(const h of [-.9,.9])line(-.85,h,.85,h,'#ffcb78',.035);
+  ctx.restore();
+}
+function draw(){
+  if(!frame)return;
+  ctx.setTransform(2,0,0,2,0,0);
+  const side=16*scale(),left=X(origin[0]),top=Z(origin[1]);
+  ctx.drawImage(base,left,top,side,side);
+  for(let i=-7;i<8;i++){
+    const x=X(B[0]+i),z=Z(A[1]+i);
+    line(x,0,x,H,'#0c25342b');line(0,z,W,z,'#0c25342b');
+  }
+  if(state.bare||preview)strip();
+  // Draw only the current R8 mask. No saved screenshot is used to rebuild tracks.
+  const unit=scale()/ppm;
+  ctx.save();ctx.translate(left,top);ctx.scale(unit,unit);
+  for(let i=0;i<frame.mask.length;i++){
+    if(!frame.mask[i])continue;
+    ctx.fillStyle=frame.mask[i]===255?'#0c2739':'#426176';
+    ctx.fillRect(i%size,Math.floor(i/size),1.18,1.18);
+  }
+  ctx.restore();
+  const shade=ctx.createRadialGradient(275,222,105,275,222,360);
+  shade.addColorStop(0,'#08162200');shade.addColorStop(1,'#08162299');
+  ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
+  const x=X(B[0]),z=Z(A[1]);
+  for(const [color,width,dash] of [['#172b3880',3,[]],['#ffca7b',1.45,[7,5]]]){
+    line(x,0,x,H,color,width,dash);line(0,z,W,z,color,width,dash);
+  }
+  function mark(p,id,sign){
+    const [a,b]=screen(p);
+    if(b<0||b>H)return;
+    const end=a+sign*(focusIndex<0?90:135),y=b+sign*18;
+    line(a+sign*12,b,end,y,'#14303c',3);
+    line(a+sign*12,b,end,y,'#ffca7b',1.3);
+    ctx.beginPath();ctx.arc(a,b,focusIndex<0?12:33,0,Math.PI*2);
+    ctx.strokeStyle='#213845';ctx.lineWidth=1.6;ctx.stroke();
+    ctx.fillStyle='#ffbe63';ctx.beginPath();ctx.arc(end,y,13,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#10212a';ctx.font='bold 15px Consolas, monospace';ctx.textAlign='center';
+    ctx.textBaseline='middle';ctx.fillText(id,end,y+.5);
+  }
+  mark(A,'A',-1);mark(B,'B',1);
+  if(state.bare&&focusIndex<0)label('CLEARED',X(C[0])-106,Z(C[1]),82,'#ffca7b');
+  const west=x>0,east=x<W,north=z>0,south=z<H;
+  if(west&&north)label('Q16',41,29,53);
+  if(east&&north)label('Q35',W-41,29,53);
+  if(west&&south)label('Q15',41,H-29,53);
+  if(east&&south)label('Q34',W-41,H-29,53);
+
+
+  ctx.fillStyle='#f0f6f9';ctx.font='bold 13px Consolas, monospace';ctx.fillText('N',W-41,69);
+  ctx.beginPath();ctx.moveTo(W-41,80);ctx.lineTo(W-33,103);ctx.lineTo(W-41,98);ctx.lineTo(W-49,103);ctx.fill();
+  const length=focusIndex<0?2:.5;
+  line(20,H-67,20+length*scale(),H-67,'white',2);
+  for(const u of [0,.5,1])line(20+u*length*scale(),H-72,20+u*length*scale(),H-67,'white',2);
+  ctx.fillText(length+' m',20+length*scale()/2,H-84);
+  if(focusIndex>=0)label('Esc · Overview',W/2,28,140);
+  else label('16 × 16 m patch',W-154,H-29,135,'#d3e2e8');
+}
+
+function update(result,note){
+  const away=!frame,cleared=state.passes.length>0,empty=!state.contacts.length;
+  el('away').hidden=!away;
+  el('active').textContent=away?'–':frame.live;
+  el('erased').textContent=away?'–':frame.removed;
+  el('ghosts').textContent=lastCheck&&cleared?lastCheck.returned:'–';
+  el('result').textContent=result;
+  el('result').style.color=lastCheck&&!lastCheck.ok?'#ff9b80':'';
+  el('note').textContent=note;
+  el('clear').textContent=state.bare?'Refill strip':'Clear strip';
+  el('clear').disabled=away||empty||(cleared&&!state.bare);
+  el('walk').disabled=away||cleared||state.trips>=2;
+  el('walk').textContent=state.trips?'Walk back':'Walk path';
+  el('leave').textContent=away?'Revisit':'Leave';
+  const next=away?'leave':empty?'walk':!cleared?'clear':lastCheck&&state.bare?'clear':'leave';
+  for(const id of ['clear','walk','leave'])el(id).classList.toggle('next',id===next);
+  for(const id of ['a','b'])el(id).disabled=away;
+  canvas.tabIndex=away?-1:0;
+  zoom(focusIndex);
+}
+function zoom(index){
+  focusIndex=index;
+  ['a','b'].forEach((id,i)=>{
+    el(id).setAttribute('aria-pressed',String(i===index));
+    el(id).querySelector('i').textContent=i===index?'−':'+';
+    el(id).title=i===index?'Return to overview':'Zoom to crossing '+id.toUpperCase();
+  });
+  draw();
+}
+function check(){
+  lastCheck=verify(expected,frame,state);
+  if(!lastCheck.ok){
+    update('Replay mismatch',lastCheck.changed+' samples changed. '+lastCheck.returned+' erased prints returned.');
+  }else if(state.passes.length){
+    update('Verified · No prints returned',frame.live+' prints match exactly. '+frame.removed+' stay erased.'+(state.bare?' Refill to test fresh snow.':' The strip has fresh snow.'));
+  }else{
+    update('Replay verified',frame.live+' prints match exactly after 60 simulated seconds away.'+(frame.live?' Clear a strip to test erasure.':''));
+  }
+}
+function startWalk(){
+  preview=false;lastCheck=null;focusIndex=-1;
+  walk(state);frame=rebuild(state);
+  update(state.trips===1?'One trail · Q15 to Q35':'Two passes · Both directions','Select A or B to inspect a crossing. Clear a 1.8 m strip, then leave and revisit to check for erased prints.');
+}
+el('walk').onclick=startWalk;
+el('clear').onclick=()=>{
+  focusIndex=-1;preview=false;
+  if(state.bare){
+    expected=snapshot(frame);refill(state);frame=rebuild(state);check();expected=null;
+  }else{
+    plow(state);frame=rebuild(state);lastCheck=null;
+    update('Strip cleared',frame.removed+' prints erased. Leave and revisit to test whether the other '+frame.live+' stay in place.');
+  }
+};
+el('leave').onclick=()=>{
+  preview=false;
+  if(frame){
+    expected=snapshot(frame);frame=null;lastCheck=null;state.time+=60;
+    ctx.clearRect(0,0,W,H);
+    update('Away from the junction','The track mask is gone. Revisit to compare the rebuilt patch with the one you left.');
+  }else{
+    frame=rebuild(state);check();expected=null;
+  }
+};
+el('reset').onclick=()=>{
+  focusIndex=-1;preview=false;state=fresh();frame=rebuild(state);lastCheck=expected=null;
+  update('Fresh patch','All session marks and clearing history removed. Walk the path to create new prints.');
+};
+['a','b'].forEach((id,i)=>el(id).onclick=()=>zoom(focusIndex===i?-1:i));
+canvas.onclick=e=>{
+  if(!frame)return;
+  const r=canvas.getBoundingClientRect(),y=(e.clientY-r.top)*H/r.height;
+  zoom(focusIndex<0?(y<H/2?1:0):-1);
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&frame)zoom(-1)});
+el('clear').onmouseenter=()=>{
+  if(frame&&!state.passes.length&&state.trips&&focusIndex<0){preview=true;draw()}
+};
+el('clear').onmouseleave=()=>{if(preview){preview=false;draw()}};
+startWalk();
+</script>
+</html>

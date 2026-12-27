@@ -22,6 +22,8 @@ namespace Tavda3D
             var exits = (List<object>)district["exits"];
             if (exits.Count == 0) throw new Exception("Missing exit test data");
             bool original = root.loadDistrict, wasDetailed = root.Detailed;
+            bool previousStudy=root.Studies.Enabled;
+            int previousFrame=root.Studies.Current;
             var probe = new GameObject("Temporary seam probe");
             try
             {
@@ -32,6 +34,7 @@ namespace Tavda3D
                 root.loadDistrict = true;
                 TavdaQ01Check.Run();
                 if (root.ActiveGroup.childCount != cells.Count) throw new Exception("Cell count");
+                root.SetStudy(true,0);
                 TavdaKirova.Check(root,cam);
                 TavdaEast.Check(root);
                 if (root.Neighborhoods.Count!=2) throw new Exception("Missing property overlays");
@@ -100,6 +103,7 @@ namespace Tavda3D
             {
                 UnityEngine.Object.DestroyImmediate(probe);
                 if (root.loadDistrict != original) { root.loadDistrict = original; root.Rebuild(); }
+                root.SetStudy(previousStudy,previousFrame);
                 root.ShowKirova(wasDetailed);
                 cam.MoveTo(cam.teleportPoints[0]);
             }

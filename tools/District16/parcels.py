@@ -1,4 +1,4 @@
-"""Build opt-in reviews from verified district handoffs without proxy replacements."""
+"""Build opt-in reviews from verified district handoffs with explicit replacements."""
 import argparse
 import json
 from pathlib import Path
@@ -16,13 +16,18 @@ def build(folder):
         record = json.loads(checked(source/'placement.json',pins['placement']).read_bytes())
         item, = record['objects']
         key = item['id']
-        if (record['cell'] != cell or item['replace'] or item['status'] != 'review'
+        # Only the matching June 2024 root may replace the archived lot.
+        replaces = key=='Q02-274846201' and item['epoch']=='2024-06'
+        expected = ['274846201'] if replaces else []
+        if (record['cell'] != cell or item['replace'] != expected or item['status'] != 'review'
                 or item['yaw'] != 0 or key != cell+'-'+item['feature']):
             raise ValueError(key)
         checked(QUARTERS/(cell.lower()+'_ground.bytes'),pins['terrain'])
         files = {k:checked(source/item[k],pins[k]) for k in ('blend','glb','collision')}
         obj = {k:item[k] for k in ('id','address','epoch','world_xyz','front_eye','target')}
         obj['cell'] = cell
+        if replaces:
+            obj.update(replaces=274846201,frame=3)
         if 'verticalFov' in pins:
             obj['verticalFov']=pins['verticalFov']
         for k in ('glb','collision'):

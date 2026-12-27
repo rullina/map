@@ -67,7 +67,7 @@ namespace Tavda3D
 
         public static readonly string[] Labels={
             "September 2024  /  Ground cover and six parking positions",
-            "June 2019  /  Kirova 57–59 and sidecar",
+            "June 2019  /  Fire-damaged 59 Kirova and sidecar",
             "July 2020  /  School gate tree",
             "June 2024  /  Kirova 59 · visible shoots only",
             "July 2026  /  Truck near Kirova 61",
@@ -258,7 +258,7 @@ namespace Tavda3D
             }
             if (row)
             {
-                ReadParcels(group);
+                ReadParcels(group,row);
                 var west=group.Find("Q23/q23_trees");
                 if (!west || west.GetComponent<Collider>()) throw new InvalidDataException("Q23 tree part changed");
                 replacements.Add(west,new HashSet<string>{"district"});
@@ -270,7 +270,7 @@ namespace Tavda3D
                 vegetation.Add(pairOnly);
                 additions.Add((pair.gameObject,"district"));
                 original59=row.Lots[274846205];
-                historical59=row.AddHistorical(FilePath("historical-59.bytes"),index.historical);
+                historical59=CreateHistorical59(index.historical);
                 foreach (var item in index.selectors)
                 {
                     var child=row.Lots[item.feature].Find(item.group+"/"+item.part);

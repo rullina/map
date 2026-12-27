@@ -64,7 +64,15 @@ def check():
         cell = obj['cell']
         feature = int(obj['id'].split('-')[1])
         manifest = read(QUARTERS/(cell.lower()+'_override.json'))
-        assert feature not in ids and feature not in map(int,manifest['house_ids'])
+        assert feature not in ids
+        previous_id = obj.get('replaces')
+        if previous_id is None:
+            assert feature not in map(int,manifest['house_ids'])
+        else:
+            assert (cell,feature,previous_id,obj['frame'],obj['epoch']) == ('Q02',274846201,274846201,3,'2024-06')
+            assert list(map(int,manifest['house_ids'])).count(feature)==1
+            sites = read(STREAM/'Kirova/sites.json')['sites']
+            assert sum(s['feature']==feature for s in sites)==1
         ids.add(feature)
         origin = np.array(obj['world_xyz'])
         for key in ['glb', 'collision']:
@@ -79,8 +87,12 @@ def check():
         checked(QUARTERS/ground, pins[cell]['terrain'])
         road = []
         previous = []
-        for part in manifest['modules']:
-            v, groups = load_part(QUARTERS/part['cache'])
+        # Q02 disables its full fallback and uses the detailed row plus three retained modules.
+        parts = [(QUARTERS,p) for p in manifest['modules'] if not previous_id or p['cache']==ground]
+        if previous_id:
+            parts.extend((STREAM/'Kirova',p) for p in read(STREAM/'Kirova/sites.json')['modules'])
+        for directory, part in parts:
+            v, groups = load_part(directory/part['cache'])
             xyz = v[:,:3]+part['origin_world']
             for name, _, faces in groups:
                 if part['cache'] != ground:

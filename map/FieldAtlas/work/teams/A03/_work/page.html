@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Tavda · Street profiles</title>
+<style>body{font:16px system-ui;background:#0c181f;color:#d6e5e5;max-width:1040px;margin:5vh auto}h1,b{color:#ffbe63}button{background:#193342;border:1px solid #70dfc3;color:inherit;border-radius:8px;padding:11px;cursor:pointer}button.on{color:#13242c;background:#70dfc3}svg,input{width:100%}svg{margin-top:20px;background:#11242d;border-radius:12px}text{fill:#cde0e8;font:14px system-ui}#probe{color:#70dfc3;font-size:19px}small{color:#afc3cf}</style>
+<h1>Street profiles · Tavda</h1><button id="north">Rabochaya · north</button> <button id="east">Kirova · east</button> <button id="scale">Show true scale</button><p id="stats"></p>
+<svg viewBox="0 0 1000 310" id="graph"></svg><input id="distance" type="range" min="0" step=".1" value="0" aria-label="Distance along street"><p id="probe"></p>
+<small>Follow the walking mesh with the slider or the cursor. Heights use the local model datum plus 44 m. Broad terrain samples cannot verify potholes or survey elevations. Map data © OpenStreetMap contributors, ODbL. Terrain · Mapzen, USGS GMTED2010 and SRTM.</small>
+<script>
+const routes=DATA_HERE.paths, get=id=>document.getElementById(id),d=get('distance'),g=get('graph');let route=0,mult=8;
+function draw(reset){
+ const p=routes[route],end=p.at(-1),len=end[0],rise=end[3]-p[0][3],k=870/len,mid=(Math.min(...p.map(r=>r[3]))+Math.max(...p.map(r=>r[3])))/2;
+ d.max=len;if(reset)d.value=0;
+ get('north').className=route?'':'on';get('east').className=route?'on':'';
+ get('stats').textContent=len.toFixed(1)+' m · change '+rise.toFixed(2)+' m · mean grade '+(100*rise/len).toFixed(2)+'% · vertical scale ×'+mult;
+ const X=t=>85+k*t,Y=h=>145-(h-mid)*k*mult;
+ let html='';for(let n=-2;n<=2;n++){const h=mid+n*53/(k*mult);html+='<path stroke="#34505b" d="M85 '+Y(h)+'H955"/><text x="12" y="'+(Y(h)+5)+'">'+h.toFixed(1)+' m</text>'}
+ html+='<polyline stroke="#ffbe63" fill="none" stroke-width="3" points="'+p.map(v=>X(v[0])+','+Y(v[3])).join(' ')+'"/>';
+ for(let n=0;n<=4;n++)html+='<text text-anchor="middle" x="'+X(len*n/4)+'" y="293">'+(len*n/4).toFixed(0)+' m</text>';
+ const t=+d.value,i=p.findIndex((v,n)=>n&&v[0]>=t),a=p[i-1],b=p[i],v=a.map((q,j)=>q+(b[j]-q)*(t-a[0])/(b[0]-a[0]));
+ g.innerHTML=html+'<path d="M'+X(t)+' 15V270" stroke="#70dfc3"/><circle cx="'+X(t)+'" cy="'+Y(v[3])+'" r="6" fill="#70dfc3"/>';
+ get('probe').textContent=t.toFixed(1)+' m along route · X '+v[1].toFixed(2)+' · Z '+v[2].toFixed(2)+' · height '+v[3].toFixed(2)+' m · grade '+(100*(b[3]-a[3])/(b[0]-a[0])).toFixed(2)+'%';
+}
+get('north').onclick=()=>{route=0;draw(true)};get('east').onclick=()=>{route=1;draw(true)};get('scale').onclick=e=>{mult=mult===1?8:1;e.target.textContent=mult===1?'Magnify height ×8':'Show true scale';draw()};d.oninput=()=>draw();g.onpointermove=e=>{let r=g.getBoundingClientRect();d.value=((e.clientX-r.left)/r.width*1000-85)/870*d.max;draw()};draw(true)
+</script></html>

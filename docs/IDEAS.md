@@ -1,12 +1,24 @@
-# Design · Q01.17
+# Design · Q01.18
 
-2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
+2026-12-27 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 Owner decisions are separate from hypotheses and test results. P0 has the highest priority.
 
 <a id="идеи"></a>
 
 ## Ideas
+
+### D-17 · Show 59 Kirova after the fire
+
+P0 · Keep · Owner
+
+On 26 December 2026 the owner identified fire damage at 59 Kirova. Use the June 2019 appearance in the historical opening only. Preserve the June 2024 comparison and the separate inspection of 57. The images show the damage. The date of the fire is unknown.
+
+### I-04 · Check seasonal evidence separately
+
+P1 · Consider · Proposal
+
+The sun clock changes lighting only. Autumn foliage, snow and mud remain research topics. Locate dated views before proposing changes to vegetation or ground cover.
 
 ### D-16 · Resume individual property work
 

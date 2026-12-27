@@ -189,6 +189,7 @@ namespace Tavda3D
             if (_section>0 && !_showMenu)
                 GUI.Box(new Rect(12,12,354,30), RussianUI ? $"Этаж {_section} · условная планировка · I сменить · Tab меню" : $"Floor {_section} · Sketch · I change · Tab menu");
             if (!_showMenu || teleportPoints == null || teleportPoints.Count == 0) return;
+            if (Source) Source.Daylight?.Draw();
             GUILayout.BeginArea(new Rect(14, 14, 434, Mathf.Min(540,Screen.height-24)), DistrictLoaded ? "Tavda · District preview   [Tab]" : RussianUI ? $"Тавда · Q01 · Школа № 1   [Tab]" : "Tavda · Q01 · School No. 1   [Tab]", GUI.skin.window);
             GUILayout.Label(RussianUI ? "ПКМ + WASD/QE · V зелень · B детали · I этаж" : "RMB + WASD/QE · V plants · B details · I floor");
             GUILayout.Label("G  Follow terrain at 1.72 m / free flight");
@@ -199,9 +200,15 @@ namespace Tavda3D
             {
                 GUILayout.Label("T  Original / study    Y  Cycle observation");
                 GUILayout.Label(Source.Studies.Caption);
+                if (hasKirova && GUILayout.Button("59 Kirova  ·  June 2019  /  Fire damage"))
+                {
+                    Source.OpenKirova59(this);
+                    _showMenu=false;
+                }
                 for (int i=0;i<Source.Studies.ParcelCount;i++)
                     if (GUILayout.Button("Inspect  ·  "+Source.Studies.ParcelName(i)))
                     {
+                        if (Source.Kirova && !Source.Detailed) Source.ShowKirova(true);
                         MoveTo(Source.Studies.InspectParcel(i));
                         _showMenu=false;
                     }
@@ -228,8 +235,11 @@ namespace Tavda3D
                     {
                         if (Source.Studies.ActiveParcel>=0) Source.SetStudy(true,0);
                         if (tp.Name=="Survey · School trees · July 2020") Source.SetStudy(true,2);
-                        if (tp.Name=="Survey · 57 Kirova · June 2019") Source.SetStudy(true,1);
-                        if (tp.Name=="Survey · School parking" || tp.Name=="Kirova · 57 and 59")
+                        if (tp.Name=="Survey · 57 Kirova · June 2019" || tp.Name=="Kirova · 59 · June 2019" ||
+                            tp.Name=="Kirova · 57 and 59" || tp.Name=="Kirova · 59")
+                            Source.SetStudy(true,1);
+                        if (tp.Name=="Kirova · 59 · June 2024") Source.SetStudy(true,3);
+                        if (tp.Name=="Survey · School parking")
                             Source.SetStudy(true,0);
                     }
                     MoveTo(tp);

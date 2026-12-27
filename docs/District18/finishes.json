@@ -1,0 +1,322 @@
+{
+  "Log": {
+    "tile_m": [
+      2.46,
+      0.79
+    ],
+    "roughness": 0.78,
+    "metallic": 0,
+    "pixels": 768,
+    "cutout": false
+  },
+  "LogWarm": {
+    "tile_m": [
+      2.46,
+      0.79
+    ],
+    "roughness": 0.81,
+    "metallic": 0,
+    "pixels": 768,
+    "cutout": false
+  },
+  "Fence": {
+    "tile_m": [
+      2.46,
+      0.79
+    ],
+    "roughness": 0.85,
+    "metallic": 0,
+    "pixels": 768,
+    "cutout": false
+  },
+  "Board": {
+    "tile_m": [
+      2.46,
+      0.79
+    ],
+    "roughness": 0.64,
+    "metallic": 0,
+    "pixels": 768,
+    "cutout": false
+  },
+  "MossPaint": {
+    "tile_m": [
+      2.46,
+      0.79
+    ],
+    "roughness": 0.68,
+    "metallic": 0,
+    "pixels": 768,
+    "cutout": false
+  },
+  "Ivory": {
+    "tile_m": [
+      2.46,
+      0.79
+    ],
+    "roughness": 0.6,
+    "metallic": 0,
+    "pixels": 768,
+    "cutout": false
+  },
+  "Soffit": {
+    "tile_m": [
+      2.46,
+      0.79
+    ],
+    "roughness": 0.77,
+    "metallic": 0,
+    "pixels": 768,
+    "cutout": false
+  },
+  "End": {
+    "tile_m": [
+      0.302,
+      0.302
+    ],
+    "roughness": 0.85,
+    "metallic": 0,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Iron": {
+    "tile_m": [
+      0.89,
+      0.89
+    ],
+    "roughness": 0.58,
+    "metallic": 0.7,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Flashing": {
+    "tile_m": [
+      0.89,
+      0.89
+    ],
+    "roughness": 0.7,
+    "metallic": 0.4,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Rust": {
+    "tile_m": [
+      0.89,
+      0.89
+    ],
+    "roughness": 0.79,
+    "metallic": 0.32,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Enamel": {
+    "tile_m": [
+      0.89,
+      0.89
+    ],
+    "roughness": 0.37,
+    "metallic": 0.13,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Steel": {
+    "tile_m": [
+      0.89,
+      0.89
+    ],
+    "roughness": 0.49,
+    "metallic": 0.32,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Seam": {
+    "tile_m": [
+      0.89,
+      0.89
+    ],
+    "roughness": 0.91,
+    "metallic": 0,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Lamp": {
+    "tile_m": [
+      0.89,
+      0.89
+    ],
+    "roughness": 0.45,
+    "metallic": 0.07,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Wire": {
+    "tile_m": [
+      0.89,
+      0.89
+    ],
+    "roughness": 0.71,
+    "metallic": 0.2,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Stone": {
+    "tile_m": [
+      0.89,
+      0.89
+    ],
+    "roughness": 0.93,
+    "metallic": 0,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Mortar": {
+    "tile_m": [
+      0.89,
+      0.89
+    ],
+    "roughness": 0.87,
+    "metallic": 0,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Brick": {
+    "tile_m": [
+      0.89,
+      0.89
+    ],
+    "roughness": 0.87,
+    "metallic": 0,
+    "pixels": 384,
+    "cutout": false
+  },
+  "Glaze0": {
+    "tile_m": [
+      1,
+      1
+    ],
+    "roughness": 0.225,
+    "metallic": 0.25,
+    "pixels": 512,
+    "cutout": false
+  },
+  "Glaze1": {
+    "tile_m": [
+      1,
+      1
+    ],
+    "roughness": 0.225,
+    "metallic": 0.25,
+    "pixels": 512,
+    "cutout": false
+  },
+  "Glaze2": {
+    "tile_m": [
+      1,
+      1
+    ],
+    "roughness": 0.225,
+    "metallic": 0.25,
+    "pixels": 512,
+    "cutout": false
+  },
+  "Sheet": {
+    "tile_m": [
+      2.72,
+      2.72
+    ],
+    "roughness": 0.86,
+    "metallic": 0,
+    "pixels": 1024,
+    "cutout": false
+  },
+  "Earth": {
+    "tile_m": [
+      3.72,
+      3.72
+    ],
+    "roughness": 0.94,
+    "metallic": 0,
+    "pixels": 1024,
+    "cutout": false
+  },
+  "Loam": {
+    "tile_m": [
+      3.72,
+      3.72
+    ],
+    "roughness": 0.94,
+    "metallic": 0,
+    "pixels": 1024,
+    "cutout": false
+  },
+  "Lawn": {
+    "tile_m": [
+      3.72,
+      3.72
+    ],
+    "roughness": 0.91,
+    "metallic": 0,
+    "pixels": 1024,
+    "cutout": false
+  },
+  "Apron": {
+    "tile_m": [
+      3.72,
+      3.72
+    ],
+    "roughness": 0.88,
+    "metallic": 0,
+    "pixels": 1024,
+    "cutout": false
+  },
+  "Leaf": {
+    "tile_m": [
+      0.39,
+      0.39
+    ],
+    "roughness": 0.76,
+    "metallic": 0,
+    "pixels": 512,
+    "cutout": true
+  },
+  "Sedge": {
+    "tile_m": [
+      0.41,
+      0.41
+    ],
+    "roughness": 0.84,
+    "metallic": 0,
+    "pixels": 256,
+    "cutout": false
+  },
+  "Dry": {
+    "tile_m": [
+      0.41,
+      0.41
+    ],
+    "roughness": 0.84,
+    "metallic": 0,
+    "pixels": 256,
+    "cutout": false
+  },
+  "ShadowGrass": {
+    "tile_m": [
+      0.41,
+      0.41
+    ],
+    "roughness": 0.84,
+    "metallic": 0,
+    "pixels": 256,
+    "cutout": false
+  },
+  "Bloom": {
+    "tile_m": [
+      0.41,
+      0.41
+    ],
+    "roughness": 0.84,
+    "metallic": 0,
+    "pixels": 256,
+    "cutout": false
+  }
+}

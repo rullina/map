@@ -718,6 +718,7 @@
     -678.1088015870916
    ],
    "cell": "Q16",
+   "verticalFov": 51,
    "glb": {
     "file": "Q16-128848227.bytes",
     "vertices": 263457,
@@ -1243,8 +1244,7 @@
     "sha256": "1646d28462bf881092041dd5165b1b4c9ebdf7e7d3a500c0b76e6661e3bbea18",
     "degenerate": 0,
     "opposed": 0
-   },
-   "verticalFov": 51
+   }
   },
   {
    "id": "Q33-128818913",
@@ -1266,6 +1266,7 @@
     81.314942
    ],
    "cell": "Q33",
+   "verticalFov": 60,
    "glb": {
     "file": "Q33-128818913.bytes",
     "vertices": 210790,
@@ -1593,8 +1594,7 @@
     "sha256": "11de897dfafb6125a1610556a1e570393add6a4c7fb0dc0f90b8eb55055dcfb4",
     "degenerate": 0,
     "opposed": 0
-   },
-   "verticalFov": 60
+   }
   },
   {
    "id": "Q35-129401382",
@@ -1616,6 +1616,7 @@
     -684.7317538426463
    ],
    "cell": "Q35",
+   "verticalFov": 49,
    "glb": {
     "file": "Q35-129401382.bytes",
     "vertices": 178739,
@@ -1998,8 +1999,425 @@
     "sha256": "ab69cb84bc9bfb2c72729d39a670a8ba5289cf20b5f5e265cd08ce064bc9a51d",
     "degenerate": 0,
     "opposed": 0
+   }
+  },
+  {
+   "id": "Q02-274846201",
+   "address": "57 Kirova Street, Tavda",
+   "epoch": "2024-06",
+   "world_xyz": [
+    -1141.26568555,
+    36.480945038186526,
+    -170.42457445
+   ],
+   "front_eye": [
+    -1144.2345849670685,
+    38.719008178710936,
+    -146.12543254639917
+   ],
+   "target": [
+    -1144.8359280548036,
+    38.910945038186526,
+    -167.57235277963622
+   ],
+   "cell": "Q02",
+   "replaces": 274846201,
+   "frame": 3,
+   "verticalFov": 31.4,
+   "glb": {
+    "file": "Q02-274846201.bytes",
+    "vertices": 222026,
+    "triangles": 115395,
+    "materials": [
+     {
+      "name": "K57 Stone",
+      "albedo": "d435b80874f245480bc685e6.bytes",
+      "normal": "f45737bb77785b2c4ff14927.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9300000071525574,
+      "both": false,
+      "leaf": false,
+      "indices": 72
+     },
+     {
+      "name": "K57 Seam",
+      "albedo": "9b12542666e31fff80d27823.bytes",
+      "normal": "f45737bb77785b2c4ff14927.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9100000262260437,
+      "both": false,
+      "leaf": false,
+      "indices": 3792
+     },
+     {
+      "name": "K57 Flashing",
+      "albedo": "ebf42712fb7e0a2bb7bfc82a.bytes",
+      "normal": "37ce87126bed8cb47092037e.bytes",
+      "cutoff": 0,
+      "metallic": 0.4000000059604645,
+      "rough": 0.699999988079071,
+      "both": false,
+      "leaf": false,
+      "indices": 5976
+     },
+     {
+      "name": "K57 End",
+      "albedo": "0142ec7efc149e283f0b70c2.bytes",
+      "normal": "c06002fc14a3b8bb35aa6839.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8500000238418579,
+      "both": false,
+      "leaf": false,
+      "indices": 8520
+     },
+     {
+      "name": "K57 LogWarm",
+      "albedo": "90ca785cf49b1a691deb7f37.bytes",
+      "normal": "9482061c8d44e79eb070e5d6.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8100000023841858,
+      "both": false,
+      "leaf": false,
+      "indices": 13728
+     },
+     {
+      "name": "K57 Log",
+      "albedo": "e6fa5a8033ff570a8ed0ac6c.bytes",
+      "normal": "d84b999b95ccc99151ce4744.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7799999713897705,
+      "both": false,
+      "leaf": false,
+      "indices": 13572
+     },
+     {
+      "name": "K57 Glaze0",
+      "albedo": "02f8489060bcd6ec2b06a751.bytes",
+      "normal": "abb6c3b6acdd8797d0475472.bytes",
+      "cutoff": 0,
+      "metallic": 0.25,
+      "rough": 0.22499999403953552,
+      "both": false,
+      "leaf": false,
+      "indices": 180
+     },
+     {
+      "name": "K57 Glaze2",
+      "albedo": "5e06a2909c07a1c079bde5be.bytes",
+      "normal": "abb6c3b6acdd8797d0475472.bytes",
+      "cutoff": 0,
+      "metallic": 0.25,
+      "rough": 0.22499999403953552,
+      "both": false,
+      "leaf": false,
+      "indices": 360
+     },
+     {
+      "name": "K57 Ivory",
+      "albedo": "bdfc02a0f25c7453f6f3e4ce.bytes",
+      "normal": "3a14bcc043e821b8c0eaf153.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6000000238418579,
+      "both": false,
+      "leaf": false,
+      "indices": 7812
+     },
+     {
+      "name": "K57 Fence",
+      "albedo": "933119d37a33d021e3c4b5da.bytes",
+      "normal": "ce45f5331e64a307b48430b8.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8500000238418579,
+      "both": false,
+      "leaf": false,
+      "indices": 34896
+     },
+     {
+      "name": "K57 Glaze1",
+      "albedo": "d2bfb85f084f442452c52aa9.bytes",
+      "normal": "abb6c3b6acdd8797d0475472.bytes",
+      "cutoff": 0,
+      "metallic": 0.25,
+      "rough": 0.22499999403953552,
+      "both": false,
+      "leaf": false,
+      "indices": 36
+     },
+     {
+      "name": "K57 MossPaint",
+      "albedo": "7a9a35be168882e7f1e44602.bytes",
+      "normal": "c9c584c4a80b93435382fa64.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6800000071525574,
+      "both": false,
+      "leaf": false,
+      "indices": 3420
+     },
+     {
+      "name": "K57 Soffit",
+      "albedo": "f19e4babf9bba5d0b3f65cee.bytes",
+      "normal": "0eef53ccd5dcc3171258f307.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7699999809265137,
+      "both": false,
+      "leaf": false,
+      "indices": 2952
+     },
+     {
+      "name": "K57 Iron",
+      "albedo": "c819649937a7ffeaeeaa7bdf.bytes",
+      "normal": "37ce87126bed8cb47092037e.bytes",
+      "cutoff": 0,
+      "metallic": 0.699999988079071,
+      "rough": 0.5799999833106995,
+      "both": false,
+      "leaf": false,
+      "indices": 7320
+     },
+     {
+      "name": "K57 Enamel",
+      "albedo": "261d0d778b323a4fdd2c7424.bytes",
+      "normal": "083dce7f34f9d1479b830a4e.bytes",
+      "cutoff": 0,
+      "metallic": 0.12999999523162842,
+      "rough": 0.3700000047683716,
+      "both": false,
+      "leaf": false,
+      "indices": 3144
+     },
+     {
+      "name": "K57 Wire",
+      "albedo": "595ac3a8c85b10f41af845f2.bytes",
+      "normal": "37ce87126bed8cb47092037e.bytes",
+      "cutoff": 0,
+      "metallic": 0.20000000298023224,
+      "rough": 0.7099999785423279,
+      "both": false,
+      "leaf": false,
+      "indices": 1692
+     },
+     {
+      "name": "K57 Sheet",
+      "albedo": "f8e08878fc5fc0e4fb5e44c9.bytes",
+      "normal": "337b225c8d6f9135b22fbb62.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8600000143051147,
+      "both": false,
+      "leaf": false,
+      "indices": 54216
+     },
+     {
+      "name": "K57 Rust",
+      "albedo": "888b113dd76f37a6c923d57e.bytes",
+      "normal": "37ce87126bed8cb47092037e.bytes",
+      "cutoff": 0,
+      "metallic": 0.3199999928474426,
+      "rough": 0.7900000214576721,
+      "both": false,
+      "leaf": false,
+      "indices": 156
+     },
+     {
+      "name": "K57 Mortar",
+      "albedo": "2639fcbefa09e005cb68534f.bytes",
+      "normal": "f45737bb77785b2c4ff14927.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8700000047683716,
+      "both": false,
+      "leaf": false,
+      "indices": 36
+     },
+     {
+      "name": "K57 Brick",
+      "albedo": "edf2d6b82582877b4ffc58f1.bytes",
+      "normal": "f45737bb77785b2c4ff14927.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8700000047683716,
+      "both": false,
+      "leaf": false,
+      "indices": 1008
+     },
+     {
+      "name": "K57 Lamp",
+      "albedo": "10e75ca6c6f186bb59440df2.bytes",
+      "normal": "083dce7f34f9d1479b830a4e.bytes",
+      "cutoff": 0,
+      "metallic": 0.07000000029802322,
+      "rough": 0.44999998807907104,
+      "both": false,
+      "leaf": false,
+      "indices": 108
+     },
+     {
+      "name": "K57 Board",
+      "albedo": "70c7f932aaa69e3fcd84934c.bytes",
+      "normal": "9508d94dc39b985ef3b427f3.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6399999856948853,
+      "both": false,
+      "leaf": false,
+      "indices": 9132
+     },
+     {
+      "name": "K57 Steel",
+      "albedo": "f574e4b227b7c47455b7e0da.bytes",
+      "normal": "37ce87126bed8cb47092037e.bytes",
+      "cutoff": 0,
+      "metallic": 0.3199999928474426,
+      "rough": 0.49000000953674316,
+      "both": false,
+      "leaf": false,
+      "indices": 564
+     },
+     {
+      "name": "K57 Lawn",
+      "albedo": "59d3bd34e640a9461fcc6b7b.bytes",
+      "normal": "120d299dfac9975faaf05161.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9100000262260437,
+      "both": false,
+      "leaf": false,
+      "indices": 78
+     },
+     {
+      "name": "K57 Apron",
+      "albedo": "e1a3b0866f9ef19347dc49f5.bytes",
+      "normal": "4ac5a6e8c4325a8030b7957b.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8799999952316284,
+      "both": false,
+      "leaf": false,
+      "indices": 129
+     },
+     {
+      "name": "K57 Loam",
+      "albedo": "453284e84a1e3dd74f876908.bytes",
+      "normal": "515c623ebcd85b5f4579874a.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9399999976158142,
+      "both": false,
+      "leaf": false,
+      "indices": 1761
+     },
+     {
+      "name": "K57 Earth",
+      "albedo": "70efdc814e17e26433c6e92c.bytes",
+      "normal": "20f1116f3185d23a32a42a43.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.9399999976158142,
+      "both": false,
+      "leaf": false,
+      "indices": 3945
+     },
+     {
+      "name": "K57 Leaf",
+      "albedo": "66ea3fd61f3f5a59cc95cdbb.bytes",
+      "normal": "37dd79018ec345f1b08e5b85.bytes",
+      "cutoff": 0.46,
+      "metallic": 0,
+      "rough": 0.7599999904632568,
+      "both": true,
+      "leaf": true,
+      "indices": 96048
+     },
+     {
+      "name": "K57 Sedge",
+      "albedo": "9560c20316cadc71f9b46366.bytes",
+      "normal": "7afc629de892a59a4eb6d43d.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": true,
+      "leaf": false,
+      "indices": 41184
+     },
+     {
+      "name": "K57 Dry",
+      "albedo": "b1d692eecaa10289390b4dfc.bytes",
+      "normal": "7afc629de892a59a4eb6d43d.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": true,
+      "leaf": false,
+      "indices": 14940
+     },
+     {
+      "name": "K57 ShadowGrass",
+      "albedo": "6577fe6a8fa64f109aa4595e.bytes",
+      "normal": "7afc629de892a59a4eb6d43d.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8399999737739563,
+      "both": true,
+      "leaf": false,
+      "indices": 15408
+     }
+    ],
+    "low": [
+     -15.017992973327637,
+     -0.5924999713897705,
+     -32.05214309692383
+    ],
+    "high": [
+     13.207025527954102,
+     7.617000102996826,
+     13.659303665161133
+    ],
+    "source": "df607b308b325274740975f988434fa6f6b1a8cbb059a1ea37c80a71241655af",
+    "sha256": "aea5a80b7b1ad17f4ad86b536d4392fcf03f14d444e26de48377e42ce8106065",
+    "degenerate": 0,
+    "opposed": 0
    },
-   "verticalFov": 49
+   "collision": {
+    "file": "Q02-274846201-solid.bytes",
+    "vertices": 1258,
+    "triangles": 628,
+    "materials": [
+     {
+      "name": "Collision",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 1,
+      "both": false,
+      "leaf": false,
+      "indices": 1884
+     }
+    ],
+    "low": [
+     -12.415282249450684,
+     -0.5699999928474426,
+     -30.21446990966797
+    ],
+    "high": [
+     5.951015949249268,
+     6.198999881744385,
+     8.250632286071777
+    ],
+    "source": "e1fee6d9e55f65ce74f106afd76f1d7e30ef83b756c4546eaf81410975c57bf3",
+    "sha256": "46534ea0784bd254dae09953a6bd1080391ee2d4b4514a4def2599587f5a1f5b",
+    "degenerate": 0,
+    "opposed": 0
+   }
   }
  ]
 }

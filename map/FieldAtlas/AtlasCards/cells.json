@@ -1,0 +1,734 @@
+[
+  {
+    "id": "Q01",
+    "title": "School gate on Pushkina",
+    "cx": -1219,
+    "cz": -356,
+    "summary": "School No. 1 faces Pushkina at number 29. The gate trees frame the entrance, with separate house studies farther along the street.",
+    "why": "The gate is a landmark for checking the walk from Rabochaya and the scale of nearby homes.",
+    "next": "Walk from the crossing to the gate. Check that the fences at 31, 31A and 33 meet without duplicate posts.",
+    "places": [
+      {
+        "address": "29 Pushkina · School No. 1",
+        "status": "Unity preview · illustrative interior",
+        "epoch": "2024-09"
+      },
+      {
+        "address": "31 Pushkina",
+        "status": "Draft for review",
+        "epoch": "2024-09"
+      },
+      {
+        "address": "31A Pushkina",
+        "status": "Draft for review",
+        "epoch": "2024-09"
+      },
+      {
+        "address": "33 Pushkina",
+        "status": "Draft for review",
+        "epoch": "2024-09"
+      },
+      {
+        "address": "50 Pushkina",
+        "status": "Draft for review",
+        "epoch": "2024-09"
+      },
+      {
+        "address": "52 Pushkina",
+        "status": "Draft for review",
+        "epoch": "2024-09"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Stitch/docs/District15/captures/GateTrees.png",
+        "caption": "Unity preview · The school gate with the July 2020 tree pair."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q01/previews/front.png",
+        "caption": "Offline draft · 50 Pushkina and its front fence. The facade still needs a street photo."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q01/previews/overhead.png",
+        "caption": "Offline draft · The outbuilding and rear plot at 50 Pushkina. The garden use is uncertain."
+      }
+    ]
+  },
+  {
+    "id": "Q02",
+    "title": "Two dates on Kirova",
+    "cx": -1219,
+    "cz": -56,
+    "summary": "The log house at 57 has an optional June 2024 view. Unity is adopting the damaged June 2019 version of 59 next door.",
+    "why": "The roofs and gates nearly touch. Combining dates could put a later building over the surviving walls of 59.",
+    "next": "Switch between dates and check the gates, roof edges and collision at 57–59. Keep 59A separate.",
+    "places": [
+      {
+        "address": "53 Kirova",
+        "status": "Draft for review",
+        "epoch": "2019-06"
+      },
+      {
+        "address": "57 Kirova",
+        "status": "Optional Unity preview",
+        "epoch": "2024-06"
+      },
+      {
+        "address": "59 Kirova",
+        "status": "Unity integration in progress",
+        "epoch": "2019-06"
+      },
+      {
+        "address": "61 Kirova",
+        "status": "Draft for review",
+        "epoch": "2019-06"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Stitch/docs/District18/captures/court.png",
+        "caption": "Unity preview · 57 Kirova from the courtyard, using the optional June 2024 model."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/K59/front.png",
+        "caption": "Offline draft · 59 Kirova in June 2019. The owner identified the damage as fire damage."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/K59/damage.png",
+        "caption": "Offline draft · Closer view of the exposed structure. The depth of damage is uncertain."
+      }
+    ]
+  },
+  {
+    "id": "Q03",
+    "title": "Yellow roof at the crossing",
+    "cx": -919,
+    "cz": -56,
+    "summary": "The brick house at 69 Kirova sits just west of Proletarskaya. Its yellow roof, pickets and metal gate mark the end of the row.",
+    "why": "The cleared lot at 63 and the houses at 65–69 give this stretch of Kirova its changing skyline.",
+    "next": "Check the corner from both directions. Verify the gate at 69 and keep the separate storage building behind it.",
+    "places": [
+      {
+        "address": "63 Kirova",
+        "status": "Cleared lot · draft for review",
+        "epoch": "2024-09"
+      },
+      {
+        "address": "65 Kirova",
+        "status": "Draft for review",
+        "epoch": "2024-09"
+      },
+      {
+        "address": "67 Kirova",
+        "status": "Draft for review",
+        "epoch": "2024-09"
+      },
+      {
+        "address": "69 Kirova",
+        "status": "Draft for review",
+        "epoch": "2024-09"
+      },
+      {
+        "address": "Kirova median east of Proletarskaya",
+        "status": "Unity tree study",
+        "epoch": "2018-07"
+      },
+      {
+        "address": "Kirova median · five additional trees",
+        "status": "On hold for evidence",
+        "epoch": "unknown"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q03/views/corner.png",
+        "caption": "Offline draft · The corner at 69 Kirova and its return fence."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Stitch/docs/District15/captures/KMedian.png",
+        "caption": "Unity preview · The Kirova median, based on ten tree positions inferred from July 2018."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q03/views/gate.png",
+        "caption": "Offline draft · The gate at 69. Access behind it remains unconfirmed."
+      }
+    ]
+  },
+  {
+    "id": "Q04",
+    "title": "Three doors on Proletarskaya",
+    "cx": -919,
+    "cz": -356,
+    "summary": "A five-storey panel block at number 6 has three entrances on the west side. Its north end extends into Q05.",
+    "why": "An earlier version floated at one corner. A small height error here can leave a step hanging above the pavement.",
+    "next": "Walk to all three doors in Unity and check ground contact across the Q05 boundary.",
+    "places": [
+      {
+        "address": "6 Proletarskaya",
+        "status": "Draft for review",
+        "epoch": "2024-09"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q04/previews/front.png",
+        "caption": "Offline draft · 6 Proletarskaya, the full apartment block."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q04/previews/entrance.png",
+        "caption": "Offline draft · Entrance detail for comparing the landing with the ground."
+      }
+    ]
+  },
+  {
+    "id": "Q05",
+    "title": "The sloping courtyard",
+    "cx": -919,
+    "cz": -656,
+    "summary": "At 40 Lenina, a diagonal path crosses the lawn near the parking area. Three groups of balconies face the courtyard.",
+    "why": "The sloping approaches lead to four proposed entrances on the south side. Their positions affect the route home.",
+    "next": "Match the south entrances and the north facade to dated street views before enabling the model.",
+    "places": [
+      {
+        "address": "40 Lenina",
+        "status": "On hold for evidence",
+        "epoch": "2024-09"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q05/court.jpg",
+        "caption": "Offline draft · The courtyard side of 40 Lenina."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q05/overhead.jpg",
+        "caption": "Offline draft · The block, paths and parking area. Planting is provisional."
+      }
+    ]
+  },
+  {
+    "id": "Q06",
+    "title": "Blue corner at Rabochaya",
+    "cx": -1219,
+    "cz": -656,
+    "summary": "At 60A on 9 January Street, four upper windows and a tall illustrated panel face Rabochaya. A separate draft follows the fence at 35 Kalinina.",
+    "why": "A gap in the boards at 35 could look like a shortcut. The available views do not establish a gate there.",
+    "next": "Check the blue wall from the crossing. Keep the 19.1 m fence intact until a dated view confirms side access.",
+    "places": [
+      {
+        "address": "60A 9 January Street",
+        "status": "Draft for review",
+        "epoch": "2026-07"
+      },
+      {
+        "address": "35 Kalinina Street",
+        "status": "On hold for evidence",
+        "epoch": "2024-09"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q06/views/A60_east.png",
+        "caption": "Offline draft · 60A from the Rabochaya side, based on July 2026 views."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q06/views/K35_gate.png",
+        "caption": "Offline draft · 35 Kalinina. The side fence remains closed in this study."
+      }
+    ]
+  },
+  {
+    "id": "Q07",
+    "title": "One roof, two numbers",
+    "cx": -1519,
+    "cz": -656,
+    "summary": "A long wing projects west from the north end of this Bazhova house. OpenStreetMap gives number 16 and Yandex gives 14.",
+    "why": "The outline is easier to recognize from above than the address. Both labels refer to the same study.",
+    "next": "Match the wing and a visible number plate in one street view. Verify whether the pale strip is an entrance.",
+    "places": [
+      {
+        "address": "16 Bazhova (Yandex 14)",
+        "status": "On hold for evidence",
+        "epoch": "2024-09"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q07/overhead.png",
+        "caption": "Offline draft · The projecting wing helps identify the Bazhova lot."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q07/front.png",
+        "caption": "Offline draft · Proposed frontage. The windows and opening still need confirmation."
+      }
+    ]
+  },
+  {
+    "id": "Q08",
+    "title": "The lighter roof on Pushkina",
+    "cx": -1519,
+    "cz": -356,
+    "summary": "At 34 Pushkina a hipped roof sits beside a paler roof on the east. The house projects into the rear yard.",
+    "why": "The paired panels look like garage doors in the draft. Their function and the actual entrance are unknown.",
+    "next": "Find a dated view of the front and check whether the western passage continues into the yard.",
+    "places": [
+      {
+        "address": "34 Pushkina",
+        "status": "On hold for evidence",
+        "epoch": "unknown"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q08/preview/oblique.png",
+        "caption": "Offline draft · 34 Pushkina and its adjoining roof."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q08/preview/front.png",
+        "caption": "Offline draft · The four windows and ribbed panels are provisional."
+      }
+    ]
+  },
+  {
+    "id": "Q09",
+    "title": "The disputed second floor",
+    "cx": -1519,
+    "cz": -56,
+    "summary": "A roof near the stop matches 46 Kirova. The draft tests whether the pale two-storey building seen there belongs to this address.",
+    "why": "The map lists one storey. A second floor would change the view around the corner.",
+    "next": "Match the stop, roof and house number from street level. Recheck the proposed 4.55 m shift along the street.",
+    "places": [
+      {
+        "address": "46 Kirova",
+        "status": "On hold for evidence",
+        "epoch": "2024-09"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q09/approach.png",
+        "caption": "Offline draft · The approach to 46 Kirova with the two-storey interpretation."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q09/overhead.png",
+        "caption": "Offline draft · The corner roof, canopy and rear attachment seen together."
+      }
+    ]
+  },
+  {
+    "id": "Q14",
+    "title": "Red roof east of number 79",
+    "cx": -619,
+    "cz": -56,
+    "summary": "The red roof at 81 Kirova has a lower wing on the west. The July 2026 street view anchors the front of the house.",
+    "why": "The rear plot comes from older imagery. Sheds and garden features may have changed since September 2024.",
+    "next": "Check the back of 81 against newer evidence and verify the boundary with the neighboring roof.",
+    "places": [
+      {
+        "address": "81 Kirova",
+        "status": "Draft for review",
+        "epoch": "2026-07"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q14/front.jpg",
+        "caption": "Offline draft · 81 Kirova, reconstructed from the July 2026 approach."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q14/garden.jpg",
+        "caption": "Offline draft · The rear plot uses a separate September 2024 interpretation."
+      }
+    ]
+  },
+  {
+    "id": "Q15",
+    "title": "The gate on Kalinina",
+    "cx": -619,
+    "cz": -356,
+    "summary": "Number 63 stands just east of Gagarina. A closed gate faces Kalinina and a high plank fence follows the side street.",
+    "why": "The fence helps distinguish the real driveway from a pale patch that could look like a second entrance.",
+    "next": "Follow the fence around the corner. Check the east wall and the covered area behind the gate against a dated view.",
+    "places": [
+      {
+        "address": "63 Kalinina",
+        "status": "Draft for review",
+        "epoch": "unknown"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q15/front.png",
+        "caption": "Offline draft · 63 Kalinina, viewed from the gate side. The street reference is undated."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q15/rear.png",
+        "caption": "Offline draft · Rear enclosure. The purpose of the segmented cover remains unclear."
+      }
+    ]
+  },
+  {
+    "id": "Q16",
+    "title": "The shop at 48 Lenina",
+    "cx": -619,
+    "cz": -656,
+    "summary": "Two five-storey wings meet at a retail corner. The courtyard side shows how the entrances relate to the adjoining block at 46.",
+    "why": "The modeled collision comes within a millimetre of the asphalt. A person walking past the shop still needs room to turn.",
+    "next": "Walk the shop corner and courtyard with a character controller. Check for snags and confirm that number 46 stays in place.",
+    "places": [
+      {
+        "address": "48 Lenina",
+        "status": "Optional Unity preview",
+        "epoch": "unknown"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Stitch/docs/District17/captures/Q16.png",
+        "caption": "Unity preview · The shop at 48 Lenina. The reference photos have no confirmed date."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Stitch/docs/District17/captures/Q16Rear.png",
+        "caption": "Unity preview · The shared courtyard. Gate position and rear finishes remain uncertain."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Stitch/docs/District17/captures/Q16Top.png",
+        "caption": "Unity preview · The two wings and their relationship to nearby streets."
+      }
+    ]
+  },
+  {
+    "id": "Q17",
+    "title": "The north block at 67",
+    "cx": -619,
+    "cz": -956,
+    "summary": "Two buildings share 67 Lenina. This four-storey residence is the northern one, beside the park fence and a side road.",
+    "why": "A second, longer block stands just south. Treating them as one would erase the gap between them.",
+    "next": "Check the south gap and identify the stair entrances from the park side before setting the doors.",
+    "places": [
+      {
+        "address": "67 Lenina Street, north block",
+        "status": "Draft for review",
+        "epoch": "2024-09"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q17/views/front.png",
+        "caption": "Offline draft · The north block at 67 Lenina. Side details remain provisional."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q17/views/overhead.png",
+        "caption": "Offline draft · The northern building and its approaches in isolation."
+      }
+    ]
+  },
+  {
+    "id": "Q18",
+    "title": "Five windows on Lenina",
+    "cx": -919,
+    "cz": -956,
+    "summary": "Five framed upper windows face the street at 57 Lenina. The two-storey timber house has a mix of lower window styles and a bench nearby.",
+    "why": "The window pattern helps identify the house from the road. The route to the entrance is still unclear.",
+    "next": "Compare both ends of the building with a dated walk around the back. Locate the entrance before opening a path.",
+    "places": [
+      {
+        "address": "57 Lenina",
+        "status": "Optional Unity preview",
+        "epoch": "2026-07"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Stitch/docs/District16/captures/Q18.png",
+        "caption": "Unity preview · 57 Lenina from the street, based on July 2026 views."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Stitch/docs/District16/captures/Q18Rear.png",
+        "caption": "Unity preview · Rear elevation. Openings and access are estimates."
+      }
+    ]
+  },
+  {
+    "id": "Q19",
+    "title": "The timber block by the loop",
+    "cx": -1219,
+    "cz": -956,
+    "summary": "A hipped roof covers the timber block at 39 Lenina. A service road loops past the yard.",
+    "why": "Records support two entrances. Their positions determine where people would cross the yard from the road.",
+    "next": "Locate both doors in a dated ground view and compare the chimneys with the draft.",
+    "places": [
+      {
+        "address": "39 Lenina",
+        "status": "On hold for evidence",
+        "epoch": "2024-09"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q19/previews/front.jpg",
+        "caption": "Offline draft · 39 Lenina. The window spacing and finishes are provisional."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q19/previews/court.jpg",
+        "caption": "Offline draft · Courtyard study. The exposed patch has no confirmed garden beds."
+      }
+    ]
+  },
+  {
+    "id": "Q20",
+    "title": "Balconies above the crossing",
+    "cx": -1519,
+    "cz": -956,
+    "summary": "At 22 Lenina, a pale two-storey building has projecting balconies, a dark base and a recessed rear court.",
+    "why": "The ground rises about 63 cm toward the back. The model needs a continuous base without blocking the service lane.",
+    "next": "Walk around 22 to the rear lane. At 17 on 9 January Street, measure both path edges where the draft overlaps the wall by 46–91 mm.",
+    "places": [
+      {
+        "address": "22 Lenina",
+        "status": "Draft for review",
+        "epoch": "2026-07"
+      },
+      {
+        "address": "17, 9 January Street",
+        "status": "On hold for path measurements",
+        "epoch": "unknown"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q20/views/front.jpg",
+        "caption": "Offline draft · The long facade at 22 Lenina, based on July 2026 views."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q20/views/rear.jpg",
+        "caption": "Offline draft · The recessed court and approach to the service lane at 22."
+      }
+    ]
+  },
+  {
+    "id": "Q21",
+    "title": "Behind the trees on Lenina",
+    "cx": -1819,
+    "cz": -956,
+    "summary": "Number 6 sits roughly 25 m back from the modeled road edge. Dense foliage screens the front in the draft.",
+    "why": "The roof is easier to locate than the doorway. Two pale approaches are visible from above, but the actual access is uncertain.",
+    "next": "Find a clear view through the foliage and match the front wall, gate and path before enabling this house.",
+    "places": [
+      {
+        "address": "6 Lenina",
+        "status": "On hold for evidence",
+        "epoch": "2024-09"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q21/views/street.png",
+        "caption": "Offline draft · The street approach to 6 Lenina, with the proposed tree cover."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q21/views/overhead.png",
+        "caption": "Offline draft · Roof and approach surfaces. The rear soil strips have no confirmed use."
+      }
+    ]
+  },
+  {
+    "id": "Q22",
+    "title": "The gambrel roof at Michurina",
+    "cx": -1819,
+    "cz": -656,
+    "summary": "At 30 Kuybysheva, the roof changes pitch partway down each side. A lower wing extends east, with two trees near the road.",
+    "why": "This roof shape distinguishes the 2014 corner house from the separate hipped roof at number 32.",
+    "next": "Compare the gate, woodpile and screened windows with a later street view. Check whether the rear additions survived.",
+    "places": [
+      {
+        "address": "30 Kuybysheva",
+        "status": "Draft for review",
+        "epoch": "2014-09"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q22/front.png",
+        "caption": "Offline draft · 30 Kuybysheva, reconstructed for September 2014."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q22/gate.png",
+        "caption": "Offline draft · The gate and approach at the Michurina corner."
+      }
+    ]
+  },
+  {
+    "id": "Q23",
+    "title": "Blue roof across the boundary",
+    "cx": -1819,
+    "cz": -356,
+    "summary": "Number 19 on Bazhova has a blue roof just south of number 17. Part of the house extends into Q24, and the yard reaches two more squares.",
+    "why": "The house should stay whole as you cross the boundary. The two established trees at 17 also need to stay in place.",
+    "next": "Walk the path beneath the overhanging crown. Check for doubled fences where Q23 meets Q24, Q08 and Q09.",
+    "places": [
+      {
+        "address": "19 Bazhova",
+        "status": "Draft for review",
+        "epoch": "2026-07"
+      },
+      {
+        "address": "17 Bazhova",
+        "status": "Partial Unity preview",
+        "epoch": "2026-07"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q23/renders/front.jpg",
+        "caption": "Offline draft · 19 Bazhova, the July 2026 exterior study."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Stitch/docs/District15/captures/BZ17.png",
+        "caption": "Unity preview · Nearby 17 Bazhova, shown as a separate partial study."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q23/renders/overhead.jpg",
+        "caption": "Offline draft · The roof and yard at 19, which extend beyond Q23."
+      }
+    ]
+  },
+  {
+    "id": "Q24",
+    "title": "The open plot by Telmana",
+    "cx": -1819,
+    "cz": -56,
+    "summary": "At 34 Bazhova, two adjoining roof shapes sit between the roadside apron and a long open patch to the west.",
+    "why": "The apron reaches the asphalt. Its shape alone cannot establish a pedestrian gate or a route through the yard.",
+    "next": "Match the gate and northern fence to a dated street view. Check the step down to the apron.",
+    "places": [
+      {
+        "address": "34 Bazhova",
+        "status": "On hold for evidence",
+        "epoch": "2024-09"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q24/overhead.png",
+        "caption": "Offline draft · Roof junction and open western plot at 34 Bazhova."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q24/gate.png",
+        "caption": "Offline draft · Proposed gate and steps. Their appearance still needs street evidence."
+      }
+    ]
+  },
+  {
+    "id": "Q33",
+    "title": "Eight approaches on Kirova",
+    "cx": -319,
+    "cz": -56,
+    "summary": "At 107 Kirova, a long row of balcony screens faces the street. Eight approaches lead to the rear of the block.",
+    "why": "The southern edge of the modeled district is visible here. Missing ground beyond the edge can look like a sudden drop.",
+    "next": "Walk the rear approaches, check where the trees meet the ground and inspect the exposed district edge from the street.",
+    "places": [
+      {
+        "address": "107 Kirova",
+        "status": "Optional Unity preview",
+        "epoch": "2026-07"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Stitch/docs/District17/captures/Q33.png",
+        "caption": "Unity preview · 107 Kirova from the street. The district ends on the left."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Stitch/docs/District17/captures/Q33Rear.png",
+        "caption": "Unity preview · Rear approaches. Tree positions and parking still need confirmation."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Stitch/docs/District17/captures/Q33Top.png",
+        "caption": "Unity preview · The long block near the southern edge of the district."
+      }
+    ]
+  },
+  {
+    "id": "Q34",
+    "title": "Blue trim on Srednyaya",
+    "cx": -319,
+    "cz": -356,
+    "summary": "Six window bays face the street at 8 Srednyaya. A picket fence runs past the log walls to a numbered gate.",
+    "why": "The patterned blue and white trim and the gate identify this house in the September 2014 views.",
+    "next": "Compare the six bays from both directions. Trace rear access and check where the overhead service line ends.",
+    "places": [
+      {
+        "address": "8 Srednyaya Street",
+        "status": "Draft for review",
+        "epoch": "2014-09"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q34/front.jpg",
+        "caption": "Offline draft · 8 Srednyaya, reconstructed from September 2014 street views."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/Q34/detail.jpg",
+        "caption": "Offline draft · A closer look at the house’s decorative trim."
+      }
+    ]
+  },
+  {
+    "id": "Q35",
+    "title": "Freshly cut trees at 77",
+    "cx": -319,
+    "cz": -656,
+    "summary": "Short, freshly cut tree trunks line 77 Lenina. The facade shows a mix of old and renovated finishes.",
+    "why": "The pruned verge dates this view to June 2019. Later aerial imagery helps locate the building but cannot date the shopfront.",
+    "next": "Check where the partial screen ends before extending the neighboring fence. Verify the east and rear garden edges.",
+    "places": [
+      {
+        "address": "77 Lenina",
+        "status": "Optional Unity preview",
+        "epoch": "2019-06"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Stitch/docs/District17/captures/Q35.png",
+        "caption": "Unity preview · 77 Lenina with the June 2019 roadside planting."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Stitch/docs/District17/captures/Q35Rear.png",
+        "caption": "Unity preview · Rear of the block. Garden boundaries remain open."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Stitch/docs/District17/captures/Q35Top.png",
+        "caption": "Unity preview · Roof and access layout at 77 Lenina."
+      }
+    ]
+  },
+  {
+    "id": "Q36",
+    "title": "The shop on the slope",
+    "cx": -319,
+    "cz": -956,
+    "summary": "The single-storey shop at 92A Maksima Gorkogo has a sloping forecourt, steps and a braced pole. Bins and screens flank the building.",
+    "why": "The slope makes it easy to miss a step or leave a barrier above ground. The sign panels omit the original artwork.",
+    "next": "Walk up the forecourt to the steps and around the side. Confirm the service door and the hidden rear wall.",
+    "places": [
+      {
+        "address": "92A Maksima Gorkogo",
+        "status": "Optional Unity preview",
+        "epoch": "2018-07"
+      }
+    ],
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Stitch/docs/District16/captures/Q36.png",
+        "caption": "Unity preview · The shop and forecourt, reconstructed for July 2018."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Stitch/docs/District16/captures/Q36Rear.png",
+        "caption": "Unity preview · The rear and side service area. Parts of the wall and roof are provisional."
+      }
+    ]
+  }
+]

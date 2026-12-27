@@ -1,0 +1,30 @@
+Warm 1920x1080 target 4x camera MSAA allowed True position (-1133.0000, 38.7190, -148.0000) rotation (355.000, 160.000, 0.000) vertical FOV 46,00
+Opening 1920x1080 target 4x camera MSAA allowed True position (-1133.0000, 38.7190, -148.0000) rotation (355.000, 160.000, 0.000) vertical FOV 46,00
+front 1920x1080 target 4x camera MSAA allowed True position (-1134.9700, 38.7190, -144.5038) rotation (355.612, 159.567, 0.000) vertical FOV 35,00
+stationB 1920x1080 target 4x camera MSAA allowed True position (-1131.3750, 38.8490, -147.4821) rotation (3.996, 169.002, 0.000) vertical FOV 48,00
+west 1920x1080 target 4x camera MSAA allowed True position (-1144.4650, 38.6576, -153.4914) rotation (355.196, 118.776, 0.000) vertical FOV 35,10
+side 1920x1080 target 4x camera MSAA allowed True position (-1117.6520, 38.7190, -145.3956) rotation (355.269, 202.446, 0.000) vertical FOV 38,00
+rear 1920x1080 target 4x camera MSAA allowed True position (-1132.3190, 46.3090, -186.4911) rotation (17.607, 20.313, 0.000) vertical FOV 39,00
+entry 1920x1080 target 4x camera MSAA allowed True position (-1137.9600, 38.7190, -156.3668) rotation (2.770, 163.046, 0.000) vertical FOV 25,80
+court 1920x1080 target 4x camera MSAA allowed True position (-1134.9410, 38.7190, -154.0868) rotation (345.176, 135.166, 0.000) vertical FOV 36,30
+yard 1920x1080 target 4x camera MSAA allowed True position (-1111.3900, 56.5090, -174.8439) rotation (54.863, 252.505, 0.000) vertical FOV 76,00
+damage 1920x1080 target 4x camera MSAA allowed True position (-1131.3750, 38.8490, -147.4821) rotation (347.000, 164.000, 0.000) vertical FOV 23,00
+Facade 1920x1080 target 4x camera MSAA allowed True position (-1131.3800, 38.7200, -147.4800) rotation (355.616, 163.944, 0.000) vertical FOV 36,00
+Detail 1920x1080 target 4x camera MSAA allowed True position (-1131.3800, 38.7200, -147.4800) rotation (350.807, 163.944, 0.000) vertical FOV 23,00
+Roof 1920x1080 target 4x camera MSAA allowed True position (-1113.3000, 46.4200, -153.2000) rotation (13.647, 223.647, 0.000) vertical FOV 36,00
+Street 1920x1080 target 4x camera MSAA allowed True position (-1134.0000, 38.7190, -145.0000) rotation (355.000, 176.000, 0.000) vertical FOV 45,00
+Later 1920x1080 target 4x camera MSAA allowed True position (-1133.0000, 38.7190, -148.0000) rotation (355.000, 160.000, 0.000) vertical FOV 46,00
+Early az 67,9404 el 13,9687 intensity 0,8424
+Early 1920x1080 target 4x camera MSAA allowed True position (-1133.0000, 38.7190, -148.0000) rotation (355.000, 160.000, 0.000) vertical FOV 46,00
+Summer az 179,7212 el 55,3919 intensity 1,3500
+Summer 1920x1080 target 4x camera MSAA allowed True position (-1133.0000, 38.7190, -148.0000) rotation (355.000, 160.000, 0.000) vertical FOV 46,00
+Autumn az 179,2893 el 33,0044 intensity 1,2654
+Autumn 1920x1080 target 4x camera MSAA allowed True position (-1133.0000, 38.7190, -148.0000) rotation (355.000, 160.000, 0.000) vertical FOV 46,00
+Winter az 180,0290 el 8,5223 intensity 0,6600
+Winter 1920x1080 target 4x camera MSAA allowed True position (-1133.0000, 38.7190, -148.0000) rotation (355.000, 160.000, 0.000) vertical FOV 46,00
+Evening az 308,9383 el 4,4669 intensity 0,4785
+Evening 1920x1080 target 4x camera MSAA allowed True position (-1133.0000, 38.7190, -148.0000) rotation (355.000, 160.000, 0.000) vertical FOV 46,00
+Night az 3,3788 el -55,3551 intensity 0,0000
+Night 1920x1080 target 4x camera MSAA allowed True position (-1133.0000, 38.7190, -148.0000) rotation (355.000, 160.000, 0.000) vertical FOV 46,00
+Restored 1920x1080 target 4x camera MSAA allowed True position (-1133.0000, 38.7190, -148.0000) rotation (355.000, 160.000, 0.000) vertical FOV 46,00
+PASS 24 tiles, 59 replacement, one collider, same camera, 57 isolation, historical rollback, six local sun samples and original light restoration.

@@ -48,5 +48,17 @@
   ],
   "geometry_only": true,
   "verticalFov": 49
+ },
+ "Q02": {
+  "blend": "296119871c9369dfd74171dd24a41497c8ddb5f58a0329474ecf7e4ebf73a787",
+  "glb": "df607b308b325274740975f988434fa6f6b1a8cbb059a1ea37c80a71241655af",
+  "collision": "e1fee6d9e55f65ce74f106afd76f1d7e30ef83b756c4546eaf81410975c57bf3",
+  "placement": "d482bbd9e46d245dc0ed3b1aba61063caac6b4ba4d4db2c5643ea84300506c95",
+  "terrain": "8b2aaa5047f667cf9b7df48cd11fda382db0e8f3dccee87732e68ba5fb3d35d5",
+  "geometry_only": true,
+  "verticalFov": 31.4,
+  "leaf_masks": [
+   "K57 Leaf"
+  ]
  }
 }

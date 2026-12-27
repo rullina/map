@@ -1,0 +1,142 @@
+[
+  {
+    "id": "K53",
+    "title": "53 Kirova · Timber and masonry",
+    "cell": "Q02",
+    "epoch": "2019-06",
+    "xyz": [
+      -1202.7945718,
+      35.4453795,
+      -191.1216507
+    ],
+    "summary": "Draft based on June 2019 records. An uneven red roof spans a timber front and a pale masonry bay. The third window in the bay is tentative.",
+    "why": "An undated overhead view shows a wider roof. It may belong to another period. The pale rear patch could be worn ground. No garden beds are confirmed.",
+    "next": "Date the wider roof and check whether the gap beside the gray gate was a footpath.",
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/K53/front.png",
+        "caption": "The roof slopes down over the pale bay toward the gray double gate."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/K53/joinery.png",
+        "caption": "Two recessed windows in the timber frontage."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/K53/overhead.png",
+        "caption": "The draft keeps the narrower roof and leaves the pale rear strip unplanted."
+      }
+    ]
+  },
+  {
+    "id": "K61",
+    "title": "61 Kirova · The green gate",
+    "cell": "Q02",
+    "epoch": "2019-06",
+    "xyz": [
+      -1085.7671368750002,
+      37.570039858205504,
+      -154.3834358
+    ],
+    "summary": "June 2019 draft. Three unevenly spaced windows face Kirova. A green double gate and a separate pedestrian gate stand west of the log house.",
+    "why": "The number on the gate and the fence turning toward Zavodskaya identify this corner. A divider separates the yard from bare ground that may belong to another plot.",
+    "next": "Trace the divider from the rear before assigning a vegetable garden to 61. Check whether the pale patch contains beds.",
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/K61/front.png",
+        "caption": "Green window surrounds and a low picket fence across the log front."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/K61/entry.png",
+        "caption": "Diamond motifs mark the double gate beside the narrow pedestrian gate."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/K61/glb-overhead.jpg",
+        "caption": "The roof group and rear yard stop short of the unassigned field."
+      }
+    ]
+  },
+  {
+    "id": "K63",
+    "title": "63 Kirova · The cleared lot",
+    "cell": "Q03",
+    "epoch": "2024-09",
+    "xyz": [
+      -1047.1547117425,
+      37.87453857540521,
+      -141.926784785
+    ],
+    "summary": "September 2024 draft. The aerial view shows open ground where the cottage stood in 2019. A stepped sheet fence follows Kirova. Its finish draws on later views from 2026.",
+    "why": "The map still marks the old house. Its coordinates locate the lot, but the date of removal is unknown. Green cover and brown soil do not establish a vegetable garden.",
+    "next": "Check the rear boundary against 15 Zavodskaya and look for dated evidence of an entrance or planting rows.",
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/K63/front.jpg",
+        "caption": "The draft shows a continuous sheet fence with no confirmed gate."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/K63/yard.jpg",
+        "caption": "Open ground beside a small roofed structure of unknown use."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/K63/overhead.jpg",
+        "caption": "The fence steps inward below the former house site. No beds are identifiable."
+      }
+    ]
+  },
+  {
+    "id": "K65",
+    "title": "65 Kirova · Blue diamond doors",
+    "cell": "Q03",
+    "epoch": "2024-09",
+    "xyz": [
+      -997.8025649175295,
+      36.99900816357671,
+      -127.57238176992325
+    ],
+    "summary": "September 2024 draft. A pale house with a hipped roof stands behind shrubs and pickets. The diamond pattern on the western doors comes from June 2019 observations.",
+    "why": "The earlier driveway led into the pickets. The revised approach meets the doors. The brown patch and green strip behind the house do not confirm garden beds.",
+    "next": "Check the approach from both directions and use a rear view to verify the garden limits and any rows.",
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/K65/views/front.png",
+        "caption": "The drive meets the doors west of the screened windows."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/K65/views/gate.png",
+        "caption": "Three blue-trimmed panels beneath a row of small windows."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/K65/views/overhead.png",
+        "caption": "The brown rear patch lies west of a green strip. Both outlines are estimates."
+      }
+    ]
+  },
+  {
+    "id": "K67",
+    "title": "67 Kirova · Garage and porch",
+    "cell": "Q03",
+    "epoch": "2024-09",
+    "xyz": [
+      -965.4066746323665,
+      36.99900816357671,
+      -118.05958640847984
+    ],
+    "summary": "September 2024 draft. A pale porch links the log house to the garage on the west. The white doors and front window details follow June 2019 observations.",
+    "why": "The approach lines up with the garage, away from the pickets. A pale patch northwest of the house may be bare ground. Garden beds and crops remain unconfirmed.",
+    "next": "Trace the west path behind the garage and check the northern plot limit before assigning the patch to 67.",
+    "images": [
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/K67/views/front.png",
+        "caption": "A tree partly screens the log front behind the pickets."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/K67/views/garage.png",
+        "caption": "The double garage doors and separate porch entrance share an approach."
+      },
+      {
+        "path": "D:/Unity/Projects/Tavda-Map/Model16/K67/views/overhead.png",
+        "caption": "The blue porch roof separates the garage from the main roof. The northwest patch is provisional."
+      }
+    ]
+  }
+]

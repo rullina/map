@@ -1,6 +1,6 @@
-# Pages to check locally · Q01.17
+# Pages to check locally · Q01.18
 
-2026-12-26 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
+2026-12-27 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 [Agent task](LOCAL_AGENT.md) · [Source log](Q01/SOURCES.md)
 
@@ -86,9 +86,9 @@ Missing a dated unobstructed side or rear view.
 
 ### WEB-14 · Q01 · P1 · [Kirova rear vegetation · Yandex](https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=1593141440&mrc%5BsegmentIndex%5D=100&z=18)
 
-2026-12-26 · The direct view was rate limited. No reliable stem identities at the rear edge.
+2026-12-26 · The direct link was limited. A localized viewer opened frame 1593141440 for 59 Kirova. Rear stems remain unidentified.
 
-Missing a dated unobstructed side or rear view.
+Find a dated side or rear view that separates the stems.
 
 ### WEB-15 · Q01 · P1 · [World Imagery · Pushkina canopy](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=65.25410,58.04538,65.25643,58.04699&bboxSR=4326&size=1050,1375&imageSR=3857&format=jpg&f=image)
 
@@ -269,3 +269,39 @@ Review corner vegetation and side wall
 2026-12-26 · First frame black, retry loaded. East concealed by foliage or earlier season.
 
 Review corner vegetation and side wall
+
+### WEB-45 · Q02 · P1 · [OpenStreetMap](https://www.openstreetmap.org/way/274846205)
+
+2026-12-26 · Web reader inaccessible, local district extraction used
+
+Compare current tags with district strip before any source update
+
+### WEB-46 · Q02 · P1 · [Yandex Mirrors](https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=1593141438&mrc%5BsegmentIndex%5D=99&z=18)
+
+2026-12-26 · Limited response
+
+See existing GROUND59 observations, check extent of east steel
+
+### WEB-47 · Q02 · P1 · [Yandex Mirrors](https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=1593141251&mrc%5BsegmentIndex%5D=98&z=18)
+
+2026-12-26 · Limited response
+
+See existing GROUND59 observations, check extent of east steel
+
+### WEB-48 · Q02 · P1 · [OpenStreetMap](https://www.openstreetmap.org/way/274846200)
+
+2026-12-26 · Search connector cannot load way. Frozen OSM extraction available.
+
+Compare live address tags and fixme with district capture.
+
+### WEB-49 · Q02 · P1 · [OpenStreetMap](https://www.openstreetmap.org/way/274846201)
+
+2026-12-26 · Search connector cannot load way. Frozen OSM extraction available.
+
+Compare live address tags and fixme with district capture.
+
+### WEB-50 · Q02 · P1 · [Yandex Mirrors](https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.254527%2C58.044850&mrc%5Bid%5D=1593141443&mrc%5BsegmentIndex%5D=101&z=18)
+
+2026-12-26 · Service returned limited. Prior frame observation available in GROUND59.
+
+Check 11 June 2024 hedge and garage.
