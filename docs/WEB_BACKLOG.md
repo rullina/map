@@ -1476,6 +1476,174 @@ Follow the shop listing to verify current operation, unit and public counter ima
 
 Follow the shop listing to verify current operation, unit and public counter imagery.
 
+### WEB-260 · Q01 · P2 · [Citywide interiors · studios · yandex.com](https://yandex.com/maps/?ll=65.274283%2C58.043420&text=recording%20studio%20Tavda&z=13)
+
+2026-12-27 · The web reader could not open this search URL. No results or gallery could be inspected.
+
+Check whether Yandex Maps covers Tavda town in Sverdlovsk Oblast. Search for recording and rehearsal rooms, confirm public bookings and inspect venue photos.
+
+### WEB-261 · Q01 · P2 · [Citywide interiors · gifts · yandex.com](https://yandex.com/maps/20685/tavda/search/gift%20shop/)
+
+2026-12-27 · The web reader could not open this search.
+
+Check dedicated gift shops in Tavda, Sverdlovsk Oblast. Confirm a venue name and indoor view together.
+
+### WEB-262 · Q01 · P2 · [Citywide interiors · gifts · www.google.com](https://www.google.com/maps/search/gift+shop+Tavda+Sverdlovsk/)
+
+2026-12-27 · The web reader could not open this search.
+
+Check dedicated gift shops in Tavda, Sverdlovsk Oblast. Confirm a venue name and indoor view together.
+
+### WEB-263 · Q01 · P2 · [Citywide interiors · gifts · 2gis.ru](https://2gis.ru/tavda/search/Gifts)
+
+2026-12-27 · The web reader could not open this search.
+
+Check dedicated gift shops in Tavda, Sverdlovsk Oblast. Confirm a venue name and indoor view together.
+
+### WEB-264 · Q01 · P2 · [Citywide interiors · gifts · yandex.com](https://yandex.com/maps/org/diol/199186530316/inside/)
+
+2026-12-27 · The web reader could not open this tenant list.
+
+Check whether Neoki at Sovetskaya 81 or the picture shop at Lenina 81 appears in a matching unit.
+
+### WEB-265 · Q01 · P2 · [Citywide interiors · gifts · yandex.com](https://yandex.com/maps/org/korona/233793931220/inside/)
+
+2026-12-27 · The web reader could not open this tenant list.
+
+Check whether Neoki at Sovetskaya 81 or the picture shop at Lenina 81 appears in a matching unit.
+
+### WEB-266 · Q01 · P2 · [Citywide interiors · gifts · tavda.spravker.ru](https://tavda.spravker.ru/hudozhestvennyie-izdeliya/)
+
+2026-12-27 · The web reader could not open this local art directory category.
+
+Compare tenants with the picture shop at Lenina 81 and check linked public gallery pages.
+
+### WEB-267 · Q01 · P2 · [Citywide interiors · gifts · tavda.spravker.ru](https://tavda.spravker.ru/hudozhestvennyie-salonyi/)
+
+2026-12-27 · The web reader could not open this local art directory category.
+
+Compare tenants with the picture shop at Lenina 81 and check linked public gallery pages.
+
+### WEB-268 · Q01 · P2 · [Citywide interiors · gifts · www.google.com](https://www.google.com/maps/search/art+gallery+Tavda+Sverdlovsk/)
+
+2026-12-27 · No readable result page was available through the web reader.
+
+Look for a retail picture shop at Lenina 81 in Tavda. Check a public interior photo against the shop identity.
+
+### WEB-269 · Q01 · P2 · [Citywide interiors · gifts · 2gis.ru](https://2gis.ru/tavda/search/Art%20gallery)
+
+2026-12-27 · No readable result page was available through the web reader.
+
+Look for a retail picture shop at Lenina 81 in Tavda. Check a public interior photo against the shop identity.
+
+### WEB-270 · Q01 · P2 · [Citywide interiors · gifts · yandex.com](https://yandex.com/maps/20685/tavda/search/Art%20gallery/)
+
+2026-12-27 · No readable result page was available through the web reader.
+
+Look for a retail picture shop at Lenina 81 in Tavda. Check a public interior photo against the shop identity.
+
+### WEB-271 · Q01 · P2 · [Citywide interiors · gifts · yandex.com](https://yandex.com/maps/20685/tavda/search/Neoki/)
+
+2026-12-27 · The web reader could not open the search. Direct public requests failed to connect or timed out.
+
+Verify the Neoki unit at Sovetskaya 81 and check accessible interior views.
+
+### WEB-272 · Q01 · P2 · [Citywide interiors · gifts · www.google.com](https://www.google.com/maps/search/Neoki+Tavda+Sverdlovsk/)
+
+2026-12-27 · The web reader could not open the search. Direct public requests failed to connect or timed out.
+
+Verify the Neoki unit at Sovetskaya 81 and check accessible interior views.
+
+### WEB-273 · Q01 · P2 · [Citywide interiors · gifts · 2gis.ru](https://2gis.ru/tavda/search/Neoki)
+
+2026-12-27 · The public page returned no readable result text.
+
+Check for a Neoki listing in Tavda with public shop photographs.
+
+### WEB-274 · Q01 · P2 · [Citywide interiors · gifts · tavda.jsprav.ru](https://tavda.jsprav.ru/magazinyi-suvenirov/neoki/)
+
+2026-12-27 · The directory lists a social page, but the public text did not expose a verifiable gallery link.
+
+Check for an official shop gallery tied to Sovetskaya 81.
+
+### WEB-275 · Q01 · P2 · [Citywide interiors · gifts · yandex.ru](https://yandex.ru/maps/20685/tavda/search/Gift%20shop/)
+
+2026-12-27 · The secure connection failed.
+
+Check for a Neoki listing in Tavda and a public sales floor photo.
+
+### WEB-276 · Q01 · P2 · [Citywide interiors · gifts · yandex.ru](https://yandex.ru/maps/20685/tavda/search/Neoki/)
+
+2026-12-27 · The secure connection failed.
+
+Check for a Neoki listing in Tavda and a public sales floor photo.
+
+### WEB-277 · Q01 · P2 · [Citywide interiors · repair · yandex.com](https://yandex.com/maps/20685/tavda/category/shoes_repair/184108229/)
+
+2026-12-27 · The public search reader could not open this category. A direct page check failed during TLS negotiation.
+
+Verify the Tavda category route, address and gallery for any customer-facing shoe repair counter.
+
+### WEB-278 · Q01 · P2 · [Citywide interiors · repair · yandex.com](https://yandex.com/maps/20685/tavda/category/clock_and_watch_repair/184108239/)
+
+2026-12-27 · The public search reader could not open this category. A direct page check failed during TLS negotiation.
+
+Verify the Tavda category route, address and gallery for any customer-facing watch repair counter.
+
+### WEB-279 · Q01 · P2 · [Citywide interiors · repair · yandex.com](https://yandex.com/maps/20685/tavda/category/dry_cleaning/184108251/)
+
+2026-12-27 · The public search reader could not open this category. A direct page check failed during TLS negotiation.
+
+Verify the Tavda category route, address and gallery for any customer-facing dry cleaning counter.
+
+### WEB-280 · Q01 · P2 · [Citywide interiors · repair · yandex.com](https://yandex.com/maps/20685/tavda/category/laundry/184108217/)
+
+2026-12-27 · The public search reader could not open this category.
+
+Verify the Tavda category route, address and gallery for any customer-facing laundry counter.
+
+### WEB-281 · Q01 · P2 · [Citywide interiors · repair · yandex.ru](https://yandex.ru/maps/20685/tavda/category/shoes_repair/184108229/)
+
+2026-12-27 · Public page timed out.
+
+Confirm that the search resolves to Tavda in Sverdlovsk Oblast. Verify the business address, service and interior photo before modeling.
+
+### WEB-282 · Q01 · P2 · [Citywide interiors · repair · yandex.ru](https://yandex.ru/maps/20685/tavda/category/clock_and_watch_repair/184108239/)
+
+2026-12-27 · TLS negotiation failed.
+
+Confirm that the search resolves to Tavda in Sverdlovsk Oblast. Verify the business address, service and interior photo before modeling.
+
+### WEB-283 · Q01 · P2 · [Citywide interiors · repair · yandex.ru](https://yandex.ru/maps/20685/tavda/category/dry_cleaning/184108251/)
+
+2026-12-27 · The system denied the socket connection.
+
+Confirm that the search resolves to Tavda in Sverdlovsk Oblast. Verify the business address, service and interior photo before modeling.
+
+### WEB-284 · Q01 · P2 · [Citywide interiors · repair · yandex.ru](https://yandex.ru/maps/20685/tavda/category/laundry/184108217/)
+
+2026-12-27 · The system denied the socket connection.
+
+Confirm that the search resolves to Tavda in Sverdlovsk Oblast. Verify the business address, service and interior photo before modeling.
+
+### WEB-285 · Q01 · P2 · [Citywide interiors · repair · www.google.com](https://www.google.com/maps/search/shoe%20repair%20Tavda%20Sverdlovsk/)
+
+2026-12-27 · The system denied the socket connection.
+
+Confirm that the search resolves to Tavda in Sverdlovsk Oblast. Verify the business address, service and interior photo before modeling.
+
+### WEB-286 · Q01 · P2 · [Citywide interiors · repair · www.google.com](https://www.google.com/maps/search/watch%20repair%20Tavda%20Sverdlovsk/)
+
+2026-12-27 · The system denied the socket connection.
+
+Confirm that the search resolves to Tavda in Sverdlovsk Oblast. Verify the business address, service and interior photo before modeling.
+
+### WEB-287 · Q01 · P2 · [Citywide interiors · repair · www.google.com](https://www.google.com/maps/search/laundry%20Tavda%20Sverdlovsk/)
+
+2026-12-27 · The system denied the socket connection.
+
+Confirm that the search resolves to Tavda in Sverdlovsk Oblast. Verify the business address, service and interior photo before modeling.
+
 ### WEB-01 · Q01 · P0 · [VK · public feed](https://vk.com/tavda_shcool1)
 
 2026-12-26 · Connection reset before posts loaded.
