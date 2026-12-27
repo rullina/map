@@ -1,4 +1,4 @@
-"""Bake the noncolliding SchoolCars branch and cutout layer from the three Q01M forks."""
+"""Bake the noncolliding SchoolCars lower stems, branches and cutouts from the three Q01M forks."""
 import argparse
 from hashlib import sha256
 from itertools import islice
@@ -221,6 +221,98 @@ def grade(root, pos):
     return a+(b-a)*u+(c-a)*v+np.maximum(0, u+v-1)*(a+d-b-c)
 
 
+def root_collar(root, school, row):
+    """A closed render-only sleeve. The two ends disappear into soil and the old heptagon."""
+    line, base, _, height = row[:4]
+    _, _, trunk, _ = next(school.components(*row))
+    feet, tips = trunk[:14:2, 0], trunk[:14:2, 1]
+    top_y = tips[0, 1]-base[1]
+    rim = feet+(tips-feet)*(.38/(top_y+.38))
+    rim -= base
+    rim[:, 1] = 0
+    radius = np.linalg.norm(rim, axis=1).mean()
+    # Double the seven original sectors. End the outer surface just below the lowest fork.
+    rng = np.random.default_rng(37211+line)
+    i = np.arange(14)
+    theta = i*TAU/14
+    crest = np.zeros(14)
+    runs = [3, 4, 3, 4] if line%3==0 else [2, 3, 3, 2, 4]
+    lobes = (rng.integers(14)+np.cumsum(rng.permutation(runs)))%14
+    crest[lobes] = rng.uniform(.67, 1., len(lobes))
+    # Narrow root toes widen into offset buttresses as they climb the stem.
+    wide = crest+.21*np.roll(crest, 1)+.12*np.roll(crest, -1)
+    grain = rng.uniform(-1., 1., 14)
+    bend = rng.uniform(-.105, .105, 14)
+    drift = np.sin(theta+rng.uniform(0., TAU))
+    stress = .45*drift+.55*grain
+    rings = []
+    for radial_scale, twist in [
+            (1.21+1.76*crest+.064*stress, 1.),
+            (1.14+1.05*crest+.051*stress, .76),
+            (1.075+.43*wide+.045*stress, .39),
+            (1.02+.11*wide+.034*stress, .15)]:
+        a = theta+twist*bend
+        rings.append(base+radial(a)*(radius*radial_scale)[:, None])
+    lower = np.stack(rings[:2]).reshape(-1, 3)
+    terrain = grade(root, lower+school.ORIGIN).reshape(2, 14)-school.ORIGIN[1]
+    rings[0][:, 1] = terrain[0]-.045-.015*crest
+    rings[1][:, 1] = terrain[1]+radius*(.19+.27*crest+.055*grain)
+    rings[2][:, 1] = base[1]+radius*(1.14+.26*wide+.15*grain)
+    rings[3][:, 1] = base[1]+radius*(2.72+.29*drift+.24*grain)
+
+    # Interpolate the actual heptagonal edges at the join. Avoid a raised circular lip.
+    flat = rim[i//2].copy()
+    flat[1::2] = (rim+np.roll(rim, -1, axis=0))*.5
+    y = height*(.191+.014*stress)
+    taper = 1-.51*y/top_y
+    rings.append(base+flat*(taper*(1.066+.026*stress))[:, None]+UP*y[:, None])
+    y = height*(.233+.007*drift[::2])
+    rings.append(base+rim*(.94*(1-.51*y/top_y))[:, None]+UP*y[:, None])
+    p = np.concatenate(rings).astype('<f4').astype(float)
+
+    # Native +Y up. Separate cap normals and weld their coincident rims in check().
+    sides = []
+    for j in range(4):
+        for k in range(14):
+            a, b = 14*j+k, 14*j+(k+1)%14
+            if crest[k] > crest[(k+1)%14]:
+                sides.extend(((a, a+14, b), (b, a+14, b+14)))
+            else:
+                sides.extend(((a, a+14, b+14), (a, b+14, b)))
+    for k in range(7):
+        a, b, c = 56+2*k, 57+2*k, 56+(2*k+2)%14
+        u, v = 70+k, 70+(k+1)%7
+        sides.extend(((a, u, b), (b, u, v), (b, v, c)))
+    sides = np.asarray(sides)
+    a, b, c = p[sides].transpose(1, 0, 2)
+    face = unit(np.cross(b-a, c-a))
+    normals = np.zeros_like(p)
+    for indices in sides.T:
+        np.add.at(normals, indices, face)
+    result = np.zeros(99, dtype=LAYOUT)
+    result['pos'][:77] = p
+    result['normal'][:77] = unit(normals)
+    # Coherent bark streaks and darker crevices near the soil, with no directional light baked in.
+    bark = np.array([96, 77, 61])
+    streak = 6*grain+3*drift+2*wide
+    for j, (darken, contrast) in enumerate(((-14, .72), (-8, 1.), (-2, 1.12), (0, .90), (0, .42))):
+        variation = darken+contrast*streak+rng.uniform(-1.7, 1.7, 14)
+        rgb = bark+variation[:, None]*[1., .92, .80]
+        result['color'][14*j:14*j+14, :3] = np.rint(rgb)
+    result['color'][70:77, :3] = bark
+    result[77:91] = result[:14]
+    result[91]['pos'] = base-.055*UP
+    result[91]['color'][:3] = bark-14
+    result['normal'][77:92] = -UP
+    result[92:] = result[70:77]
+    result['normal'][92:] = UP
+    result['color'][:, 3] = 255
+    bottom = [(91, 77+k, 77+(k+1)%14) for k in range(14)]
+    lid = [(92, 93+k, 92+k) for k in range(1, 6)]
+    return result, np.vstack((sides, bottom, lid))
+
+
+
 def encode(obj):
     return (json.dumps(obj, indent=1, allow_nan=False)+'\n').encode()
 
@@ -243,7 +335,7 @@ def check(data, shape, ranges, rows, coverage, root):
     require(facing.min()>1e-8, 'Wrong winding or degenerate face')
     world = p+np.asarray(ranges['origin'])
     gaps = world[:, 1]-grade(root, world)
-    require(gaps.min()>.85, 'Canopy near ground')
+    crown_clearance = []
     split = shape['materials'][0]['indices']//3
     wn, ln, vn = 0, split, 0
     for entry, row in zip(ranges['trees'], rows, strict=True):
@@ -254,6 +346,19 @@ def check(data, shape, ranges, rows, coverage, root):
         require(line==entry['line'] and (v0, w0, l0)==(vn, wn, ln), 'Order or range gap')
         wn, ln, vn = w1, l1, v1
         wood, leaf = ids[w0:w1], ids[l0:l1]
+        start, stop = entry['collar_vertices']
+        k, last = entry['collar_faces']
+        require((start, stop, k, last)==(v0, v0+99, w0, w0+152) and
+                ids[k:last].min()==start and ids[k:last].max()==stop-1 and
+                ids[last:w1].min()==stop, 'Collar ranges')
+        foot = gaps[start:start+14]
+        shoulders = gaps[start+14:start+28]
+        require(foot.max()<-.04 and foot.min()>-.065 and shoulders.min()>.01,
+                f'Ground contact at {line}')
+        require(gaps[stop:v1].min()>.85, 'Canopy near ground')
+        crown_clearance.append(float(gaps[stop:v1].min()))
+        entry.update(buried_rim_m=round(float(-foot.max()), 5),
+                     collar_clearance_m=round(float(shoulders.min()), 5))
         require(wood.min()==v0 and wood.max()+1==leaf.min() and leaf.max()+1==v1, 'Tree ownership')
         # Weld coincident cap rings for the topology check only.
         _, welded = np.unique(p[v0:leaf.min()], axis=0, return_inverse=True)
@@ -278,11 +383,12 @@ def check(data, shape, ranges, rows, coverage, root):
         areas = np.linalg.norm(cross[l0:l1], axis=1).reshape(-1, 4).sum(1)*.5
         leaf_area = float(areas@coverage[tiles])
         require(leaf_area>10*radius*radius, 'Sparse spray area')
-        entry.update(clearance_m=round(float(gaps[v0:v1].min()), 5), radius_m=round(float(extent), 5),
+        entry.update(clearance_m=round(crown_clearance[-1], 5), radius_m=round(float(extent), 5),
                      low=p[v0:v1].min(0).tolist(), high=p[v0:v1].max(0).tolist(),
                      tile_counts=tile_counts.tolist(), estimated_cutout_m2=round(leaf_area, 3))
     require((vn, wn, ln)==(n, split, len(ids)), 'Incomplete ranges')
-    ranges.update(min_ground_clearance_m=float(gaps.min()), min_facing=float(facing.min()),
+    ranges.update(min_ground_clearance_m=min(crown_clearance), min_facing=float(facing.min()),
+                  deepest_root_m=float(-gaps.min()),
                   tile_coverage=coverage.tolist(), sha256=sha256(data).hexdigest())
 
 
@@ -293,10 +399,16 @@ def build(root):
     vn = wn = ln = 0
     for row in rows:
         v, w, f, tips = tree(school, row)
+        # Keep the established branch and spray streams intact within each tree.
+        stem, collar = root_collar(root, school, row)
+        w = np.vstack((collar, w+len(stem)))
+        f = f+len(stem)
+        v = np.concatenate((stem, v))
         vertices.append(v)
         wood.append(w+vn)
         foliage_ids.append(f+vn)
         ranges['trees'].append(dict(line=row[0], base=row[1].tolist(), tips=tips.tolist(),
+                                    collar_vertices=[vn, vn+len(stem)], collar_faces=[wn, wn+len(collar)],
                                     vertices=[vn, vn+len(v)], wood_faces=[wn, wn+len(w)], leaf_faces=[ln, ln+len(f)]))
         vn, wn, ln = vn+len(v), wn+len(w), ln+len(f)
     for obj in ranges['trees']:
@@ -317,11 +429,16 @@ def main():
     cli.add_argument('--root', type=Path, required=True)
     cli.add_argument('--out', type=Path, required=True)
     cli.add_argument('--report', type=Path, help='Viewer ranges and diagnostics outside StreamingAssets')
-    cli.add_argument('--check', action='store_true', help='Compare all four existing files without writing')
+    cli.add_argument('--private', action='store_true', help='Use index.json as the standalone Shape and skip Unity metadata')
+    cli.add_argument('--check', action='store_true', help='Compare existing files without writing')
     args = cli.parse_args()
     data, shape, ranges = build(args.root.resolve())
     files = {NAME+'.bytes': data, NAME+'.json': encode(shape)}
-    for filename in list(files):
+    if args.private:
+        require(args.out.resolve()!=(args.root/'Assets/StreamingAssets/Details').resolve(),
+                'Private output must be separate from Details')
+        files['index.json'] = files.pop(NAME+'.json')
+    for filename in ([] if args.private else list(files)):
         uid = uuid.uuid5(uuid.NAMESPACE_URL, 'tavda/Assets/StreamingAssets/Details/'+filename).hex
         files[filename+'.meta'] = (f'fileFormatVersion: 2\nguid: {uid}\nDefaultImporter:\n'
                                    '  externalObjects: {}\n').encode()
@@ -339,7 +456,7 @@ def main():
         else:
             args.report.write_bytes(encode(ranges))
     print(NAME, len(ranges['trees']), 'trees,', shape['vertices'], 'vertices,', shape['triangles'],
-          'triangles, minimum grade clearance', round(ranges['min_ground_clearance_m'], 3), 'm', ranges['sha256'])
+          'triangles, minimum crown clearance', round(ranges['min_ground_clearance_m'], 3), 'm', ranges['sha256'])
 
 
 if __name__ == '__main__':

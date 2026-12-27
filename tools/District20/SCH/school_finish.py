@@ -9,7 +9,10 @@ COLORS = {
     PREFIX + "wash": "e5dfce",
     PREFIX + "runoff": "d9d2c0",
     PREFIX + "return": "c6bfac",
-    PREFIX + "bead": "989991",
+    PREFIX + "bead": "465053",
+    PREFIX + "lining": "b8b4a9",
+    PREFIX + "shade": "304754",
+    PREFIX + "haze": "465f70",
     PREFIX + "sky": "526d80",
 }
 
@@ -76,40 +79,73 @@ class SchoolFinish:
                           v(length,cap,d), v(0,cap,d))
 
     def glaze(self, p, axis, width, b, t):
-        """Retain the existing projected aperture, frame grid and pane depth."""
+        """Seat a single opaque glass sheet behind the six existing lights."""
         v = self.plane(p, axis)
         half = width/2
         mid = t-.48
-        glass, rail, stile = .054, .094, .085
-        for y0, y1, key in ((b, mid, "glass_s1"), (mid, t, PREFIX+"sky")):
-            self.face(key, v(-half,y0,glass), v(-half,y1,glass),
-                      v(half,y1,glass), v(half,y0,glass))
+        glass, rail, stile = .033, .094, .085
 
-        # Existing flat 68 mm uprights and 80 mm rails get inward-facing returns.
+        # The projection is unbroken between uprights. Vary the height of the
+        # two soft color transitions over metres of frontage, never per light.
+        # Band edges are shared. Only glass_s1 receives the loader's .77 gloss.
+        def profile(x):
+            east, y, south = v(x, b, glass)
+            phase = .30*east + .23*south
+            field = .58*math.sin(phase) + .42*math.cos(.51*east-.38*south)
+            low = b + .26 + .135*field + .075*math.cos(.75*y)
+            high = mid - .24 - .155*field - .095*math.sin(.6*y + .13*south)
+            # Keep both transitions clear of the rails and the sloped bead.
+            return [v(x, h, glass) for h in
+                    (b, max(low, b+.095), min(high, mid-.085), mid, t-.112, t)]
+
+        left, right = profile(-half), profile(half)
+        for i, key in enumerate((PREFIX+"shade", "glass_s1", PREFIX+"haze",
+                                 PREFIX+"sky", "glass_s1")):
+            self.face(key, left[i], left[i+1], right[i+1], right[i])
+
+        # A dark, splayed edge seats the pane against the frame. The whole
+        # sheet continues under the bead. Only the returns enter the recess.
         bars = [-half, -.14*width, .18*width, half]
         for lo, hi in ((b+.04, mid-.04), (mid+.04, t-.04)):
             for a, z in zip(bars, bars[1:]):
-                for x, d0, d1 in ((a+.034, stile, glass), (z-.034, glass, stile)):
-                    self.face(PREFIX+"bead", v(x,lo,d0), v(x,hi,d0),
-                              v(x,hi,d1), v(x,lo,d1))
-            for y, d0, d1 in ((lo, glass, rail), (hi, rail, glass)):
-                self.face(PREFIX+"bead", v(-half,y,d0), v(half,y,d0),
-                          v(half,y,d1), v(-half,y,d1))
+                for x, side in ((a+.034, 1), (z-.034, -1)):
+                    edge = x + side*.013
+                    strip = [v(x,lo,stile), v(x,hi,stile),
+                             v(edge,hi,glass), v(edge,lo,glass)]
+                    self.face(PREFIX+"bead", *(strip if side == 1 else strip[::-1]))
+            for y, side in ((lo, 1), (hi, -1)):
+                edge = y + side*.014
+                strip = [v(-half,edge,glass), v(half,edge,glass),
+                         v(half,y,rail), v(-half,y,rail)]
+                self.face(PREFIX+"bead", *(strip if side == 1 else strip[::-1]))
 
-        # A narrow splayed surround returns to the render outside each jamb.
-        for sign in (-1, 1):
-            inner = (sign*(half+.034), stile)
-            lip = (sign*(half+.069), .102)
-            outer = (sign*(half+.09), 0)
-            for start, end, tone in ((inner, lip, "wash"), (lip, outer, "return")):
-                (x, d), (z, e) = (start, end) if sign > 0 else (end, start)
-                self.face(PREFIX+tone, v(x,b-.042,d), v(x,t+.041,d),
-                          v(z,t+.041,e), v(z,b-.042,e))
+        # Keep the original limestone head and sill. The 78 mm deep inner
+        # cheek and overhanging head cast real shadows from oblique light.
         h = half+.09
-        self.face(PREFIX+"return", v(-h,t+.041,.094), v(h,t+.041,.094),
+        nose = .163
+        for sign in (-1, 1):
+            profile_x = [(sign*(half+.034), stile), (sign*(half+.043), nose),
+                         (sign*(half+.077), nose), (sign*h, 0)]
+            for a, z, tone in zip(profile_x, profile_x[1:], ("lining", "wash", "return")):
+                (x, d), (x1, d1) = (a, z) if sign > 0 else (z, a)
+                self.face(PREFIX+tone, v(x,b-.042,d), v(x,t+.041,d),
+                          v(x1,t+.041,d1), v(x1,b-.042,d1))
+        self.face(PREFIX+"return", v(-h,t+.041,rail), v(h,t+.041,rail),
                   v(h,t+.041,0), v(-h,t+.041,0))
         self.face(PREFIX+"wash", v(-h,t+.14,0), v(h,t+.14,0),
-                  v(h,t+.14,.094), v(-h,t+.14,.094))
-        for x, d0, d1 in ((-h, 0, .094), (h, .094, 0)):
+                  v(h,t+.14,rail), v(-h,t+.14,rail))
+        for x, d0, d1 in ((-h, 0, rail), (h, rail, 0)):
             self.face(PREFIX+"return", v(x,t+.041,d0), v(x,t+.14,d0),
                       v(x,t+.14,d1), v(x,t+.041,d1))
+
+        # Sloped cap returns to the existing head, inside the sill projection.
+        lip, cap = t+.041, t+.079
+        self.face(PREFIX+"lining", v(-h,lip,nose), v(h,lip,nose),
+                  v(h,lip,rail), v(-h,lip,rail))
+        self.face(PREFIX+"wash", v(-h,lip,nose), v(-h,cap,nose),
+                  v(h,cap,nose), v(h,lip,nose))
+        self.face(PREFIX+"wash", v(-h,cap+.009,rail), v(h,cap+.009,rail),
+                  v(h,cap,nose), v(-h,cap,nose))
+        for x in (-h, h):
+            end = [v(x,lip,rail), v(x,cap+.009,rail), v(x,cap,nose), v(x,lip,nose)]
+            self.face(PREFIX+"return", *(end if x < 0 else end[::-1]))

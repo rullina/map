@@ -2,6 +2,8 @@
 
 SCH changes only the rendered walls and windows of OSM way 291268462. The active input is [Q01 addSchool](../../../tools/Q01/generate.py). It emits the exterior in `q01_g1_school1.bytes`. The existing silhouette, opening layout, door, gate, sign, approach, roof, landing and solid geometry remain in place.
 
+See the [revised glazing and reveals](optics.md) for the current dimensions, generator and tests. The first pass below is retained as a comparison.
+
 ## Evidence and limits
 
 - [Q01 sources](../../Q01/SOURCES.md) records an undated official porch view at 29 Pushkina, reviewed on 18 December 2026. It supports pale frames at that entrance. The stadium photo, with an unconfirmed 2022-09-08 camera date, shows only part of the site. No finish or window count was transferred from 27 Pushkina or 17a Sovetskaya.
@@ -9,7 +11,7 @@ SCH changes only the rendered walls and windows of OSM way 291268462. The active
 - Dry early autumn study. The light plaster, uneven wash at eaves and base, soft runoff at the connector, splayed jambs and cooler transoms are original modeling estimates. The upper tint is fixed diffuse color. The lower pane keeps the existing glossy material. The underlying closed wall remains continuous behind the glazing. No source pixels, interior views or additional openings are included.
 - The inherited plan uses © OpenStreetMap contributors, ODbL 1.0. See [sources and terms](../../Q01/SOURCES.md). Base revision `92171e2e7e972a722d7db0bbd7ddc585fe150211`.
 
-## Modeled dimensions
+## First-pass dimensions
 
 | Part | Metres |
 |---|---|
@@ -21,7 +23,7 @@ SCH changes only the rendered walls and windows of OSM way 291268462. The active
 | Frame | 0.068 uprights, 0.080 rails, returns 0.031 and 0.040 from pane |
 | Finish | +0.014 to +0.021, jamb lip +0.102, within original sill projection of +0.250 |
 
-## Offline checks
+## First-pass offline checks
 
 Save the pinned G1 cache as the first argument before regeneration. From the integrated repository root run with Q01 dependencies and one numerical thread.
 
@@ -33,4 +35,4 @@ Two isolated school bakes matched SHA-256 `c0398d3f1a167b585519fbf9aa6d155f748a7
 
 The [offline log](checks.txt) lists front-face rays in metres for G1 alone. It uses the 1600 × 900 [review poses](../../../Assets/Scripts/Tavda/TavdaDesktopReview.cs) with [horizontal screen reversal](../../../Assets/Scripts/Tavda/TavdaMapView.cs). The reflected OBJ and Q01M agree. Altering a wall, transom or frame by 8 mm in memory caused three expected rejections.
 
-HQ still needs a full rebuild, the [school probe](../../District19/S01/review.md), paired Windows captures, and owner review. Compare RearSchool, SchoolCars and Gate at study 0. Check grazing-angle flicker, visible seams, frame contrast, roof contact, the sign, shell switching and performance. Dated rear evidence, visual accuracy and runtime acceptance remain open.
+Run the [school probe](../../District19/S01/review.md), paired Windows captures, and owner review. Compare RearSchool, SchoolCars and Gate at study 0. Check grazing-angle flicker, visible seams, frame contrast, roof contact, the sign, shell switching and performance. Dated rear evidence, visual accuracy and runtime acceptance remain open.

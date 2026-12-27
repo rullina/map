@@ -49,6 +49,9 @@ def build_body(record):
     seams = (max(gs+.018, -.201), post, min(hi+.008, .232))
     pulls = (post-.025, min(.196, hi-.027))
     stations = {t for t, _ in widths+levels}
+    # Rolled nose and transverse hood gap, 10 mm wide.
+    nose = -.453
+    stations.update((nose-.005/L, nose, nose+.005/L))
     for left, right in panes+lights:
         stations.update((left, left+dz, right-dz, right))
     for t in seams:
@@ -119,9 +122,18 @@ def build_body(record):
         edge += [(w-inset-.058, top-.046*lift-screen),
                  ((w-inset)*.73, top-.022*lift-screen),
                  ((w-inset)*.39, top-.006*lift-screen), (0., top-screen)]
+        if t < gs:
+            # Two pinched flanges where the hood meets the front wings.
+            x0, y0 = edge[23]
+            edge[23] = (x0-.010, y0-.003)
+            edge[24] = (x0-.020, y0-.002)
+            if abs(t-nose) < 1.e-8:
+                edge[24:] = [(x, y-.004) for x, y in edge[24:]]
         return edge
 
     def strip(t, k):
+        if nose-.005/L < t < gs and (k == 23 or (k >= 24 and abs(t-nose)*L < .005)):
+            return 'seal', '262c31' if record['tone'] == 'light' else '0c1014'
         if k <= 2:
             return 'seal', '24272a' if k == 0 else '15191d'
         if 5 <= k <= 14 and any(abs(t-s)*L < .00401 for s in seams):
@@ -140,6 +152,136 @@ def build_body(record):
             return 'glazing', '2d414e'
         return 'paint', None
 
+    def lamp(grid, rings, side, end):
+        """Replace a single opening including the wing return. Share every boundary edge."""
+        front = end == 1
+        direction = side*end
+        # Traverse from the grille towards the wing on each half of the car.
+        band = [i for i,t in enumerate(ts) if -t*end >= .458-1.e-8]
+        if end < 0:
+            band.reverse()
+        rim = [grid[j-1][4:] + [rings[i][j] for i in band[1:]] for j in range(9,15)]
+        if len(rim[0]) != 12:
+            raise ValueError('Review corner stations')
+        # Five subdivisions span the lamp height. Project along the corner
+        # tangent, keeping the outline ordered through the curved return.
+        def perimeter(rows):
+            return (rows[0][:-1]+[r[-1] for r in rows[:-1]]+
+                    rows[-1][:0:-1]+[r[0] for r in rows[:0:-1]])
+
+        def surround(outside, inside, finish, tint):
+            for i in range(len(outside)):
+                polygon([outside[i-1], outside[i], inside[i], inside[i-1]], direction, finish, tint)
+
+        orient = np.array([side, 1., end])
+        bottom, top = [np.array([points[i] for i in row])*orient for row in (rim[0], rim[-1])]
+        curve = (top+bottom)/2
+        run = np.r_[0., np.cumsum(np.linalg.norm(np.diff(curve[:, ::2], axis=0), axis=1))]
+        run /= run[-1]
+
+        def sample(u, v, depth):
+            h = np.searchsorted(run, u)
+            f = (u-run[h-1])/(run[h]-run[h-1])
+            a = bottom[h-1]*(1-v)+top[h-1]*v
+            b = bottom[h]*(1-v)+top[h]*v
+            point = a*(1-f)+b*f
+            # Bend the rebate around the corner. Never add an overlay.
+            wrap = max(0., (u-.54)/.46)
+            point[0] -= depth*wrap
+            point[2] -= depth*(1-wrap)
+            return vertex(*(point*orient))
+
+        # A gently upturned outside tip and a shortened inboard lower corner.
+        # The registration provides no lamp identification or front polarity.
+        def pane(i, j, shrink, depth):
+            u = (0., .075, .167, .255, .297, .386, .478, .565, .62, .725, .865, 1.)[i]
+            v = (0., .17, .39, .61, .83, 1.)[j]
+            u = .037+shrink+u*(.915-2*shrink)
+            v = .10+shrink*2.4+v*(.81-4.8*shrink)
+            bend = .045 if front else .025
+            if i == 0:
+                u += (.054, .012, .003, .0, .0, .026)[j]
+            if i == 11:
+                u -= (.057, .018, .006, .0, .009, .043)[j]
+            v += bend*(u-.45) + (max(0., u-.61)*.38*(1.-v))
+            if j == 5:
+                v -= .04*(u-.48)**2
+            return sample(u, v, depth)
+
+        last = perimeter(rim)
+        # Painted bevel, recessed EPDM seal and rolled bright or burgundy return.
+        for n, (shrink, depth, finish, tint) in enumerate((
+                (0., .001, 'paint', None),
+                (.024, .011, 'seal', '10151a'),
+                (.037, .006, 'satin', '77838c' if front else '6c1119'))):
+            rows = [[pane(i,j,shrink,depth) if n == 2 or j in (0,5) or i in (0,11) else None
+                     for i in range(12)] for j in range(6)]
+            inner = perimeter(rows)
+            surround(last, inner, finish, tint)
+            last = inner
+
+        def reflector(start, projector):
+            # Each optical pocket occupies three columns and five rows.
+            # Concentric ellipses share the rectangular pocket boundary.
+            border = perimeter([r[start:start+4] for r in rows])
+            centre = .037+.037+(.915-.074)*(.1275 if start == 0 else .431)
+            previous = border
+            scale = .96 if projector else .83
+            for radius, depth, tint in ((1., .009, '26333d'), (.85, .005, 'bbc5cb'),
+                                        (.69, .013, '617582'), (.46, .016, 'e1e8e6'),
+                                        (.32, .009, '324b5d' if projector else 'a1afb3')):
+                loop = []
+                for i in range(16):
+                    angle = (i-5.5)*pi/8
+                    u = centre+.084*scale*radius*sin(angle+pi/2)
+                    v = .51+.267*scale*radius*sin(angle)
+                    loop.append(sample(u, v, depth))
+                surround(previous, loop, 'lens', tint)
+                previous = loop
+            mid = sample(centre, .51, .004)
+            for i in range(16):
+                polygon([previous[i-1], previous[i], mid], direction, 'lens',
+                        '9ebac9' if projector else 'faf1d9')
+
+        if front:
+            reflector(0, False)
+            reflector(4, True)
+        for j in range(5):
+            for i in range(11):
+                if front and (i < 3 or 4 <= i < 7):
+                    continue
+                if front:
+                    tint = '1c262d' if i in (3,7) else (
+                        ('9f5316', 'cf7724', 'f4b553', 'e09436', 'ae5919')[j] if i >= 9 else 'aabac2')
+                elif i == 7 or j == 1:
+                    tint = '480f17'
+                elif j == 2 and i < 5:
+                    tint = 'e2d6bd'
+                elif j == 2 and i >= 8:
+                    tint = 'dd6925'
+                else:
+                    tint = ('9d1221', '70101b', 'ad1a28', 'dc2831', 'b31421')[j]
+                polygon([rows[j][i], rows[j][i+1], rows[j+1][i+1], rows[j+1][i]],
+                        direction, 'lens', tint)
+
+    def grille(low, high, width, side, bright):
+        """Model a louvre, with shared ends buried in the perimeter return."""
+        rows = [low[:width]]
+        for fraction, projection in ((.29,.002), (.39,.011), (.59,.012), (.73,.002)):
+            line = []
+            for a,b in zip(low[:width], high[:width]):
+                p0, p1 = np.array(points[a]), np.array(points[b])
+                line.append(vertex(*(p0+(p1-p0)*fraction+[0.,0.,projection])))
+            rows.append(line)
+        rows.append(high[:width])
+        for j, (lower, upper) in enumerate(zip(rows, rows[1:])):
+            for k in range(width-1):
+                finish = 'satin' if j == 2 else 'seal'
+                tint = ('101418','202831','7c8990' if bright else '41484c','333b42','0c1115')[j]
+                polygon([lower[k],lower[k+1],upper[k+1],upper[k]],side,finish,tint)
+            polygon([lower[-1],low[width],upper[-1]],side,'seal','151a1e')
+        polygon([low[width],high[width],high[width-1]],side,'seal','292f35')
+
     # Reuse both centreline vertices. Reflection swaps winding only once.
     sections = [section(t) for t in ts]
     centres = [(vertex(0., row[0][1], -t*L), vertex(0., row[-1][1], -t*L))
@@ -151,6 +293,8 @@ def build_body(record):
         for i, (r, s) in enumerate(zip(rings, rings[1:])):
             t = (ts[i]+ts[i+1])/2
             for k in range(27):
+                if 9 <= k < 14 and abs(t) > .458:
+                    continue  # lamp wraps onto the wing
                 if k == 0 and i in (0, len(ts)-2):
                     continue  # split below to meet the bumper grid
                 polygon([r[k], s[k], s[k+1], r[k+1]], side, *strip(t, k))
@@ -167,6 +311,8 @@ def build_body(record):
                 for col, u in enumerate(U[:-1]):
                     # The bottom perimeter stays on the original floor section.
                     z = end*L*(END+(.5-END)*depth*(1-u*u))
+                    if front and ((10 <= j <= 12 and col < 4) or (5 <= j <= 6 and col < 6)):
+                        z -= .022 if j >= 10 else .019
                     if j == 1:
                         z = end*L*END
                     if col == 0 and j == 1:
@@ -185,18 +331,20 @@ def build_body(record):
             for l, h in zip(grid[0], grid[0][1:]):
                 polygon([l, near[0], h], side*end, 'seal')
             polygon([grid[0][-1], near[0], near[1]], side*end, 'seal')
+            lamp(grid, rings, side, end)
             grid.append(r[27:13:-1])
             for j, (low, high) in enumerate(zip(grid, grid[1:]), 1):
+                width = 4 if 10 <= j <= 11 else 6 if j == 5 else 0
+                if front and width:
+                    grille(low, high, width, side, j == 11)
                 for k in range(len(U)-1):
+                    if (9 <= j < 14 and k >= 4) or (front and k < width):
+                        continue
                     m, color = 'paint', None
-                    if j <= 3 or (front and 5 <= j <= 7 and k <= 5):
-                        m = 'seal'
-                    elif front and 9 <= j <= 11 and k <= 3:
-                        m = 'satin' if j == 11 else 'seal'
-                    elif 10 <= j <= 12 and 5 <= k <= 10 and not (j == 10 and k in (5, 10)):
-                        m = 'lens'
-                        color = ('dac39c' if k >= 10 else 'd8e3e7') if front else (
-                            'd2c9bc' if j == 11 and k in (6, 7) else 'aa2522')
+                    if j <= 3 or (front and 4 <= j <= 6 and k < 6):
+                        m, color = 'seal', '141a20'
+                    elif front and 9 <= j <= 12 and k < 4:
+                        m, color = 'seal', '1a2027'
                     elif j == 8 and k < 11:
                         m, color = 'seal', '34383b'
                     ids = [low[k], low[k+1], high[k+1], high[k]]

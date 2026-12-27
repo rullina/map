@@ -379,6 +379,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Journal
 
+### E-56 · Q01 · 2026-12-27 · Refine school details and Q32 ground following
+
+Recessed 131 panes, shaped 32 tree bases and separated headlamps from paint on six cars. Ground mode and the grade display check for missing cells. The survey capture fits 16:9 before rendering. Native review pending. [Materials](../docs/District20/README.md)
+
 ### E-55 · Q01 · 2026-12-27 · Stage the September school approach
 
 Added recessed glazing details, raised sign edges, 32 branching preview trees and six vehicle shells. The original six colliders remain. Compare the dated variants from matched cameras. [Materials](../docs/District20/README.md)

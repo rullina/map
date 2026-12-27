@@ -744,8 +744,8 @@
    "epoch": "2024-09-20",
    "mesh": {
     "file": "V01-06-visual.bytes",
-    "vertices": 16991,
-    "triangles": 25244,
+    "vertices": 19820,
+    "triangles": 27120,
     "materials": [
      {
       "name": "V01_pale",
@@ -756,7 +756,7 @@
       "rough": 0.3,
       "both": false,
       "leaf": false,
-      "indices": 26520
+      "indices": 26832
      },
      {
       "name": "V01_glazing",
@@ -778,7 +778,7 @@
       "rough": 0.54,
       "both": false,
       "leaf": false,
-      "indices": 8856
+      "indices": 10632
      },
      {
       "name": "V01_satin",
@@ -789,7 +789,7 @@
       "rough": 0.34,
       "both": false,
       "leaf": false,
-      "indices": 132
+      "indices": 984
      },
      {
       "name": "V01_lens",
@@ -800,7 +800,7 @@
       "rough": 0.2,
       "both": false,
       "leaf": false,
-      "indices": 384
+      "indices": 3072
      },
      {
       "name": "V01_rubber",
@@ -835,8 +835,8 @@
      1.4800000190734863,
      2.322138786315918
     ],
-    "source": "cc4ee2365fdbf751caecbaf72f8354a230db88d3784fe01d51bdb069e60b39ad",
-    "sha256": "5d4ea6c4c00f6e37e52ce652a67d8d513b2ed59a0568ad175c11de8651eba54c",
+    "source": "adec64da16e65eaf22e31a2c69e6ebac81b0dd188d5b84c294d34fac9657ba8c",
+    "sha256": "31e0754c38e126d3670b21271a47aab95854ce95bdc36776210595ce826265d2",
     "degenerate": 0,
     "opposed": 0
    },
@@ -933,8 +933,8 @@
    "epoch": "2024-09-20",
    "mesh": {
     "file": "V01-01-visual.bytes",
-    "vertices": 16970,
-    "triangles": 25244,
+    "vertices": 19774,
+    "triangles": 27120,
     "materials": [
      {
       "name": "V01_pale",
@@ -945,7 +945,7 @@
       "rough": 0.3,
       "both": false,
       "leaf": false,
-      "indices": 26412
+      "indices": 26748
      },
      {
       "name": "V01_glazing",
@@ -967,7 +967,7 @@
       "rough": 0.54,
       "both": false,
       "leaf": false,
-      "indices": 8820
+      "indices": 10572
      },
      {
       "name": "V01_satin",
@@ -978,7 +978,7 @@
       "rough": 0.34,
       "both": false,
       "leaf": false,
-      "indices": 192
+      "indices": 1044
      },
      {
       "name": "V01_lens",
@@ -989,7 +989,7 @@
       "rough": 0.2,
       "both": false,
       "leaf": false,
-      "indices": 384
+      "indices": 3072
      },
      {
       "name": "V01_rubber",
@@ -1024,8 +1024,8 @@
      1.4600000381469727,
      2.0831713676452637
     ],
-    "source": "cc4ee2365fdbf751caecbaf72f8354a230db88d3784fe01d51bdb069e60b39ad",
-    "sha256": "3b0cbabf22d769b43dc2ccc3bbc75e7860ed370a118d4c83bda6dc100ef7face",
+    "source": "adec64da16e65eaf22e31a2c69e6ebac81b0dd188d5b84c294d34fac9657ba8c",
+    "sha256": "01c7e173a60de064fa7ae36c0b2c2773e8e95ea05137e51eeecf0027c3e53b9c",
     "degenerate": 0,
     "opposed": 0
    },
@@ -1122,8 +1122,8 @@
    "epoch": "2024-09-20",
    "mesh": {
     "file": "V01-02-visual.bytes",
-    "vertices": 17139,
-    "triangles": 25352,
+    "vertices": 19952,
+    "triangles": 27228,
     "materials": [
      {
       "name": "V01_deep",
@@ -1134,7 +1134,7 @@
       "rough": 0.32,
       "both": false,
       "leaf": false,
-      "indices": 26232
+      "indices": 26592
      },
      {
       "name": "V01_glazing",
@@ -1156,7 +1156,7 @@
       "rough": 0.54,
       "both": false,
       "leaf": false,
-      "indices": 9168
+      "indices": 10896
      },
      {
       "name": "V01_satin",
@@ -1167,7 +1167,7 @@
       "rough": 0.34,
       "both": false,
       "leaf": false,
-      "indices": 132
+      "indices": 984
      },
      {
       "name": "V01_lens",
@@ -1178,7 +1178,7 @@
       "rough": 0.2,
       "both": false,
       "leaf": false,
-      "indices": 384
+      "indices": 3072
      },
      {
       "name": "V01_rubber",
@@ -1213,8 +1213,8 @@
      1.4700000286102295,
      2.116989850997925
     ],
-    "source": "cc4ee2365fdbf751caecbaf72f8354a230db88d3784fe01d51bdb069e60b39ad",
-    "sha256": "2f9b56e90b4d0d90f3eb0e675964886e620653afa5634bc58e9bb381bb3dc88d",
+    "source": "adec64da16e65eaf22e31a2c69e6ebac81b0dd188d5b84c294d34fac9657ba8c",
+    "sha256": "42777e5c7e240ff866ef513c5501caeb581dfbdda872e771e21772a08a2aa91b",
     "degenerate": 0,
     "opposed": 0
    },
@@ -1311,8 +1311,8 @@
    "epoch": "2024-09-20",
    "mesh": {
     "file": "V01-03-visual.bytes",
-    "vertices": 17057,
-    "triangles": 25352,
+    "vertices": 19883,
+    "triangles": 27228,
     "materials": [
      {
       "name": "V01_deep",
@@ -1323,7 +1323,7 @@
       "rough": 0.32,
       "both": false,
       "leaf": false,
-      "indices": 26388
+      "indices": 26736
      },
      {
       "name": "V01_glazing",
@@ -1345,7 +1345,7 @@
       "rough": 0.54,
       "both": false,
       "leaf": false,
-      "indices": 9000
+      "indices": 10740
      },
      {
       "name": "V01_satin",
@@ -1356,7 +1356,7 @@
       "rough": 0.34,
       "both": false,
       "leaf": false,
-      "indices": 144
+      "indices": 996
      },
      {
       "name": "V01_lens",
@@ -1367,7 +1367,7 @@
       "rough": 0.2,
       "both": false,
       "leaf": false,
-      "indices": 384
+      "indices": 3072
      },
      {
       "name": "V01_rubber",
@@ -1402,8 +1402,8 @@
      1.4500000476837158,
      2.089041233062744
     ],
-    "source": "cc4ee2365fdbf751caecbaf72f8354a230db88d3784fe01d51bdb069e60b39ad",
-    "sha256": "d66a91e6b804b2161d63150feea55972b7e5e0c705f0fadfb75c41273ba8b886",
+    "source": "adec64da16e65eaf22e31a2c69e6ebac81b0dd188d5b84c294d34fac9657ba8c",
+    "sha256": "b9519e16f03325d4ed1eabbbd12bfd93cf916d95bcc4a6bcf3a5922a3a6e9952",
     "degenerate": 0,
     "opposed": 0
    },
@@ -1500,8 +1500,8 @@
    "epoch": "2024-09-20",
    "mesh": {
     "file": "V01-04-visual.bytes",
-    "vertices": 17009,
-    "triangles": 25136,
+    "vertices": 19841,
+    "triangles": 27012,
     "materials": [
      {
       "name": "V01_pale",
@@ -1512,7 +1512,7 @@
       "rough": 0.3,
       "both": false,
       "leaf": false,
-      "indices": 27024
+      "indices": 27300
      },
      {
       "name": "V01_glazing",
@@ -1534,7 +1534,7 @@
       "rough": 0.54,
       "both": false,
       "leaf": false,
-      "indices": 8652
+      "indices": 10464
      },
      {
       "name": "V01_satin",
@@ -1545,7 +1545,7 @@
       "rough": 0.34,
       "both": false,
       "leaf": false,
-      "indices": 108
+      "indices": 960
      },
      {
       "name": "V01_lens",
@@ -1556,7 +1556,7 @@
       "rough": 0.2,
       "both": false,
       "leaf": false,
-      "indices": 384
+      "indices": 3072
      },
      {
       "name": "V01_rubber",
@@ -1591,8 +1591,8 @@
      1.4900000095367432,
      2.357555627822876
     ],
-    "source": "cc4ee2365fdbf751caecbaf72f8354a230db88d3784fe01d51bdb069e60b39ad",
-    "sha256": "f23cb621f676674102f13598f99842278ca99f73bbf8b15b2ead5a7a42070e44",
+    "source": "adec64da16e65eaf22e31a2c69e6ebac81b0dd188d5b84c294d34fac9657ba8c",
+    "sha256": "3d035f966d185e8edaf96326d109b696d34cb640d5d5907c8cdf1de857bd42be",
     "degenerate": 0,
     "opposed": 0
    },
@@ -1689,8 +1689,8 @@
    "epoch": "2024-09-20",
    "mesh": {
     "file": "V01-05-visual.bytes",
-    "vertices": 17100,
-    "triangles": 25352,
+    "vertices": 19896,
+    "triangles": 27228,
     "materials": [
      {
       "name": "V01_deep",
@@ -1701,7 +1701,7 @@
       "rough": 0.32,
       "both": false,
       "leaf": false,
-      "indices": 26472
+      "indices": 26832
      },
      {
       "name": "V01_glazing",
@@ -1723,7 +1723,7 @@
       "rough": 0.54,
       "both": false,
       "leaf": false,
-      "indices": 8976
+      "indices": 10704
      },
      {
       "name": "V01_satin",
@@ -1734,7 +1734,7 @@
       "rough": 0.34,
       "both": false,
       "leaf": false,
-      "indices": 132
+      "indices": 984
      },
      {
       "name": "V01_lens",
@@ -1745,7 +1745,7 @@
       "rough": 0.2,
       "both": false,
       "leaf": false,
-      "indices": 384
+      "indices": 3072
      },
      {
       "name": "V01_rubber",
@@ -1780,8 +1780,8 @@
      1.4600000381469727,
      2.127403736114502
     ],
-    "source": "cc4ee2365fdbf751caecbaf72f8354a230db88d3784fe01d51bdb069e60b39ad",
-    "sha256": "ec15a6a6edecc694df362d85250d7d7514d46b956c0e01a0bbff44d506df2e73",
+    "source": "adec64da16e65eaf22e31a2c69e6ebac81b0dd188d5b84c294d34fac9657ba8c",
+    "sha256": "a3dd7cae81325500f39389e557535ad83d28e1379bb641b7b90a23d78d504d04",
     "degenerate": 0,
     "opposed": 0
    },

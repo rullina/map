@@ -1,0 +1,34 @@
+Using the pinned desktop camera reference from f4212c4
+q01_g1_school1 59659 33835
+Total 33835 trees 0
+School wall winding passed q01_g1_school1.bytes ae989cf51670a4aaf80530ef9940d590ea0b6ac587d89e3651b8a0372a90e1ae 1838618
+Repeated Q01M byte match
+Glazing 434.56 m2, glass_s1 59.7%, 33 mm from solid shell
+393 oblique rays hit reveals beyond the frame, 393 shallow rays clear
+Blank closure 10.248 x 3.430 m, projected finish 35.152 m2
+Blank closure 9.424 x 3.430 m, projected finish 32.326 m2
+RearSchool 720,435 trim_window_sch_chalk 22.1154 m, solid wall 22.1339 m
+RearSchool 720,386 trim_window_sch_wash 22.1031 m, solid wall 22.1215 m
+RearSchool 1168,445 trim_window_sch_return 29.0168 m, solid wall 29.1297 m
+RearSchool 1186,405 trim_window_sch_sky 29.1959 m, solid wall 29.2308 m
+RearSchool 1186,445 glass_s1 29.2211 m, solid wall 29.2560 m
+RearSchool 1186,485 trim_window_sch_shade 29.2716 m, solid wall 29.3066 m
+SchoolCars 797,71 trim_window_sch_bead 58.4120 m, solid wall 58.5235 m
+SchoolCars 809,71 glass_s1 57.9253 m, solid wall 57.9715 m
+SchoolCars 817,52 glass_s1 57.4448 m, solid wall 57.4905 m
+SchoolCars 1030,96 trim_window_sch_chalk 50.3027 m, solid wall 50.3242 m
+PASS 131 apertures, 2 door panes, 33835 render triangles, 12375 solid triangles, 23776 collision vertices
+Collision SHA-256 fa86dc1868d7da74175a175219e2406e95c93eeae3b8a27831d4dcb9cab6d273
+Rejected wall_s1_white displacement
+Rejected sign_bordeaux displacement
+Rejected metal_fence_dark displacement
+Rejected trim_window_white displacement
+Rejected trim_window_sch_chalk displacement
+Rejected trim_window_sch_sky displacement
+Rejected trim_window_sch_lining displacement
+PASS 131 apertures, 2 door panes, 33835 render triangles, 12375 solid triangles, 23776 collision vertices
+Collision SHA-256 fa86dc1868d7da74175a175219e2406e95c93eeae3b8a27831d4dcb9cab6d273
+District 19 baseline and reflected OBJ match
+Gate 4.300 m. Posts, rails, door, steps and porch match SQA.
+Sign body and projected Gate corners match.
+PASS 15 glyphs, 4 counters, 340 fronts, 724 sides, min Gate gap 5.42 px
