@@ -1,0 +1,363 @@
+{
+ "id": "Q05-129127851",
+ "status": "hold",
+ "epoch": "2024-09",
+ "origin_m": [
+  -930.97276,
+  23.0,
+  -785.64844
+ ],
+ "yaw": 0,
+ "owner_xz_m": [
+  -934.4938134058375,
+  -784.5364801962482
+ ],
+ "source_sha256": {
+  "placement.json": "696bb4b3f13fecf87160391c83c95240a541d6986f47b45951ec4c9a89ca7406",
+  "proxy-ranges.json": "abdd0fe98fa9663b896daae031fc552a5b246b2897c84cf92d8d17ea75590a27",
+  "Q05-129127851.blend": "b872011913fcffd3429923dae41b94ca4906abb5c49f604672be91dac3090d70",
+  "Q05-129127851.glb": "1a99c25c44f3908c250f26b9f785ba7b0f22648c8e24caf6a646e2418a3f6fa4",
+  "Q05-129127851-solid.glb": "ff611f8f7f40d815d64ee8abdc274de82444ee1a00507dba43af7a59dc191493",
+  "evidence.md": "b71e09d958d147adcb25b03f94c369ccbba8cd138b10191d95ec7104275ef4f9",
+  "cameras.json": "c4698bf38e6bf2e3cd7686155c5379c594d18aca5ecee42625dac9e62e135d43",
+  "materials.json": "00cb04fa30b0fd0f9c25bb88887141dbc21e36d0cafdf5f31593e1c1c0f6dd55",
+  "checks.json": "0a2aeee7a6f22cf253b679df5b9bbaa3341d12fecaab4d55468cd90d5f5f48cb",
+  "front.jpg": "e09a42eca3589a9d6c19b952b279809cbdff789c35b431c17cfb2d22243a3592",
+  "rear.jpg": "a70df4bc0a1e00a90d3602ef6be4d3c2a8b9987d5fe715f4357d346a3a4195d0",
+  "entry.jpg": "c402087f5f353207a20e4a7543af3bd43a91f63ed913d6e6c1e493b97e0e1d3e",
+  "court.jpg": "e8ca88dc7141359daab0e6b56232ecd5d234f0593796ba0eebdb9304d7d5aed4",
+  "side.jpg": "1eae2a7e33c5ab923fc1ab2c509095fe1bca50098af6031d9bb2c548a331acad",
+  "west.jpg": "21e0a333a22b32ca98cd73c25cf32dedf521368e1a0137123e33204b398129d0",
+  "overhead.jpg": "7ce482307df6bd822b4b06eb8a4e03ae759978f0a981a418761cf650fb5d397c",
+  "../../Q05/survey.json": "200776758c5e17ccc862f11e2984eff67edd7aa0c48ae0652a373215cf2bf62a"
+ },
+ "exports": {
+  "glb": {
+   "sha256": "5d385f79588b20e063a0a7422c7ce07755f5306b033f165c06a1d8c68a41bd7d",
+   "triangles": 100132,
+   "xyz_min": [
+    -980.5617683312988,
+    22.656346529722214,
+    -805.9499994482422
+   ],
+   "xyz_max": [
+    -889.5530479333496,
+    41.61049842834473,
+    -737.7133928503418
+   ],
+   "minimum_signed_dot": 0.9999994906759953,
+   "opposed": 0,
+   "degenerate": 0,
+   "png_matches": 46
+  },
+  "collision": {
+   "sha256": "367df7e5faa211f67714206dec1a4fe65d9825ef08c0983ae58b827d6269a888",
+   "triangles": 204,
+   "xyz_min": [
+    -967.0968444726562,
+    22.689999997615814,
+    -802.4377084936524
+   ],
+   "xyz_max": [
+    -894.8486755273437,
+    38.920000076293945,
+    -769.4710127081299
+   ],
+   "minimum_signed_dot": 1.0,
+   "opposed": 0,
+   "degenerate": 0,
+   "png_matches": 2
+  }
+ },
+ "retained": {
+  "q05_context": {
+   "cache": "q05_retained_context.bytes",
+   "sha256": "65d2faae3185922a01dac3642ced0dcb4ebdcfe2e8745cdc892832f517e432ab",
+   "origin_world": [
+    -919,
+    28,
+    -656
+   ],
+   "vertices": 4398,
+   "triangles": 1466,
+   "removed": 144
+  },
+  "q05_sites": {
+   "cache": "q05_retained_sites.bytes",
+   "sha256": "ba05d1d8c853f67a1a11b14de3e66722166c4e687e7a8e5f4b9fd4411bff80ac",
+   "origin_world": [
+    -919,
+    28,
+    -656
+   ],
+   "vertices": 5154,
+   "triangles": 1718,
+   "removed": 339
+  }
+ },
+ "proxy_solid_overlap_m2": 893.52034798205,
+ "all_non_grass": {
+  "visual_gap_m": 0.03824908809447647,
+  "solid_gap_m": 1.1300122622087256,
+  "solid_overlap_m2": 0.0
+ },
+ "retained_modules": {
+  "visual_gap_m": 0.059916370006670806,
+  "solid_gap_m": 21.936400864512443,
+  "solid_overlap_m2": 0.0
+ },
+ "cameras": {
+  "front": {
+   "eye": [
+    -931.4501227888461,
+    24.719008178710936,
+    -829.6117442976507
+   ],
+   "target": [
+    -936.4381057122607,
+    30.5,
+    -788.318645281523
+   ],
+   "walk_y": 22.999008,
+   "ground_y": 22.99900817871095,
+   "eye_above_walk": 1.7200001787109365,
+   "correction": null
+  },
+  "west": {
+   "eye": [
+    -975.6250648234738,
+    24.719008178710936,
+    -816.1553519045435
+   ],
+   "target": [
+    -958.8700769924862,
+    32.5,
+    -797.0825864316641
+   ],
+   "walk_y": 22.999008,
+   "ground_y": 22.999008178710938,
+   "eye_above_walk": 1.7200001787109365,
+   "correction": null
+  },
+  "side": {
+   "eye": [
+    -893.9165563825161,
+    26.405583433874412,
+    -746.4473204565537
+   ],
+   "target": [
+    -907.8676429473904,
+    31.45,
+    -775.6407646462923
+   ],
+   "walk_y": 24.68558355556118,
+   "ground_y": 24.685583433874413,
+   "eye_above_walk": 1.7199998783132315,
+   "correction": null
+  },
+  "entry": {
+   "eye": [
+    -948.7273919086421,
+    24.719008178710936,
+    -775.0742712010526
+   ],
+   "target": [
+    -940.2847306201119,
+    26.509999999999998,
+    -782.0557803765216
+   ],
+   "walk_y": 22.999008,
+   "ground_y": 22.999008178710938,
+   "eye_above_walk": 1.7200001787109365,
+   "correction": null
+  },
+  "court": {
+   "eye": [
+    -932.434654995118,
+    24.719008178710933,
+    -752.6960066600592
+   ],
+   "target": [
+    -932.0604204109629,
+    30.1,
+    -779.1903447056874
+   ],
+   "walk_y": 22.999008,
+   "ground_y": 22.999008178710938,
+   "eye_above_walk": 1.720000178710933,
+   "correction": null
+  }
+ },
+ "rays": [
+  {
+   "start": [
+    -979.180053614358,
+    30.0,
+    -798.9547107915882
+   ],
+   "direction": [
+    0.9584399879753359,
+    0.0,
+    0.2852942155912697
+   ],
+   "visual": [
+    -965.6104598052628,
+    30.0,
+    -794.9155151505174
+   ],
+   "solid": [
+    -965.6104615140421,
+    30.0,
+    -794.9155156591614
+   ]
+  },
+  {
+   "start": [
+    -883.3360548168245,
+    30.0,
+    -770.4252892324612
+   ],
+   "direction": [
+    -0.9584399879753359,
+    0.0,
+    -0.2852942155912697
+   ],
+   "visual": [
+    -896.905648708489,
+    30.0,
+    -774.4644848981101
+   ],
+   "solid": [
+    -896.9056469130597,
+    30.0,
+    -774.4644843636733
+   ]
+  },
+  {
+   "start": [
+    -924.3084357001993,
+    29.0,
+    -804.5319455439155
+   ],
+   "direction": [
+    -0.2852942155912697,
+    0.0,
+    0.9584399879753359
+   ],
+   "visual": [
+    -928.295422323619,
+    29.0,
+    -791.1377468445528
+   ],
+   "solid": [
+    -928.242642977819,
+    29.0,
+    -791.3150579598491
+   ]
+  },
+  {
+   "start": [
+    -935.72020432385,
+    29.0,
+    -766.1943460249021
+   ],
+   "direction": [
+    0.2852942155912697,
+    0.0,
+    -0.9584399879753359
+   ],
+   "visual": [
+    -932.0989648064736,
+    29.0,
+    -778.3598249228774
+   ],
+   "solid": [
+    -931.7859970375839,
+    29.0,
+    -779.411233638016
+   ]
+  },
+  {
+   "start": [
+    -927.7095884792811,
+    49.0,
+    -782.5903831616843
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "visual": [
+    -927.7095884792811,
+    40.78793516398616,
+    -782.5903831616843
+   ],
+   "solid": [
+    -927.7095884792811,
+    38.920000076293945,
+    -782.5903831616843
+   ]
+  }
+ ],
+ "drape": {
+  "area_m2": 2488.4435362924605,
+  "offset_range_m": [
+   0.01799990024893816,
+   0.018000125754340957
+  ],
+  "north_edge_z": -805.9499994482422
+ },
+ "north_axis": {
+  "overlay_end": [
+   -955.9080604995332,
+   22.999008000000018,
+   -805.9499994482422
+  ],
+  "seam": [
+   -955.8931770760828,
+   22.999008000000018,
+   -806.0
+  ],
+  "footway_start": [
+   -955.2696572766002,
+   22.999008000000018,
+   -808.0947018076758
+  ],
+  "unsurfaced_m": 2.2377012503038296
+ },
+ "base_sha256": {
+  "Assets/StreamingAssets/quarters/district.json": "c168d987059ead2cc535713d340ab5ae0eec3892b2b63180f1745b42a09eaca5",
+  "Assets/StreamingAssets/quarters/q05_override.json": "996b7fc46cc8cc11bf444fbdd57c51399f7dcbd1e6ddb68eac7afed0f0c36fef",
+  "Assets/StreamingAssets/quarters/q18_override.json": "e7463fce7fd77a4fa98125b6f6af8c1e93b96794f13e893cdbfbc97d14f75e9c",
+  "Assets/StreamingAssets/quarters/q05_ground.bytes": "fee19c7de0a59253e0bb44930cc6e655b4e2ff2cec7afca0cf5a7c64117f9569",
+  "Assets/StreamingAssets/quarters/q05_context.bytes": "d5a26726c3b64c32b6385b6805d203f7b3d421e832cb6fcbc9c0ac16e220c27b",
+  "Assets/StreamingAssets/quarters/q05_corner.bytes": "d5b1b629d1b9b9d1f0107e3916aa04923ce9685c9510c89a965ad523c51362e6",
+  "Assets/StreamingAssets/quarters/q05_details.bytes": "338e157b0564cab404a4ba242ed9c2ec2ef27fa4438790dbffc70ffa6d9dc129",
+  "Assets/StreamingAssets/quarters/q05_garden.bytes": "72b1cf4575f4a3cb4ef86c15edf54ac5e62ce2c00a292f251d697a685c761b10",
+  "Assets/StreamingAssets/quarters/q05_sites.bytes": "8c4a8b50568e31b53e8c6e83d4d12efa14517af2ab08041dd5568780f6d0cc82",
+  "Assets/StreamingAssets/quarters/q18_ground.bytes": "3a4b7547799e758abf12a2ad9432ae3d0e2ed0c2f1b83bd69da079f92fa20cab",
+  "tools/District15/geometry.py": "11c5827f33d50cb9c5bd86e7eae2ccb9b59fa6b86b94d39d240b0c1109132dde",
+  "tools/District15/common.py": "3fa5c449742aeccb05a9f0cb2ac30d114215a36b2db3e3f4af199c52cf4ebce9",
+  "tools/District15/probe.py": "8d71d78b259bad21d6f52f38b37b82012a6524eec6c82755a5a6a45802d80735",
+  "tools/District16/check_parcels.py": "caa2b1f80644d454f5b07c1347ceb4084f31c1188441065d919d23905e143f70",
+  "tools/District16/parcels.py": "99836941ff2a49c78bd056247e68790fc01c4eaeff28b668e95610066b8ab997",
+  "Assets/Scripts/Tavda/TavdaParcels.cs": "52fb373ae742a201b807c3d79831cc9813f494d119fdcc69c8870a1229893ea9",
+  "Assets/Scripts/Tavda/TavdaQuarterMesh.cs": "ba9bb5128ed615e6e5b9454be564ad79d83e38734b4e9e1212552d6e0a182baa",
+  "Assets/Scripts/Tavda/TavdaWorldBootstrap.cs": "6ce824efd15f4f35cd0613984d2750eb0671fee839c0894fed19a4f56277a3bf",
+  "docs/District16/sources.json": "39966b56fa6b782fa813c2bc8634d4a8e41569f77c0d4fd14e0fe8c31155c2c7",
+  "docs/District16/Q18/evidence.md": "762688498e9e9b3558cee3b110c7e1cbfb19b33557862d1bfd0fb20ef8d033d7",
+  "docs/District16/README.md": "635f29332856e2388cbde74efeb0da8d9fb0df3aacd04b456a38a80c20518ee2"
+ },
+ "hold": [
+  "North elevation lacks dated confirmation. Mirrors 3026252860 identifies 57.",
+  "No Q05 replacement path in the baseline parcel loader."
+ ],
+ "review": {
+  "house": "hold",
+  "yard": "partial",
+  "vegetable_garden": "unresolved",
+  "unity": "untested",
+  "owner": "pending"
+ }
+}

@@ -1,0 +1,185 @@
+{
+  "frame": "asset Blender XYZ right/rear/up to Unity X,Z,-Y then yaw about Y, then translate once",
+  "objects": [
+    {
+      "id": "T02-E01",
+      "parent": "274846201",
+      "date": "2019-06",
+      "description": "sparse individual, grass hides collar",
+      "source": "A C B",
+      "season": "leaf-on",
+      "height_estimate": 2.26,
+      "base": "stem axis extrapolated",
+      "parent_blender_xyz": [
+        2.5,
+        -12.97,
+        0.329302955907842
+      ],
+      "parent_unity_xyz": [
+        2.5,
+        0.329302955907842,
+        12.97
+      ],
+      "unity_world_xyz": [
+        -1143.182468264548,
+        36.81025094081156,
+        -157.355658027242
+      ],
+      "unity_world_yaw_deg": -19.254288293642045,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "glb": "T02-E01.glb",
+      "confidence": "medium form, low metric",
+      "approved": false
+    },
+    {
+      "id": "T02-E02",
+      "parent": "274846201",
+      "date": "2019-06",
+      "description": "merged hedge, unknown count",
+      "source": "A C B",
+      "season": "leaf-on",
+      "height_estimate": 3.52,
+      "base": "envelope pivot only",
+      "parent_blender_xyz": [
+        -1.81,
+        -13.03,
+        0.06032279222594639
+      ],
+      "parent_unity_xyz": [
+        -1.81,
+        0.06032279222594639,
+        13.03
+      ],
+      "unity_world_xyz": [
+        -1147.2711712572877,
+        36.54127077712966,
+        -158.7202853892579
+      ],
+      "unity_world_yaw_deg": -19.254288293642045,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "glb": "T02-E02.glb",
+      "confidence": "medium form, low metric",
+      "approved": false
+    },
+    {
+      "id": "T02-W01",
+      "parent": "274846200",
+      "date": "2019-06",
+      "description": "low strip, unknown count",
+      "source": "A west",
+      "season": "leaf-on",
+      "height_estimate": 0.92,
+      "base": "envelope pivot only",
+      "parent_blender_xyz": [
+        -2.57,
+        -4.46,
+        0.0
+      ],
+      "parent_unity_xyz": [
+        -2.57,
+        0.0,
+        4.46
+      ],
+      "unity_world_xyz": [
+        -1162.990965822507,
+        35.99923704890517,
+        -171.92292704188068
+      ],
+      "unity_world_yaw_deg": -18.547903871832112,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "glb": "T02-W01.glb",
+      "confidence": "low",
+      "approved": false
+    },
+    {
+      "id": "T02-N01",
+      "parent": "274846205",
+      "date": "2024-06-11",
+      "description": "pier-side crown, hidden base",
+      "source": "M1440",
+      "season": "leaf-on",
+      "height_estimate": 1.04,
+      "base": "envelope pivot only",
+      "parent_blender_xyz": [
+        5.34,
+        -9.34,
+        0.0
+      ],
+      "parent_unity_xyz": [
+        5.34,
+        0.0,
+        9.34
+      ],
+      "unity_world_xyz": [
+        -1123.826080812954,
+        36.99900816357672,
+        -156.0946803630813
+      ],
+      "unity_world_yaw_deg": -18.853686624078644,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "glb": "T02-N01.glb",
+      "confidence": "low",
+      "approved": false
+    }
+  ],
+  "parents": {
+    "274846201": {
+      "origin_world": [
+        -1141.265625,
+        36.480947984903715,
+        -170.42457580566406
+      ],
+      "yaw_y_deg": -19.254288293642045,
+      "sha256": {
+        "placement.json": "2d4e7c7057e2a9ede26e76d7c28aaaa439f79d8ac43e925efe81b6b4dc5d8e22",
+        "property.q2p": "75d3593da392301e0c7413176709e299b965ffa966246a4538c0c696b6ba6766",
+        "property.glb": "bdcf9a6497faa2ee568668a944b6f70a231a021932be14cb0ec00f00968d8bbc",
+        "property.blend": "0624f70770ceb9c4485e48637cddee6eb10c90f00f804836f135e55c63fb99ae"
+      }
+    },
+    "274846200": {
+      "origin_world": [
+        -1159.1357421875,
+        35.99923704890517,
+        -175.33375549316406
+      ],
+      "yaw_y_deg": -18.547903871832112,
+      "sha256": {
+        "placement.json": "502f3ae77e66532ae04193506a918afac4d21e38b715f7ea1dc5348cc853b818",
+        "property.q2p": "743b3f72731c44e7b33ea1bcf1e83e75f23cd5108f6e6b88defdd235c259fc07",
+        "property.glb": "d8f1962abe4742c10aff5b386555ebe56c8dc2008c29eac27f0890ae79168eea",
+        "property.blend": "4b04d1f102b9977ac0c05c074d070a0d576749eb2c9ad7ef687eeda14a7e4f47"
+      }
+    },
+    "274846205": {
+      "origin_world": [
+        -1125.861328125,
+        36.99900816357672,
+        -166.65919494628906
+      ],
+      "yaw_y_deg": -18.853686624078644,
+      "sha256": {
+        "placement.json": "9ede6d13b685344c26cb2bb572677e72bddb065930936b85a28ee83ba7040906",
+        "property.q2p": "3dfeefe36d2d7dc29bd1432f81eb7d120e4343b3e898c1a990d2576e15a3b005",
+        "property.glb": "c77d842fc9a90dd804c6f682370f6774fc675d7876ec1e08887c9d3f8b768220",
+        "property.blend": "c504d5bdff3f7a017f2c56ab09a08d078da0beb9a9ba2f40d83c69cb69975891"
+      }
+    }
+  }
+}

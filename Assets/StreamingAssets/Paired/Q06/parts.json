@@ -1,0 +1,40 @@
+{
+ "parts": [
+  {
+   "file": "q06_buildings.obj",
+   "cache": "q06_buildings.bytes",
+   "origin_world": [
+    -1219,
+    28,
+    -656
+   ],
+   "static": true,
+   "vertices": 306,
+   "triangles": 168
+  },
+  {
+   "file": "q06_details.obj",
+   "cache": "q06_details.bytes",
+   "origin_world": [
+    -1219,
+    28,
+    -656
+   ],
+   "static": true,
+   "vertices": 17145,
+   "triangles": 8523
+  },
+  {
+   "file": "q06_optional.obj",
+   "cache": "q06_optional.bytes",
+   "origin_world": [
+    -1219,
+    28,
+    -656
+   ],
+   "static": true,
+   "vertices": 13208,
+   "triangles": 5748
+  }
+ ]
+}

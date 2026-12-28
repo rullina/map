@@ -1,0 +1,135 @@
+[
+  {
+    "id": "T12-S1",
+    "world_xyz": [
+      -1127.86471,
+      36.8578,
+      -209.36396
+    ],
+    "yaw_degrees": 0,
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "glb": "assets/T12-S1.glb",
+    "status": "hold",
+    "base": "terrain pivot under foliage, stem unknown",
+    "parent": "Q01 QC3",
+    "epoch": "2024-09-20"
+  },
+  {
+    "id": "T12-S2",
+    "world_xyz": [
+      -1123.75586,
+      36.92793,
+      -207.94174
+    ],
+    "yaw_degrees": 0,
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "glb": "assets/T12-S2.glb",
+    "status": "hold",
+    "base": "terrain pivot under foliage, stem unknown",
+    "parent": "Q01 QC3",
+    "epoch": "2024-09-20"
+  },
+  {
+    "id": "T12-S3",
+    "world_xyz": [
+      -1119.80505,
+      36.99027,
+      -206.67755
+    ],
+    "yaw_degrees": 0,
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "glb": "assets/T12-S3.glb",
+    "status": "hold",
+    "base": "terrain pivot under foliage, stem unknown",
+    "parent": "Q01 QC3",
+    "epoch": "2024-09-20"
+  },
+  {
+    "id": "T12-W1",
+    "world_xyz": [
+      -1134.18601,
+      36.4396,
+      -214.42073
+    ],
+    "yaw_degrees": 0,
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "glb": "assets/T12-W1.glb",
+    "status": "hold",
+    "base": "terrain pivot under foliage, stem unknown",
+    "parent": "Q01 QC3",
+    "epoch": "2024-09-20"
+  },
+  {
+    "id": "T12-W2",
+    "world_xyz": [
+      -1133.23781,
+      35.99924,
+      -224.8503
+    ],
+    "yaw_degrees": 0,
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "glb": "assets/T12-W2.glb",
+    "status": "hold",
+    "base": "terrain pivot under foliage, stem unknown",
+    "parent": "Q01 QC3",
+    "epoch": "2024-09-20"
+  },
+  {
+    "id": "T12-N1",
+    "world_xyz": [
+      -1130.39323,
+      35.99924,
+      -234.3317
+    ],
+    "yaw_degrees": 0,
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "glb": "assets/T12-N1.glb",
+    "status": "hold",
+    "base": "terrain pivot under foliage, stem unknown",
+    "parent": "Q01 QC3",
+    "epoch": "2024-09-20"
+  },
+  {
+    "id": "T12-N2",
+    "world_xyz": [
+      -1127.54864,
+      35.99924,
+      -230.53914
+    ],
+    "yaw_degrees": 0,
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "glb": "assets/T12-N2.glb",
+    "status": "hold",
+    "base": "terrain pivot under foliage, stem unknown",
+    "parent": "Q01 QC3",
+    "epoch": "2024-09-20"
+  }
+]

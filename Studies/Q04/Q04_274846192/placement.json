@@ -1,0 +1,147 @@
+{
+ "id": "Q04_274846192",
+ "way": 274846192,
+ "cell": "Q04",
+ "tags": {
+  "addr:housenumber": "55",
+  "building": "house",
+  "building:levels": "1",
+  "start_date": "2024"
+ },
+ "metres_per_unit": 1,
+ "center": [
+  -1066.72164,
+  33.999694819562066,
+  -393.46152299999994
+ ],
+ "x_axis_xz": [
+  0.9487014610138386,
+  0.3161732719098944
+ ],
+ "yaw_degrees": -18.43165767986795,
+ "length": 9.260064217611422,
+ "depth": 8.04952781838982,
+ "wall_plan_local": [
+  [
+   -4.627133653638794,
+   4.016843200696922
+  ],
+  [
+   -4.630912019021452,
+   -4.02212367302886
+  ],
+  [
+   4.628893474070223,
+   -4.022123673028859
+  ],
+  [
+   4.62915219858997,
+   4.027404145360959
+  ]
+ ],
+ "wall_plan_world": [
+  [
+   -1069.84139,
+   -398.735284
+  ],
+  [
+   -1072.386681,
+   -391.109899
+  ],
+  [
+   -1063.60189,
+   -388.182196
+  ],
+  [
+   -1061.056599,
+   -395.818713
+  ]
+ ],
+ "terrain_samples": [
+  33.999694819562066,
+  33.999694819562066,
+  33.999694819562066,
+  33.999694819562066
+ ],
+ "glb_to_unity_world_rows": [
+  [
+   0.9487014610138386,
+   0,
+   -0.3161732719098944,
+   -1066.72164
+  ],
+  [
+   0,
+   1,
+   0,
+   33.999694819562066
+  ],
+  [
+   0.3161732719098944,
+   0,
+   0.9487014610138386,
+   -393.46152299999994
+  ],
+  [
+   0,
+   0,
+   0,
+   1
+  ]
+ ],
+ "blender_to_unity_local": "(x,y,z) -> (x,z,-y), then yaw_degrees about Unity Y and translate by center",
+ "source": "https://www.openstreetmap.org/way/274846192",
+ "credit": "\u00a9 OpenStreetMap contributors, ODbL 1.0",
+ "yard_pass": true,
+ "ownership": "Q04",
+ "model_status": "Unverified site study. No owner acceptance.",
+ "edge_review": true,
+ "house_state": "hypothesis",
+ "pass2": {
+  "w": 11.15,
+  "d": 13.22,
+  "cy": 1.7,
+  "floor": 34.33969481956214,
+  "doors": [
+   {
+    "number": 1,
+    "side": 1,
+    "offset": 1.31,
+    "local_xy": [
+     5.575,
+     3.01
+    ],
+    "center": [
+     -1060.4809478063992,
+     -394.5544484067539
+    ],
+    "landing": 0.91,
+    "width": 1.49,
+    "steps": 2,
+    "rise": 0.17000000186305017,
+    "tread": 0.305,
+    "end": 1.215,
+    "threshold": 34.33969481956214
+   }
+  ],
+  "profile": {
+   "shape": "N",
+   "eave": 3.21,
+   "rise": 1.46,
+   "roof": "883a35",
+   "wall_rows": [
+    "-2.63 .07 2.67",
+    "d1.31",
+    "-.7",
+    ""
+   ],
+   "stack": null,
+   "walls": "98836e",
+   "trim": "536662",
+   "confidence": "Roof interpretation only. Heights, elevations and finishes estimated."
+  },
+  "replace_once": true,
+  "active": false,
+  "trees": 0
+ }
+}

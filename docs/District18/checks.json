@@ -1,0 +1,653 @@
+{
+  "feature": "274846201",
+  "cell": "Q02",
+  "ownerRule": "Mean of four corners, half-open XZ bounds",
+  "visual": {
+    "glb": "df607b308b325274740975f988434fa6f6b1a8cbb059a1ea37c80a71241655af",
+    "nodes": 49,
+    "triangles": 115395,
+    "vertices": 222026,
+    "materials": 31,
+    "embedded_verified": 62,
+    "masks": [
+      "Leaf"
+    ],
+    "zero_area": {},
+    "reversed_or_zero_normals": {},
+    "zero_uv_area": {},
+    "world_bounds": [
+      [
+        -1156.2836785233276,
+        35.888445066796756,
+        -202.47671754692382
+      ],
+      [
+        -1128.0586600220458,
+        44.09794514118335,
+        -156.76527078483886
+      ]
+    ],
+    "road_edge_clearance_m": 1.9055010359563456,
+    "north_margin_m": 3.5232824530761775
+  },
+  "collision": {
+    "glb": "e1fee6d9e55f65ce74f106afd76f1d7e30ef83b756c4546eaf81410975c57bf3",
+    "nodes": 17,
+    "triangles": 628,
+    "vertices": 1258,
+    "materials": 1,
+    "embedded_verified": 2,
+    "masks": [],
+    "zero_area": {},
+    "reversed_or_zero_normals": {},
+    "zero_uv_area": {},
+    "world_bounds": [
+      [
+        -1153.6809677994506,
+        35.91094504533908,
+        -200.63904435966796
+      ],
+      [
+        -1135.3146696007507,
+        42.67994491993091,
+        -162.17394216392822
+      ]
+    ],
+    "road_edge_clearance_m": 9.459521843070853,
+    "north_margin_m": 5.360955640332037
+  },
+  "mesh_topology": {
+    "components": 2031,
+    "unbalanced_edges_or_nonpositive_volume": {},
+    "exceptions": "Terrain-aligned draped surfaces 40-46. Two-sided foliage and blades 50-51."
+  },
+  "street_rays": {
+    "-9.027": {
+      "S.Garage leaves \u2022 closed": 0.704
+    },
+    "-7.39": {
+      "S.Garage leaves \u2022 closed": 0.704
+    },
+    "-5.89": {
+      "S.Wicket \u2022 closed": 0.7195
+    },
+    "-6.73": {
+      "S.Garage lintels and jambs": 0.7815
+    },
+    "-10.373": {
+      "S.Garage lintels and jambs": 0.7815
+    },
+    "-4.628": {
+      "S.Garage lintels and jambs": 0.7815
+    },
+    "1.331": {
+      "S.front wall with apertures": 1.37704
+    },
+    "-2.182": {
+      "S.front recessed closed glazing": 1.54304
+    }
+  },
+  "picket_hit": {
+    "S.F1 Street pickets": 0.88293
+  },
+  "without_closed_leaves": {
+    "S.Garage leaves": {
+      "x_span": [
+        -9.55,
+        -7.04
+      ],
+      "y_span": [
+        -6.01,
+        -3.549
+      ],
+      "z_span": [
+        -0.317,
+        1.62
+      ],
+      "tests": 54,
+      "blocked": 0
+    },
+    "S.Wicket": {
+      "x_span": [
+        -6.502,
+        -5.29
+      ],
+      "y_span": [
+        -6.012,
+        0.93
+      ],
+      "z_span": [
+        -0.305,
+        2.01
+      ],
+      "tests": 54,
+      "blocked": 0
+    }
+  },
+  "gap_to_native_grade_min_max_m": {
+    "01 Stepped mineral plinth": [
+      -0.64808,
+      0.64106
+    ],
+    "20 Garage \u2022 tongue and groove": [
+      -0.30301,
+      2.88071
+    ],
+    "21 West enclosure \u2022 depth inferred": [
+      -0.28774,
+      3.46071
+    ],
+    "24 Garage leaf L \u2022 closed estimate": [
+      0.0957,
+      2.10171
+    ],
+    "24 Garage leaf R \u2022 closed estimate": [
+      0.03679,
+      2.08625
+    ],
+    "25 Wicket \u2022 four chevron fields": [
+      0.03954,
+      2.42953
+    ],
+    "30 F1 Street pickets": [
+      -0.14917,
+      1.21791
+    ],
+    "30 F2 West return": [
+      -0.14756,
+      1.15342
+    ],
+    "30 F3 East screen": [
+      -0.14917,
+      1.36608
+    ],
+    "30 F4 East tall run": [
+      -0.14756,
+      1.94843
+    ],
+    "30 F5 West garden trace \u2022 estimated": [
+      -0.14756,
+      1.35642
+    ],
+    "40 Turf between pickets": [
+      0.016,
+      0.016
+    ],
+    "41 Garage hardstand \u2022 edge approximate": [
+      0.016,
+      0.023
+    ],
+    "42 Wicket and inner court trace \u2022 surface inferred": [
+      0.018,
+      0.018
+    ],
+    "43 Rear margins \u2022 unknown use": [
+      0.017,
+      0.017
+    ],
+    "44 Soil A \u2022 western band provisional": [
+      0.023,
+      0.023
+    ],
+    "45 Soil B \u2022 eastern band provisional": [
+      0.023,
+      0.023
+    ],
+    "46 Worn strip \u2022 far end off cell": [
+      0.029,
+      0.029
+    ],
+    "S.House shell": [
+      -0.60798,
+      3.82598
+    ],
+    "S.Garage leaves \u2022 closed": [
+      0.03682,
+      2.10171
+    ],
+    "S.Wicket \u2022 closed": [
+      0.03954,
+      2.42953
+    ],
+    "S.F1 Street pickets": [
+      0.063,
+      1.14038
+    ],
+    "S.F2 West return": [
+      0.0581,
+      1.083
+    ],
+    "S.F3 East screen": [
+      0.063,
+      1.29899
+    ],
+    "S.F4 East tall run": [
+      0.063,
+      1.88299
+    ],
+    "S.F5 West garden trace \u2022 estimated": [
+      0.063,
+      1.28962
+    ]
+  },
+  "blend_sha256": "296119871c9369dfd74171dd24a41497c8ddb5f58a0329474ecf7e4ebf73a787",
+  "placement_sha256": "d482bbd9e46d245dc0ed3b1aba61063caac6b4ba4d4db2c5643ea84300506c95",
+  "unity": "Lead only, untested",
+  "approval": "Open",
+  "frames": {
+    "glb": {
+      "max_abs_dot_tangent_normal": 0.00013688206672668457,
+      "groups": 49,
+      "identity_nodes": true
+    },
+    "collision": {
+      "max_abs_dot_tangent_normal": 6.653787568211555e-05,
+      "groups": 17,
+      "identity_nodes": true
+    }
+  },
+  "additional_rays_local": {
+    "F1": {
+      "start": [
+        -0.97,
+        -7.65,
+        0.6931591253721813
+      ],
+      "vector": [
+        0,
+        1,
+        0
+      ],
+      "results": {
+        "S.F1 Street pickets": 0.42667
+      }
+    },
+    "F2": {
+      "start": [
+        -4.5,
+        -6.11,
+        0.4340519756585529
+      ],
+      "vector": [
+        1,
+        0,
+        0
+      ],
+      "results": {
+        "S.F2 West return": 0.474
+      }
+    },
+    "F3": {
+      "start": [
+        4.98,
+        -5.864,
+        1.0129044682843378
+      ],
+      "vector": [
+        -1,
+        0,
+        0
+      ],
+      "results": {
+        "S.F3 East screen": 0.55188
+      }
+    },
+    "F4": {
+      "start": [
+        5.23,
+        -0.4,
+        0.9800494341605323
+      ],
+      "vector": [
+        -1,
+        0,
+        0
+      ],
+      "results": {
+        "S.east wall with apertures": 1.14341,
+        "S.F4 East tall run": 0.59205
+      }
+    },
+    "F5": {
+      "start": [
+        -12.489,
+        17.66,
+        0.44866335206584795
+      ],
+      "vector": [
+        1,
+        0,
+        0
+      ],
+      "results": {
+        "S.F5 West garden trace \u2022 estimated": 0.35392
+      }
+    },
+    "Back": {
+      "start": [
+        -1.2,
+        5.442,
+        1.41
+      ],
+      "vector": [
+        0,
+        -1,
+        0
+      ],
+      "results": {
+        "S.House shell": 1.4145,
+        "S.West and rear": 1.17904
+      }
+    },
+    "East glazing": {
+      "start": [
+        4.34,
+        -1.811,
+        1.71
+      ],
+      "vector": [
+        -1,
+        0,
+        0
+      ],
+      "results": {
+        "S.House shell": 0.497,
+        "S.east recessed closed glazing": 0.41941
+      }
+    },
+    "East wall": {
+      "start": [
+        4.34,
+        -0.67,
+        1.68
+      ],
+      "vector": [
+        -1,
+        0,
+        0
+      ],
+      "results": {
+        "S.House shell": 0.497,
+        "S.east wall with apertures": 0.25341
+      }
+    }
+  },
+  "contacts": {
+    "01 Stepped mineral plinth": {
+      "min_to_grade_m": -0.648078912160355
+    },
+    "20 Garage \u2022 tongue and groove": {
+      "min_to_grade_m": -0.3030133681745796
+    },
+    "24 Garage leaf L \u2022 closed estimate": {
+      "min_to_grade_m": 0.09570302789025675,
+      "lower_edge_clearance_to_apron_m": 0.07970302789025675
+    },
+    "24 Garage leaf R \u2022 closed estimate": {
+      "min_to_grade_m": 0.036793217153612834,
+      "lower_edge_clearance_to_apron_m": 0.020793217153612834
+    },
+    "25 Wicket \u2022 four chevron fields": {
+      "min_to_grade_m": 0.03953560187536115,
+      "lower_edge_clearance_to_apron_m": 0.02153560187536115
+    },
+    "30 F1 Street pickets": {
+      "min_to_grade_m": -0.14916687681727603
+    },
+    "30 F2 West return": {
+      "min_to_grade_m": -0.14756335572288215
+    },
+    "30 F3 East screen": {
+      "min_to_grade_m": -0.14916627674988872
+    },
+    "30 F4 East tall run": {
+      "min_to_grade_m": -0.14756384515477597
+    },
+    "30 F5 West garden trace \u2022 estimated": {
+      "min_to_grade_m": -0.1475638389913707
+    },
+    "50 H24 \u2022 merged verge hedge estimate \u2022 June": {
+      "min_to_grade_m": -0.03235961213396953,
+      "count": "unknown"
+    }
+  },
+  "closed_door_grids": [
+    {
+      "span": [
+        -9.52,
+        -8.333
+      ],
+      "hits": 99
+    },
+    {
+      "span": [
+        -8.259,
+        -7.081
+      ],
+      "hits": 99
+    },
+    {
+      "span": [
+        -6.47,
+        -5.338
+      ],
+      "hits": 99
+    }
+  ],
+  "district_surface_clearance_m": {
+    "visible": {
+      "paving_asphalt": 1.9055015285311425,
+      "road_shoulder": 1.2555015093336537,
+      "sidewalk_grey": 22.186427569285247
+    },
+    "collision": {
+      "paving_asphalt": 9.459521540200887,
+      "road_shoulder": 8.809521714081527,
+      "sidewalk_grey": 29.832516163290567
+    }
+  },
+  "neighbors": {
+    "source": "Q01.15 Kirova/row.bytes",
+    "replace": "274846201",
+    "prior_triangles": 137362,
+    "prior_solids": 12,
+    "neighbors": {
+      "274846200": {
+        "min_solid_plan_distance_m": 0.007029242645224088,
+        "nearest_pair": [
+          "05 Boundary and wood stack / Split timber post / Log",
+          "S.Garage canopy"
+        ],
+        "touching_projected_hulls": []
+      },
+      "274846205": {
+        "min_solid_plan_distance_m": 0.047102428601836416,
+        "nearest_pair": [
+          "05 Ornamental street boundary / Pier / Ash",
+          "S.F3 East screen"
+        ],
+        "touching_projected_hulls": []
+      }
+    },
+    "restriction": "Component plan hulls. Shared 59 short panel belongs to 59. No tested activation or dormant fallback."
+  },
+  "edit_scope": {
+    "seams": "No boundary edits. All triangles inside cell.",
+    "startup": "Unverified",
+    "player": "Unverified",
+    "review_mode": "june24"
+  },
+  "color_space": {
+    "source": "sRGB",
+    "normal": "non-color",
+    "metallic": "linear",
+    "project": "linear",
+    "reader_tint": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "unity_visual": "unverified"
+  },
+  "repeat": {
+    "placement_sha256": "d482bbd9e46d245dc0ed3b1aba61063caac6b4ba4d4db2c5643ea84300506c95",
+    "groups_sha256": "4d9b0391208713df33c3a280949f526dd0d7c71ccf4759b8124ac5d216793dd1",
+    "poses_sha256": "4b0f4ad4ec83d50eac94add93ba9a2f3b21587379ff207cd2de7e0508bff9f44",
+    "mesh_sha256": "434fdb36e83456ef96eb9dc1c3ea27d210a9fd4d2eaeb7a29a81d9a6776d6f12"
+  },
+  "sampler_check": {
+    "shared": {
+      "magFilter": 9729,
+      "minFilter": 9987
+    },
+    "mask": "K57 Leaf",
+    "cutoff": 0.46
+  },
+  "blender_slot": [
+    {
+      "utc": "2026-12-26T19:00:12.904042+00:00",
+      "cell": "Q02",
+      "pid": 35508,
+      "event": "start",
+      "script": "build.py",
+      "queue_s": 2.9
+    },
+    {
+      "utc": "2026-12-26T19:00:15.710818+00:00",
+      "cell": "Q02",
+      "pid": 35508,
+      "event": "closed",
+      "code": 0,
+      "seconds": 2.83
+    }
+  ],
+  "garage_bearings": {
+    "side": {
+      "samples": 64,
+      "max_gap_m": -0.010053953494661094,
+      "min_gap_m": -0.046046697234974676
+    },
+    "back": {
+      "samples": 25,
+      "max_gap_m": -0.012135081322581343,
+      "min_gap_m": -0.012135096729499306
+    },
+    "wicket": {
+      "samples": 24,
+      "max_gap_m": -0.010499814528403206,
+      "min_gap_m": -0.010499973836282983
+    },
+    "front": {
+      "samples": 30,
+      "max_gap_m": -0.01097073571507412,
+      "min_gap_m": -0.010970846816908963
+    }
+  },
+  "replay": {
+    "renderer": "review.py on visual GLB and Q02 grade",
+    "trace": "poses.json",
+    "views": {
+      "front": {
+        "pixels": [
+          1248,
+          740
+        ],
+        "azimuth_deg": 358.394,
+        "pitch_deg": 0.513,
+        "height_above_grade_m": 1.72,
+        "sha256": "af34b7cf0977f70bae2c25c221c7c3bbf640e22e8567738981776ce24994f5b0"
+      },
+      "court": {
+        "pixels": [
+          1456,
+          768
+        ],
+        "azimuth_deg": 20.298,
+        "pitch_deg": 7.431,
+        "height_above_grade_m": 1.72,
+        "sha256": "96baa1cbe596b399b0af2eda061cac19c747724f0ab194455c1e54661caf141e"
+      },
+      "side": {
+        "pixels": [
+          1248,
+          740
+        ],
+        "azimuth_deg": 333.56,
+        "pitch_deg": 0.6,
+        "height_above_grade_m": 1.72,
+        "sha256": "85ab94610b219b177adf3f99ae584d0e03b7ae36b4382941e755aea2024e05f8"
+      },
+      "west": {
+        "pixels": [
+          1248,
+          740
+        ],
+        "azimuth_deg": 55.88,
+        "pitch_deg": 2.981,
+        "height_above_grade_m": 1.72,
+        "sha256": "b00df2395a52662e4357e4e63d803f9adef32157daef2a640af1db86ec3e5ade"
+      },
+      "back": {
+        "pixels": [
+          1248,
+          740
+        ],
+        "azimuth_deg": 217.729,
+        "pitch_deg": 1.076,
+        "height_above_grade_m": 1.72,
+        "sha256": "6908979f292db4112e023a83b87add73adf249b19bad386202be6720ea81de0a"
+      },
+      "rear": {
+        "pixels": [
+          1248,
+          740
+        ],
+        "azimuth_deg": 167.616,
+        "pitch_deg": -18.086,
+        "height_above_grade_m": 9.8293,
+        "sha256": "e4a79191ebba5a10161172e5d54cb13be3915e1bb442217c174a20f4b26d9fb6"
+      },
+      "overhead": {
+        "pixels": [
+          788,
+          1116
+        ],
+        "azimuth_deg": 0.0,
+        "pitch_deg": -90.0,
+        "height_above_grade_m": 58.0044,
+        "sha256": "28f3eb00ee3f9eb1cf1e63731f92f63ed76e68ffc25a83dc205979787f5eebb6"
+      },
+      "joinery": {
+        "pixels": [
+          1192,
+          650
+        ],
+        "azimuth_deg": 3.44,
+        "pitch_deg": 0.474,
+        "height_above_grade_m": 1.72,
+        "sha256": "cdcc9f2ca2e48249e8b660357df589fde6bab84b6d8cb222214a706c3f831f05"
+      },
+      "entry": {
+        "pixels": [
+          1192,
+          650
+        ],
+        "azimuth_deg": 26.464,
+        "pitch_deg": -0.596,
+        "height_above_grade_m": 1.72,
+        "sha256": "45c4131df53e49a94960c54a02093afc5f79036f1fc6cb9a0dc77e1cc853ba69"
+      },
+      "stationC": {
+        "pixels": [
+          1360,
+          800
+        ],
+        "azimuth_deg": 354.991,
+        "pitch_deg": 0.0,
+        "height_above_grade_m": 1.0789,
+        "sha256": "8a99e538ac952a45e914c07120d7685d03b52f568b313e273aa69672a50dd864"
+      }
+    }
+  }
+}

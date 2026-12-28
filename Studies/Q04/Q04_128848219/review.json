@@ -1,0 +1,736 @@
+{
+ "id": "Q04_128848219",
+ "way": 128848219,
+ "cell": "Q04",
+ "tags": {
+  "addr:housenumber": "6",
+  "building": "yes",
+  "building:colour": "darkorange",
+  "building:levels": "5",
+  "roof:shape": "flat"
+ },
+ "metres_per_unit": 1,
+ "center": [
+  -822.6416854188942,
+  29.999542229343092,
+  -502.89509265462414
+ ],
+ "x_axis_xz": [
+  0.9584937370611405,
+  0.2851135844090373
+ ],
+ "yaw_degrees": -16.56563819014068,
+ "length": 12.775981413046427,
+ "depth": 46.820291256821726,
+ "wall_plan_local": [
+  [
+   -6.374295059099584,
+   23.412733297352492
+  ],
+  [
+   6.387415069572642,
+   23.411052449619305
+  ],
+  [
+   6.378790945183603,
+   -23.40755795946923
+  ],
+  [
+   -6.388566343473786,
+   -23.407557959469234
+  ],
+  [
+   -6.388401697741617,
+   -15.26609324144037
+  ],
+  [
+   -6.384002335717488,
+   0.3212076872904732
+  ],
+  [
+   -6.377216532933792,
+   15.549183792077145
+  ]
+ ],
+ "wall_plan_world": [
+  [
+   -822.076119,
+   -527.153449
+  ],
+  [
+   -809.844579,
+   -523.513301
+  ],
+  [
+   -823.201467,
+   -478.640415
+  ],
+  [
+   -835.438899,
+   -482.280562
+  ],
+  [
+   -833.117499,
+   -490.084058
+  ],
+  [
+   -828.669131,
+   -505.023134
+  ],
+  [
+   -824.320924,
+   -519.617119
+  ]
+ ],
+ "terrain_samples": [
+  29.184202865616243,
+  29.363704239110234,
+  30.576685097611005,
+  30.39718377342858,
+  30.012381218682208,
+  29.999542229343092,
+  29.55583104834507
+ ],
+ "glb_to_unity_world_rows": [
+  [
+   0.9584937370611405,
+   0,
+   -0.2851135844090373,
+   -822.6416854188942
+  ],
+  [
+   0,
+   1,
+   0,
+   29.999542229343092
+  ],
+  [
+   0.2851135844090373,
+   0,
+   0.9584937370611405,
+   -502.89509265462414
+  ],
+  [
+   0,
+   0,
+   0,
+   1
+  ]
+ ],
+ "blender_to_unity_local": "(x,y,z) -> (x,z,-y), then yaw_degrees about Unity Y and translate by center",
+ "source": "https://www.openstreetmap.org/way/128848219",
+ "credit": "\u00a9 OpenStreetMap contributors, ODbL 1.0",
+ "yard_pass": true,
+ "ownership": "Q04",
+ "model_status": "Unverified site study. No owner acceptance.",
+ "edge_review": true,
+ "house_state": "hypothesis",
+ "pass2": {
+  "w": 12.775981413046427,
+  "d": 46.820291256821726,
+  "cy": 0.0,
+  "floor": 30.9169368763709,
+  "doors": [
+   {
+    "number": 1,
+    "side": 3,
+    "offset": -15.549183792077145,
+    "local_xy": [
+     -6.3879907065232135,
+     15.549183792077145
+    ],
+    "center": [
+     -824.3312509779075,
+     -519.6201908632511
+    ],
+    "landing": 1.15,
+    "width": 1.86,
+    "steps": 9,
+    "rise": 0.15685893657330083,
+    "tread": 0.305,
+    "end": 3.59,
+    "threshold": 30.9169368763709
+   },
+   {
+    "number": 2,
+    "side": 3,
+    "offset": -0.32120768729049587,
+    "local_xy": [
+     -6.3879907065232135,
+     0.32120768729049587
+    ],
+    "center": [
+     -828.6729538284384,
+     -505.0242711386964
+    ],
+    "landing": 1.15,
+    "width": 1.86,
+    "steps": 6,
+    "rise": 0.15289910667379603,
+    "tread": 0.305,
+    "end": 2.675,
+    "threshold": 30.9169368763709
+   },
+   {
+    "number": 3,
+    "side": 3,
+    "offset": 15.266093241440359,
+    "local_xy": [
+     -6.3879907065232135,
+     -15.266093241440359
+    ],
+    "center": [
+     -833.1171050674911,
+     -490.0839408208206
+    ],
+    "landing": 1.15,
+    "width": 1.86,
+    "steps": 6,
+    "rise": 0.15289910667379603,
+    "tread": 0.305,
+    "end": 2.675,
+    "threshold": 30.9169368763709
+   }
+  ],
+  "profile": {
+   "shape": "F",
+   "eave": 15.42,
+   "rise": 0,
+   "roof": "555450",
+   "wall_rows": [
+    "-3.86 -.71 2.41",
+    "-19.2 -16.22 -13.07 -9.12 -5.19 -.83 3.12 7.14 11.35 15.41 19.33",
+    "-.41",
+    "-20.19 d-15.549183792077145 -12.38 -8.41 -4.38 d-.32120768729049587 4.01 8.29 12.46 d15.266093241440359 20.13"
+   ],
+   "stack": null,
+   "walls": "bd8259",
+   "trim": "936950",
+   "confidence": "Roof interpretation only. Heights, elevations and finishes estimated."
+  },
+  "replace_once": true,
+  "active": false,
+  "trees": 0
+ },
+ "items": [
+  {
+   "object": "01_Footing_0",
+   "faces": 26,
+   "triangles": 44,
+   "vertices": 24,
+   "minimum": [
+    -6.387990474700928,
+    -23.41264533996582,
+    0.12777209281921387
+   ],
+   "maximum": [
+    6.387990474700928,
+    -23.19764518737793,
+    0.8873946666717529
+   ]
+  },
+  {
+   "object": "01_Facade_0",
+   "faces": 5974,
+   "triangles": 10132,
+   "vertices": 5520,
+   "minimum": [
+    -6.387990951538086,
+    -23.57611083984375,
+    0.8173946738243103
+   ],
+   "maximum": [
+    6.387990951538086,
+    -23.230144500732422,
+    15.877394676208496
+   ]
+  },
+  {
+   "object": "01_Footing_1",
+   "faces": 26,
+   "triangles": 44,
+   "vertices": 24,
+   "minimum": [
+    6.175488471984863,
+    -23.410144805908203,
+    -0.90578693151474
+   ],
+   "maximum": [
+    6.3904924392700195,
+    23.410144805908203,
+    0.8873946666717529
+   ]
+  },
+  {
+   "object": "01_Facade_1",
+   "faces": 19494,
+   "triangles": 33012,
+   "vertices": 18000,
+   "minimum": [
+    6.207988739013672,
+    -23.410144805908203,
+    0.8173946738243103
+   ],
+   "maximum": [
+    6.553957939147949,
+    23.410146713256836,
+    15.877394676208496
+   ]
+  },
+  {
+   "object": "01_Footing_2",
+   "faces": 26,
+   "triangles": 44,
+   "vertices": 24,
+   "minimum": [
+    -6.387990474700928,
+    23.19764518737793,
+    -1.0854096412658691
+   ],
+   "maximum": [
+    6.387990474700928,
+    23.41264533996582,
+    0.8873946666717529
+   ]
+  },
+  {
+   "object": "01_Facade_2",
+   "faces": 2594,
+   "triangles": 4412,
+   "vertices": 2400,
+   "minimum": [
+    -6.387990951538086,
+    23.230144500732422,
+    0.8173946738243103
+   ],
+   "maximum": [
+    6.387990951538086,
+    23.57611083984375,
+    15.877394676208496
+   ]
+  },
+  {
+   "object": "01_Footing_3",
+   "faces": 26,
+   "triangles": 44,
+   "vertices": 24,
+   "minimum": [
+    -6.3904924392700195,
+    -23.410144805908203,
+    -1.0854096412658691
+   ],
+   "maximum": [
+    -6.175488471984863,
+    23.410144805908203,
+    0.8873946666717529
+   ]
+  },
+  {
+   "object": "01_Facade_3",
+   "faces": 18766,
+   "triangles": 31780,
+   "vertices": 17328,
+   "minimum": [
+    -6.553957939147949,
+    -23.410146713256836,
+    0.8173946738243103
+   ],
+   "maximum": [
+    -6.207988739013672,
+    23.410144805908203,
+    15.877394676208496
+   ]
+  },
+  {
+   "object": "04_Entry_1_closed",
+   "faces": 810,
+   "triangles": 1404,
+   "vertices": 756,
+   "minimum": [
+    -6.535991668701172,
+    14.779183387756348,
+    0.8623946309089661
+   ],
+   "maximum": [
+    -6.280991554260254,
+    16.119184494018555,
+    3.1603946685791016
+   ]
+  },
+  {
+   "object": "05_Stair_1",
+   "faces": 468,
+   "triangles": 792,
+   "vertices": 432,
+   "minimum": [
+    -9.986991882324219,
+    14.619183540344238,
+    -0.7782920002937317
+   ],
+   "maximum": [
+    -6.389991760253906,
+    16.479183197021484,
+    0.9173946380615234
+   ]
+  },
+  {
+   "object": "04_Entry_1_canopy",
+   "faces": 1716,
+   "triangles": 3192,
+   "vertices": 1656,
+   "minimum": [
+    -9.85081672668457,
+    14.504183769226074,
+    -0.3574768304824829
+   ],
+   "maximum": [
+    -6.3510894775390625,
+    16.59418296813965,
+    3.4725050926208496
+   ]
+  },
+  {
+   "object": "04_Entry_2_closed",
+   "faces": 810,
+   "triangles": 1404,
+   "vertices": 756,
+   "minimum": [
+    -6.535990238189697,
+    -0.44879230856895447,
+    0.8623946309089661
+   ],
+   "maximum": [
+    -6.2809906005859375,
+    0.8912076950073242,
+    3.1603946685791016
+   ]
+  },
+  {
+   "object": "05_Stair_2",
+   "faces": 312,
+   "triangles": 528,
+   "vertices": 288,
+   "minimum": [
+    -9.071990966796875,
+    -0.6087924838066101,
+    -0.24000000953674316
+   ],
+   "maximum": [
+    -6.389990329742432,
+    1.251207709312439,
+    0.9173946380615234
+   ]
+  },
+  {
+   "object": "04_Entry_2_canopy",
+   "faces": 1344,
+   "triangles": 2496,
+   "vertices": 1296,
+   "minimum": [
+    -8.935815811157227,
+    -0.7237923741340637,
+    0.13289913535118103
+   ],
+   "maximum": [
+    -6.351088523864746,
+    1.3662075996398926,
+    3.4725050926208496
+   ]
+  },
+  {
+   "object": "04_Entry_3_closed",
+   "faces": 810,
+   "triangles": 1404,
+   "vertices": 756,
+   "minimum": [
+    -6.535989284515381,
+    -16.03609275817871,
+    0.8623946309089661
+   ],
+   "maximum": [
+    -6.280989170074463,
+    -14.696093559265137,
+    3.1603946685791016
+   ]
+  },
+  {
+   "object": "05_Stair_3",
+   "faces": 312,
+   "triangles": 528,
+   "vertices": 288,
+   "minimum": [
+    -9.071989059448242,
+    -16.19609260559082,
+    -0.24000000953674316
+   ],
+   "maximum": [
+    -6.389989376068115,
+    -14.336092948913574,
+    0.9173946380615234
+   ]
+  },
+  {
+   "object": "04_Entry_3_canopy",
+   "faces": 1344,
+   "triangles": 2496,
+   "vertices": 1296,
+   "minimum": [
+    -8.93581485748291,
+    -16.311092376708984,
+    0.13289913535118103
+   ],
+   "maximum": [
+    -6.35108757019043,
+    -14.22109317779541,
+    3.4725050926208496
+   ]
+  },
+  {
+   "object": "02_Roof",
+   "faces": 260,
+   "triangles": 440,
+   "vertices": 240,
+   "minimum": [
+    -6.542990684509277,
+    -23.56514549255371,
+    15.737394332885742
+   ],
+   "maximum": [
+    6.542990684509277,
+    23.56514549255371,
+    16.383895874023438
+   ]
+  },
+  {
+   "object": "03_Roof_service_estimates",
+   "faces": 468,
+   "triangles": 792,
+   "vertices": 432,
+   "minimum": [
+    -3.234999895095825,
+    -15.385000228881836,
+    16.03939437866211
+   ],
+   "maximum": [
+    -0.26499998569488525,
+    17.389999389648438,
+    17.213394165039062
+   ]
+  }
+ ],
+ "surfaces": [
+  {
+   "name": "Stone",
+   "rgb": [
+    1.62767,
+    1.57142,
+    1.69988
+   ],
+   "metal": 0,
+   "rough": 0.85,
+   "normalScale": 0.6,
+   "maps": true,
+   "normal": "concrete_wall_004_normal.jpg",
+   "baseMap": "concrete_wall_004_color.jpg",
+   "mask": "concrete_wall_004_85_0_mask.png"
+  },
+  {
+   "name": "Brick",
+   "rgb": [
+    2.51221,
+    1.12279,
+    0.78983
+   ],
+   "metal": 0,
+   "rough": 0.72,
+   "normalScale": 0.6,
+   "maps": true,
+   "normal": "brick_wall_001_normal.jpg",
+   "baseMap": "brick_wall_001_color.jpg",
+   "mask": "brick_wall_001_72_0_mask.png"
+  },
+  {
+   "name": "Tin",
+   "rgb": [
+    4.03468,
+    5.92424,
+    19.02136
+   ],
+   "metal": 0.68,
+   "rough": 0.46,
+   "normalScale": 0.35,
+   "maps": true,
+   "normal": "metal_plate_normal.jpg",
+   "baseMap": "metal_plate_color.jpg",
+   "mask": "metal_plate_46_68_mask.png"
+  },
+  {
+   "name": "Iron",
+   "rgb": [
+    0.82849,
+    1.39474,
+    4.59479
+   ],
+   "metal": 0.62,
+   "rough": 0.56,
+   "normalScale": 0.4,
+   "maps": true,
+   "normal": "metal_plate_normal.jpg",
+   "baseMap": "metal_plate_color.jpg",
+   "mask": "metal_plate_56_62_mask.png"
+  },
+  {
+   "name": "Rail",
+   "rgb": [
+    1.43644,
+    1.88306,
+    2.53523
+   ],
+   "metal": 0,
+   "rough": 0.75,
+   "normalScale": 0.6,
+   "maps": true,
+   "normal": "weathered_brown_planks_normal.jpg",
+   "baseMap": "weathered_brown_planks_color.jpg",
+   "mask": "weathered_brown_planks_75_0_mask.png"
+  },
+  {
+   "name": "Chalk",
+   "rgb": [
+    10.19572,
+    10.1209,
+    10.50299
+   ],
+   "metal": 0,
+   "rough": 0.71,
+   "normalScale": 0.43,
+   "maps": true,
+   "normal": "wood_peeling_paint_weathered_normal.jpg",
+   "baseMap": "wood_peeling_paint_weathered_color.jpg",
+   "mask": "wood_peeling_paint_weathered_71_0_mask.png"
+  },
+  {
+   "name": "Yard",
+   "rgb": [
+    1.06155,
+    1.40373,
+    1.39651
+   ],
+   "metal": 0,
+   "rough": 0.72,
+   "normalScale": 0.6,
+   "maps": true,
+   "normal": "grass_ground_normal.jpg",
+   "baseMap": "grass_ground_color.jpg",
+   "mask": "grass_ground_72_0_mask.png"
+  },
+  {
+   "name": "Dust",
+   "rgb": [
+    1.95222,
+    2.82111,
+    3.1414
+   ],
+   "metal": 0,
+   "rough": 0.72,
+   "normalScale": 0.6,
+   "maps": true,
+   "normal": "gravel_road_normal.jpg",
+   "baseMap": "gravel_road_color.jpg",
+   "mask": "gravel_road_72_0_mask.png"
+  },
+  {
+   "name": "Shadow",
+   "rgb": [
+    0.010397802292555288,
+    0.007155037004573032,
+    0.0055217448502396585
+   ],
+   "metal": 0,
+   "rough": 0.72,
+   "normalScale": 0.6,
+   "maps": false
+  },
+  {
+   "name": "Glass",
+   "rgb": [
+    0.013473396940142641,
+    0.030256518852388652,
+    0.03994717100152558
+   ],
+   "metal": 0.54,
+   "rough": 0.13,
+   "normalScale": 0.6,
+   "maps": false
+  },
+  {
+   "name": "Ivory",
+   "rgb": [
+    0.7372047873606051,
+    0.6870308121546249,
+    0.5174013674966733
+   ],
+   "metal": 0,
+   "rough": 0.58,
+   "normalScale": 0.6,
+   "maps": false
+  },
+  {
+   "name": "Ceramic",
+   "rgb": [
+    0.39929329990267437,
+    0.4590798924241601,
+    0.4423229488192018
+   ],
+   "metal": 0,
+   "rough": 0.22,
+   "normalScale": 0.6,
+   "maps": false
+  },
+  {
+   "name": "Siding",
+   "rgb": [
+    4.0571,
+    3.45434,
+    2.47049
+   ],
+   "metal": 0,
+   "rough": 0.72,
+   "normalScale": 0.67,
+   "maps": true,
+   "normal": "brick_wall_001_normal.jpg",
+   "baseMap": "brick_wall_001_color.jpg",
+   "mask": "brick_wall_001_72_0_mask.png"
+  },
+  {
+   "name": "Trim",
+   "rgb": [
+    4.95827,
+    2.77728,
+    2.10801
+   ],
+   "metal": 0,
+   "rough": 0.65,
+   "normalScale": 0.42,
+   "maps": true,
+   "normal": "wood_peeling_paint_weathered_normal.jpg",
+   "baseMap": "wood_peeling_paint_weathered_color.jpg",
+   "mask": "wood_peeling_paint_weathered_65_0_mask.png"
+  },
+  {
+   "name": "Roof",
+   "rgb": [
+    2.07489,
+    3.27328,
+    10.90932
+   ],
+   "metal": 0.37,
+   "rough": 0.54,
+   "normalScale": 0.24,
+   "maps": true,
+   "normal": "metal_plate_normal.jpg",
+   "baseMap": "metal_plate_color.jpg",
+   "mask": "metal_plate_54_37_mask.png"
+  }
+ ]
+}

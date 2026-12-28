@@ -1,0 +1,47 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Globalization;
+using System.Collections.Generic;
+using UnityEngine;
+
+// Same statement runner as District15/Q06test.cs. No scene edits or report files.
+var dir=@"D:/Unity/Projects/Tavda-Q06/pass3";
+var rows=File.ReadAllLines(Path.Combine(dir,"probes.csv")).Skip(1).ToArray();
+if(rows.Length!=119) throw new Exception("Unexpected probe set");
+var report=new List<string>();
+int different=0,review=0;
+Physics.SyncTransforms();
+bool oldB=Physics.queriesHitBackfaces;
+Physics.queriesHitBackfaces=true;
+try {
+    foreach(var row in rows) {
+        var a=row.Split(',');
+        float V(int i)=>float.Parse(a[i],CultureInfo.InvariantCulture);
+        if(a.Length!=13 || (a[1]!="274846137" && a[1]!="274900707"))throw new Exception("Invalid selection");
+        var o=new Vector3(V(3),V(4),V(5));
+        var d=new Vector3(V(6),V(7),V(8));
+        var hits=Physics.RaycastAll(o,d,V(9)).OrderBy(h=>h.distance).ToArray();
+        string Key(RaycastHit h){
+            var t=h.collider.transform;
+            var names=new List<string>();
+            for(;t!=null;t=t.parent) names.Insert(0,t.name.Replace("(Clone)",""));
+            return string.Join("/",names);
+        }
+        string actual=string.Join(" | ",hits.Select(h=>Key(h)+"@"+h.distance.ToString("F6",CultureInfo.InvariantCulture)));
+        string label="MATCH";
+        if(a[10]=="clear"){
+            if(hits.Length!=0)label="DIFF";
+        }else if(hits.Length==0 || Mathf.Abs(hits[0].distance-V(11))>.001f){
+            label="DIFF";
+        }else if(a[10]=="residual"){
+            label="CHECK_RESIDUAL_OWNER";review++;
+        }else if(!Key(hits[0]).EndsWith("Q06_"+a[1]+"/"+a[10]+"Collider",StringComparison.Ordinal)){
+            label="DIFF";
+        }
+        if(label=="DIFF")different++;
+        report.Add(a[0]+" "+label+" "+a[2]+" "+actual);
+    }
+}finally{Physics.queriesHitBackfaces=oldB;}
+File.WriteAllLines(@"D:/Unity/Projects/Tavda-District-Checks/District15/Probe119.txt",report);
+return "Q06 diagnostics only. Differences "+different+", residual ownership checks "+review+"\n"+string.Join("\n",report.Where(a=>a.Contains(" DIFF ")));

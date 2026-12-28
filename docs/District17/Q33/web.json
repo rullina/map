@@ -1,0 +1,50 @@
+[
+  {
+    "cell": "Q33",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.042906,65.26686&heading=17&pitch=6&fov=80",
+    "service": "Google Street View",
+    "reason": "No image at requested coordinate",
+    "check": "Try nearby blue line",
+    "date": "2026-12-26"
+  },
+  {
+    "service": "Yandex Maps",
+    "check": "Inspect preceding westbound photos for No. 99",
+    "url": "https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.267053%2C58.042904&mrc%5Bid%5D=2996865369&mrc%5BsegmentIndex%5D=100&z=19",
+    "reason": "New session limited. Prior frame 2996865369 looks past 99.",
+    "cell": "Q33",
+    "date": "2026-12-26"
+  },
+  {
+    "cell": "Q33",
+    "check": "Check coverage from west or Srednyaya",
+    "date": "2026-12-26",
+    "reason": "Black viewport then map on direct link",
+    "service": "Google Maps",
+    "url": "https://www.google.com/maps/@58.0428604,65.2668689,3a,92y,8h,93t/data=!3m5!1e1!3m3!1seIjbbst7ytVUS0qoYg76EA!2e0?hl=en"
+  },
+  {
+    "cell": "Q33",
+    "service": "Google Maps",
+    "date": "2026-12-26",
+    "url": "https://www.google.com/maps/@58.0428862,65.2667032,3a,75y,340.72h,90t/data=!3m5!1e1!3m3!1sKH_bn9RryJMCWYmdjo0v2w!2e0",
+    "check": "Check west side from Srednyaya",
+    "reason": "No Street View imagery displayed"
+  },
+  {
+    "service": "Google Maps",
+    "cell": "Q33",
+    "date": "2026-12-26",
+    "url": "https://www.google.com/maps/@58.0432081,65.2667421,3a,75y,173.75h,90t/data=!3m5!1e1!3m3!1sQY7Rs3yCnGPmOr9-jRoO2Q!2e0",
+    "check": "Recheck 99 from Srednyaya before modeling it",
+    "reason": "Side street did not display imagery"
+  },
+  {
+    "url": "https://yandex.com/maps/org/notarius_nikitina/139428887912/",
+    "check": "Check for exterior photos matching eight entrances before use",
+    "cell": "Q33",
+    "reason": "Gallery unreviewed. Listing moved, image location and date unconfirmed.",
+    "service": "Yandex Maps",
+    "date": "2026-12-26"
+  }
+]

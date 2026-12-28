@@ -39,9 +39,24 @@ namespace Tavda3D
                        q.Find("q01_floor_2").gameObject.activeSelf!=(pose.StudyFloor==2))
                         throw new Exception("Conflicting floor visibility");
                 }
+                int terrainViews=0;
+                foreach (var pose in cam.teleportPoints.GetRange(0,14))
+                {
+                    if (!pose.FollowGround) continue;
+                    cam.MoveTo(pose);
+                    var start = cam.transform.position;
+                    var ahead = Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up).normalized;
+                    if (!cam.FollowingGround || !cam.PlaceOnGround(start + 50 * ahead)
+                        || Mathf.Abs(start.y - cam.transform.position.y) < .1f)
+                        throw new Exception("No visible relief on " + pose.Name);
+                    if (cam.PlaceOnGround(Vector3.zero)) throw new Exception("Follow mode left Q01");
+                    terrainViews++;
+                }
+                cam.MoveTo(cam.teleportPoints[0]);
+                if (terrainViews != 3 || cam.FollowingGround) throw new Exception("Terrain preset regression");
                 int active=0;
                 foreach (Transform child in root.transform) if(child.gameObject.activeSelf) active++;
-                if(active!=1) throw new Exception("Expected one active tile");
+                if(active!=1) throw new Exception("Expected one active group");
                 int faces = 0;
                 foreach (Transform t in q)
                 {

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "T13-A",
+    "world_xyz": [
+      -1108.1563849922175,
+      35.88622630906743,
+      -229.06666212203947
+    ],
+    "yaw_degrees": 0,
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "glb": "assets/T13-A.glb",
+    "parent": "Q01 near 274846184",
+    "epoch": "2024-09-20",
+    "status": "hold",
+    "base": "terrain pivot only",
+    "stem": null
+  },
+  {
+    "id": "T13-B",
+    "world_xyz": [
+      -1102.467215214626,
+      36.43169376646486,
+      -218.00500707472133
+    ],
+    "yaw_degrees": 0,
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "glb": "assets/T13-B.glb",
+    "parent": "Q01 near 274846184",
+    "epoch": "2024-09-20",
+    "status": "hold",
+    "base": "terrain pivot only",
+    "stem": null
+  }
+]

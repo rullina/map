@@ -1,0 +1,198 @@
+{
+ "Stone": {
+  "tint": "928c7e",
+  "asset": "concrete_wall_004",
+  "linear_gain": [
+   1.62767,
+   1.57142,
+   1.69988
+  ],
+  "roughness": 0.85,
+  "metallic": 0,
+  "normal_strength": 0.6,
+  "vertical_grain": false,
+  "uv_metres": 2.0
+ },
+ "Tin": {
+  "tint": "736e67",
+  "asset": "metal_plate",
+  "linear_gain": [
+   4.03468,
+   5.92424,
+   19.02136
+  ],
+  "roughness": 0.46,
+  "metallic": 0.68,
+  "normal_strength": 0.35,
+  "vertical_grain": false,
+  "uv_metres": 0.5
+ },
+ "Iron": {
+  "tint": "383936",
+  "asset": "metal_plate",
+  "linear_gain": [
+   0.82849,
+   1.39474,
+   4.59479
+  ],
+  "roughness": 0.56,
+  "metallic": 0.62,
+  "normal_strength": 0.4,
+  "vertical_grain": false,
+  "uv_metres": 0.5
+ },
+ "Board": {
+  "tint": "866149",
+  "asset": "weathered_brown_planks",
+  "linear_gain": [
+   2.13127,
+   1.76101,
+   1.7234
+  ],
+  "roughness": 0.8,
+  "metallic": 0,
+  "normal_strength": 0.62,
+  "vertical_grain": true,
+  "uv_metres": 1.8
+ },
+ "OldOak": {
+  "tint": "5e4635",
+  "asset": "weathered_brown_planks",
+  "linear_gain": [
+   0.97699,
+   0.85917,
+   0.85208
+  ],
+  "roughness": 0.82,
+  "metallic": 0,
+  "normal_strength": 0.6,
+  "vertical_grain": true,
+  "uv_metres": 1.8
+ },
+ "Chalk": {
+  "tint": "ccbda6",
+  "asset": "wood_peeling_paint_weathered",
+  "linear_gain": [
+   10.19572,
+   10.1209,
+   10.50299
+  ],
+  "roughness": 0.71,
+  "metallic": 0,
+  "normal_strength": 0.43,
+  "vertical_grain": true,
+  "uv_metres": 0.762
+ },
+ "Yard": {
+  "tint": "707047",
+  "asset": "grass_ground",
+  "linear_gain": [
+   1.06155,
+   1.40373,
+   1.39651
+  ],
+  "roughness": 0.72,
+  "metallic": 0,
+  "normal_strength": 0.6,
+  "vertical_grain": false,
+  "uv_metres": 2.51
+ },
+ "Dust": {
+  "tint": "a48d6a",
+  "asset": "gravel_road",
+  "linear_gain": [
+   1.95222,
+   2.82111,
+   3.1414
+  ],
+  "roughness": 0.72,
+  "metallic": 0,
+  "normal_strength": 0.6,
+  "vertical_grain": false,
+  "uv_metres": 2.0
+ },
+ "Shadow": {
+  "tint": "201b18",
+  "asset": "",
+  "linear_gain": [
+   1,
+   1,
+   1
+  ],
+  "roughness": 0.72,
+  "metallic": 0,
+  "normal_strength": 0.6,
+  "vertical_grain": false,
+  "uv_metres": 1
+ },
+ "Glass": {
+  "tint": "24343b",
+  "asset": "",
+  "linear_gain": [
+   1,
+   1,
+   1
+  ],
+  "roughness": 0.13,
+  "metallic": 0.54,
+  "normal_strength": 0.6,
+  "vertical_grain": false,
+  "uv_metres": 1
+ },
+ "Ceramic": {
+  "tint": "a8b3b0",
+  "asset": "",
+  "linear_gain": [
+   1,
+   1,
+   1
+  ],
+  "roughness": 0.22,
+  "metallic": 0,
+  "normal_strength": 0.6,
+  "vertical_grain": false,
+  "uv_metres": 1
+ },
+ "Siding": {
+  "tint": "98836e",
+  "asset": "weathered_plank_siding",
+  "linear_gain": [
+   4.73065,
+   5.57268,
+   5.92424
+  ],
+  "roughness": 0.72,
+  "metallic": 0,
+  "normal_strength": 0.67,
+  "vertical_grain": false,
+  "uv_metres": 1.57
+ },
+ "Trim": {
+  "tint": "536662",
+  "asset": "wood_peeling_paint_weathered",
+  "linear_gain": [
+   1.40995,
+   2.6057,
+   3.29437
+  ],
+  "roughness": 0.65,
+  "metallic": 0,
+  "normal_strength": 0.42,
+  "vertical_grain": true,
+  "uv_metres": 0.762
+ },
+ "Roof": {
+  "tint": "665544",
+  "asset": "metal_plate",
+  "linear_gain": [
+   3.09881,
+   3.35962,
+   7.62991
+  ],
+  "roughness": 0.54,
+  "metallic": 0.37,
+  "normal_strength": 0.24,
+  "vertical_grain": false,
+  "uv_metres": 0.5
+ }
+}

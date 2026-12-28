@@ -1,0 +1,182 @@
+[
+ {
+  "id": "Pale strip | use unknown",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_pale",
+  "triangles": 12
+ },
+ {
+  "id": "Pale strip | use unknown.001",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_pale",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.001",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.002",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.003",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.004",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.005",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.006",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.007",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.008",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.009",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.010",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.011",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.012",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.013",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.014",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.015",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.016",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.017",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.018",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.019",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.020",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.021",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.022",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "West stripe | count estimated.023",
+  "collection": "07 Garden | strip hypotheses",
+  "material": "q08_bed",
+  "triangles": 12
+ },
+ {
+  "id": "q08_center",
+  "collection": "06 Satellite patches | provisional",
+  "material": "q08_center",
+  "triangles": 4
+ },
+ {
+  "id": "q08_east",
+  "collection": "06 Satellite patches | provisional",
+  "material": "q08_east",
+  "triangles": 10
+ },
+ {
+  "id": "q08_rear",
+  "collection": "06 Satellite patches | provisional",
+  "material": "q08_rear",
+  "triangles": 8
+ },
+ {
+  "id": "q08_west",
+  "collection": "06 Satellite patches | provisional",
+  "material": "q08_west",
+  "triangles": 15
+ }
+]

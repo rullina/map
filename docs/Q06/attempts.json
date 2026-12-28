@@ -1,0 +1,829 @@
+{
+  "attempts": {
+    "WEB-Q06-osm": "2026-12-26",
+    "WEB-Q06-terr": "2026-12-26",
+    "WEB-Q06-image": "2026-12-26",
+    "WEB-Q06-panoramax": "2026-12-26",
+    "WEB-Q06-karta": "2026-12-26",
+    "WEB-Q06-osmterms": "2026-12-26",
+    "WEB-Q06-terrainterms": "2026-12-26",
+    "WEB-Q06-tavda": "2026-12-26",
+    "WEB-Q06-municipal": "2026-12-26",
+    "WEB-Q06-survey": "2026-12-26",
+    "WEB-Q06-photo": "2026-12-26",
+    "WEB-Q06-fab": "2026-12-26",
+    "WEB-Q06-copterms": "2026-12-26",
+    "WEB-Q06-identify0": "2026-12-26",
+    "WEB-Q06-identify1": "2026-12-26",
+    "WEB-Q06-identify2": "2026-12-26",
+    "WEB-Q06-public0": "2026-12-26",
+    "WEB-Q06-public1": "2026-12-26",
+    "WEB-Q06-public2": "2026-12-26",
+    "WEB-Q06-public3": "2026-12-26",
+    "WEB-Q06-public4": "2026-12-26",
+    "WEB-Q06-public5": "2026-12-26",
+    "WEB-Q06-public6": "2026-12-26",
+    "WEB-Q06-public7": "2026-12-26",
+    "WEB-Q06-public8": "2026-12-26",
+    "WEB-Q06-public9": "2026-12-26",
+    "WEB-Q06-public10": "2026-12-26",
+    "WEB-Q06-public11": "2026-12-26",
+    "WEB-Q06-public12": "2026-12-26",
+    "WEB-Q06-Yandex": "2026-12-26",
+    "WEB-Q06-2GIS": "2026-12-26",
+    "WEB-Q06-satellite": "2026-12-26",
+    "WEB-Q06-pegman": "2026-12-26",
+    "WEB-Q06-card": "2026-12-26",
+    "WEB-Q06-Mapillary": "2026-12-26",
+    "WEB-Q06-search": "2026-12-26",
+    "WEB-Q06-library": "2026-12-26",
+    "WEB-Q06-house": "2026-12-26",
+    "WEB-Q06-register": "2026-12-26",
+    "WEB-Q06-photo1": "2026-12-26",
+    "WEB-Q06-photo2": "2026-12-26",
+    "WEB-Q06-street0": "2026-12-26",
+    "WEB-Q06-street1": "2026-12-26",
+    "WEB-Q06-street2": "2026-12-26",
+    "WEB-Q06-street3": "2026-12-26",
+    "WEB-Q06-street4": "2026-12-26"
+  },
+  "blocked": [
+    [
+      "WEB-Q06-panoramax",
+      "Q06",
+      "P1",
+      "panoramax",
+      "https://api.panoramax.xyz/api/search?bbox=65.2505,58.0475,65.2567,58.0511&limit=2",
+      "No features returned. No inference about other providers.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-karta",
+      "Q06",
+      "P1",
+      "karta",
+      "https://api.openstreetcam.org/2.0/photo/?lat=58.049313&lng=65.25359&radius=220&itemsPerPage=2",
+      "TLS error.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-tavda",
+      "Q06",
+      "P1",
+      "tavda",
+      "https://tavda.info/",
+      "Portal. No located road frames.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-municipal",
+      "Q06",
+      "P1",
+      "municipal",
+      "https://tavda66.ru/",
+      "Unrelated site. No survey.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-survey",
+      "Q06",
+      "P1",
+      "survey",
+      "https://www.google.com/search?q=Tavda+Sverdlovsk+survey+elevation+benchmarks+road+plan+Rabochaya",
+      "Search shell. No measured profile.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-photo",
+      "Q06",
+      "P1",
+      "photo",
+      "https://www.google.com/search?q=Tavda+Rabochaya+street+Kalinina+Tavda+photos+drive+video",
+      "Search shell. No located sequence.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-fab",
+      "Q06",
+      "P1",
+      "fab",
+      "https://data.bris.ac.uk/data/dataset/s5hqmjcdj8yo2ibzi9b4ew3sn",
+      "Timeout.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-public0",
+      "Q06",
+      "P1",
+      "public0",
+      "https://tavda.midural.ru/",
+      "Connection failed.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-public1",
+      "Q06",
+      "P1",
+      "public1",
+      "https://tavda-go.ru/",
+      "Connection failed.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-public2",
+      "Q06",
+      "P1",
+      "public2",
+      "https://tavda.info/youtube",
+      "Playlist index only. No confirmed road sequence.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-public3",
+      "Q06",
+      "P1",
+      "public3",
+      "https://tavda.gosuslugi.ru/",
+      "Connection failed.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-public4",
+      "Q06",
+      "P1",
+      "public4",
+      "https://fgistp.economy.gov.ru/",
+      "Planning portal shell. No site drawing verified.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-public5",
+      "Q06",
+      "P1",
+      "public5",
+      "https://geobridge.ru/",
+      "Benchmark service index only. No elevation tied to Q06.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-public6",
+      "Q06",
+      "P1",
+      "public6",
+      "https://www.opentopodata.org/datasets/",
+      "Connection failed.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-public7",
+      "Q06",
+      "P1",
+      "public7",
+      "https://www.bing.com/search?q=Tavda+Sverdlovsk+Rabochaya+road+repairs+survey+elevation+benchmark",
+      "No located benchmark or longitudinal drawing verified.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-public8",
+      "Q06",
+      "P1",
+      "public8",
+      "https://www.bing.com/search?q=Tavda+Rabochaya+9+Yanvarya+25+photos+video+library+street",
+      "Unrelated search hits.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-public9",
+      "Q06",
+      "P1",
+      "public9",
+      "https://www.bristol.ac.uk/geography/research/hydrology/projects/fabdem/",
+      "Connection failed.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-public10",
+      "Q06",
+      "P1",
+      "public10",
+      "https://www.arcgis.com/sharing/rest/search?q=Tavda%20elevation&f=json",
+      "Zero hits for Tavda elevation.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-public11",
+      "Q06",
+      "P1",
+      "public11",
+      "https://tavda.info/",
+      "Portal landing page only.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-public12",
+      "Q06",
+      "P1",
+      "public12",
+      "https://kartaview.org/map/@58.04931,65.25359,17z",
+      "Map shell. No capture verified.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-Yandex",
+      "Q06",
+      "P1",
+      "Yandex",
+      "https://yandex.ru/maps/20685/tavda/?ll=65.25359%2C58.04931&z=17&l=map%2Cstv%2Csta",
+      "Map limited. Panoramas and Mirrors frames not reached.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-2GIS",
+      "Q06",
+      "P1",
+      "2GIS",
+      "https://2gis.ru/tavda/geo/65.25359,58.04931?m=65.25359%2C58.04931%2F17",
+      "Forbidden. No frame.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-pegman",
+      "Q06",
+      "P1",
+      "pegman",
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=-By19VWVbasYMqxq6HGFLg&heading=16&pitch=0&fov=85",
+      "Black viewport after selecting coverage.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-card",
+      "Q06",
+      "P1",
+      "card",
+      "https://www.google.com/maps/search/9+Yanvarya+25+Tavda/@58.049315,65.25359,17z",
+      "Address returned. Street panorama black.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-Mapillary",
+      "Q06",
+      "P1",
+      "Mapillary",
+      "https://www.mapillary.com/app/?lat=58.04931&lng=65.25359&z=17",
+      "Gray map shell on two checks.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-search",
+      "Q06",
+      "P1",
+      "search",
+      "https://www.google.com/search?q=Tavda+Sverdlovsk+municipal+administration+master+plan+elevation+survey",
+      "Stopped at challenge.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-house",
+      "Q06",
+      "P1",
+      "house",
+      "https://dominfo.ru/dom/9-yanvarya-25-tavda",
+      "Indexed photos. Direct page timeout. Images inaccessible.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-register",
+      "Q06",
+      "P1",
+      "register",
+      "https://dom.mingkh.ru/sverdlovskaya-oblast/tavda/rabochaya-ulica",
+      "Stopped at challenge.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-photo1",
+      "Q06",
+      "P1",
+      "photo1",
+      "https://storage.dominfo.org/houses/photo/production/832937/4fa911c30486e09c46af8d031803e577.jpg",
+      "Facade link inaccessible.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-photo2",
+      "Q06",
+      "P1",
+      "photo2",
+      "https://storage.dominfo.org/houses/photo/production/832937/7f95502a09635bb32a4b44651c46ea5c.jpg",
+      "Yard link inaccessible.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-street0",
+      "Q06",
+      "P1",
+      "street0",
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.048542,65.252632&heading=16&pitch=0&fov=80",
+      "No readable frame. Capture and ground visibility unknown.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-street1",
+      "Q06",
+      "P1",
+      "street1",
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.049431,65.253125&heading=16&pitch=0&fov=85",
+      "No readable frame. Capture and ground visibility unknown.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-street2",
+      "Q06",
+      "P1",
+      "street2",
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.050246,65.253572&heading=16&pitch=0&fov=85",
+      "No readable frame. Capture and ground visibility unknown.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-street3",
+      "Q06",
+      "P1",
+      "street3",
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.048123,65.252395&heading=16&pitch=0&fov=85",
+      "No readable frame. Capture and ground visibility unknown.",
+      "Check public coverage and date before use."
+    ],
+    [
+      "WEB-Q06-street4",
+      "Q06",
+      "P1",
+      "street4",
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.04869,65.25543&heading=16&pitch=0&fov=85",
+      "No readable frame. Capture and ground visibility unknown.",
+      "Check public coverage and date before use."
+    ]
+  ],
+  "items": [
+    {
+      "id": "WEB-Q06-osm",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:18:16.228268+03:00",
+      "requested_url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=65.2505,58.0475,65.2567,58.0511",
+      "source_url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=65.2505,58.0475,65.2567,58.0511",
+      "status": "verified",
+      "response": "200",
+      "finding": "Mapped geometry. See source.json."
+    },
+    {
+      "id": "WEB-Q06-terr",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:18:17.361221+03:00",
+      "requested_url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2790/1232.png",
+      "source_url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2790/1232.png",
+      "status": "verified",
+      "response": "200",
+      "finding": "Native 361-code match."
+    },
+    {
+      "id": "WEB-Q06-image",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:18:18.359220+03:00",
+      "requested_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=65.2505,58.0475,65.2567,58.0511&bboxSR=4326&size=1060,1163&imageSR=3857&format=jpg&f=image",
+      "source_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=65.2505,58.0475,65.2567,58.0511&bboxSR=4326&size=1060,1163&imageSR=3857&format=jpg&f=image",
+      "status": "verified",
+      "response": "200",
+      "finding": "WV03 overhead. Seven controls in control.csv."
+    },
+    {
+      "id": "WEB-Q06-panoramax",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:18:16.234474+03:00",
+      "requested_url": "https://api.panoramax.xyz/api/search?bbox=65.2505,58.0475,65.2567,58.0511&limit=2",
+      "source_url": "https://api.panoramax.xyz/api/search?bbox=65.2505,58.0475,65.2567,58.0511&limit=2",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "No features returned. No inference about other providers."
+    },
+    {
+      "id": "WEB-Q06-karta",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:18:17.278463+03:00",
+      "requested_url": "https://api.openstreetcam.org/2.0/photo/?lat=58.049313&lng=65.25359&radius=220&itemsPerPage=2",
+      "source_url": "https://api.openstreetcam.org/2.0/photo/?lat=58.049313&lng=65.25359&radius=220&itemsPerPage=2",
+      "status": "unavailable",
+      "response": "connection",
+      "finding": "TLS error."
+    },
+    {
+      "id": "WEB-Q06-osmterms",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:18:17.155314+03:00",
+      "requested_url": "https://www.openstreetmap.org/copyright",
+      "source_url": "https://www.openstreetmap.org/copyright",
+      "status": "verified",
+      "response": "200",
+      "finding": "Attribution reference."
+    },
+    {
+      "id": "WEB-Q06-terrainterms",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:18:17.570038+03:00",
+      "requested_url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "source_url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "status": "verified",
+      "response": "200",
+      "finding": "Attribution reference."
+    },
+    {
+      "id": "WEB-Q06-tavda",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:18:18.140244+03:00",
+      "requested_url": "https://tavda.info/",
+      "source_url": "https://tavda.info/",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "Portal. No located road frames."
+    },
+    {
+      "id": "WEB-Q06-municipal",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:18:49.995806+03:00",
+      "requested_url": "https://tavda66.ru/",
+      "source_url": "https://tavda66.ru/",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "Unrelated site. No survey."
+    },
+    {
+      "id": "WEB-Q06-survey",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:18:18.165835+03:00",
+      "requested_url": "https://www.google.com/search?q=Tavda+Sverdlovsk+survey+elevation+benchmarks+road+plan+Rabochaya",
+      "source_url": "https://www.google.com/search?q=Tavda+Sverdlovsk+survey+elevation+benchmarks+road+plan+Rabochaya",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "Search shell. No measured profile."
+    },
+    {
+      "id": "WEB-Q06-photo",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:18:18.342429+03:00",
+      "requested_url": "https://www.google.com/search?q=Tavda+Rabochaya+street+Kalinina+Tavda+photos+drive+video",
+      "source_url": "https://www.google.com/search?q=Tavda+Rabochaya+street+Kalinina+Tavda+photos+drive+video",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "Search shell. No located sequence."
+    },
+    {
+      "id": "WEB-Q06-fab",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:18:37.201685+03:00",
+      "requested_url": "https://data.bris.ac.uk/data/dataset/s5hqmjcdj8yo2ibzi9b4ew3sn",
+      "source_url": "https://data.bris.ac.uk/data/dataset/s5hqmjcdj8yo2ibzi9b4ew3sn",
+      "status": "unavailable",
+      "response": "connection",
+      "finding": "Timeout."
+    },
+    {
+      "id": "WEB-Q06-copterms",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:18:20.072085+03:00",
+      "requested_url": "https://registry.opendata.aws/copernicus-dem/",
+      "source_url": "https://registry.opendata.aws/copernicus-dem/",
+      "status": "verified",
+      "response": "200",
+      "finding": "Attribution reference."
+    },
+    {
+      "id": "WEB-Q06-identify0",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:18:19.259809+03:00",
+      "requested_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?geometry=65.25359,58.04931&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=1&mapExtent=65.2505,58.0475,65.2567,58.0511&imageDisplay=1060,1163,96&returnGeometry=false&f=pjson",
+      "source_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?geometry=65.25359,58.04931&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=1&mapExtent=65.2505,58.0475,65.2567,58.0511&imageDisplay=1060,1163,96&returnGeometry=false&f=pjson",
+      "status": "verified",
+      "response": "200",
+      "finding": "WV03 2024-09-20 verified."
+    },
+    {
+      "id": "WEB-Q06-identify1",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:18:19.223513+03:00",
+      "requested_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?geometry=65.2512,58.0505&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=1&mapExtent=65.2505,58.0475,65.2567,58.0511&imageDisplay=1060,1163,96&returnGeometry=false&f=pjson",
+      "source_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?geometry=65.2512,58.0505&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=1&mapExtent=65.2505,58.0475,65.2567,58.0511&imageDisplay=1060,1163,96&returnGeometry=false&f=pjson",
+      "status": "verified",
+      "response": "200",
+      "finding": "WV03 2024-09-20 verified."
+    },
+    {
+      "id": "WEB-Q06-identify2",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:18:19.863163+03:00",
+      "requested_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?geometry=65.2559,58.0481&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=1&mapExtent=65.2505,58.0475,65.2567,58.0511&imageDisplay=1060,1163,96&returnGeometry=false&f=pjson",
+      "source_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?geometry=65.2559,58.0481&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=1&mapExtent=65.2505,58.0475,65.2567,58.0511&imageDisplay=1060,1163,96&returnGeometry=false&f=pjson",
+      "status": "verified",
+      "response": "200",
+      "finding": "WV03 2024-09-20 verified."
+    },
+    {
+      "id": "WEB-Q06-public0",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:22:01.928301+03:00",
+      "requested_url": "https://tavda.midural.ru/",
+      "source_url": "https://tavda.midural.ru/",
+      "status": "unavailable",
+      "response": "ConnectionError",
+      "finding": "Connection failed."
+    },
+    {
+      "id": "WEB-Q06-public1",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:22:01.952464+03:00",
+      "requested_url": "https://tavda-go.ru/",
+      "source_url": "https://tavda-go.ru/",
+      "status": "unavailable",
+      "response": "ConnectionError",
+      "finding": "Connection failed."
+    },
+    {
+      "id": "WEB-Q06-public2",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:22:02.591124+03:00",
+      "requested_url": "https://tavda.info/youtube",
+      "source_url": "https://tavda.info/youtube",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "Playlist index only. No confirmed road sequence."
+    },
+    {
+      "id": "WEB-Q06-public3",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:22:01.972637+03:00",
+      "requested_url": "https://tavda.gosuslugi.ru/",
+      "source_url": "https://tavda.gosuslugi.ru/",
+      "status": "unavailable",
+      "response": "ConnectionError",
+      "finding": "Connection failed."
+    },
+    {
+      "id": "WEB-Q06-public4",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:22:02.605610+03:00",
+      "requested_url": "https://fgistp.economy.gov.ru/",
+      "source_url": "https://fgistp.economy.gov.ru/portal/",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "Planning portal shell. No site drawing verified."
+    },
+    {
+      "id": "WEB-Q06-public5",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:22:03.516477+03:00",
+      "requested_url": "https://geobridge.ru/",
+      "source_url": "https://geobridge.ru/",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "Benchmark service index only. No elevation tied to Q06."
+    },
+    {
+      "id": "WEB-Q06-public6",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:22:12.737636+03:00",
+      "requested_url": "https://www.opentopodata.org/datasets/",
+      "source_url": "https://www.opentopodata.org/datasets/",
+      "status": "unavailable",
+      "response": "ConnectionError",
+      "finding": "Connection failed."
+    },
+    {
+      "id": "WEB-Q06-public7",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:22:22.499741+03:00",
+      "requested_url": "https://www.bing.com/search?q=Tavda+Sverdlovsk+Rabochaya+road+repairs+survey+elevation+benchmark",
+      "source_url": "https://www.bing.com/search?q=Tavda+Sverdlovsk+Rabochaya+road+repairs+survey+elevation+benchmark",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "No located benchmark or longitudinal drawing verified."
+    },
+    {
+      "id": "WEB-Q06-public8",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:22:23.135983+03:00",
+      "requested_url": "https://www.bing.com/search?q=Tavda+Rabochaya+9+Yanvarya+25+photos+video+library+street",
+      "source_url": "https://www.bing.com/search?q=Tavda+Rabochaya+9+Yanvarya+25+photos+video+library+street",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "Unrelated search hits."
+    },
+    {
+      "id": "WEB-Q06-public9",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:22:13.119895+03:00",
+      "requested_url": "https://www.bristol.ac.uk/geography/research/hydrology/projects/fabdem/",
+      "source_url": "https://www.bristol.ac.uk/geography/research/hydrology/projects/fabdem/",
+      "status": "unavailable",
+      "response": "ConnectionError",
+      "finding": "Connection failed."
+    },
+    {
+      "id": "WEB-Q06-public10",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:22:04.114050+03:00",
+      "requested_url": "https://www.arcgis.com/sharing/rest/search?q=Tavda%20elevation&f=json",
+      "source_url": "https://www.arcgis.com/sharing/rest/search?q=Tavda%20elevation&f=json",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "Zero hits for Tavda elevation."
+    },
+    {
+      "id": "WEB-Q06-public11",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:22:04.600276+03:00",
+      "requested_url": "https://tavda.info/",
+      "source_url": "https://tavda.info/",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "Portal landing page only."
+    },
+    {
+      "id": "WEB-Q06-public12",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:22:05.800822+03:00",
+      "requested_url": "https://kartaview.org/map/@58.04931,65.25359,17z",
+      "source_url": "https://kartaview.org/map/@58.04931,65.25359,17z",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "Map shell. No capture verified."
+    },
+    {
+      "id": "WEB-Q06-Yandex",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:19:00+03:00",
+      "requested_url": "https://yandex.ru/maps/20685/tavda/?ll=65.25359%2C58.04931&z=17&l=map%2Cstv%2Csta",
+      "source_url": "https://yandex.ru/maps/20685/tavda/?ll=65.25359%2C58.04931&z=17&l=map%2Cstv%2Csta",
+      "status": "unavailable",
+      "response": "429",
+      "finding": "Map limited. Panoramas and Mirrors frames not reached."
+    },
+    {
+      "id": "WEB-Q06-2GIS",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:19:00+03:00",
+      "requested_url": "https://2gis.ru/tavda/geo/65.25359,58.04931?m=65.25359%2C58.04931%2F17",
+      "source_url": "https://2gis.ru/tavda/geo/65.25359,58.04931?m=65.25359%2C58.04931%2F17",
+      "status": "unavailable",
+      "response": "403",
+      "finding": "Forbidden. No frame."
+    },
+    {
+      "id": "WEB-Q06-satellite",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:20:00+03:00",
+      "requested_url": "https://www.google.com/maps/@58.049313,65.25359,18z/data=!3m1!1e3",
+      "source_url": "https://www.google.com/maps/@58.049313,65.25359,18z/data=!3m1!1e3",
+      "status": "verified",
+      "response": "200",
+      "finding": "North-up layout check. Capture unknown."
+    },
+    {
+      "id": "WEB-Q06-pegman",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:22:00+03:00",
+      "requested_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=-By19VWVbasYMqxq6HGFLg&heading=16&pitch=0&fov=85",
+      "source_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=-By19VWVbasYMqxq6HGFLg&heading=16&pitch=0&fov=85",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "Black viewport after selecting coverage."
+    },
+    {
+      "id": "WEB-Q06-card",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:23:00+03:00",
+      "requested_url": "https://www.google.com/maps/search/9+Yanvarya+25+Tavda/@58.049315,65.25359,17z",
+      "source_url": "https://www.google.com/maps/search/9+Yanvarya+25+Tavda/@58.049315,65.25359,17z",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "Address returned. Street panorama black."
+    },
+    {
+      "id": "WEB-Q06-Mapillary",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:21:00+03:00",
+      "requested_url": "https://www.mapillary.com/app/?lat=58.04931&lng=65.25359&z=17",
+      "source_url": "https://www.mapillary.com/app/?lat=58.04931&lng=65.25359&z=17",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "Gray map shell on two checks."
+    },
+    {
+      "id": "WEB-Q06-search",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:21:00+03:00",
+      "requested_url": "https://www.google.com/search?q=Tavda+Sverdlovsk+municipal+administration+master+plan+elevation+survey",
+      "source_url": "https://www.google.com/search?q=Tavda+Sverdlovsk+municipal+administration+master+plan+elevation+survey",
+      "status": "unavailable",
+      "response": "challenge",
+      "finding": "Stopped at challenge."
+    },
+    {
+      "id": "WEB-Q06-library",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:32:00+03:00",
+      "requested_url": "https://bibltavda.ru/item/936606",
+      "source_url": "https://bibltavda.ru/item/936606",
+      "status": "verified",
+      "response": "200",
+      "finding": "Institutional address listing. No height."
+    },
+    {
+      "id": "WEB-Q06-house",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:32:00+03:00",
+      "requested_url": "https://dominfo.ru/dom/9-yanvarya-25-tavda",
+      "source_url": "https://dominfo.ru/dom/9-yanvarya-25-tavda",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "Indexed photos. Direct page timeout. Images inaccessible."
+    },
+    {
+      "id": "WEB-Q06-register",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:37:00+03:00",
+      "requested_url": "https://dom.mingkh.ru/sverdlovskaya-oblast/tavda/rabochaya-ulica",
+      "source_url": "https://dom.mingkh.ru/sverdlovskaya-oblast/tavda/rabochaya-ulica",
+      "status": "unavailable",
+      "response": "challenge",
+      "finding": "Stopped at challenge."
+    },
+    {
+      "id": "WEB-Q06-photo1",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:32:00+03:00",
+      "requested_url": "https://storage.dominfo.org/houses/photo/production/832937/4fa911c30486e09c46af8d031803e577.jpg",
+      "source_url": "https://storage.dominfo.org/houses/photo/production/832937/4fa911c30486e09c46af8d031803e577.jpg",
+      "status": "unavailable",
+      "response": "unavailable",
+      "finding": "Facade link inaccessible."
+    },
+    {
+      "id": "WEB-Q06-photo2",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:37:00+03:00",
+      "requested_url": "https://storage.dominfo.org/houses/photo/production/832937/7f95502a09635bb32a4b44651c46ea5c.jpg",
+      "source_url": "https://storage.dominfo.org/houses/photo/production/832937/7f95502a09635bb32a4b44651c46ea5c.jpg",
+      "status": "unavailable",
+      "response": "unavailable",
+      "finding": "Yard link inaccessible."
+    },
+    {
+      "id": "WEB-Q06-street0",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:19:00+03:00",
+      "requested_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.048542,65.252632&heading=16&pitch=0&fov=80",
+      "source_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.048542,65.252632&heading=16&pitch=0&fov=80",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "No readable frame. Capture and ground visibility unknown."
+    },
+    {
+      "id": "WEB-Q06-street1",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:20:00+03:00",
+      "requested_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.049431,65.253125&heading=16&pitch=0&fov=85",
+      "source_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.049431,65.253125&heading=16&pitch=0&fov=85",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "No readable frame. Capture and ground visibility unknown."
+    },
+    {
+      "id": "WEB-Q06-street2",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:20:00+03:00",
+      "requested_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.050246,65.253572&heading=16&pitch=0&fov=85",
+      "source_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.050246,65.253572&heading=16&pitch=0&fov=85",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "No readable frame. Capture and ground visibility unknown."
+    },
+    {
+      "id": "WEB-Q06-street3",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:20:00+03:00",
+      "requested_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.048123,65.252395&heading=16&pitch=0&fov=85",
+      "source_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.048123,65.252395&heading=16&pitch=0&fov=85",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "No readable frame. Capture and ground visibility unknown."
+    },
+    {
+      "id": "WEB-Q06-street4",
+      "cell": "Q06",
+      "checked_at": "2026-12-26T14:20:00+03:00",
+      "requested_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.04869,65.25543&heading=16&pitch=0&fov=85",
+      "source_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.04869,65.25543&heading=16&pitch=0&fov=85",
+      "status": "ambiguous",
+      "response": "200",
+      "finding": "No readable frame. Capture and ground visibility unknown."
+    }
+  ]
+}

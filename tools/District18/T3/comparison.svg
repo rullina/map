@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 540" width="1248" height="540" font-family="Segoe UI, Arial, sans-serif">
+<title>Contrast along a schematic approach to the gate at 57 Kirova</title>
+<rect width="1248" height="540" fill="#f5f6f3"/>
+<text x="40" y="42" font-size="16" fill="#00695f" font-weight="700" text-anchor="start">TAVDA   /   57 KIROVA      •      PLAN SCHEMATIC      /      SYNTHETIC CURB</text>
+<text x="40" y="94" font-size="34" fill="#142d3c" font-weight="700" text-anchor="start">Equal snow cover can hide different parts of the curb</text>
+<text x="40" y="134" font-size="20" fill="#142d3c" font-weight="400" text-anchor="start">Approach from below toward the gate. Brackets mark the middle 40 of 120 columns.</text>
+<text x="40" y="191" font-size="23" fill="#142d3c" font-weight="700" text-anchor="start">Clear</text>
+<g transform="translate(40 208) scale(3)">
+<rect x="0" y="0" width="120" height="32" fill="#c8c8c8"/>
+<rect x="0" y="32" width="120" height="8" fill="#505050"/>
+<rect x="0" y="40" width="120" height="24" fill="#c8c8c8"/>
+<path d="M40 8V4H80V8 M60 60V50" stroke="#142d3c" fill="none"/><path d="M60 48l-4 4h8Z" fill="#142d3c"/></g>
+<text x="40" y="436" font-size="19" fill="#142d3c" font-weight="400" text-anchor="start">Mean step   120 / 255</text>
+<text x="40" y="469" font-size="20" fill="#00695f" font-weight="700" text-anchor="start">Longest gap   0 / 40 px</text>
+<text x="400" y="467" font-size="17" fill="#00695f" font-weight="700" text-anchor="end">NO FLAG</text>
+<text x="444" y="191" font-size="23" fill="#142d3c" font-weight="700" text-anchor="start">Left margin</text>
+<g transform="translate(444 208) scale(3)">
+<rect x="0" y="0" width="120" height="32" fill="#c8c8c8"/>
+<rect x="0" y="32" width="30" height="8" fill="#c8c8c8"/>
+<rect x="30" y="32" width="90" height="8" fill="#505050"/>
+<rect x="0" y="40" width="120" height="24" fill="#c8c8c8"/>
+<path d="M40 8V4H80V8 M60 60V50" stroke="#142d3c" fill="none"/><path d="M60 48l-4 4h8Z" fill="#142d3c"/></g>
+<text x="444" y="436" font-size="19" fill="#142d3c" font-weight="400" text-anchor="start">Mean step   90 / 255</text>
+<text x="444" y="469" font-size="20" fill="#00695f" font-weight="700" text-anchor="start">Longest gap   0 / 40 px</text>
+<text x="804" y="467" font-size="17" fill="#00695f" font-weight="700" text-anchor="end">NO FLAG</text>
+<text x="848" y="191" font-size="23" fill="#142d3c" font-weight="700" text-anchor="start">Route centre</text>
+<g transform="translate(848 208) scale(3)">
+<rect x="0" y="0" width="120" height="32" fill="#c8c8c8"/>
+<rect x="0" y="32" width="45" height="8" fill="#505050"/>
+<rect x="45" y="32" width="30" height="8" fill="#c8c8c8"/>
+<rect x="75" y="32" width="45" height="8" fill="#505050"/>
+<rect x="0" y="40" width="120" height="24" fill="#c8c8c8"/>
+<path d="M40 8V4H80V8 M60 60V50" stroke="#142d3c" fill="none"/><path d="M60 48l-4 4h8Z" fill="#142d3c"/></g>
+<text x="848" y="436" font-size="19" fill="#142d3c" font-weight="400" text-anchor="start">Mean step   90 / 255</text>
+<text x="848" y="469" font-size="20" fill="#a23a17" font-weight="700" text-anchor="start">Longest gap   30 / 40 px</text>
+<text x="1208" y="467" font-size="17" fill="#a23a17" font-weight="700" text-anchor="end">FLAG</text>
+<text x="40" y="519" font-size="17" fill="#142d3c" font-weight="400" text-anchor="start">Test rule only     •     Flag a run of 20 or more columns with a brightness step below 48 gray levels.</text>
+</svg>

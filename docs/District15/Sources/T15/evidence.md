@@ -1,0 +1,51 @@
+# T15 evidence | Q01 QC3
+
+**Decision for review.** Suppress four generated previews. Hold one separate foliage study behind the 52 roof. The crown at the supplied priority point cannot be justified at its preview size or position. No cut tree, plant count, stem, species, crop, boundary title or owner acceptance inferred. See [board](review.png), [measurements](survey.json), [public links and attempts](sources.json) and [mask test](screen.json). Access 26 December 2026, UTC+03. Sources below use IDs from the link index.
+
+## Kirova view
+
+The owner rejects the angular trees above the fence. Scope is the right-hand T15 projection only. The same-pose Kbefore and Knogreen captures in District15 differ at u 1123–1191, v 426–490 within the T15 region. Compare 1344 × 814 from (−1134, 38.719, −145), bearing 4°, pitch +5°, vertical FOV 45°. Positive X projects right near north. Q01 generate.py uses seeded positions and coarse ellipsoid rings. Tree 260 comprises 42 + 30 + 30 foliage triangles and 19 bark triangles. Its top reaches Y 44.447. Neither its centre nor its apparent height is a field control.
+
+The checked-in District cache includes the 59 trusses, contradicting both reference frames. The separate Tavda-Stitch and disposable Play caches shared the same Kirova row and site hashes on inspection. Their open 59 exposes the study area. Only switching the foreground cache restored the predicted visible bounds and 98.61% intersection over union with the actual change. The vegetation cache is identical across all three. See control.json for pins. Full comparison renders use the open version, four foreground sites and T15 only, original geometry with simplified clay materials, flat diagnostic ground and daylight. All unrelated trees and skyline intentionally omitted. No Unity run.
+
+| Original line | Roof-relative WV03 u,v | Observation and confidence |
+|---|---|---|
+| 260 | 213.1,163.2 | Light paving meets the green rectangle inside the 54 return. Google also shows paving and a pair of small marks. No broad crown spanning the path in September. High confidence against a 6 m wide crown, low confidence about small planting. |
+| 212 | 256.9,164.4 | At the inner edge of the long eastern roof. No 7 m crown bridging roof and court. Strong size conflict. Fully screened by foreground in K. |
+| 279 | 258.6,184.4 | Projects onto the estimated eastern roof. No isolated bush reliably identified. Outside the K frame. |
+| 301 | 235.3,126.2 | On the north roof or its shadow band. 2021 and 2024 roof geometry and undated Google view argue against using this preview. Screened in K. |
+
+These are model suppression candidates only. Unresolved vegetation is not absence. The estimated roof polygon is context for rejection, with several metres of absolute uncertainty. The physical position of 54 is not a new building assignment.
+
+## Overhead registration
+
+- [WV03](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/78892/178589) plus east and south tiles, Esri World Imagery, Vantor Vivid. Target identify at 65.255846 E, 58.045455 N gave OBJECTID 3892354, 2024-09-20, resolution 0.31 m and accuracy field 5 m. Pixel origin at NW of 18/78892/178589. U east, V south, 0.31606 m/px. Visual crops u 135–325, v 65–255 and u 145–245, v 85–200. Enlarging adds no detail.
+- [WV02](https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/41468/18/78892/178589), Wayback 41468, Maxar Vivid, 2021-04-15. Metadata layer 5 OBJECTID 719867, 0.5 m native, accuracy field 5 m. Compare zoom 18 crop u 140–256, v 78–218 and zoom 17 west/east context. The corner return and bright inside path were already present. South of 52, muted brown texture and small structures merge. No secure individual crown edges in April. Different captures may share registration.
+- [G90](https://www.google.com/maps/@58.045455,65.255846,90m/data=!3m1!1e3?hl=en) shows the 52 and 54 labels and north–south return, plus nearby 22 on Zavodskaya. [G46](https://www.google.com/maps/@58.045455,65.255846,46m/data=!3m1!1e3?hl=en) shows a dark teal scalloped area between the end of the narrow roof and stacked rectangles. Airbus and Maxar credits. Acquisition unknown. Desktop 1280 × 720, 5 m ≈64 px at G46. For the south feature use the local reference near (505,244). A broad centre near (480,366) gives (−1097.62,−228.88), about 1.2 m from the chosen pivot. Undated support only.
+- District x = (lon − 65.274283) × 58918.784086, z = (58.043420 − lat) × 111319.490793. Six visual control discrepancies range from 2.09 to 5.77 m, with different signs. For this small area use [way 274846184](https://www.openstreetmap.org/way/274846184) alone as a local anchor. The 52 roof centre (183.5,125.5) minus wall centre is (−1.95,+0.73) m. Convert relative to that roof using (−1095.67,−238.41) + 0.31606 × (du,dv). The eaves, darker extensions and offsets from neighbouring structures preclude survey accuracy. Allow at least 2 m locally and potentially over 5 m globally.
+
+**Other patches held without geometry.** North of 52 the G46 green top near (525,146) suggests Z about −246.1. WV03 v ≈100 suggests −246.5 with this control. Both centres are north of Z −245 within uncertainty. Refer back to Q01. Near the 54 lawn, the dark taper at (218,175), light patch at (221,187) and edge at (238,172) could include shadows, fixtures or ground cover. G46 gives two thin marks near (657,486) and (673,499). No secure leaf edge or base. The dark band near (238,200) overlaps a garden structure and divider. No independent rear view resolves it. The long pointed patches north of the return follow roof geometry. Neither supports a foliage volume. Leave the rest of the court, property and garden unclassified. No changes to houses or yards.
+
+## T15-52S | historical triangulation
+
+Google Street View, September 2014. The log side wall, asymmetric grey roof and end gable, wooden fence, service pole and small pale shed establish the sequence. W14 has nearby growth immediately behind the fence near 22. Its base is hidden and the mass does not persist at the same apparent position in the later views. It is excluded. The 54 return had not yet blocked the side view. R1, R2, R3, S3 and S5 are distinct panorama stations, one provider. See survey.json for deep links, nominal XYZ, fields and picks. S3 and A14 are different crops of one station.
+
+| Station | Bearing / vertical FOV / pitch | Observation |
+|---|---|---|
+| R1 | 283° / 22° / +3° | Small sparse fork left of the leafy shoulder. Pale shed covers the base. Taller narrow top approaches the pole. |
+| R2 | 261° / 23° / +3° | Fork stays left of roof, denser cap to the right. Narrow top now far right of roof. Fence across the base. |
+| S3 | 253° / 15° / +2° | Sparse tips above left shoulder. Pole near u 580 intersects right lobe. Fence near v 411, roof cuts right. |
+| R3 | 244° / 22° / +3° | Fork still visible beside pole, foreground tree masks the northern part. |
+| S5 | 294° / 29° / +1° | Profile blocked in part by shed, dark fence and overlapping background foliage. Roof eaves and separate high top used for checks only. |
+
+Cast a ray with focal length 360 / tan(VFOV / 2), nominal geotag, assumed eye H + 2.45 m in local Y and URL tilt. Solve XZ by least squares on the perpendicular offsets. No forced fit to 52. Two independent roof-end picks intersect 1.09 and 0.63 m from the corresponding wall corners. Eave projection and wall base differ. These errors exceed the internal cross-track residuals.
+
+- Sparse fork image guide at S3 (483,289) to (458,243) and (501,246) gives about 28.5° left and 22.7° right from image vertical. This measures apparent tip directions, not physical wood angles. Two open tips separated by a notch, sparse middle, fuller right cap, uneven southern edge. No reliable pruning cut, trunk lean or fork junction in 3D. The shared silhouette may contain several plants.
+- Rays through the two tips and cap suggest X −1095.87 to −1097.02, Z −226.07 to −228.02. Largest nominal cross-track 0.212 m. Adversarial ±8 horizontal pixels at each station shifts these solutions by up to 0.874 m. Tip heights above local terrain span 6.25–7.23 m. These are historical estimates with correlated pose errors. The separate tall narrow top traverses the roof, fitting near X −1199 with over 9 m sensitivity. Exclude it. Do not merge other rear trees into the crown.
+- Primary 2024 constraint is a soft green margin and dark transition around u 170–191, v 144–165. The hand outline uses G46 and old tips to bridge obscure edges. Medium confidence in a vegetation group, low confidence in its exact 2024 contour or height. The 6.84 m study tests historical proportions against this area. The base is unobserved. Separate base candidates remain empty. Lower foliage depth and internal gaps are author estimates. No stem, bark, single-tree identity or growth between dates claimed.
+
+## Other approaches and rights
+
+Google K14, K18 and K19 look at 28° from Kirova in September 2014, July 2018 and June 2019. The changing 59 gambrel and garage occlude the rear. E19 and K61 show the adjacent hip, green doors and near growth. J14, J18 and J19 look up Zavodskaya past the corner log house and green hip. The pale two-storey gable appears by 2018. Z19 from the east is screened by a corner crown. No clear recent stem view. [Yandex Mirrors M1440](https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.255846%2C58.045455&mrc%5Bid%5D=1593141440&mrc%5BsegmentIndex%5D=100&z=18) shows the hipped front, dish and pale pierced fence on 11 June 2024, approximately WNW 286°, unknown tilt. The camera looks away from the target. The URL centre is not a lens position. No T15 tree assigned. Adjacent 2026 sequence and additional side views could not be verified. Pass blocked entries to the Atlas integrator.
+
+Provider imagery used only for private observation. No source photos or extracted textures included. All foliage geometry and linear vertex colours original. Context derived from local project geometry. Geodata © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), derivative position data [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). See [terrain attribution](TERRAIN_ATTRIBUTION.md). Keep provider and project rights under review before any external use.

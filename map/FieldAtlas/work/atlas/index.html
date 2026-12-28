@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tavda · Field Atlas</title>
+  <link rel="stylesheet" href="atlas.css">
+</head>
+<body data-mode="map">
+<header>
+  <button id="brand" title="Return to the district"><svg width="42" height="42" viewBox="0 0 44 44" fill="none"><path d="M22 2 42 13 22 24 2 13Z" fill="#ffba57"/><path d="M2 19 22 30 42 19M2 26 22 37 42 26" stroke="#ffba57" stroke-width="3"/><path d="m13 13 9-5 9 5-9 5Z" fill="#102229"/></svg><span>Tavda<span class="minor">Field Atlas</span></span></button>
+  <nav id="nav"></nav>
+  <div class="tools"><button id="status" class="ghost" title="Work in Unity, drafts and open questions">Progress</button><button id="lookup" title="Search places or experiments (Ctrl+K)"></button><button id="help" class="icon" title="How to explore">?</button></div>
+</header>
+<main>
+<section id="world" aria-label="Interactive 3D district">
+  <canvas id="scene" tabindex="0" aria-label="Drag to rotate, scroll to zoom, right drag to pan"></canvas>
+  <div id="markers"></div>
+  <div id="hud"></div>
+  <div id="orientation"></div>
+  <div id="mapTools"></div>
+  <div id="caption"></div>
+  <div id="tray" role="group" aria-label="Browse models"></div>
+  <div id="flightHUD" hidden></div>
+  <div id="hint" hidden></div>
+  <div id="loading"><i></i>Building the district…</div>
+</section>
+<aside id="panel"></aside>
+<button id="panelToggle" title="Toggle details"></button>
+</main>
+<footer><div><span class="dot"></span>Local edition <b>Q01.19</b></div><div id="credits"><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL 1.0</a> <span>/</span> <a target="_blank" href="credits.html">Terrain and licenses</a></div><button id="route"></button></footer>
+<dialog id="overlay"></dialog>
+<div id="notice" role="status"></div>
+<script src="three.min.js"></script>
+<script src="district.js"></script>
+<script src="terrain.js"></script>
+<script src="models.js"></script>
+<script src="drafts.js"></script>
+<script src="snow.js"></script>
+<script src="autumn.js"></script>
+<script src="mud.js"></script>
+<script src="sunplot.js"></script>
+<script src="cards.js"></script>
+<script src="chapters.js"></script>
+<script src="scene.js"></script>
+<script src="flight.js"></script>
+<script src="atlas.js"></script>
+</body>
+</html>

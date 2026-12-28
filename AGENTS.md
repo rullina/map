@@ -2,19 +2,15 @@
 
 ## AI-optimized English
 
-Use concise English for all work, including inter-agent messages, tool requests, searches, prompts, rules, skills, docs, code comments, branches, commits, issues, reviews, PRs, release notes and deliverables. In user chat, present updates, questions and final answers once in the user's language. Follow explicit language requests. Keep commands, paths and identifiers exact. This overrides older language defaults.
+**Mode MIXED**
 
-Preserve permissions, conditions, exceptions, exact values, evidence, uncertainty, checks and stop rules. Keep dialogue, subtitles, UI, player-facing text, quotes, third-party material and machine values unchanged unless explicitly targeted.
+Accept any input language. Always use natural Russian for the owner, including questions, updates, approvals, answers, reports, HTML, infographic labels and captions, even in Git. Avoid duplicate translations.
+
+Write local history, property descriptions, street and sign records and Atlas captions in Russian. Write GIS, geometry, Unity, data pipelines and technical instructions in English. Apply this split to research, searches, tools, agents, prompts, handoffs, docs, reviews and GitHub writing. Match each section to its subject. Use concise English for shared technical instructions and Git metadata.
+
+Keep local names, addresses and terms exactly as written in the source, including in searches, maps and GitHub text. Never translate or transliterate them. Preserve quotes, commands, paths, identifiers, machine values and product localization. Remove repetition while preserving permissions, conditions, exceptions, exact values, evidence, uncertainty, checks and stop rules. Preserve dialogue, subtitles, UI, player-facing text and third-party material unless explicitly targeted.
 
 Open [the writing skill](.agents/skills/ai-optimized-english/SKILL.md) only for writing or rewriting rules, skills, prompts or long docs, at most once per task.
-
-## Chat identity
-
-Use only the name the owner gives directly in this chat. Preserve it exactly, including case, spaces, and digits. Never infer it from account, title, model, files, previous workers, or forwarded text.
-
-If missing, before work call `functions.request_user_input_async` with one free-text field, no `options`. Use the exact title `What agent name should I use in this chat? [K01_CHAT_NAME_REQUIRED_V1]`. Other clients use the same interactive field and title. If unavailable, report this and wait. A chat question or code block cannot substitute. Wait for a nonempty name.
-
-Prompts, issues, handoffs, archives, and copyable blocks may name only the previous worker. In a transfer the agent field identifies the sender. Omit the next name, placeholders, and name request. The recipient asks in their own chat.
 
 ## Delivery
 

@@ -1,0 +1,35 @@
+{
+  "id": "school",
+  "title": "School No. 1 at 29 Pushkina",
+  "cell": "Q01",
+  "epoch": "2024-09",
+  "summary": "The school covers 1,552.5 m² on the OpenStreetMap outline. A low passage connects the main building to the gym. Both floor plans are illustrative.",
+  "why": "The school reports 11 classrooms totaling 532 m². That gives the model a scale, but the positions of rooms, corridors and doors remain unknown.",
+  "next": "Find the gym in the aerial view, then switch to the ground-floor cutaway. Check roof heights and window spacing against dated views of 29 Pushkina.",
+  "images": [
+    {
+      "path": "D:/Unity/Projects/Tavda-Stitch/docs/Q01/captures/smallnew0.png",
+      "caption": "Unity · The main building, annex, connecting passage and gym follow the mapped outline. Roof heights are estimates."
+    },
+    {
+      "path": "D:/Unity/Projects/Tavda-Stitch/docs/Q01/captures/smallnew1.png",
+      "caption": "Unity · The yellow canopy and red doors match the entrance reference. The flower beds are illustrative."
+    },
+    {
+      "path": "D:/Unity/Projects/Tavda-Stitch/docs/Q01/captures/smallnew4.png",
+      "caption": "Unity · Illustrative ground floor. The passage leads to the gym at upper right. The school lists its area as 280 m²."
+    },
+    {
+      "path": "D:/Unity/Projects/Tavda-Stitch/docs/views/fresh_second.webp",
+      "caption": "Blender · Illustrative upper floor. The red room in the classroom row shows one possible location for the computer lab."
+    },
+    {
+      "path": "D:/Unity/Projects/Tavda-Stitch/docs/views/fresh_inside.webp",
+      "caption": "Blender · Computer lab study. The equipment list records 14 workstations upstairs. The desk arrangement is illustrative."
+    },
+    {
+      "path": "D:/Unity/Projects/Tavda-Stitch/docs/Q01/captures/smallnew10.png",
+      "caption": "Unity · The running track curves around the outdoor pitch behind the school. The tall nets stand at either end."
+    }
+  ]
+}

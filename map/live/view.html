@@ -1,0 +1,16 @@
+<section id="live" aria-label="Совместная работа">
+ <div class="liveMap">
+  <canvas width="900" height="1200" id="region"></canvas>
+  <div id="plots"></div>
+  <div class="legendLive">Север вверху · 300 м на квадрат · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div>
+ </div>
+ <div class="liveSide">
+  <div class="row spread"><h2>Карта работ</h2><button id="syncNow">Обновить</button></div>
+  <div id="network" class="muted" role="status"></div>
+  <div id="currentCell"></div>
+  <div id="nextQueue" class="row spread"><h3>Параллельная работа</h3><span id="available"></span></div>
+  <div id="jobs"></div>
+  <div class="row spread"><span class="muted">Один квадрат на чат</span><button id="copyAllJobs">Скачать задания</button></div>
+  <textarea id="manualJob" readonly hidden aria-label="Задание для копирования"></textarea>
+ </div>
+</section>

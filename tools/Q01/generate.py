@@ -3,11 +3,16 @@ from pathlib import Path
 from collections import defaultdict
 import json,math,struct,random,hashlib
 import numpy as np
+import yards,sys
 from PIL import Image
 from shapely import constrained_delaunay_triangles, get_parts, intersection
 from shapely.geometry import box,LineString,Polygon,Point
 from shapely.ops import unary_union
 from shapely.geometry.polygon import orient
+
+review=[]
+def record(owner,name,kind,before):
+    review.append(yards.capture(sys.modules[__name__],owner,name,kind,before))
 
 here=Path(__file__).resolve().parent
 A=here.parents[1]/'Assets'
@@ -184,8 +189,11 @@ def addSchool():
     # Close exposed changes in eaves height and cap exact concave outlines.
     for poly,y in [(school.difference(connector.union(hall)),high),(connector,low),(hall,gym)]:
         tile('roof_galvanized',poly,y)
-    wall('wall_s1_white',local(50.12,24.7),local(40.69,24.7),low,high)
-    wall('wall_s1_white',local(64.17,33.02),local(64.20,43.27),low,gym)
+    # Use exact shared edges. The taller wall faces into the low connector.
+    for a,b in loops(orient(connector).exterior):
+        mid=Point((a+b)/2)
+        if school.boundary.distance(mid)>.001:
+            wall('wall_s1_white',b,a,low,gym if hall.boundary.distance(mid)<.001 else high)
     roofblock(25.055,5.95,50.11,11.90,high,2.27)
     roofblock(4.865,16.57,9.73,16.38,high+.02,1.84)
     roofblock(45.40,16.57,9.43,16.32,high+.02,1.84)
@@ -249,32 +257,55 @@ def addSchool():
     court2=rect(local(-22.8,19.0),u,29,14.7)
     interior=rect(local(-7.25,48),u,60.4,26).buffer(1.2,quad_segs=4)
     track=interior.buffer(2.9,quad_segs=6).difference(interior)
-    drape('stadium_track_clay',track.union(court).union(court2))
+    # The school photograph shows a red apron, a separate two-lane loop,
+    # curved goal areas and striped frames. Dimensions remain estimates.
+    apron=pitch.buffer(1.45,join_style=2)
+    drape('stadium_track_clay',track.union(court).union(court2).union(apron.difference(pitch)))
     drape('stadium_grass',pitch)
-    for c in (pitch,court,court2):
-        drape('paint_sport',c.buffer(-.53).boundary.buffer(.066,join_style=2))
-    fieldLine(local(1.8,38.54),local(1.8,57.46))
-    drape('paint_sport',Point(local(1.8,48)).buffer(2.94,quad_segs=9).boundary.buffer(.063,join_style=2))
+    for delta in (.09,1.45,2.81):
+        drape('paint_sport',interior.buffer(delta,quad_segs=6).boundary.buffer(.048))
+    for c in (court,court2):
+        drape('paint_sport',c.buffer(-.53).boundary.buffer(.054,join_style=2))
+    fieldLine(local(-35.07,48),local(-20.53,48))
+    drape('paint_sport',Point(local(-27.8,48)).buffer(1.77,quad_segs=16).boundary.buffer(.052))
+    fieldLine(local(1.8,38.07),local(1.8,57.93))
+    drape('paint_sport',Point(local(1.8,48)).buffer(2.94,quad_segs=16).boundary.buffer(.063))
     for s in (-1,1):
-        x=1.8+s*19.20
-        for n in [43,53]:fieldLine(local(x,n),local(x-s*4.7,n))
-        fieldLine(local(x-s*4.7,43),local(x-s*4.7,53))
-        a=local(x,46);b=local(x,50);y=max(H(a),H(b))+2.09
-        for p in [a,b]:solid('goal_white',p,.10,.10,H(p)-.1,y,u)
-        beam('goal_white',a,b,.105,y-.05,y+.05)
+        x=1.8+s*19.70
+        arc=LineString([local(x,46.5),local(x,49.5)]).buffer(4.75,quad_segs=16).boundary
+        drape('paint_sport',arc.buffer(.06).intersection(pitch))
+        a=local(x,46.5);b=local(x,49.5)
+        ground=max(H(a),H(b));y=ground+2.05
+        for p in (a,b):
+            # A continuous post supports the alternating paint bands.
+            solid('goal_white',p,.10,.10,H(p)-.1,ground+2,u)
+            for j in range(0,10,2):
+                solid('paint_goal',p,.104,.104,ground+.2*j,ground+.2*(j+1),u)
+        for j in range(15):
+            solid('goal_white' if j%2==0 else 'metal_fence_dark',local(x,46.6+.2*j),.10,.20,y-.05,y+.05,u)
     # Higher protective screens and paired light heads visible on the stadium photograph.
     for side in [-1,1]:
         x=1.8+side*20.11
-        for j in range(7):
-            a=local(x,37.65+j*3.45)
+        for j in range(9):
+            a=local(x,37.65+j*20.70/8)
             trunk('court_screen',a,.055,H(a)-.32,H(a)+4.7,6)
-        for j in range(12):
-            a=local(x,37.65);b=local(x,58.35);k=.32+j*.392
+        # Fine vertical threads are visual details without collision.
+        for j in range(1,80):
+            if j%10==0:continue
+            a=local(x,37.65+j*20.70/80);b=a+N*.014
+            for start,end in ((a,b),(b,a)):
+                wall('court_net',start,end,H(a)+.06,H(a)+4.68)
+        for j in range(18):
+            a=local(x,37.65);b=local(x,58.35);k=.05+j*.27
             wall('court_screen',a,b,H(a)+k,H(a)+k+.024,H(b)+k,H(b)+k+.024)
             wall('court_screen',b,a,H(b)+k,H(b)+k+.024,H(a)+k,H(a)+k+.024)
         a=local(1.8+side*12.0,63.5);h=H(a)
         trunk('metal_pole',a,.096,h-.24,h+8.4)
         solid('metal_pole',a,2.7,.096,h+8.3,h+8.42,u)
+        for sign in (-1,1):
+            p=a+sign*.48*u
+            for start,end,lo,hi in [(a,p,7.65,8.3),(p,a,8.3,7.65)]:
+                wall('lamp_brace',start,end,h+lo,h+lo+.05,h+hi,h+hi+.05)
         for off in (-1,1):solid('goal_white',a+u*off,.75,.33,h+8.16,h+8.38,u,True)
     return track.union(interior).union(court2)
 sport=addSchool()
@@ -296,11 +327,24 @@ for mat in ['paving_asphalt','sand_road','gravel_road','unpaved_estimate','sidew
     area=area.union(layer)
 cross=nodes[1450316728]
 d=unit(np.array([-1338.69,-353.98])-np.array([-1345.43,-330.86]))
+# West-side rail, sign and alternating paint observed on Rabochaya (WEB-12).
+# Keep inferred paint on asphalt. Do not emboss a speed hump from a warning sign.
+asphalt=unary_union(roadLayers['paving_asphalt'])
 for step in range(-4,5):
-    drape('paint_crossing',rect(cross+left(d)*(step*.81),d,3.4,.44))
+    stripe=rect(cross+left(d)*(step*.81),d,3.4,.44)
+    drape('paint_crossing',stripe.intersection(asphalt))
+    if step<4:
+        gap=rect(cross+left(d)*((step+.5)*.81),d,3.4,.36)
+        drape('paint_yellow',gap.intersection(asphalt))
+axis=roads[132737931]
+for sign in (-1,1):
+    segment=LineString([cross+sign*d*2.2,cross+sign*d*15])
+    drape('paint_crossing',axis.intersection(segment.buffer(1.6,cap_style=2)).buffer(.052,cap_style=2))
 # Light shoulder bands follow soft roads and stop at every other surface.
 soft=unary_union(roadLayers['gravel_road']+roadLayers['sand_road']+roadLayers['unpaved_estimate'])
-apron=soft.buffer(.65,join_style=2).difference(area).intersection(Q).difference(allBuildings)
+# Match Q02 shoulders on the Kirova approach before clipping the skew crossing.
+kirova=roads[245779802].buffer(D['roadways']['245779802']['width_m']/2,cap_style=2,join_style=2)
+apron=soft.union(kirova).buffer(.65,join_style=2).difference(area).intersection(Q).difference(allBuildings)
 drape('road_shoulder',apron)
 # Two wheel paths, tonal variation only. No invented potholes, depths or ditch lines.
 for i in (46033690,129834803,93323493,129876268,168349910):
@@ -309,6 +353,8 @@ for i in (46033690,129834803,93323493,129876268,168349910):
         mark=line.offset_curve(.92*sign,join_style=2).buffer(.23,cap_style=2,join_style=2)
         drape('road_worn',mark.difference(rest))
 g=6
+import crossing
+crossing.build(sys.modules[__name__],cross,d)
 p=nodes[1558035944]+left(d)*4.95
 trunk('metal_pole',p,.063,H(p)-.32,H(p)+2.88)
 solid('sign_bus_blue',p,.58,.10,H(p)+2.23,H(p)+2.96,left(d),True)
@@ -320,8 +366,9 @@ solid('metal_fence_dark',p,.31,.135,H(p)+2.47,H(p)+2.68,left(d),True)
 roofChoices=['roof_slate_dark','roof_galvanized','roof_brown','roof_steel','roof_weathered']
 roofVariants={274846285:'roof_red',274846174:'roof_blue',274846130:'roof_blue',873129314:'roof_steel',
               274846134:'roof_red',873129315:'roof_galvanized',873129316:'roof_galvanized',
-              1451553070:'roof_galvanized',274846211:'roof_red',274846161:'roof_green',
-              274846157:'roof_green',873129262:'roof_steel'}
+              1451553070:'roof_galvanized',274846211:'roof_red',274846161:'roof_weathered',
+              274846157:'roof_slate_dark',274846165:'roof_red',274846171:'roof_red',
+              334456645:'roof_weathered',274846283:'roof_green',873129313:'roof_brown',873129262:'roof_steel'}
 def house(i,r,poly):
     industrial=i in (873129315,873129316,1451553070)
     mat=r['material'] if not industrial else 'wall_industrial'
@@ -336,9 +383,12 @@ def house(i,r,poly):
     a,b=max(spans,key=lambda pair: math.dist(*pair));ax=unit(b-a);w=math.dist(a,b);d=poly.area/w
     # One timber or metal roof per house, with raised ridge and fascia.
     rm=roofVariants.get(i,rng.choice(roofChoices))
-    solid('fascia',c,w+.39,d+.39,z1-.10,z1+.06,ax,True)
+    if i==274846165:
+        rng.uniform(.21,.31)  # Keep the existing random stream for unrelated properties.
+        yards.roof_47(sys.modules[__name__],z1+.06)
+    else:solid('fascia',c,w+.39,d+.39,z1-.10,z1+.06,ax,True)
     if industrial or i%3==0:hip(rm,c,ax,w+.55,d+.55,z1+.06,d*(.11 if industrial else .195))
-    else:
+    elif i!=274846165:
         dep=left(ax)*(d+.51)*.5;run=ax*(w+.51)*.5;y=z1+.06
         peak=y+min(2.64,d*rng.uniform(.21,.31))
         for sign in [-1,1]:
@@ -347,7 +397,7 @@ def house(i,r,poly):
             end=c+run*sign
             face(mat,P(end+dep*sign,y),P(end-dep*sign,y),P(end,peak))
         beam('roof_ridge',c-run,c+run,.15,peak-.05,peak+.045)
-    if not industrial:
+    if not industrial and i!=274846165:
         pt=c+ax*w*.24+left(ax)*d*.24
         solid('brick_rooftop_vent',pt,.48,.54,z1,z1+min(d*.23,2.36)+.62,ax)
     near=min(range(len(spans)),key=lambda j:area.distance(Point(sum(spans[j])*.5)))
@@ -366,7 +416,10 @@ def house(i,r,poly):
 for i,r in D['buildings'].items():
     i=int(i)
     if i==sid:continue
-    g=r['module'];house(i,r,buildings[i])
+    g=r['module']
+    start=yards.mark(sys.modules[__name__])
+    house(i,r,buildings[i])
+    if any(owner==i for owner,*_ in yards.records):record(i,str(i)+'_house','proxy',start)
 
 # Keep mapped perimeters only. Do not draw a box around every house across alleys.
 g=6
@@ -384,7 +437,10 @@ for i in (93323443,93323520,93323527,93323537,93323553,93323567,93323468):
                 for j in range(n):
                     u0=a+(b-a)*j/n;u1=a+(b-a)*(j+1)/n
                     if math.dist(u0,u1)>9: u1=u1-delta*3.15
-                    fence(u0,u1,rng.choice(['fence_wood','fence_steel','fence_grey']),rng.uniform(1.18,1.59),False)
+                    mat=rng.choice(['fence_wood','fence_steel','fence_grey'])
+                    height=rng.uniform(1.18,1.59)
+                    for segment in get_parts(LineString([u0,u1]).difference(yards.access)):
+                        for start,end in loops(segment):fence(start,end,mat,height,False)
             fenceLines.append(LineString([a,b]))
 # No synthetic outbuildings. Vegetation is a separately switchable reconstruction.
 g=7
@@ -406,11 +462,29 @@ def ellipsoid(c,y,r,ht,mat,n=7):
         face(mat,rings[-1][j],P(c,y+ht),rings[-1][k])
         face(mat,rings[0][k],P(c,y-ht),rings[0][j])
 trees=[]
+# Record accepted placements only. No random draws or changes to the mesh.
+plant_inventory=[]
+# Advance the original random stream and spacing checks even for suppressed previews.
+suppressed=0
 def plant(c,size,shrub=False):
+    global suppressed
+    if not yards.survey.intersects(Point(c).buffer(size)):
+        return preview_plant(c,size,shrub)
+    tmp=groups[7]
+    groups[7]=defaultdict(list)
+    n=len(plant_inventory)
+    try:
+        preview_plant(c,size,shrub)
+        if len(plant_inventory)>n:
+            suppressed+=int(plant_inventory.pop()[0]=='tree')
+    finally:groups[7]=tmp
+
+def preview_plant(c,size,shrub):
     if not Q.buffer(-size*.65).contains(Point(c)) or area.distance(Point(c))<.99:return
     if allBuildings.distance(Point(c))<size*.72 or sport.distance(Point(c))<size*.45:return
     if min([math.dist(c,p) for p in trees]+[200])<size*.75:return
     y=H(c)
+    plant_inventory.append(('bush' if shrub else 'tree',*c,y,size))
     if shrub:ellipsoid(c,y+size*.40,size,size*.68,'bush_green',5)
     else:
         trees.append(c)
@@ -435,7 +509,7 @@ for j in range(695):
 
 # Exact terrain uses the same two triangles in each DEM cell as the draped streets.
 g=9
-import sys,streetscape
+import streetscape
 streetscape.decorate(sys.modules[__name__])
 g=8
 # Each visible material owns a disjoint area. No gap/step and no hidden duplicate surface.
@@ -446,10 +520,11 @@ for g,materials in [(5,['paving_asphalt','sand_road','gravel_road','unpaved_esti
         poly=unary_union(covers[mat]).intersection(Q).difference(occupied)
         triangulate_ground(mat,poly)
         occupied=occupied.union(poly)
+occupied=yards.build(sys.modules[__name__],occupied,record)
 g=8
 triangulate_ground('terrain_grass',Q.difference(occupied))
 # The decals are visual only. Merge intersecting paint to avoid coplanar overlap.
-for g,mat,offset in [(0,'paint_sport',.023),(5,'paint_crossing',.021),(5,'road_worn',.017)]:
+for g,mat,offset in [(0,'paint_sport',.023),(5,'paint_crossing',.021),(5,'paint_yellow',.021),(5,'road_worn',.017)]:
     triangulate_ground(mat,unary_union(covers[mat]),offset)
 # The uncropped interior of every DEM facet is continuous under every visible surface.
 g=8
@@ -515,7 +590,51 @@ def bake():
         print(name,spec['vertices'],spec['triangles'])
     (here/'rooms.json').write_text(json.dumps(dict(status='hypothesis',units='m',rooms=studyRooms),indent=2)+'\n')
     cfg['total_triangles']=sum(s['triangles'] for s in cfg['modules'])
-    cfg['illustrative_trees']=len(trees)
-    print('Total',cfg['total_triangles'],'trees',len(trees))
+    cfg['illustrative_trees']=len(trees)-suppressed
+    with (here/'plants.csv').open('w',encoding='utf8',newline='') as inventory:
+        inventory.write('kind,x,z,y,size_parameter_m\n')
+        for kind,x,z,y,size in plant_inventory:
+            inventory.write(f'{kind},{x:.3f},{z:.3f},{y:.3f},{size:.3f}\n')
+    print('Total',cfg['total_triangles'],'trees',len(trees)-suppressed)
     (out/'q01_override.json').write_text(json.dumps(cfg,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
-if __name__=='__main__':bake()
+def write_exits():
+    """Measure exits on the same source axes and terrain used to bake the meshes."""
+    import csv
+    path=here.parents[1]/'docs/Q01/seams.csv'
+    with path.open(encoding='utf-8-sig',newline='') as stream:
+        rows=list(csv.reader(stream))
+    lo,top,hi,bottom=Q.bounds
+    sides={'N':[(lo,top),(hi,top)],'S':[(lo,bottom),(hi,bottom)],
+           'W':[(lo,top),(lo,bottom)],'E':[(hi,top),(hi,bottom)]}
+    seen=set()
+    for row in rows[1:]:
+        side,_,way=row[:3]
+        line=roads[int(way)]
+        point=line.intersection(LineString(sides[side]))
+        if point.geom_type!='Point' or point.is_empty:
+            raise ValueError(f'Expected one {side} exit for {way}')
+        seen.add((side,int(way)))
+        distance=line.project(point)
+        tangent=np.array(line.interpolate(distance+.01).coords[0])-np.array(line.interpolate(distance-.01).coords[0])
+        if Q.contains(line.interpolate(distance+.01)):
+            tangent=-tangent
+        x,z=point.coords[0]
+        ground=round(H([x,z]),7)
+        road=D['roadways'][way]
+        row[4:]=[round(x,7),round(z,7),round(58.04342-z/111319.490793,9),round(65.274283+x/58918.784086,9),
+                 ground,ground,round(math.degrees(math.atan2(tangent[0],-tangent[1]))%360,6),
+                 road['width_m'],road['surface']]
+    if len(seen)!=len(rows)-1 or seen!={(side,i) for side,segment in sides.items()
+            for i,line in roads.items() if line.intersects(LineString(segment))}:
+        raise ValueError('Review missing or duplicate exit IDs before baking')
+    with path.open('w',encoding='utf-8-sig',newline='') as stream:
+        csv.writer(stream,lineterminator='\n').writerows(rows)
+
+
+if __name__=='__main__':
+    yards.audit(sys.modules[__name__])
+    bake()
+    write_exits()
+    if '--yards' in sys.argv:
+        dest=Path(sys.argv[sys.argv.index('--yards')+1])
+        dest.write_text(json.dumps(dict(reviews=review,colors=colors)),encoding='utf8')

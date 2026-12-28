@@ -1,0 +1,17 @@
+OldCourt 1920x1080 target 4x camera MSAA allowed True position (-1148.6660, 38.0902, -160.7943) rotation (352.569, 159.703, 0.000) vertical FOV 72,30
+57 Kirova roof (-1141.2660, 42.6799, -170.4246)
+Warm 1920x1080 target 4x camera MSAA allowed True position (-1148.6660, 38.0902, -160.7943) rotation (352.569, 159.703, 0.000) vertical FOV 72,30
+front 1920x1080 target 4x camera MSAA allowed True position (-1144.2350, 38.7190, -146.1254) rotation (359.488, 181.606, 0.000) vertical FOV 31,40
+court 1920x1080 target 4x camera MSAA allowed True position (-1148.6660, 38.0902, -160.7943) rotation (352.569, 159.703, 0.000) vertical FOV 72,30
+side 1920x1080 target 4x camera MSAA allowed True position (-1131.1900, 38.7190, -150.2356) rotation (359.400, 206.440, 0.000) vertical FOV 28,50
+west 1920x1080 target 4x camera MSAA allowed True position (-1161.7600, 37.7192, -159.8269) rotation (357.019, 124.120, 0.000) vertical FOV 30,70
+back 1920x1080 target 4x camera MSAA allowed True position (-1134.5040, 38.5345, -185.1358) rotation (358.924, 322.271, 0.000) vertical FOV 42,32
+rear 1920x1080 target 4x camera MSAA allowed True position (-1148.8330, 45.9370, -199.2217) rotation (18.086, 12.384, 0.000) vertical FOV 34,30
+joinery 1920x1080 target 4x camera MSAA allowed True position (-1143.5360, 38.5343, -156.9208) rotation (359.527, 176.560, 0.000) vertical FOV 25,45
+entry 1920x1080 target 4x camera MSAA allowed True position (-1153.7510, 37.8316, -160.9518) rotation (0.596, 153.536, 0.000) vertical FOV 32,48
+stationC 1920x1080 target 4x camera MSAA allowed True position (-1141.5740, 38.0780, -144.8530) rotation (0.000, 185.009, 0.000) vertical FOV 24,00
+Lane 1920x1080 target 4x camera MSAA allowed True position (-1134.0000, 38.7190, -145.0000) rotation (358.299, 194.988, 0.000) vertical FOV 37,00
+CourtWide 1920x1080 target 4x camera MSAA allowed True position (-1148.8000, 38.3600, -159.6000) rotation (353.358, 161.952, 0.000) vertical FOV 59,00
+Door 1920x1080 target 4x camera MSAA allowed True position (-1146.4000, 38.2500, -161.1500) rotation (354.601, 160.942, 0.000) vertical FOV 54,00
+Lenina77 1920x1080 target 4x camera MSAA allowed True position (-395.0500, 21.7200, -664.3000) rotation (355.712, 145.257, 0.000) vertical FOV 42,00
+School 1920x1080 target 4x camera MSAA allowed True position (-1209.0000, 51.0000, -283.0000) rotation (26.929, 208.301, 0.000) vertical FOV 42,00

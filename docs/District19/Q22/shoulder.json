@@ -1,0 +1,40 @@
+{
+ "base": "308c627be6149702612258d82ec5e3fb83acad2b",
+ "source": {
+  "shoulder_m2": 1.4832970382794782e-06,
+  "max_vertex_depth_m": 4.151389812047453e-07,
+  "reaches_1um": false,
+  "reaches_100um": false,
+  "core_gap_m": 0.6499970336891505,
+  "extra_contacts": [],
+  "solid_gap_m": 5.778161697514963
+ },
+ "float32_world_estimate": {
+  "shoulder_m2": 8.761795414144573e-05,
+  "max_vertex_depth_m": 2.5566097561975736e-05,
+  "reaches_1um": true,
+  "reaches_100um": false,
+  "core_gap_m": 0.649968161151981,
+  "extra_contacts": [],
+  "solid_gap_m": 5.778179198383717
+ },
+ "negative_control_z_minus_1mm": {
+  "shoulder_m2": 0.008952058806530232,
+  "max_vertex_depth_m": 0.0009616032096251643,
+  "reaches_1um": true,
+  "reaches_100um": true,
+  "core_gap_m": 0.649035845541643,
+  "extra_contacts": [],
+  "solid_gap_m": 5.777851579008753
+ },
+ "entry": {
+  "uncovered_m2": 0.0,
+  "max_slope_deg": 3.9898512092913454,
+  "clearance_m": 1.412439414265254,
+  "radius_m": 0.32,
+  "skin_m": 0.03,
+  "triangles": 3
+ },
+ "diagnostic_1e_minus_6_m2_pass": false,
+ "inspection_blocked_by_shoulder": false
+}

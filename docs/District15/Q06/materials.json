@@ -1,0 +1,593 @@
+{
+  "materials": [
+    {
+      "name": "Bark",
+      "rgba": [
+        0.08021926134824753,
+        0.06003160774707794,
+        0.030256519094109535,
+        1
+      ],
+      "metal": 0,
+      "smooth": 0.3100000023841858,
+      "maps": []
+    },
+    {
+      "name": "Birch",
+      "rgba": [
+        0.6730490922927856,
+        0.5989418029785156,
+        0.5054324865341187,
+        1
+      ],
+      "metal": 0,
+      "smooth": 0.3100000023841858,
+      "maps": []
+    },
+    {
+      "name": "Bitumen",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metal": 1.0,
+      "smooth": 0.0,
+      "maps": [
+        "Bitumen_Color.png",
+        "Bitumen_Normal.png",
+        "Bitumen_MetalSmooth.png"
+      ]
+    },
+    {
+      "name": "Blue",
+      "rgba": [
+        0.04943345859646797,
+        0.14198029041290283,
+        0.2195197194814682,
+        1
+      ],
+      "metal": 0,
+      "smooth": 0.3100000023841858,
+      "maps": []
+    },
+    {
+      "name": "BrickRed",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metal": 1.0,
+      "smooth": 0.0,
+      "maps": [
+        "BrickRed_Color.png",
+        "BrickRed_Normal.png",
+        "BrickRed_MetalSmooth.png"
+      ]
+    },
+    {
+      "name": "Car",
+      "rgba": [
+        0.43134021759033203,
+        0.47617727518081665,
+        0.47044023871421814,
+        1
+      ],
+      "metal": 0.7300000190734863,
+      "smooth": 0.6699999868869781,
+      "maps": []
+    },
+    {
+      "name": "Concrete",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metal": 1.0,
+      "smooth": 0.0,
+      "maps": [
+        "Concrete_Color.png",
+        "Concrete_Normal.png",
+        "Concrete_MetalSmooth.png"
+      ]
+    },
+    {
+      "name": "Coping",
+      "rgba": [
+        0.5054324865341187,
+        0.4936161935329437,
+        0.4259052872657776,
+        1
+      ],
+      "metal": 0,
+      "smooth": 0.3100000023841858,
+      "maps": []
+    },
+    {
+      "name": "Cover",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metal": 1.0,
+      "smooth": 0.0,
+      "maps": [
+        "Cover_Color.png",
+        "Cover_Normal.png",
+        "Cover_MetalSmooth.png"
+      ]
+    },
+    {
+      "name": "Door",
+      "rgba": [
+        0.058187179267406464,
+        0.08919350802898407,
+        0.10363409668207169,
+        1
+      ],
+      "metal": 0.27000001072883606,
+      "smooth": 0.3100000023841858,
+      "maps": []
+    },
+    {
+      "name": "Dust",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metal": 1.0,
+      "smooth": 0.0,
+      "maps": [
+        "Dust_Color.png",
+        "Dust_Normal.png",
+        "Dust_MetalSmooth.png"
+      ]
+    },
+    {
+      "name": "Frame",
+      "rgba": [
+        0.859173595905304,
+        0.843369722366333,
+        0.7518950700759888,
+        1
+      ],
+      "metal": 0,
+      "smooth": 0.3100000023841858,
+      "maps": []
+    },
+    {
+      "name": "Glass0",
+      "rgba": [
+        0.03155139088630676,
+        0.04943345859646797,
+        0.06575387716293335,
+        1
+      ],
+      "metal": 0,
+      "smooth": 0.8100000023841858,
+      "maps": []
+    },
+    {
+      "name": "Glass1",
+      "rgba": [
+        0.08464150875806808,
+        0.10114516317844391,
+        0.09387587010860443,
+        1
+      ],
+      "metal": 0,
+      "smooth": 0.8100000023841858,
+      "maps": []
+    },
+    {
+      "name": "Glass2",
+      "rgba": [
+        0.020951131358742714,
+        0.037028513848781586,
+        0.04614884406328201,
+        1
+      ],
+      "metal": 0,
+      "smooth": 0.8100000023841858,
+      "maps": []
+    },
+    {
+      "name": "Glass3",
+      "rgba": [
+        0.05637409910559654,
+        0.09387587010860443,
+        0.12198571115732193,
+        1
+      ],
+      "metal": 0,
+      "smooth": 0.8100000023841858,
+      "maps": []
+    },
+    {
+      "name": "Grass",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metal": 1.0,
+      "smooth": 0.0,
+      "maps": [
+        "Grass_Color.png",
+        "Grass_Normal.png",
+        "Grass_MetalSmooth.png"
+      ]
+    },
+    {
+      "name": "Green",
+      "rgba": [
+        0.09626612067222595,
+        0.14198029041290283,
+        0.10871115326881409,
+        1
+      ],
+      "metal": 0,
+      "smooth": 0.3100000023841858,
+      "maps": []
+    },
+    {
+      "name": "Ivory",
+      "rgba": [
+        0.6455552577972412,
+        0.5924380421638489,
+        0.3586539030075073,
+        1
+      ],
+      "metal": 0,
+      "smooth": 0.3100000023841858,
+      "maps": []
+    },
+    {
+      "name": "Leaf0",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metal": 0,
+      "smooth": 0.10000002384185791,
+      "maps": [
+        "Leaf0.png"
+      ]
+    },
+    {
+      "name": "Leaf1",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metal": 0,
+      "smooth": 0.10000002384185791,
+      "maps": [
+        "Leaf1.png"
+      ]
+    },
+    {
+      "name": "Leaf2",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metal": 0,
+      "smooth": 0.10000002384185791,
+      "maps": [
+        "Leaf2.png"
+      ]
+    },
+    {
+      "name": "Light",
+      "rgba": [
+        1,
+        0.9239933490753174,
+        0.6387794613838196,
+        1
+      ],
+      "metal": 0,
+      "smooth": 0.3100000023841858,
+      "maps": []
+    },
+    {
+      "name": "LimeBrick",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metal": 1.0,
+      "smooth": 0.0,
+      "maps": [
+        "LimeBrick_Color.png",
+        "LimeBrick_Normal.png",
+        "LimeBrick_MetalSmooth.png"
+      ]
+    },
+    {
+      "name": "Loam",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metal": 1.0,
+      "smooth": 0.0,
+      "maps": [
+        "Loam_Color.png",
+        "Loam_Normal.png",
+        "Loam_MetalSmooth.png"
+      ]
+    },
+    {
+      "name": "Muted",
+      "rgba": [
+        0.3111805021762848,
+        0.3157627582550049,
+        0.25491586327552795,
+        1
+      ],
+      "metal": 0,
+      "smooth": 0.3100000023841858,
+      "maps": []
+    },
+    {
+      "name": "Ochre",
+      "rgba": [
+        0.5668097138404846,
+        0.2758328318595886,
+        0.08464150875806808,
+        1
+      ],
+      "metal": 0,
+      "smooth": 0.3100000023841858,
+      "maps": []
+    },
+    {
+      "name": "Old",
+      "rgba": [
+        0.43134021759033203,
+        0.3440256714820862,
+        0.2233104109764099,
+        1
+      ],
+      "metal": 0,
+      "smooth": 0.3100000023841858,
+      "maps": []
+    },
+    {
+      "name": "PaleBrick",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metal": 1.0,
+      "smooth": 0.0,
+      "maps": [
+        "PaleBrick_Color.png",
+        "PaleBrick_Normal.png",
+        "PaleBrick_MetalSmooth.png"
+      ]
+    },
+    {
+      "name": "Panel",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metal": 1.0,
+      "smooth": 0.0,
+      "maps": [
+        "Panel_Color.png",
+        "Panel_Normal.png",
+        "Panel_MetalSmooth.png"
+      ]
+    },
+    {
+      "name": "Plaster",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metal": 1.0,
+      "smooth": 0.0,
+      "maps": [
+        "Plaster_Color.png",
+        "Plaster_Normal.png",
+        "Plaster_MetalSmooth.png"
+      ]
+    },
+    {
+      "name": "Rail",
+      "rgba": [
+        0.03561437129974365,
+        0.041451890021562576,
+        0.044552627950906754,
+        1
+      ],
+      "metal": 0.27000001072883606,
+      "smooth": 0.3100000023841858,
+      "maps": []
+    },
+    {
+      "name": "Red",
+      "rgba": [
+        0.26735806465148926,
+        0.037028513848781586,
+        0.025371277704834938,
+        1
+      ],
+      "metal": 0,
+      "smooth": 0.3100000023841858,
+      "maps": []
+    },
+    {
+      "name": "Rust",
+      "rgba": [
+        0.3488648235797882,
+        0.08919350802898407,
+        0.04943345859646797,
+        1
+      ],
+      "metal": 0,
+      "smooth": 0.3100000023841858,
+      "maps": []
+    },
+    {
+      "name": "Sheet",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metal": 1.0,
+      "smooth": 0.0,
+      "maps": [
+        "Sheet_Color.png",
+        "Sheet_Normal.png",
+        "Sheet_MetalSmooth.png"
+      ]
+    },
+    {
+      "name": "Sky",
+      "rgba": [
+        0.4478708505630493,
+        0.5604991316795349,
+        0.6730490922927856,
+        1
+      ],
+      "metal": 0,
+      "smooth": 0.3100000023841858,
+      "maps": []
+    },
+    {
+      "name": "Timber",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metal": 1.0,
+      "smooth": 0.0,
+      "maps": [
+        "Timber_Color.png",
+        "Timber_Normal.png",
+        "Timber_MetalSmooth.png"
+      ]
+    },
+    {
+      "name": "Tire",
+      "rgba": [
+        0.013473397120833397,
+        0.011881334707140923,
+        0.010397802107036114,
+        1
+      ],
+      "metal": 0,
+      "smooth": 0.3100000023841858,
+      "maps": []
+    },
+    {
+      "name": "Turned",
+      "rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metal": 1.0,
+      "smooth": 0.0,
+      "maps": [
+        "Turned_Color.png",
+        "Turned_Normal.png",
+        "Turned_MetalSmooth.png"
+      ]
+    },
+    {
+      "name": "Zinc",
+      "rgba": [
+        0.29765263199806213,
+        0.3203815519809723,
+        0.33922332525253296,
+        1
+      ],
+      "metal": 0.7300000190734863,
+      "smooth": 0.6699999868869781,
+      "maps": []
+    }
+  ],
+  "textures": {
+    "Concrete_Color.png": "a4de12cfdadbec9a56766441d921eeef2eb70e754ef5d1236080916fc385aaf5",
+    "Concrete_Normal.png": "9fe04c928f89e71870ec49c9796953017dbe25cf136386ca7a42536035214937",
+    "Concrete_MetalSmooth.png": "04c9eb07e4d8fd7531967b87ea3760cb3234be845720dd24cde79326a20f2bd0",
+    "Sheet_Color.png": "e3969b77814b09ccc4037f9bd9fb61d4616d450491377be8325aa6f52106ae56",
+    "Sheet_Normal.png": "2f239722a9a258afbb7d981b58ca673eb1ca7a8290e32dc8567f203a5399b9af",
+    "Sheet_MetalSmooth.png": "fdf8ad8cb234567583f5276a91f9b30cea67ed7cb8832cfdec59b1e0f79b371f",
+    "Panel_Color.png": "65a9f1e0693991b429aa2521967aa0baa8ef7644cfe7d57ef259ae9c34595f62",
+    "Panel_Normal.png": "37c302d951d92b1f79360953a9d417ac127416438046ed70c089755ab9b7e8ef",
+    "Panel_MetalSmooth.png": "70c7e1dcf9a8d002756694cbf2c8b9207d61fcbd21c914668c7726998ec9d3aa",
+    "Bitumen_Color.png": "499e6d8b3b2a477fc4bf3594d11b0f0f2c2b32fb0606f80e7b873b540798033d",
+    "Bitumen_Normal.png": "d0bfbaa3436b0f9ffec15a875ce6ca022c9c20d202ae50bbdf8d761076a81522",
+    "Bitumen_MetalSmooth.png": "e72b9f4aabb49824c7e05c3c931dcefe97ca0bc61262a1bc0690a0f92ba78303",
+    "Leaf2.png": "165b4a0207503ee6dd13120650f587cd640414266b5306fe9e4d3e5d77d5004d",
+    "Leaf1.png": "8e599d378c830d3bc5d3c2da23cfa92e973bf1c979747d8a47fbb160d455940f",
+    "Leaf0.png": "3d9690762d61f7e9096a494a9543d3d14a0df2a48b0fc4286629ed0929bd3b9f",
+    "Grass_Color.png": "0dd96c083f48cf2b0d8c1b87dda78d5d2569a7804713b38925f92ad8bb399afd",
+    "Grass_Normal.png": "cccb6e6b8c28fec13014577ca45a99737bca9aebe1e610c24b9be505b4091471",
+    "Grass_MetalSmooth.png": "ba5d3239154e09882d846f48e56dc51f7dfef4e3e1e160f18f4aafa3361205e5",
+    "Dust_Color.png": "37e1b80e44019c6955ec7eb071e1e3d59d1c3913c9d2adec8c94948c61beb1f1",
+    "Dust_Normal.png": "9a937aab0a3d40e854cbefaa73eca028142955eb0fedcf18cf2c4ecade4c79dc",
+    "Dust_MetalSmooth.png": "db548f3c33853d0b32e648d03364d809af845665bcf6471fb452d27daef158f7",
+    "LimeBrick_Color.png": "789e248b3d0be91bc8eeb06852c0aed6490e978ffe5e31f173448261ca1c7c4e",
+    "LimeBrick_Normal.png": "72789d01781b9357a488a78ced1805bd19eb29b04c0b6360d01bd51d435eb0c8",
+    "LimeBrick_MetalSmooth.png": "a2bc0996b75f2ca826bab4fa460ec2df6ef3331dce5f09cbc345ac31283f3efc",
+    "Plaster_Color.png": "217d129c0b9b72a45d3c1bcc9fd810618554cf5325b5694ca5e60ee0bacf52e0",
+    "Plaster_Normal.png": "bfc55bc9c36c0a1e4ad9f09f00d10f36bf3a4ddbaecb3f4af9c13f496fbdef49",
+    "Plaster_MetalSmooth.png": "764834fcea09f2497a19fc2285bdb5c71ed51f401cfede25eb5f6aca2040b59b",
+    "Timber_Color.png": "e2e1110dadf1fbaa68e48b5c83d9c30a17580b8cb5788330ba282dfcdcc77a3a",
+    "Timber_Normal.png": "e5bc3fc665a7fb508c6ae39e429d2b8a4bbfdfd63f1ad23a5eb116b0839a2f1f",
+    "Timber_MetalSmooth.png": "b594369ce816ffa3c02530761201ce3c4913c6d4b81aa4dae3bf94b7d2e2412b",
+    "PaleBrick_Color.png": "d7d3e1c158542c4de7f6f6c0a903611df9bfe93f22e10d27c688fc6e1a8353d4",
+    "PaleBrick_Normal.png": "bf18b51ffdc4cf85217ec4885f96bdbbe953ccdef2d42566dee494c1c808221c",
+    "PaleBrick_MetalSmooth.png": "aa79b3fa1533e9733abfd24e58e7ee95b10eaa934f2037e8707e375711f95dd8",
+    "Loam_Color.png": "2f1461b73ec2cd3d1851cca246ddf2c1a358aa4f3fced0f99150370cb17c80d7",
+    "Loam_Normal.png": "0a6fb18864374fb370964575c29de294e7e0f5d20a95a5a28eb3f2bb29b9409b",
+    "Loam_MetalSmooth.png": "3afcb5be0bf05b8169a2b1df3dff1072f6631805bf8b7c9d547515046d385774",
+    "Cover_Color.png": "b4aba5506cbccf34c43e69549ca6e885670f1e78a41d838ebdaffb7f4d920738",
+    "Cover_Normal.png": "91d9d9181af734d47d687636e7c1a2b4a6d9a0e358622a7f4741c8d302ff01b2",
+    "Cover_MetalSmooth.png": "d4157c315036f2661201f595bd6812fa2b40f453039efc4c4d95d3122b5a8e4f",
+    "Turned_Color.png": "6dde1b183ddbcb201628a59b435d47fd4fac039a73994c2dbe3d3abf0f462f5c",
+    "Turned_Normal.png": "d6c3df4fa128193f23176ad23f8e9e6220fad69e12ce3c9a854a679864672ba6",
+    "Turned_MetalSmooth.png": "b610a2b79616d4dbff8aac35ceb9933cbc57fe6df0ccc2e73a4f1fc8aa190ee9",
+    "BrickRed_Color.png": "e2bd344b8d6494498cd55f7443478537e24b2a11383cdcb73d749ab364ebe8a7",
+    "BrickRed_Normal.png": "f23a47503733d024d443d9143de2a63910a628ae4b19efd051ef32ba15436d96",
+    "BrickRed_MetalSmooth.png": "4abe30b0684848308595c5fbf0368381c6a00451e51f40a64c12e4967bd0cbdb"
+  }
+}

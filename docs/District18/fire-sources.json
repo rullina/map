@@ -1,0 +1,9 @@
+{
+ "glb": "05eb140e12a210017f741f1a69ecd8702f6190eb960a96cb76d92b5637196d58",
+ "blend": "1086d12687447d10689fb20e7fe28e0c7d1cfd3d2fa8a6443b2c8e26074eafa7",
+ "collision": "43d3e96e45d4fa4efb147a71e183e4657eb46b3bab5aaf9e0c0f5303aa195d24",
+ "placement": "83ba8ecb14af7308efa38d559d4304716ef5f44ad075f7da057510a491d17619",
+ "terrain": "8b2aaa5047f667cf9b7df48cd11fda382db0e8f3dccee87732e68ba5fb3d35d5",
+ "glb_triangles": 120381,
+ "collision_triangles": 1224
+}

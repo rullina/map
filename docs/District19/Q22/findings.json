@@ -1,0 +1,537 @@
+{
+ "base": "308c627be6149702612258d82ec5e3fb83acad2b",
+ "source_sha256": {
+  "placement.json": "d6d4bdb0a3bd9b0207d041bbd8efbde916cf7fa75e4dce890f94e5617eed08a3",
+  "Q22-274846127.blend": "2d9b41de93ae744c6664bd44f6727fbc8b07e2fa69d8f149573461627c1823f9",
+  "Q22-274846127.glb": "c1fcc5c6439073f49d6e3314b21769497cdae2e9d8ca844ff616e10865b64b31",
+  "Q22-274846127-solid.glb": "523e4f92c413775deb8604b270acd3e960491f7f9a083a623ccb487ec8fb2fb2",
+  "READY.txt": "7f468ce22c7cafcaa28e7d2bd119d01ff2be0a9c14726f3bcad74f2159288b47",
+  "materials.json": "274332bd23db59fa59343a9a84ea324235ae7c2570ba036cc6edb6fd72f2b603",
+  "cameras.json": "f4f872db35cc0e1aa870aef44576075b5aa8250cae92fb3cf35d3c62b877cc03",
+  "evidence.md": "c060f28fcf9c42e559fbe844f6d24987268761be5cfd60adc904bc8c280a7f5c",
+  "../../Q22/mapped_buildings.csv": "bb006c774d5be516a5e87c7ab7d4de3fa0e6fb44712494e8c02c02d9c5eb35b1",
+  "../../Q22/mapped_context.csv": "5e781ba5f3778dfbfbeecd5315a981e4aa333c1f03ebc86982358a6d454c5191"
+ },
+ "origin_m": [
+  -1919.75,
+  22.0,
+  -597.5
+ ],
+ "yaw": 0,
+ "epoch": "2014-09",
+ "id": "Q22-274846127",
+ "base_sha256": {
+  "Assets/StreamingAssets/quarters/q22_ground.bytes": "e78a54f44e6f8fb99604860963b37f51fc1ab35ab51b6c351f042e3cb54c1a66",
+  "Assets/StreamingAssets/quarters/district.json": "c168d987059ead2cc535713d340ab5ae0eec3892b2b63180f1745b42a09eaca5",
+  "Assets/StreamingAssets/quarters/q22_override.json": "2ac1f0a5ca25456de7ed30dc77e017556d6d7086dfc0f0f842fa2c9609840ae6",
+  "tools/District15/geometry.py": "11c5827f33d50cb9c5bd86e7eae2ccb9b59fa6b86b94d39d240b0c1109132dde",
+  "tools/District15/probe.py": "8d71d78b259bad21d6f52f38b37b82012a6524eec6c82755a5a6a45802d80735",
+  "tools/District15/common.py": "3fa5c449742aeccb05a9f0cb2ac30d114215a36b2db3e3f4af199c52cf4ebce9",
+  "Assets/Scripts/Tavda/TavdaParcels.cs": "52fb373ae742a201b807c3d79831cc9813f494d119fdcc69c8870a1229893ea9",
+  "Assets/Scripts/Tavda/TavdaStudies.cs": "34f4b2ca31562e7648b9db3d3d6ad541090e7fb3a29eefeec6d8252870ad394b"
+ },
+ "glb": {
+  "tvd1_sha256": "2115a230cc8c3d7b00ed8418ba1aae9c9ad62b3b79a48da0ac309f74a60f0dd1",
+  "vertices": 109939,
+  "triangles": 53436,
+  "materials": 26,
+  "min_signed_dot": 0.9998159141463433,
+  "world_bounds": [
+   [
+    -1930.2979679107666,
+    20.492006540298462,
+    -615.1558494567871
+   ],
+   [
+    -1890.5409183502197,
+    37.09428787231445,
+    -575.5390796661377
+   ]
+  ],
+  "nodes": 44,
+  "opposed": 0,
+  "degenerate": 0
+ },
+ "collision": {
+  "tvd1_sha256": "680d5051b821513ce5d6c7c4399958736c2605dc7d052ab0bfcd485f5098d1ff",
+  "vertices": 672,
+  "triangles": 348,
+  "materials": 1,
+  "min_signed_dot": 0.9999999752377806,
+  "world_bounds": [
+   [
+    -1929.5567588806152,
+    20.492006540298462,
+    -609.8639135360718
+   ],
+   [
+    -1891.0906982421875,
+    25.197290897369385,
+    -585.0635786056519
+   ]
+  ],
+  "nodes": 11,
+  "opposed": 0,
+  "degenerate": 0
+ },
+ "surface": {
+  "leaf_masks": [
+   "Canopy",
+   "Gold",
+   "LimeLeaf"
+  ],
+  "cutoff": 0.46,
+  "checked_visual_maps": 52,
+  "G01": "Clay to provisional Turf, 18 indices, metadata only"
+ },
+ "district": {
+  "source_replace": [
+   "274846127"
+  ],
+  "effective_replace": [],
+  "replaces": 0,
+  "parent": "Q22",
+  "house_ids": [],
+  "overlapping_caches": [
+   "q22_ground.bytes"
+  ],
+  "modules": 77,
+  "nearest_other_cache_bounds_m": [
+   69.5390796661377,
+   "q23_ground.bytes"
+  ],
+  "details": 49,
+  "parcels_and_fire": 7,
+  "scan_sha256": "9d87c6c8ce6f083e43a8aed65ddf32f1aa417b4669130d98c1383d1d9c448309"
+ },
+ "footprint": {
+  "center_xz": [
+   -1910.0586018916974,
+   -594.0397646934592
+  ],
+  "mapped_m2": 264.7953213163771,
+  "building_boxes_m2": 265.1400086133842,
+  "shared_m2": 144.742039873536,
+  "iou": 0.3757646968679247,
+  "other_outlines": 63,
+  "nearest_other_building_m": [
+   13.695723181411566,
+   "274846132"
+  ],
+  "nearest_other_solid_m": [
+   13.695723181411566,
+   "274846132"
+  ],
+  "nearest_other_visual_hull_m": [
+   10.625591151190374,
+   "274846097"
+  ],
+  "visual_hull_contacts": {},
+  "solid_to_road_m": 5.778161697514963,
+  "visual_road_intersection_m2": {
+   "23 Approach | middle grass": 1.3486252973388952e-06,
+   "24 Drive | twin wheel marks": 1.3467175819107753e-07
+  },
+  "approach_to_shoulder_m": 0.0,
+  "visual_core_clearance_lower_bound_m": 0.6499970336891505,
+  "shoulder_contact_area_below_1e_6": false,
+  "shoulder_interior_1um_clear": true,
+  "max_shoulder_vertex_depth_m": 4.151389812047453e-07
+ },
+ "disposition": "conditional",
+ "open": [
+  "Shoulder contact exceeds 1e-6 m2 for layer 23",
+  "OSM footprint mismatch",
+  "Provisional rear, yard, flat collider and narrow joint gaps",
+  "Unity Editor, Player, physical traversal and owner review"
+ ],
+ "context": {
+  "signs": "No named sign nodes, ground sign batches or traffic_sign tags in context.",
+  "paint_201906_distance_m": 286.8392065339946,
+  "inactive_fence_93323517_crossings_m": {
+   "SOLID 20 Gate west": 0.08879642174736108,
+   "SOLID 20 Gate east": 0.08826132776859338
+  },
+  "neighbor_solid_m": {
+   "274846132": 13.695723181411566,
+   "274846097": 18.452253920400782
+  },
+  "min_cell_margin_m": 38.7020320892334
+ },
+ "grade_m": {
+  "SOLID House": [
+   -1.113071473358957,
+   -0.39359084576232917
+  ],
+  "SOLID Link": [
+   -0.5099273046423178,
+   -0.17636476111652755
+  ],
+  "SOLID Garage closed": [
+   -0.6326400769300875,
+   -0.3361751049568156
+  ],
+  "SOLID Shed": [
+   -0.7620197510412829,
+   -0.42841655281182156
+  ],
+  "SOLID 17 West return": [
+   -0.09281506688511598,
+   -0.08432366281569159
+  ],
+  "SOLID 18 Front west": [
+   -0.09184454046825152,
+   -0.08908550921285396
+  ],
+  "SOLID 19 Front east": [
+   -0.09184434552126675,
+   -0.0890853671892522
+  ],
+  "SOLID 20 Gate west": [
+   0.08072791632748633,
+   0.0937274054500179
+  ],
+  "SOLID 20 Gate east": [
+   0.08500004236848469,
+   0.12960387038477705
+  ],
+  "SOLID 26 T01 east": [
+   -0.12090508378763332,
+   -0.12090508378763332
+  ],
+  "SOLID 27 T02 west": [
+   -0.15203124323865325,
+   -0.15203124323865325
+  ],
+  "21 Yard | provisional turf": [
+   0.003999611118722157,
+   0.004000164911605708
+  ],
+  "22 G01 | two-date soil overlap, 2014 extent unknown": [
+   0.004999675669331793,
+   0.004999956245004711
+  ],
+  "23 Approach | middle grass": [
+   0.003999997411888501,
+   0.004000197285595419
+  ],
+  "24 Drive | twin wheel marks": [
+   0.004000021773109097,
+   0.004000197285595419
+  ]
+ },
+ "walk_ground_max_delta_m": 3.9056035916473775e-07,
+ "camera": {
+  "eye": [
+   -1902.1075173277218,
+   23.30556242237181,
+   -619.2107739419478
+  ],
+  "target": [
+   -1907.959784201536,
+   23.30556242237181,
+   -597.3807883158038
+  ],
+  "walk_y": 21.58556244852773,
+  "render_y": 21.585562422371808,
+  "height_above_walk_m": {
+   "front": 1.7199999738440788,
+   "east": 1.720000164248809,
+   "west": 1.7199998677015103,
+   "rear": 1.7200000148886545,
+   "detail": 1.720000044662381,
+   "gate": 1.720000074926098
+  },
+  "adjustment_m": 0,
+  "yaw_deg": 344.99280106996486,
+  "pitch_deg": 0,
+  "horizontal_deg": 112.8,
+  "vertical_deg_1600x900": 80.5045437945552,
+  "reflected": "garage left, house right"
+ },
+ "rays": {
+  "roof": {
+   "origin": [
+    -1917.3920869007068,
+    34.0,
+    -598.2847743727855
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "limit_m": 13.0,
+   "visual": {
+    "distance_m": 6.428999657741613,
+    "hit": [
+     -1917.3920869007068,
+     27.571000342258387,
+     -598.2847743727855
+    ]
+   },
+   "collision": {
+    "distance_m": 9.127993345260622,
+    "hit": [
+     -1917.3920869007068,
+     24.87200665473938,
+     -598.2847743727855
+    ],
+    "node": "House"
+   }
+  },
+  "front_wall": {
+   "origin": [
+    -1915.185539709151,
+    23.15,
+    -604.4286147427364
+   ],
+   "direction": [
+    -0.309016994374982,
+    0.0,
+    0.9510565162951424
+   ],
+   "limit_m": 4.000000000000047,
+   "visual": {
+    "distance_m": 2.6673775746461934,
+    "hit": [
+     -1916.0098047101314,
+     23.15,
+     -601.8917879189496
+    ]
+   },
+   "collision": {
+    "distance_m": 2.679999958166361,
+    "hit": [
+     -1916.0137052411487,
+     23.15,
+     -601.8797833188515
+    ],
+    "node": "House"
+   }
+  },
+  "west_wall": {
+   "origin": [
+    -1924.5907860198372,
+    22.6,
+    -597.811112054008
+   ],
+   "direction": [
+    0.9510565162951585,
+    0.0,
+    0.309016994374932
+   ],
+   "limit_m": 3.6599999999999984,
+   "visual": {
+    "distance_m": 2.171999994022072,
+    "hit": [
+     -1922.5250912721294,
+     22.6,
+     -597.139927144073
+    ]
+   },
+   "collision": {
+    "distance_m": 2.250000047804461,
+    "hit": [
+     -1922.4509088127083,
+     22.6,
+     -597.115823801892
+    ],
+    "node": "House"
+   }
+  },
+  "rear_wall": {
+   "origin": [
+    -1918.0089861371805,
+    22.9,
+    -588.9431974003446
+   ],
+   "direction": [
+    0.3090169943749458,
+    0.0,
+    -0.9510565162951541
+   ],
+   "limit_m": 3.839999999999936,
+   "visual": {
+    "distance_m": 2.919999921691267,
+    "hit": [
+     -1917.1066565378044,
+     22.9,
+     -591.7202823534504
+    ]
+   },
+   "collision": {
+    "distance_m": 2.9600000905902766,
+    "hit": [
+     -1917.0942958058367,
+     22.9,
+     -591.7583247747348
+    ],
+    "node": "House"
+   }
+  },
+  "open_entry": {
+   "origin": [
+    -1898.9087420467063,
+    23.4,
+    -606.5001981602783
+   ],
+   "direction": [
+    -0.30901699437496866,
+    0.0,
+    0.9510565162951465
+   ],
+   "limit_m": 6.470000000000066,
+   "visual": null,
+   "collision": null
+  },
+  "garage_stop": {
+   "origin": [
+    -1898.7185307434472,
+    23.4,
+    -606.4383947614033
+   ],
+   "direction": [
+    -0.30901699437494723,
+    0.0,
+    0.9510565162951536
+   ],
+   "limit_m": 9.299999999999997,
+   "visual": {
+    "distance_m": 8.409999833640741,
+    "hit": [
+     -1901.3173636147326,
+     23.4,
+     -598.4400096175781
+    ]
+   },
+   "collision": {
+    "distance_m": 8.480000122662386,
+    "hit": [
+     -1901.3389948936515,
+     23.4,
+     -598.3734353865615
+    ],
+    "node": "Garage closed"
+   }
+  },
+  "east_leaf": {
+   "origin": [
+    -1898.5937193294233,
+    23.1,
+    -603.3275713798964
+   ],
+   "direction": [
+    0.9510565162951552,
+    0.0,
+    0.3090169943749426
+   ],
+   "limit_m": 1.7999999999999194,
+   "visual": {
+    "distance_m": 0.7378116335646864,
+    "hit": [
+     -1897.8920187675233,
+     23.1,
+     -603.0995750464774
+    ]
+   },
+   "collision": {
+    "distance_m": 0.6922887886941168,
+    "hit": [
+     -1897.9353135657777,
+     23.1,
+     -603.1136423791747
+    ],
+    "node": "20 Gate east"
+   }
+  },
+  "west_leaf": {
+   "origin": [
+    -1900.9428289246723,
+    23.1,
+    -604.0908433560026
+   ],
+   "direction": [
+    -0.9510565162951548,
+    0.0,
+    -0.309016994374944
+   ],
+   "limit_m": 1.7300000000001172,
+   "visual": {
+    "distance_m": 0.8743226363181364,
+    "hit": [
+     -1901.774359165287,
+     23.1,
+     -604.3610239091915
+    ]
+   },
+   "collision": {
+    "distance_m": 0.8252620027183374,
+    "hit": [
+     -1901.7276997300085,
+     23.1,
+     -604.3458633396544
+    ],
+    "node": "20 Gate west"
+   }
+  },
+  "link_gap": {
+   "origin": [
+    -1903.03111380432,
+    23.4,
+    -601.5308645940916
+   ],
+   "direction": [
+    -0.3090169943749464,
+    0.0,
+    0.9510565162951538
+   ],
+   "limit_m": 13.999999999999938,
+   "visual": null,
+   "collision": null
+  },
+  "shed_gap": {
+   "origin": [
+    -1898.4822104868804,
+    23.4,
+    -600.0528363099961
+   ],
+   "direction": [
+    -0.3090169943749464,
+    0.0,
+    0.9510565162951538
+   ],
+   "limit_m": 13.999999999999938,
+   "visual": null,
+   "collision": null
+  }
+ },
+ "entry": {
+  "ground_xyz": [
+   [
+    -1894.3325233842195,
+    22.166250846677684,
+    -615.2124781576787
+   ],
+   [
+    -1898.7351207710878,
+    22.107890590945605,
+    -605.7077616311778
+   ],
+   [
+    -1900.0352137441848,
+    22.043759384876548,
+    -602.8391106832053
+   ],
+   [
+    -1900.9080820003123,
+    22.00070239190511,
+    -600.3468624998486
+   ]
+  ],
+  "clear_segments_each": 60,
+  "post_clear_m": 3.6899989840086844,
+  "center_to_solid_m": 1.762439414265254
+ },
+ "parcel_sha256": "015de7259edab2706548a4e1de2015439c1dfbd95c53af53621791bffe3150a6"
+}

@@ -1,0 +1,840 @@
+{
+ "cell": "Q03",
+ "disable_boxes": 44,
+ "drive_v_left_right_width": [
+  [
+   -15,
+   -13.15655208688783,
+   -6.457500157166351,
+   6.699051929721479
+  ],
+  [
+   -13.22,
+   -12.420000342744158,
+   -6.5316665910206915,
+   5.888333751723467
+  ],
+  [
+   -9.78,
+   -11.729999757994257,
+   -6.736641294610972,
+   4.993358463383285
+  ],
+  [
+   -9.44,
+   -11.751566842021425,
+   -6.760000119987369,
+   4.991566722034056
+  ],
+  [
+   -6.72,
+   -11.876171363176452,
+   -6.55000015393495,
+   5.326171209241502
+  ],
+  [
+   -4.26,
+   -11.721913992096834,
+   -6.307727169842391,
+   5.414186822254443
+  ]
+ ],
+ "epoch": "2024-09",
+ "fences": {
+  "gaps_m": {
+   "Drive cheek / East jamb": {
+    "ends_xz": [
+     [
+      -1004.9324167356142,
+      -125.29565766981034
+     ],
+     [
+      -1004.8721423383165,
+      -125.48740726292705
+     ]
+    ],
+    "gap": 0.20099977470141497
+   },
+   "East cheek / Blue return": {
+    "ends_xz": [
+     [
+      -991.6043656453737,
+      -121.32625368764786
+     ],
+     [
+      -991.5719299425074,
+      -121.31605786749923
+     ]
+    ],
+    "gap": 0.03400043483450906
+   },
+   "Front palings / Drive cheek": {
+    "ends_xz": [
+     [
+      -1006.2251296325084,
+      -120.87629240770097
+     ],
+     [
+      -1006.2240679845461,
+      -120.87976626089005
+     ]
+    ],
+    "gap": 0.003632458172507098
+   },
+   "Front palings / East cheek": {
+    "ends_xz": [
+     [
+      -993.0592029676088,
+      -116.85263899495988
+     ],
+     [
+      -993.0550042863051,
+      -116.8659963111138
+     ]
+    ],
+    "gap": 0.014001672026100953
+   },
+   "North limit EST / East limit EST": {
+    "ends_xz": [
+     [
+      -981.0611994847902,
+      -161.9166925304213
+     ],
+     [
+      -981.0417292699465,
+      -161.9051072948256
+     ]
+    ],
+    "gap": 0.022656278376417642
+   },
+   "West boards EST / West bay side": {
+    "ends_xz": [
+     [
+      -1013.6546223744997,
+      -128.34737811019806
+     ],
+     [
+      -1013.5449806794732,
+      -128.31291338423944
+     ]
+    ],
+    "gap": 0.11493092979561063
+   }
+  },
+  "probes": [
+   {
+    "hit": [
+     -997.1513889417299,
+     38.02900813496648,
+     -123.08562647830236
+    ],
+    "name": "90 Main walls",
+    "start": [
+     -997.2263572945241,
+     38.02900813496648,
+     -122.84713172766969
+    ]
+   },
+   {
+    "hit": [
+     -1004.8285786097496,
+     37.29567486769496,
+     -120.35329019557226
+    ],
+    "name": "90 Front palings",
+    "start": [
+     -1004.9016453974945,
+     37.29567486769496,
+     -120.11420601682208
+    ]
+   },
+   {
+    "hit": [
+     -1006.0819315697003,
+     37.29567486769496,
+     -121.63873826991308
+    ],
+    "name": "90 Drive cheek",
+    "start": [
+     -1006.3204263160816,
+     37.29567486769496,
+     -121.71370663623213
+    ]
+   },
+   {
+    "hit": [
+     -992.16093363218,
+     37.29567486769496,
+     -119.86245468786149
+    ],
+    "name": "90 East cheek",
+    "start": [
+     -992.3994283985463,
+     37.29567486769496,
+     -119.93742299060229
+    ]
+   },
+   {
+    "hit": [
+     -981.0092483942955,
+     37.59434150384405,
+     -118.04400709798722
+    ],
+    "name": "90 Blue return",
+    "start": [
+     -980.9342801224717,
+     37.59434150384405,
+     -118.28250187407205
+    ]
+   },
+   {
+    "hit": [
+     -1019.3388725703209,
+     38.71555807666519,
+     -130.75111631086259
+    ],
+    "name": "90 West boards EST",
+    "start": [
+     -1019.4396651306354,
+     38.71555807666519,
+     -130.52233506210027
+    ]
+   },
+   {
+    "hit": [
+     -995.881471850996,
+     37.43619770905911,
+     -165.98357053131647
+    ],
+    "name": "90 North limit EST",
+    "start": [
+     -995.8167591361432,
+     37.43619770905911,
+     -166.22504985659378
+    ]
+   },
+   {
+    "hit": [
+     -983.7489903554567,
+     37.72994331992208,
+     -152.45888498952775
+    ],
+    "name": "90 East limit EST",
+    "start": [
+     -983.9893152135057,
+     37.72994331992208,
+     -152.52776141948536
+    ]
+   }
+  ]
+ },
+ "front_preview": {
+  "heading": 357.46843026970595,
+  "pitch": 1.4380071756975519,
+  "size": [
+   960,
+   588
+  ],
+  "vfov": 61.207303090657035
+ },
+ "gate": {
+  "clear_if_panels_removed_m": [
+   3.5629994493335895,
+   1.478999533013683
+  ],
+  "closed_clear_m": 0,
+  "post_intervals_u": [
+   [
+    -11.628500025541816,
+    -11.491499595947396
+   ],
+   [
+    -7.928500146613806,
+    -7.791499717019385
+   ],
+   [
+    -6.312500184005702,
+    -6.175499725853955
+   ]
+  ],
+  "probes": [
+   {
+    "before": [
+     -1007.6618056435592,
+     38.17900816357671,
+     -134.75705133621477
+    ],
+    "hit": [
+     -1010.1069732731792,
+     38.17900816357671,
+     -126.97830704312578
+    ],
+    "name": "90 Fixed gate posts",
+    "start": [
+     -1011.2295494713362,
+     38.17900816357671,
+     -123.4070863672133
+    ],
+    "visual": [
+     -1010.1069732731792,
+     38.17900816357671,
+     -126.97830704312588
+    ]
+   },
+   {
+    "before": [
+     -1004.1320832842841,
+     38.17900816357671,
+     -133.6475198736443
+    ],
+    "hit": [
+     -1006.5772509524596,
+     38.17900816357671,
+     -125.86877545789991
+    ],
+    "name": "90 Fixed gate posts",
+    "start": [
+     -1007.6998271606783,
+     38.17900816357671,
+     -122.29755474997833
+    ],
+    "visual": [
+     -1006.5772509526112,
+     38.17900816357671,
+     -125.86877545741768
+    ]
+   },
+   {
+    "before": [
+     -1002.5904531943953,
+     38.17900816357671,
+     -133.16292451053246
+    ],
+    "hit": [
+     -1005.0356209051199,
+     38.17900816357671,
+     -125.38417995942768
+    ],
+    "name": "90 Fixed gate posts",
+    "start": [
+     -1006.1581970920234,
+     38.17900816357671,
+     -121.81295931931571
+    ],
+    "visual": [
+     -1005.0356209051199,
+     38.17900816357671,
+     -125.38417995942773
+    ]
+   },
+   {
+    "before": [
+     -1009.0849601570438,
+     38.17900816357671,
+     -126.69478425089015
+    ],
+    "hit": [
+     -1009.0849601570438,
+     38.17900816357671,
+     -126.69478425089015
+    ],
+    "name": "90 Closed door 1",
+    "start": [
+     -1010.2183317282828,
+     38.17900816357671,
+     -123.08922055254598
+    ],
+    "visual": [
+     -1009.0695167290522,
+     38.17900816357671,
+     -126.7439140021188
+    ]
+   },
+   {
+    "before": [
+     -1007.5013550448405,
+     38.17900816357671,
+     -126.19699428654437
+    ],
+    "hit": [
+     -1007.5013550448405,
+     38.17900816357671,
+     -126.19699428654437
+    ],
+    "name": "90 Closed door 2",
+    "start": [
+     -1008.6347265835012,
+     38.17900816357671,
+     -122.59143069184057
+    ],
+    "visual": [
+     -1007.4859116152287,
+     38.17900816357671,
+     -126.24612404292743
+    ]
+   },
+   {
+    "before": [
+     -1005.8414315530887,
+     38.17900816357671,
+     -125.67521463810021
+    ],
+    "hit": [
+     -1005.8414315530887,
+     38.17900816357671,
+     -125.67521463810021
+    ],
+    "name": "90 Closed door 3",
+    "start": [
+     -1006.9748031184891,
+     38.17900816357671,
+     -122.06965095833007
+    ],
+    "visual": [
+     -1005.825988108968,
+     38.17900816357671,
+     -125.72434444063998
+    ]
+   }
+  ],
+  "ray_direction": [
+   0.299873410063503,
+   0.0,
+   -0.9539790028805069
+  ]
+ },
+ "id": "K65-274846224",
+ "inputs_sha256": {
+  "Base/Assets/Q03Pairs/Models/Q03-274846219-garden2024.fbx": "4df8ef6da84273ac88e8e81c0d4c60e8f2596b0e705912f18bd9a61e92ab3377",
+  "Base/Assets/Q03Pairs/Models/Q03-274846219-garden2024.json": "cd8090d6bacf6a3469421b47105b4aab36e919bf5513a9335e4f78269a458487",
+  "Base/Assets/Q03Pairs/Models/Q03-274846219-reference2024.fbx": "73a0d2965aaf15d4057f192277bd69ac4a424c6382b939b20bebdfcd2c4751d3",
+  "Base/Assets/Q03Pairs/Models/Q03-274846219-reference2024.json": "7623050c139b21b748a22d13b45542efc8315239ea55d794055d790d49c9ba1b",
+  "Base/Assets/Q03Pairs/Models/Q03-274846228-garden2024.fbx": "e9c7eb6f30310e0d8375050a9419d04531aa43fbb51ca6e2befb4da2fd7f5c04",
+  "Base/Assets/Q03Pairs/Models/Q03-274846228-garden2024.json": "af80658432a2e12ec7547e32a9b84690752fb675f23ee92dd46429bed6f58e42",
+  "Base/Assets/Q03Pairs/Models/Q03-274846228-reference2024.fbx": "134e1f64591730de7bb6528235eb0aed668d1ab8ec477467a7ad76129245fce3",
+  "Base/Assets/Q03Pairs/Models/Q03-274846228-reference2024.json": "11a1e2bfe5884d7d8cd5f19686ac32bf8fbbee468395c126422ccbc2e9670313",
+  "Base/Assets/Q03Pairs/Resources/Q03/Q03-274846219.prefab": "2c9838d5964d5b7e96511bbbd8826f8dd31c053e79c28bc900b9f9ef2206df39",
+  "Base/Assets/Q03Pairs/Resources/Q03/Q03-274846224.prefab": "9e12548d2bd48742046eb3b6a56311b80fe892dd8e7628e641f51c2fb07b25aa",
+  "Base/Assets/Q03Pairs/Resources/Q03/Q03-274846228.prefab": "9da97470f11831c5a696d7c59353a50f395f31870153999e0b2d3359ed6c332c",
+  "Base/Assets/StreamingAssets/Details/index.json": "186fd482a563fcadb98de7b7e348f19c81d3496e9967d3754ac1d1b068937cfb",
+  "Base/Assets/StreamingAssets/Details/median.bytes": "150ee08741f002679593dc175884261b54942f1b5077b734e74383e373c87832",
+  "Base/Assets/StreamingAssets/Paired/Q03/parts.json": "5ff6ffa10eaefc48624dcedf241dcf9cc40be7539c480bdc7cebac1c3bb3dd3c",
+  "Base/Assets/StreamingAssets/Paired/Q03/q03_estimates.bytes": "4fc32b8078551db17109653e6e4d87cf8791b652827604e996f8a116a6ffd931",
+  "Base/Assets/StreamingAssets/Paired/Q03/q03_houses.bytes": "7367fb9d3df3e65bf1cebff5d81a5b94cae176ea9b374c86383c410cde014ffb",
+  "Base/Assets/StreamingAssets/Paired/Q03/sites.json": "f98f4c4a77bc24bccc6791f269a1eaf4eacfa8df028298fc7591402bb4619c8f",
+  "Base/Assets/StreamingAssets/quarters/district.json": "c168d987059ead2cc535713d340ab5ae0eec3892b2b63180f1745b42a09eaca5",
+  "Base/Assets/StreamingAssets/quarters/q03_details.bytes": "eddfe0c508d57b82356eb415a725442b87998373502a3bf53b59889429deba6c",
+  "Base/Assets/StreamingAssets/quarters/q03_estimates.bytes": "bab5409babe7a1d1b80771da67c0e13543f5384ab971618a4102dd0795b65bc7",
+  "Base/Assets/StreamingAssets/quarters/q03_ground.bytes": "132d5c4498ab2c7a27b3d4b3d640d2db295025729985c3d9438c4cb17d715da9",
+  "Base/Assets/StreamingAssets/quarters/q03_houses.bytes": "17ca13b7f3ad4bf57e7db0c5b330be38e757385d9fe41ee6b506d1a6dd5ad6ec",
+  "Base/Assets/StreamingAssets/quarters/q03_override.json": "0569c185ed4040520b8d2e6625f6206e427a29a12b9f4cd60bcae080f3c1220b",
+  "Base/tools/District15/common.py": "3fa5c449742aeccb05a9f0cb2ac30d114215a36b2db3e3f4af199c52cf4ebce9",
+  "Base/tools/District15/geometry.py": "11c5827f33d50cb9c5bd86e7eae2ccb9b59fa6b86b94d39d240b0c1109132dde",
+  "Base/tools/District15/probe.py": "8d71d78b259bad21d6f52f38b37b82012a6524eec6c82755a5a6a45802d80735",
+  "Base/tools/Q03/osm.json": "3952a3ebda70d08fcee6a06b1641921299465007acf75b9756e4eab3f2a22268",
+  "Model16/K63/K63-274846219-solid.glb": "2e967d85b253fb7e82dbdc6e3f5852982fe4bfd5df960958baa30101f1192f9a",
+  "Model16/K63/K63-274846219.glb": "1e694a1f0fbf64de0528f0beb8a052adef3499ba2d76706449846827cdaa9888",
+  "Model16/K63/placement.json": "9b7e70f206f6f5cfb4a2ae06db564017d44f052ca883a1da946b9e09d651d322",
+  "Model16/K65/K65-274846224-solid.glb": "008f33b92d117d2fa950072f566d75d19f1555d9142fa52fcba76b968c614c39",
+  "Model16/K65/K65-274846224.blend": "4350097fc9cd37258d87b561e6c63765628ed09083bd639600012c362df340f5",
+  "Model16/K65/K65-274846224.glb": "733d034fcec106b27b0ca29ba15dc7e00919c6cfdea789db6da329a501c2ef9c",
+  "Model16/K65/maps/AshC.jpg": "45424ddf82280dc89564c2ac299b3fa7d4ca57c0cbea1da0278755706dbf54dd",
+  "Model16/K65/maps/AshN.jpg": "5390ae2d23b9f79600308fb41d48e2c987e2093555ae2e2ccceab84c5850fa75",
+  "Model16/K65/maps/BarkC.jpg": "e228610f4a04e32eb105666ab57d5f323eeeacd4095f9841e68c3becc914b205",
+  "Model16/K65/maps/BarkN.jpg": "f53c9cd89c630d1b5bd1d7caec94f06ac8c950d307492dd1453b722eddfaf47f",
+  "Model16/K65/maps/ChalkC.jpg": "3d4ec32f7d94098940670ecc93fd27fad78e71b195f1fcd2af1e25f8c8fa1466",
+  "Model16/K65/maps/ChalkN.jpg": "bf5d9df2947774c74f4eb330a071f7f1ccbf04f02bd4a83b0c5f4a9679b866d4",
+  "Model16/K65/maps/FlashC.jpg": "4c3af5e254e0c44aa51a154779c11e21c74c1452c5a8cc003079cdecea6a74ba",
+  "Model16/K65/maps/FlashN.jpg": "ef355713e106a24423e7df219ee20dac384136cdb141c08e87fe72eb38806a91",
+  "Model16/K65/maps/FootingC.jpg": "8e1994b28852272f658729515bcbfd1895c4e21c348f6b981a0271dd1471942e",
+  "Model16/K65/maps/FootingN.jpg": "5f8d0f09ae458f824d82a913e9cca63e18d44289b5cc4679b4672272ef61ef06",
+  "Model16/K65/maps/IronC.jpg": "2301d6d4cea8c6f03e76bf761bc31674878a59292721913084d985c31018f697",
+  "Model16/K65/maps/IronN.jpg": "856f35a2055c2c68a91bb7d812c866a1e287adb61abe61f7ccd84f4ad5ec0cbf",
+  "Model16/K65/maps/LarchC.jpg": "3fe324a3d74f93845d8176f1734198d5d18b22637ce701ea7b7b65ec92ec4007",
+  "Model16/K65/maps/LarchN.jpg": "ead34f129be49901ae737391c0315933cb16e70e357d5056d51644323131522e",
+  "Model16/K65/maps/LawnC.jpg": "607ceb49281719a368af424e74f21392b0af300d0305535ca9eb214c9650b4b2",
+  "Model16/K65/maps/LawnN.jpg": "c49261becdb9e11e524acbfc88eb614d674b5d5299e7bc8da45db6f797a98e79",
+  "Model16/K65/maps/LoamC.jpg": "a4827f02b08c43628dcf77ae7d4e822af0f9d7e7ded71c9766f6ed6abaa80d37",
+  "Model16/K65/maps/LoamN.jpg": "290a99e8e54003ba070d3df98a1dfddf23d7d106b3c0fef7f2d252b63310faa1",
+  "Model16/K65/maps/MarineC.jpg": "1bb34350b83e03603e98290a5135d568c6c8cec74d384a8a25198e0622a835d0",
+  "Model16/K65/maps/MarineN.jpg": "4c1036b01be75ca30f279122d2faf2fa27a7ae16dd72287cb6d820fd24bf59de",
+  "Model16/K65/maps/MistC.jpg": "edbd091ca367eec28014054c4d98b938c5169951e04797e741e55b4bb64d5426",
+  "Model16/K65/maps/MistN.jpg": "d491b0b8736bb701cd3f7529408b50cf41bdc80b47f0e8725e4e732a79d2821e",
+  "Model16/K65/maps/NeedleC.png": "cbafa7a8a09b5b544726704cfa913c00d51d57233ac80371309301805046e926",
+  "Model16/K65/maps/NeedleN.jpg": "1692f00c63df14538b9871f7c41dcfa37651f3e803d3775c804683b182714050",
+  "Model16/K65/maps/NightC.jpg": "3ebb2f499f812161b971134a552986fcef66323a8b6ad59e9a7392f8c009a419",
+  "Model16/K65/maps/NightN.jpg": "ea3a7af1d3cb8e1ec759105914393dc87fb51b5582117dd38c8c241800e81702",
+  "Model16/K65/maps/PalingC.jpg": "be9be6b76ccd92755e92bd76fec3ffb8c74a0ab50f3c72f5546d3ef8f6c38ec1",
+  "Model16/K65/maps/PalingN.jpg": "2a84248a13e719fad9d8a9efc80beee20a38fa1845238e909b403ad4db9fadad",
+  "Model16/K65/maps/PearlC.jpg": "714c407c02f80618118e25756eec77f7b49996bd90c11ad62254ddb75133648e",
+  "Model16/K65/maps/PearlN.jpg": "57a9066082cda1054f973fc521c9595ebe424e30054187dbc60d40ed301be77f",
+  "Model16/K65/maps/ShootC.png": "093c864236dcdbe8a0355f91e2579cbd04352e2b22180ba23431d24bd5a34f68",
+  "Model16/K65/maps/ShootN.jpg": "33c599bb73c0a010d9ebf1b451b9770c1a2f4f23052d846d66a5048e906ca99b",
+  "Model16/K65/maps/TrackC.jpg": "56e921a009deeca26b04fa359acbbbea90420e31687c863f59fa628520500a96",
+  "Model16/K65/maps/TrackN.jpg": "2ede535e30fefe4ae5191472b23e2d6456c26db7037dd7165d33c83f975fcbca",
+  "Model16/K65/maps/TuftC.png": "a94d6691209dac567e13a83043c4e1ac98aa5bd65c8d763cb3a3355f0f52ea7d",
+  "Model16/K65/maps/TuftN.jpg": "35bd838d0c5cbdf4071ac22f45ef8d6f772f1f8d7397a3022ed852b97348bdbe",
+  "Model16/K65/maps/ZincC.jpg": "bb773d6230de325f9d6e57894c543a911b0f6d15eaa0dc61d37974cfbb118b0d",
+  "Model16/K65/maps/ZincN.jpg": "978833c2d8b22a82dc6b267785277ae9076310b802212f8b27fd49afda62268a",
+  "Model16/K65/maps/spec.json": "62554d6cae9aab52b8ba4b2b51f45db2d6d549e6a8d024ae0220fdf755ce085f",
+  "Model16/K65/placement.json": "6025db68fce673d1f63b712a51d535dc9e22bfd084f7b19be6ab2c93c3dd03c6",
+  "Model16/K65/views/before.json": "4eed2aeb82c750946a2396ad82e88c952ece4293e195ff73a6f30dd5bf256e91",
+  "Model16/K65/views/before.png": "b45f1be82559f3e6c8f4d05a3cdea2f4f0f62ed8bb03ecd73c4a97b57ae509ff",
+  "Model16/K65/views/east.json": "41f989878332918017e4bc90261143250fa353ccb05440b869b627a5e53d8749",
+  "Model16/K65/views/east.png": "393a5c33fd2c079023d0ea0c562d6bf749060b8170c42eed3a2f70ba5f74b508",
+  "Model16/K65/views/front.json": "c20e5ee638e0c007817b6b607ef80b635c5c72eda84ef10bafcc3c1ea0065609",
+  "Model16/K65/views/front.png": "158c82f51b6eb5950404bb6da5f033422a05a3c7e41e47bc7e888e10708811c5",
+  "Model16/K65/views/gate.json": "f58e1ae42b94df6df8943585109308b54dd6c4949f20c0f7ff7e428b6eca3a65",
+  "Model16/K65/views/gate.png": "85b79ed3f98d340f4931d8c5f5bb37c72171183e7291e1c36c173de36ac33e5e",
+  "Model16/K65/views/overhead.json": "5fcb55407364445f53c03d796d8127f5c9fa72eeec19a9f0bed9ad5ab5c2415c",
+  "Model16/K65/views/overhead.png": "5775ffbc77dadf15b5496947da08839eec81679b740c4179f21f4582805775e5",
+  "Model16/K65/views/rear.json": "372b71d137c38c604d9a3bb38329081c63d385da58fcbc7269469612896923bf",
+  "Model16/K65/views/rear.png": "9a94717404c3a4a6a5ecfc42d19b902fef53d7c890345a7fd4bfdde005872af8",
+  "Model16/K65/views/side.json": "7a9020e3b972271193133d926a0703d67ac298345c7af1843e8133792706c8a5",
+  "Model16/K65/views/side.png": "ad309a41033d593f44b5d0e66d19e71ae79fb678344291f5df1a3a8feac837cb",
+  "Model16/K65/views/west.json": "326363e9561b404fbe0c0db01052131f5047a79e584ea0a9a20fe09bbc4dd6ff",
+  "Model16/K65/views/west.png": "3032c14deffd904989e635a30a1700fc939403a699ee31a5b357b77f8fe94768",
+  "Model16/K65/views/window.json": "7c75c98a8e2a608d41753541e4e937a6b870b917bb0570e03c3807277500888a",
+  "Model16/K65/views/window.png": "77937bb53cef0f08339ce822a603644f14db11909da129aaa468fb5e692efac5",
+  "Model16/K65/views/yard.json": "f8c1cfdbce01b0db2efbdc93e3fb520b0d6c9cee5931fae44955545b5dce8de0",
+  "Model16/K65/views/yard.png": "80bb8849befb97f5fe85556de9fa9d487dfe4f565e8fc7419d7ab00a121f2579",
+  "Model16/K67/K67-274846228-solid.glb": "b9894b95583035bf383394da8284f9045662408e931d197b505573dadbdec116",
+  "Model16/K67/K67-274846228.glb": "38b24c2136dfe76240e9ebbe41d73b2f810ffa9596db4e3c0f2f4ea62a8ccd84",
+  "Model16/K67/placement.json": "a68ef01be83daea76748b13a1a6801ce7b8d38ea6ef0b9ddda46d744197e946d",
+  "asset/K65-274846224-solid.glb": "cb62407710f2d36aa567249f6741745fd6d2083a5d161f3dea8e7490a5412536",
+  "asset/K65-274846224.blend": "77ac56466fdf3b40b24967f80a538a3ca4a92f10b3ab387b0484094d98db0de8",
+  "asset/placement.json": "6025db68fce673d1f63b712a51d535dc9e22bfd084f7b19be6ab2c93c3dd03c6"
+ },
+ "module_plan_hits": {
+  "Details/median.bytes": 0,
+  "Paired/Q03/q03_estimates.bytes": 0,
+  "Paired/Q03/q03_houses.bytes": 0,
+  "quarters/q03_details.bytes": 0,
+  "quarters/q03_estimates.bytes": 122,
+  "quarters/q03_houses.bytes": 16
+ },
+ "neighbors": {
+  "K63": {
+   "collision": {
+    "model16_min": [
+     0.09602942558895484,
+     "90 West boards EST",
+     "SOL F4 shared 65 EST"
+    ],
+    "paired_min": [
+     0.0,
+     "90 Narrow west EST",
+     "63 EST garden division"
+    ],
+    "paired_solid_contacts": [
+     {
+      "area_m2": 0.11372723597722656,
+      "parts": [
+       "90 Narrow west EST",
+       "63 EST garden division"
+      ],
+      "xyz": [
+       -1017.2142284706543,
+       38.1621481140747,
+       -138.7323067546105
+      ]
+     },
+     {
+      "area_m2": 0.010600237777944211,
+      "parts": [
+       "90 West boards EST",
+       "63 EST garden division"
+      ],
+      "xyz": [
+       -1020.0477723870505,
+       38.32920108794906,
+       -131.11369814511045
+      ]
+     }
+    ]
+   },
+   "glb": {
+    "model16_min": [
+     0.017694722659394126,
+     "40 West boards EST post",
+     "F3 east run | caps"
+    ],
+    "paired_min": [
+     0.0,
+     "40 West boards EST post",
+     "63 EST garden division Grey.002"
+    ],
+    "paired_plan_flags": [
+     "63 EST east frontage Pale.002",
+     "63 EST east frontage posts Beam.002",
+     "63 EST east frontage rails Beam.002",
+     "63 EST east frontage swages Pale.002",
+     "63 EST garden back Beam.002",
+     "63 EST garden back posts Beam.002",
+     "63 EST garden back rails Beam.002",
+     "63 EST garden division Grey.002",
+     "63 EST garden division posts Beam.002",
+     "63 EST garden division rails Beam.002"
+    ],
+    "pole_min": [
+     11.449790566417981,
+     "60 West margin EST",
+     "63 EST corner pole crossarm Iron.002"
+    ]
+   }
+  },
+  "K67": {
+   "collision": {
+    "model16_min": [
+     1.4894161865427344,
+     "90 Blue return",
+     "Solid | Garage jamb"
+    ],
+    "paired_min": [
+     1.491703451826671,
+     "90 Blue return",
+     "67 utility"
+    ],
+    "paired_solid_contacts": []
+   },
+   "glb": {
+    "model16_min": [
+     0.16656954815722474,
+     "40 Blue return post",
+     "33 Verge | seed grass EST"
+    ],
+    "paired_min": [
+     0.0,
+     "40 Blue return cap",
+     "67 left weeds Amber.002"
+    ],
+    "paired_plan_flags": [
+     "67 left weeds Amber.002",
+     "67 left weeds Green.002",
+     "67 left weeds Willow.002"
+    ],
+    "pole_min": [
+     20.95132717279246,
+     "40 Blue return post",
+     "67 EST concrete pole Plinth.002"
+    ]
+   }
+  }
+ },
+ "origin": [
+  -997.8025649175295,
+  36.99900816357671,
+  -127.57238176992325
+ ],
+ "paired_site": {
+  "id": 274846224,
+  "label": "65",
+  "position": [
+   -997.8025649175295,
+   36.99900816357671,
+   -127.57238176992325
+  ],
+  "resource": "Q03/Q03-274846224",
+  "yaw": 162.55
+ },
+ "pole_boxes": [
+  {
+   "box": "63 EST corner pole",
+   "center": [
+    -1062.676379228114,
+    41.52984740978103,
+    -135.82020321724366
+   ],
+   "id": 274846219,
+   "nearest": "90 West boards EST",
+   "solid_gap": 40.556606040428434
+  },
+  {
+   "box": "63 EST corner pole",
+   "center": [
+    -1034.3886903550347,
+    41.52984740978103,
+    -125.38808175419157
+   ],
+   "id": 274846219,
+   "nearest": "90 West boards EST",
+   "solid_gap": 13.738466816186163
+  },
+  {
+   "box": "67 concrete",
+   "center": [
+    -963.0718142349135,
+    40.57900816357671,
+    -104.49643603976368
+   ],
+   "id": 274846228,
+   "nearest": "90 Blue return",
+   "solid_gap": 20.9877627628692
+  }
+ ],
+ "prior_solid": {
+  "degenerate": 0,
+  "min_corner_cos": 0.9999999650399009,
+  "min_face_mean_cos": 0.9999999650399009,
+  "nodes": 21,
+  "opposed": 0,
+  "sha256": "6e554424e755d5a816b8a6e77689fb730ee603f62a02108c1d5c790aa88ca35a",
+  "triangles": 768,
+  "vertices": 1512,
+  "world_bounds": [
+   [
+    -1022.1624510869631,
+    36.54973237193166,
+    -169.7626741283217
+   ],
+   [
+    -979.6906359777101,
+    41.43505762494146,
+    -116.76465586355118
+   ]
+  ]
+ },
+ "scale": 1,
+ "shared_pole_min": {
+  "solid": 29.063747438156906,
+  "visual": 19.885356713613984
+ },
+ "solid": {
+  "degenerate": 0,
+  "min_corner_cos": 0.9999999650399009,
+  "min_face_mean_cos": 0.9999999650399009,
+  "nodes": 22,
+  "opposed": 0,
+  "sha256": "bbde9b37d813cf7b9022fbb1e4d2efa04de3c1f7e091e2b99881f26a5e5c24d7",
+  "triangles": 804,
+  "vertices": 1584,
+  "world_bounds": [
+   [
+    -1022.1624510869631,
+    36.54973237193166,
+    -169.7626741283217
+   ],
+   [
+    -979.6906359777101,
+    41.43505762494146,
+    -116.76465586355118
+   ]
+  ]
+ },
+ "status": "conditional",
+ "terrain": {
+  "deepest_xyz": [
+   -1019.457882224048,
+   36.89641314721643,
+   -131.71173266103654
+  ],
+  "drape_lift": [
+   0.003999909381242617,
+   0.004000055550825721
+  ],
+  "exact_delta_y": -1.6357694221369456e-07,
+  "exact_eye_y": 38.719008,
+  "eye": [
+   -1000.8181197413246,
+   38.719008163576945,
+   -108.52509117244756
+  ],
+  "eye_above_walk": 1.720000163576941,
+  "max_ground_walk_delta": 5.042113713216168e-07,
+  "min_solid_minus_walk": -0.611270696113202,
+  "origin_above_walk": 1.6357670773459176e-07,
+  "owner_xz": [
+   -997.8028652225,
+   -127.57213644750001
+  ],
+  "proposed_correction": null,
+  "samples": 709,
+  "solid": {
+   "axis_gap_after_half_width": 7.417641489142824,
+   "cell_margin": 36.23732587167831,
+   "road_gap": 7.417642780728411,
+   "road_pair_xz": [
+    [
+     -993.0860918149599,
+     -116.76465586355118
+    ],
+    [
+     -995.2222407178806,
+     -109.66125581237549
+    ]
+   ],
+   "shoulder_gap": 6.767641613643114,
+   "shoulder_overlap_m2": {},
+   "way": 132733471,
+   "width": 7.5
+  },
+  "target": [
+   -1001.521931096308,
+   39.11900816357671,
+   -124.4437374583789
+  ],
+  "terrain_origin": [
+   -919.0,
+   37.0,
+   -56.0
+  ],
+  "visual": {
+   "axis_gap_after_half_width": 0.6105575605852609,
+   "cell_margin": 36.20652600595565,
+   "road_gap": 0.61055829390618,
+   "road_pair_xz": [
+    [
+     -1013.3243506536135,
+     -115.74253061941056
+    ],
+    [
+     -1013.5001807605125,
+     -115.15783821842909
+    ]
+   ],
+   "shoulder_gap": 0.0,
+   "shoulder_overlap_m2": {
+    "60 Approach EST": 0.0733752417742215,
+    "60 Front strip EST": 2.05666547954082e-07
+   },
+   "way": 132733471,
+   "width": 7.5
+  },
+  "walk_origin": [
+   -1219.0,
+   35.0,
+   -356.0
+  ],
+  "walk_y": 36.999008
+ },
+ "visual": {
+  "degenerate": 0,
+  "leaf_masks": [
+   "65 Needle",
+   "65 Shoot",
+   "65 Tuft"
+  ],
+  "matched_maps": 38,
+  "min_corner_cos": 0.8310830187258333,
+  "min_face_mean_cos": 0.8863029423697725,
+  "min_uv_double_area": 1.130669488702551e-06,
+  "nodes": 159,
+  "opposed": 0,
+  "sha256": "63a3a904534c13fd3027ad067be569c70b52422b37dedd1c226ed613978848cc",
+  "triangles": 90064,
+  "vertices": 211771,
+  "world_bounds": [
+   [
+    -1022.7758925542482,
+    36.4539323893839,
+    -169.79347399404435
+   ],
+   [
+    -979.6292002782473,
+    44.03000830090581,
+    -112.10092714956193
+   ]
+  ]
+ },
+ "yaw": 0
+}

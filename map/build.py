@@ -53,6 +53,12 @@ if args.from_dir:
         need(b[:4]==b'RIFF' and b[8:12]==b'WEBP',k)
         pics[k]='data:image/webp;base64,'+base64.b64encode(b).decode()
     html=replace(html,'assets',json.dumps(pics))
+# Keep the live dashboard editable outside the generated, offline HTML.
+for name,marker in [('view.html','<!-- {} -->'),('app.js','/* {} */'),('style.css','/* {} */')]:
+    start,end=[marker.format(tag+' '+name) for tag in ('BEGIN','END')]
+    need(html.count(start)==html.count(end)==1,name)
+    a,b=html.index(start)+len(start),html.index(end)
+    html=html[:a]+'\n'+take(root/'map/live'/name)+html[b:]
 for ident,file in [('atlas','atlas'),('seed','progress')]:
     html=replace(html,ident,raw(root/'map'/(file+'.json')))
 atlas,seed,data=(json.loads(replace(html,k)) for k in ('atlas','seed','data'))
@@ -61,6 +67,17 @@ def csvdata(name):
         return list(csv.reader(f))[1:]
 for tbl in ('sectors','seams','junctions'):
     data[tbl]=csvdata(tbl)
+manifest=json.loads(take(root/'Assets/StreamingAssets/quarters/q01_override.json'))
+with (root/'tools/Q01/plants.csv').open(encoding='utf8',newline='') as stream:
+    plants=list(csv.reader(stream))[1:]
+need(sum(p[0]=='tree' for p in plants)==manifest['illustrative_trees'],'Tree count')
+need(len({tuple(p[:3]) for p in plants})==len(plants),'Duplicate plant keys')
+for kind,x,z,y,size in plants:
+    need(kind in ('tree','bush') and -1369<=float(x)<-1069 and -506<=float(z)<-206 and float(size)>0,'Plant location')
+data['plants']=plants
+data['houses']=[[way,name,x,z] for way,sector,name,_,_,x,z,*rest in csvdata('buildings')
+                if int(way) in manifest['house_ids']]
+need(len(data['houses'])==len(set(manifest['house_ids']))==atlas['facts']['buildings'],'Q01 inventory')
 html=replace(html,'data',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
 checks=atlas['facts']
 project_version=take(root/'ProjectSettings/ProjectVersion.txt').splitlines()[0].removeprefix('m_EditorVersion: ')
@@ -123,13 +140,14 @@ for i,q,p,s,t,desc,r in atlas['tasks']:
 plan+='## Journal\n\n'
 for i,d,q,t,desc,r in atlas['events']:
     plan+=f"### {i} · {q} · {d} · {t}\n\n{desc} [Materials]({ref(r)})\n\n"
+idea_labels={"Идеи": "Ideas", "Хотелки": "Wishes", "Ограничения": "Constraints", "Референсы": "References", "Рассмотреть": "Consider", "Оставить": "Keep", "Отложить": "Defer", "Убрать": "Remove"}
 ideas=header('Design')+'Owner decisions are separate from hypotheses and test results. P0 has the highest priority.\n'
 for k in dict.fromkeys(row[1] for row in atlas['ideas']):
-    ideas+='\n## '+k+'\n'
+    ideas+=f'\n<a id="{k.lower()}"></a>\n\n## {idea_labels[k]}\n'
     for i,kind,p,s,t,desc,r in atlas['ideas']:
         if kind==k:
             source=f"[Source]({ref(r)})" if r.startswith(('docs/','https://')) else r
-            ideas+=f"\n### {i} · {t}\n\n{p} · {s} · {source}\n\n{desc}\n"
+            ideas+=f"\n### {i} · {t}\n\n{p} · {idea_labels[s]} · {source}\n\n{desc}\n"
 web=header('Pages to check locally')+'[Agent task](LOCAL_AGENT.md) · [Source log](Q01/SOURCES.md)\n\nNo entry below proves an image exists. Keep each ID until closure.\n'
 for i,q,p,t,url,err,w in atlas['blocked']:
     need(i in atlas['attempts'],i)

@@ -1,0 +1,8 @@
+sector,feature,osm,X,Z,u,v,image_minus_X,image_minus_Z,distance
+B2,9 January x Rabochaya,132737931,-1246.39,-669.07,443,541,-2.037,0.723,2.161
+B2,Zebra midpoint,135291612,-1243.46,-678.47,447,518,-3.588,2.198,4.208
+A3,Kalinina passage x Rabochaya,128971244,-1275.51,-570.3,350,838,-4.966,4.295,6.566
+C3,Kalinina passage x Narodnaya,128971244,-1129.47,-525.45,779,954,-3.165,-0.582,3.218
+C2,9 January x Narodnaya,93323493,-1098.68,-627.21,869,666,-2.939,1.936,3.519
+C2,9 January x garage access,129286275,-1136.11,-638.16,787,640,6.232,3.927,7.366
+B2,9 January x courtyard access,205086717,-1196.38,-654.78,586,583,-2.766,0.906,2.911

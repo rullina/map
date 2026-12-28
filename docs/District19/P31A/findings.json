@@ -1,0 +1,914 @@
+{
+ "base": "308c627be6149702612258d82ec5e3fb83acad2b",
+ "clearance": {
+  "P31": {
+   "collision": {
+    "hull_gap_m": 1.0654294315403767
+   },
+   "common_mask_faces": 0,
+   "glb": {
+    "hull_gap_m": 0.9079065884746119
+   }
+  },
+  "P33": {
+   "collision": {
+    "hull_gap_m": 0.17874917369601084
+   },
+   "common_mask_faces": 0,
+   "glb": {
+    "hull_gap_m": 0,
+    "triangle_projection_gap_m": 0.058507880982348597
+   }
+  },
+  "Q01": {
+   "collision": {
+    "hull_gap_m": 18.720364002475872
+   },
+   "common_mask_faces": 0,
+   "glb": {
+    "hull_gap_m": 9.055676147850363
+   }
+  },
+  "Q01P": {
+   "collision": {
+    "hull_gap_m": 18.999378264780415
+   },
+   "common_mask_faces": 0,
+   "glb": {
+    "hull_gap_m": 13.71969908180723
+   }
+  },
+  "collision": {
+   "min_axis_less_half_width_m": 6.894795964696508,
+   "retained_posts": {
+    "east": {
+     "center_xyz": [
+      -1095.7433146158853,
+      35.631902016162854,
+      -268.96564661661785
+     ],
+     "nearest_fence_xz_m": 0.024435336182248496
+    },
+    "west": {
+     "center_xyz": [
+      -1124.771295674642,
+      36.15679998493193,
+      -277.68884658813477
+     ],
+     "nearest_fence_xz_m": 0.02764673799951937
+    }
+   },
+   "surface_hull_clearance_m": {
+    "gravel_road": 6.8947959913996595,
+    "road_shoulder": 6.244795235121352,
+    "road_worn": 8.744793689175385
+   },
+   "way": 46033690
+  },
+  "glb": {
+   "min_axis_less_half_width_m": 1.7267219943046106,
+   "retained_posts": {
+    "east": {
+     "center_xyz": [
+      -1095.7433146158853,
+      35.631902016162854,
+      -268.96564661661785
+     ],
+     "nearest_fence_xz_m": 0.02557813043480853
+    },
+    "west": {
+     "center_xyz": [
+      -1124.771295674642,
+      36.15679998493193,
+      -277.68884658813477
+     ],
+     "nearest_fence_xz_m": 0.026514848335542903
+    }
+   },
+   "surface_hull_clearance_m": {
+    "gravel_road": 1.726721180328051,
+    "road_shoulder": 1.076722144823919,
+    "road_worn": 3.5767214502128346
+   },
+   "way": 46033690
+  }
+ },
+ "collision": {
+  "bounds_xyz": [
+   [
+    -1124.7163820266724,
+    34.1599999666214,
+    -296.8979584503174
+   ],
+   [
+    -1095.8037099838257,
+    41.90999984741211,
+    -268.9151016998291
+   ]
+  ],
+  "embedded_images": 0,
+  "materials": 1,
+  "min_area_m2": 0.00047697580600924994,
+  "min_corner_normal_dot": 0.99999997126918,
+  "min_group_volume_m3": 0.19070577095756627,
+  "min_uv_det": 0.0002699031248312166,
+  "nodes": 9,
+  "positive_volume_groups": 9,
+  "triangles": 960,
+  "tvd1_sha256": "e1e1b4f6b599860d6465670085953f63161ae13c80cc05fbc88a5236b9bf179a",
+  "vertices": 1710
+ },
+ "context": {
+  "q01_only_sightlines": {
+   "east1": {
+    "before_p31a": [
+     [
+      61.918627474923255,
+      "q01_g3_ne_row.bytes/glass_s1",
+      [
+       -1088.4136005151477,
+       37.43046281386834,
+       -269.3163700097363
+      ]
+     ],
+     [
+      62.04938545135868,
+      "q01_g3_ne_row.bytes/wall_brick_red",
+      [
+       -1088.5100425469766,
+       37.42845179906907,
+       -269.40464536709993
+      ]
+     ]
+    ],
+    "model16_33": {
+     "structure": [
+      58.92115578392745,
+      "P33 H03 B street cladding",
+      [
+       -1086.2027811975813,
+       37.47656294554124,
+       -267.29276202861536
+      ]
+     ]
+    },
+    "nearest_p31a": [
+     82.17483169210934,
+     "H03 East return | 1",
+     [
+      -1103.3537941851828,
+      37.11892903544747,
+      -282.99143377906086
+     ]
+    ],
+    "proxy_33": {
+     "structure": [
+      61.918627474923255,
+      "glass_s1",
+      [
+       -1088.4136005151477,
+       37.43046281386834,
+       -269.3163700097363
+      ]
+     ]
+    },
+    "s3_p33_control": {
+     "blocked_by_p33": false,
+     "hit_xyz": [
+      -1103.3493686283166,
+      37.1181197391822,
+      -283.00750051063017
+     ],
+     "start_xyz": [
+      -1048.341925242051,
+      39.32179,
+      -209.08026760743076
+     ]
+    },
+    "start_xyz": [
+     -1042.744813,
+     38.382751,
+     -227.514798
+    ],
+    "target_xyz": [
+     -1103.3024340472564,
+     37.12,
+     -282.94442279802155
+    ]
+   },
+   "east2": {
+    "before_p31a": [],
+    "model16_33": {
+     "leaves": [
+      53.168876019889176,
+      "P33 V1 leaves folded blades",
+      [
+       -1083.0752576942377,
+       37.55223073267167,
+       -262.15140932485303
+      ]
+     ],
+     "structure": [
+      63.41789736397377,
+      "P33 H03 W street cladding",
+      [
+       -1090.8494974267655,
+       37.392136696766926,
+       -268.828085518316
+      ]
+     ]
+    },
+    "nearest_p31a": [
+     80.90831245847814,
+     "H03 East return | 2",
+     [
+      -1104.116586585925,
+      37.11892903643313,
+      -280.2221332185547
+     ]
+    ],
+    "proxy_33": {},
+    "s3_p33_control": {
+     "blocked_by_p33": false,
+     "hit_xyz": [
+      -1104.112165499416,
+      37.118119740578486,
+      -280.23818376209374
+     ],
+     "start_xyz": [
+      -1048.341925242051,
+      39.32179,
+      -209.08026760743076
+     ]
+    },
+    "start_xyz": [
+     -1042.744813,
+     38.382751,
+     -227.514798
+    ],
+    "target_xyz": [
+     -1104.0645801044434,
+     37.12,
+     -280.17746898786964
+    ]
+   },
+   "east3": {
+    "before_p31a": [],
+    "model16_33": {
+     "leaves": [
+      55.208651714063016,
+      "P33 V1 leaves folded blades",
+      [
+       -1085.4129001236067,
+       37.511524737045384,
+       -262.5386545851301
+      ]
+     ]
+    },
+    "nearest_p31a": [
+     80.08701010462666,
+     "H03 East return | 3",
+     [
+      -1104.640175746976,
+      37.11892903807208,
+      -278.32125440041614
+     ]
+    ],
+    "proxy_33": {},
+    "s3_p33_control": {
+     "blocked_by_p33": false,
+     "hit_xyz": [
+      -1104.6357578421653,
+      37.11811973895587,
+      -278.3372939516471
+     ],
+     "start_xyz": [
+      -1048.341925242051,
+      39.32179,
+      -209.08026760743076
+     ]
+    },
+    "start_xyz": [
+     -1042.744813,
+     38.382751,
+     -227.514798
+    ],
+    "target_xyz": [
+     -1104.5877256558924,
+     37.12,
+     -278.27820104152846
+    ]
+   },
+   "placement": {
+    "before_p31a": [],
+    "model16_33": {},
+    "nearest_p31a": [
+     15.30106578458943,
+     "H02 South street | render",
+     [
+      -1113.2156415261563,
+      37.46985588889677,
+      -278.45577251060575
+     ]
+    ],
+    "proxy_33": {},
+    "start_xyz": [
+     -1117.6855,
+     37.0741,
+     -263.8275
+    ],
+    "target_xyz": [
+     -1112.4234,
+     37.54,
+     -281.0485
+    ]
+   },
+   "south": {
+    "before_p31a": [],
+    "model16_33": {},
+    "nearest_p31a": [
+     83.61456006590315,
+     "H02 South street | render",
+     [
+      -1109.7590807482886,
+      37.11999999828368,
+      -277.5036770940833
+     ]
+    ],
+    "proxy_33": {},
+    "s3_p33_control": {
+     "blocked_by_p33": false,
+     "hit_xyz": [
+      -1109.7590807083052,
+      37.11999999816802,
+      -277.50367708307004
+     ],
+     "start_xyz": [
+      -1048.341925242051,
+      39.32179,
+      -209.08026760743076
+     ]
+    },
+    "start_xyz": [
+     -1042.744813,
+     38.382751,
+     -227.514798
+    ],
+    "target_xyz": [
+     -1109.7590806572036,
+     37.12,
+     -277.5036770261391
+    ]
+   }
+  },
+  "retained_hull_candidates": {
+   "q01_static_details.bytes/fence_grey": {
+    "hull_faces": 6,
+    "projected_overlap": {}
+   },
+   "q01_static_details.bytes/metal_fence_dark": {
+    "hull_faces": 10,
+    "projected_overlap": {}
+   },
+   "q01_vegetation.bytes/bark_trunk": {
+    "hull_faces": 19,
+    "projected_overlap": {}
+   },
+   "q01_vegetation.bytes/bush_green": {
+    "hull_faces": 26,
+    "projected_overlap": {
+     "Y06 Grass limits": {
+      "faces": 9,
+      "line": 303,
+      "owner": "P31"
+     }
+    }
+   },
+   "q01_vegetation.bytes/foliage_green": {
+    "hull_faces": 77,
+    "projected_overlap": {
+     "G01 North open cultivation": {
+      "faces": 42,
+      "line": 247,
+      "owner": "P33"
+     },
+     "Y06 Grass limits": {
+      "faces": 43,
+      "line": 247,
+      "owner": "P33"
+     }
+    }
+   }
+  }
+ },
+ "epoch": "2024-09",
+ "feature": "274846130",
+ "glb": {
+  "bounds_xyz": [
+   [
+    -1125.8364124298096,
+    33.94344425201416,
+    -320.5451695251465
+   ],
+   [
+    -1094.4748935699463,
+    42.032999992370605,
+    -264.69176071166993
+   ]
+  ],
+  "embedded_images": 44,
+  "materials": 22,
+  "min_area_m2": 3.99370907930702e-06,
+  "min_corner_normal_dot": 0.9999991019494802,
+  "min_group_volume_m3": 0.09651797182147992,
+  "min_uv_det": 5.49956035911237e-06,
+  "nodes": 42,
+  "positive_volume_groups": 29,
+  "triangles": 135671,
+  "tvd1_sha256": "582b9cc9db6e6206fd99aeb6b93f555f2ff9601ad9e9788e11404bda0500ea4a",
+  "vertices": 336219
+ },
+ "owner_accepted": false,
+ "plate_center_xz": [
+  -1108.68,
+  -279.365
+ ],
+ "rays": {
+  "cover": {
+   "collision_xyz": [
+    -1105.944943606703,
+    35.55756813333046,
+    -293.2713122858112
+   ],
+   "direction": [
+    0.2655561174868088,
+    -0.0,
+    -0.9640954042341101
+   ],
+   "length_m": 1.16,
+   "start_xyz": [
+    -1106.0868493911698,
+    35.55756813333046,
+    -292.75612658444817
+   ],
+   "visual_xyz": [
+    -1105.944943606703,
+    35.55756813333046,
+    -293.2713122858112
+   ]
+  },
+  "east": {
+   "collision_xyz": [
+    -1103.6689015516147,
+    35.81271936355175,
+    -281.6139711573186
+   ],
+   "direction": [
+    -0.9640954042341101,
+    -0.0,
+    -0.2655561174868088
+   ],
+   "length_m": 1.16,
+   "start_xyz": [
+    -1103.1097261549323,
+    35.81271936355175,
+    -281.45994859203614
+   ],
+   "visual_xyz": [
+    -1103.668901610268,
+    35.81271936355175,
+    -281.61397117347434
+   ]
+  },
+  "fence": {
+   "collision_xyz": [
+    -1108.8573893339008,
+    36.06791771523923,
+    -272.831656848604
+   ],
+   "direction": [
+    0.2655561174868088,
+    -0.0,
+    -0.9640954042341101
+   ],
+   "gap": "board spacing with continuous closed collider",
+   "length_m": 1.16,
+   "minus_board": {
+    "hit_xyz": [
+     -1108.890670193941,
+     36.06791771523923,
+     -272.8614587445694
+    ],
+    "start_xyz": [
+     -1109.0349676522499,
+     36.06791771523923,
+     -272.3375901260839
+    ]
+   },
+   "plus_board": {
+    "hit_xyz": [
+     -1108.814495862613,
+     36.06791771523923,
+     -272.8367533176776
+    ],
+    "start_xyz": [
+     -1108.957840019911,
+     36.06791771523923,
+     -272.316345636685
+    ]
+   },
+   "start_xyz": [
+    -1108.9964038360804,
+    36.06791771523923,
+    -272.32696788138446
+   ],
+   "visual_xyz": null
+  },
+  "left_leaf": {
+   "collision_xyz": [
+    -1122.8616152587124,
+    36.66724880369836,
+    -277.0439120834644
+   ],
+   "direction": [
+    0.2655561174868088,
+    -0.0,
+    -0.9640954042341101
+   ],
+   "gap": "board spacing with continuous closed collider",
+   "length_m": 1.16,
+   "minus_board": {
+    "hit_xyz": [
+     -1122.894949938431,
+     36.66724880369836,
+     -277.0735185883203
+    ],
+    "start_xyz": [
+     -1123.0391935899115,
+     36.66724880369836,
+     -276.5498453142928
+    ]
+   },
+   "plus_board": {
+    "hit_xyz": [
+     -1122.8187034225862,
+     36.66724880369836,
+     -277.0490752256642
+    ],
+    "start_xyz": [
+     -1122.9620659575726,
+     36.66724880369836,
+     -276.5286008248939
+    ]
+   },
+   "start_xyz": [
+    -1123.000629773742,
+    36.66724880369836,
+    -276.53922306959333
+   ],
+   "visual_xyz": null
+  },
+  "rear": {
+   "collision_xyz": [
+    -1106.3609333306815,
+    35.94551239815673,
+    -286.3384884498547
+   ],
+   "direction": [
+    -0.2655561174868088,
+    0.0,
+    0.9640954042341101
+   ],
+   "length_m": 1.16,
+   "start_xyz": [
+    -1106.2069107563975,
+    35.94551239815673,
+    -286.8976638792175
+   ],
+   "visual_xyz": [
+    -1106.360933309578,
+    35.94551239815673,
+    -286.3384885264705
+   ]
+  },
+  "right_leaf": {
+   "collision_xyz": [
+    -1121.0703770357052,
+    36.67036216478982,
+    -276.505135335769
+   ],
+   "direction": [
+    0.2655561174868088,
+    -0.0,
+    -0.9640954042341101
+   ],
+   "length_m": 1.16,
+   "start_xyz": [
+    -1121.2093915724133,
+    36.67036216478982,
+    -276.0004462431945
+   ],
+   "visual_xyz": [
+    -1121.0652301015405,
+    36.67036216478982,
+    -276.5238211624074
+   ]
+  },
+  "street": {
+   "collision_xyz": [
+    -1109.7590806296555,
+    36.11313682831958,
+    -277.5036771261521
+   ],
+   "direction": [
+    0.2655561174868088,
+    -0.0,
+    -0.9640954042341101
+   ],
+   "length_m": 1.16,
+   "start_xyz": [
+    -1109.913103205346,
+    36.11313682831958,
+    -276.9445016916833
+   ],
+   "visual_xyz": [
+    -1109.7590806462317,
+    36.11313682831958,
+    -277.50367706597217
+   ]
+  },
+  "west": {
+   "collision_xyz": [
+    -1114.206287076024,
+    36.332509427485476,
+    -283.1991536834586
+   ],
+   "direction": [
+    0.9640954042341101,
+    0.0,
+    0.2655561174868088
+   ],
+   "length_m": 1.16,
+   "start_xyz": [
+    -1114.765462469849,
+    36.332509427485476,
+    -283.3531762479539
+   ],
+   "visual_xyz": [
+    -1114.2062870819645,
+    36.332509427485476,
+    -283.19915368509487
+   ]
+  },
+  "wicket": {
+   "collision_xyz": [
+    -1117.210115054006,
+    36.479942469621434,
+    -275.3440279690014
+   ],
+   "direction": [
+    0.2655561174868088,
+    -0.0,
+    -0.9640954042341101
+   ],
+   "length_m": 1.16,
+   "start_xyz": [
+    -1117.3491295663412,
+    36.479942469621434,
+    -274.8393389649126
+   ],
+   "visual_xyz": [
+    -1117.204996902739,
+    36.479942469621434,
+    -275.3626092999889
+   ]
+  },
+  "wing": {
+   "collision_xyz": [
+    -1118.1510404974904,
+    36.52748990978405,
+    -279.835952747458
+   ],
+   "direction": [
+    0.2655561174868088,
+    -0.0,
+    -0.9640954042341101
+   ],
+   "length_m": 1.16,
+   "start_xyz": [
+    -1118.3130297373998,
+    36.52748990978405,
+    -279.247854520951
+   ],
+   "visual_xyz": [
+    -1118.1633888670835,
+    36.52748990978405,
+    -279.7911222743844
+   ]
+  }
+ },
+ "sha256": {
+  "Base/Assets/Scripts/Tavda/TavdaParcels.cs": "52fb373ae742a201b807c3d79831cc9813f494d119fdcc69c8870a1229893ea9",
+  "Base/Assets/Scripts/Tavda/TavdaQuarterMesh.cs": "ba9bb5128ed615e6e5b9454be564ad79d83e38734b4e9e1212552d6e0a182baa",
+  "Base/Assets/Scripts/Tavda/TavdaStudies.cs": "34f4b2ca31562e7648b9db3d3d6ad541090e7fb3a29eefeec6d8252870ad394b",
+  "Base/Assets/Scripts/Tavda/TavdaWorldBootstrap.cs": "6ce824efd15f4f35cd0613984d2750eb0671fee839c0894fed19a4f56277a3bf",
+  "Base/Assets/StreamingAssets/quarters/district.json": "c168d987059ead2cc535713d340ab5ae0eec3892b2b63180f1745b42a09eaca5",
+  "Base/Assets/StreamingAssets/quarters/q01_floor_1.bytes": "54ede66a4ed65e30a5f21ae5cadb9c4c4629e0fd7088084430c6eb4c5cdc9ac8",
+  "Base/Assets/StreamingAssets/quarters/q01_floor_2.bytes": "9e10b322ea7c00de121536fbc7f47d4d399a87233d01794e744e33c6c66ba1f7",
+  "Base/Assets/StreamingAssets/quarters/q01_g1_school1.bytes": "a356af2eba094cf1a60f97904d9d71dc6ea3c87c843e61457aa6f9551ba003a8",
+  "Base/Assets/StreamingAssets/quarters/q01_g2_nw_row.bytes": "6de0a2bbe632d75008b48fedec8410218ec55fa8b3cf69d44206d1c7bbb4ccff",
+  "Base/Assets/StreamingAssets/quarters/q01_g3_ne_row.bytes": "858c566f60a209442d7d4a05871b8ac93dfaafe6a4fb93e768ef3d93bf8987c0",
+  "Base/Assets/StreamingAssets/quarters/q01_g4_east_row.bytes": "9000bb22d765be4fa6b453a2012730ee70b7a4799567dd8a571106a2ae88cc35",
+  "Base/Assets/StreamingAssets/quarters/q01_g5_sw_row.bytes": "6ed5bdbde415a3ca8fafe593dc8b86d3bcc7902ae0bc42ce3a4370633db8e9c9",
+  "Base/Assets/StreamingAssets/quarters/q01_ground.bytes": "1f8cf889e23145a611b9f854ef207fd1d3a3878f99156c03fa82f334e53fa26a",
+  "Base/Assets/StreamingAssets/quarters/q01_optional.bytes": "33ed737bb6f4ef269d7d4180be6e3179e9a4c0ed443843031d74d5c707a9066c",
+  "Base/Assets/StreamingAssets/quarters/q01_override.json": "a14722b5acf443df0b8a00ebd534e3036b33cce5905e39e8a20c6bb858257043",
+  "Base/Assets/StreamingAssets/quarters/q01_roads_seams_nw.bytes": "f26f8e2dda3f4dd33570c814e5e2a0cdc6f71e9d07d0b35fca6087838dd8c08c",
+  "Base/Assets/StreamingAssets/quarters/q01_static_details.bytes": "a3234c146b875af37c3f23a5a8abd1145673b4a7227a9499f2a55392341b3c98",
+  "Base/Assets/StreamingAssets/quarters/q01_vegetation.bytes": "b5ea636f6536c291261f0884c2c3dec88a9ba99c4e9ee2247c5e976233ade508",
+  "Base/tools/District15/common.py": "3fa5c449742aeccb05a9f0cb2ac30d114215a36b2db3e3f4af199c52cf4ebce9",
+  "Base/tools/District15/geometry.py": "11c5827f33d50cb9c5bd86e7eae2ccb9b59fa6b86b94d39d240b0c1109132dde",
+  "Base/tools/District15/probe.py": "8d71d78b259bad21d6f52f38b37b82012a6524eec6c82755a5a6a45802d80735",
+  "Base/tools/District16/parcels.py": "99836941ff2a49c78bd056247e68790fc01c4eaeff28b668e95610066b8ab997",
+  "Base/tools/Q01/plants.csv": "44dd67137112860a7f5c8b7bac225d55f3851d76fadb8c99c60d830e0aa0283e",
+  "Base/tools/Q01/source.json": "16f380f25b993f7de0d643f7992377037de09b0d16217b3526d407f5ed5ae9e6",
+  "Model16/P31/P31-274846129-solid.glb": "1e7b6a693627f19a7d71fbf891fcaedc68cd7480399099f5235aa0e285b26d3c",
+  "Model16/P31/P31-274846129.glb": "1eb4219ec6c03be109a27ff7239c00c4891845ff38e3e03976cc3813237cab20",
+  "Model16/P31/placement.json": "c23bc8db392fa255070f7a100a327d4ece70ad81fefb2a3abdf826bbff86803d",
+  "Model16/P31/suppression.json": "2ed86021281404c4b4a4031330a76574b798f2052190395b2ac621c48ea0e48a",
+  "Model16/P31A/P31A-274846130-solid.glb": "6dbc003bab50cacbd14f7ba57b19ae979c50becdfb6c75718b819b4f382870aa",
+  "Model16/P31A/P31A-274846130.blend": "92a7d437f8b591004d8521bead2607de35e062a0fe23cd9bd0c4b272aebc5fef",
+  "Model16/P31A/P31A-274846130.glb": "39cc0c567aacbc5acefb62ee1007e0addec760e8c81766badb62d2769aec8fae",
+  "Model16/P31A/cameras.json": "35c269c818308be15d121bd2e739b256cb6dbda57668c65dd240675136ca92a7",
+  "Model16/P31A/comparison.jpg": "464bded96d38238be3ee64e843d86fcfdf5bcef3f279d7b4c39c9af34e6ab622",
+  "Model16/P31A/evidence.md": "fb0b56f2b3b311d8dfe36c5258fdbbe87cc693bace8e72e6dda4266a4ab33901",
+  "Model16/P31A/materials.json": "ef2e68df7b6f70508a19710c2c8f45450bb17fe89784618e4ad55336e66c3fd8",
+  "Model16/P31A/packed.json": "4a8cf6dceb1d3065f76a9316db24000e1cee8a4ef15ec60b66d63b04cb18ac58",
+  "Model16/P31A/placement.json": "618f0b4dc36ac2ee3187e28948bd01331be8db7811b5d1b7702212b52c9a370c",
+  "Model16/P31A/previews/cpu-rear.jpg": "559effec7d393f9680a8c92fab293d53b42dd98c2775c28de0c953ed1a7dbd49",
+  "Model16/P31A/previews/cpu-west.jpg": "e5c19776226f9d994c9f852baca2eb8cf91a2ee197a094dd2665ce8479007ed0",
+  "Model16/P31A/previews/cpu-zavodskaya.jpg": "642aeba6eb526f5f19d96863ed6d0e4bf73962804e353a6eee0fab3d0181c8a0",
+  "Model16/P31A/previews/kirova.png": "2ab364bac3590314a06153aa5add98ce174c64d162d7ebf7bd567bee8d0f753a",
+  "Model16/P31A/suppression.json": "f71b50be2e2c8af4434553adf01f66b12b786295c6240d023656344acabe0f52",
+  "Model16/P33/P33-274846134-solid.glb": "f6d95766fbe472af4ace08b9c34c4c9c9ce987e775f4ca9ed786fee79313aa50",
+  "Model16/P33/P33-274846134.glb": "9e1b36cb42b7dec4f7f2afae239d3c7e530560731dc407669d99ec90b076ed56",
+  "Model16/P33/placement.json": "78dd27db758031ccc65c9e800a8e430e77a67dcbebb93cc114c5fee7089cd0f7",
+  "Model16/P33/previews/context-panorama-S3.jpg": "6d6e531894e159d2195e8287256a88650d4194092e0fda55fbc6d7c96df37943",
+  "Model16/P33/previews/views.json": "f9401a44599a852cf11608ec352fc72c15e1543feabd360a96f832c1f144f9a6",
+  "Model16/P33/suppression.json": "0c4f769e06a48ec55ac41d990f2faaf0763b5a13738e4aa1d433ba0f54568970",
+  "Model16/Q01/Q01-274846178-solid.glb": "b6f84e0c26df39d2bb814ceace8c93376a9eb63e4f71f6b35e88075191ef4c7f",
+  "Model16/Q01/Q01-274846178.glb": "f1954595e23ab6722db5664f96c2af806042d3c846caf78ca1c82f0d7fb163fd",
+  "Model16/Q01/placement.json": "4c15f923ad4784a7ff52b5aee30b2c163705bd33f4da312a9cb2f4917ec45b1f",
+  "Model16/Q01/suppression.json": "c6013fd8f917057ec22af0a2dd0eb1340904adc8e1ddb437859593142d47da7f",
+  "Model16/Q01P/Q01P-274846184-solid.glb": "30f687261f65812724f4cec4d6edc22eb10c8077503fc1d0f5a2647c26f4cf8d",
+  "Model16/Q01P/Q01P-274846184.glb": "e922536d5dea0e8f6977d25d66a0069ce28a444c7e7741edd187a80e3fb34d60",
+  "Model16/Q01P/placement.json": "f1c739f75c864d912559f4e6ddb38a3e3ec54c6e57fcb6c732e43ef1a5d632a0",
+  "Model16/Q01P/suppression.json": "2ac651fb620f755be4888545d6a227e74427fadcc1ded9c7818bf77630efe3b5"
+ },
+ "terrain": {
+  "cameras": {
+   "east": {
+    "delta_to_1_72_m": -7.281838733774748e-06,
+    "eye_1_72_xyz": [
+     -1090.543591,
+     36.73504271816127,
+     -262.574874
+    ],
+    "height_m": 1.7200072818387326,
+    "original_xyz": [
+     -1090.543591,
+     36.73505,
+     -262.574874
+    ],
+    "walk_y": 35.01504271816127
+   },
+   "front": {
+    "delta_to_1_72_m": 4.919613303400183e-07,
+    "eye_1_72_xyz": [
+     -1117.685456,
+     37.07413049196133,
+     -263.827538
+    ],
+    "height_m": 1.7199995080386685,
+    "original_xyz": [
+     -1117.685456,
+     37.07413,
+     -263.827538
+    ],
+    "walk_y": 35.35413049196133
+   },
+   "placement": {
+    "delta_to_1_72_m": 3.266240120325392e-05,
+    "eye_1_72_xyz": [
+     -1117.6855,
+     37.074132662401205,
+     -263.8275
+    ],
+    "height_m": 1.7199673375987956,
+    "original_xyz": [
+     -1117.6855,
+     37.0741,
+     -263.8275
+    ],
+    "walk_y": 35.354132662401206
+   },
+   "rear": {
+    "delta_to_1_72_m": -6.436864765646533e-07,
+    "eye_1_72_xyz": [
+     -1092.021604,
+     35.808179356313524,
+     -302.397172
+    ],
+    "height_m": 1.7200006436864754,
+    "original_xyz": [
+     -1092.021604,
+     35.80818,
+     -302.397172
+    ],
+    "walk_y": 34.088179356313525
+   },
+   "west": {
+    "delta_to_1_72_m": 1.6093476773448856e-07,
+    "eye_1_72_xyz": [
+     -1135.688648,
+     37.493680160934765,
+     -271.898169
+    ],
+    "height_m": 1.7199998390652311,
+    "original_xyz": [
+     -1135.688648,
+     37.49368,
+     -271.898169
+    ],
+    "walk_y": 35.77368016093477
+   },
+   "zavodskaya": {
+    "delta_to_1_72_m": -0.7000001510013334,
+    "eye_1_72_xyz": [
+     -1042.744813,
+     37.682750848998666,
+     -227.514798
+    ],
+    "height_m": 2.4200001510013323,
+    "original_xyz": [
+     -1042.744813,
+     38.382751,
+     -227.514798
+    ],
+    "walk_y": 35.96275084899867
+   }
+  },
+  "foundation_corner_burial_m": {
+   "F04_solid": [
+    0.13904639985249645,
+    0.14694861466286113
+   ],
+   "F04_visible": [
+    0.13904639985249645,
+    0.14694861466286113
+   ],
+   "G03_solid": [
+    0.3509016967119294,
+    0.4968527211575804
+   ],
+   "G03_visible": [
+    0.3509016967119294,
+    0.4968527211575804
+   ],
+   "H01_solid": [
+    0.4509385780439601,
+    1.0804469947246673
+   ],
+   "H01_visible": [
+    0.4509385780439601,
+    1.0804469947246673
+   ],
+   "Y05_solid": [
+    0.3956627668944961,
+    0.9673185209046054
+   ],
+   "Y05_visible": [
+    0.3956627668944961,
+    0.9673185209046054
+   ]
+  },
+  "ground_patch_lift_m": [
+   0.01499508306532249,
+   0.015004034958103318
+  ],
+  "max_ground_walk_delta_m": 4.887580871582031e-06,
+  "samples": 8460,
+  "target_xyz": [
+   -1112.4234,
+   37.54,
+   -281.0485
+  ]
+ },
+ "unity_tested": false,
+ "world_xyz": [
+  -1109.0,
+  36.0,
+  -282.18
+ ],
+ "yaw": 0
+}

@@ -1,0 +1,11 @@
+{
+ "Q23": {
+  "placement": "6640c280b75cadee88168e5d0c0c144f3fcedcaba000c164bad6f6700aa17568",
+  "glb": "7f6518aa1efd7af324b2d0dacfc23d594bce1a420e67bd099e78cdf1cbe52057",
+  "collision": "f776e9199ee22bfedf91c4be955506ea51f55a415aa96bf014059f85370546c0",
+  "blend": "a95fdecc82da4acbab28ce4620d8d792662579a89361d11242291737e5b040f3",
+  "terrain": "bc94926b749bcb06a151ada63c7da3b3a61ddfe84da53a89e1be42db03884f5a",
+  "geometry_only": true,
+  "verticalFov": 56.79711436469377
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "file": "K57-verge.bytes",
+ "vertices": 12822,
+ "triangles": 9335,
+ "low": [
+  -12.54068660736084,
+  -0.4627079963684082,
+  5.359769344329834
+ ],
+ "high": [
+  1.4164133071899414,
+  0.81992506980896,
+  16.820934295654297
+ ],
+ "materials": [
+  {
+   "name": "K57 verge June study",
+   "indices": 16200,
+   "rough": 0.86,
+   "both": true,
+   "leaf": true,
+   "cutoff": 0.3,
+   "albedo": "K57-verge-grass.bytes"
+  },
+  {
+   "name": "K57 margin grit",
+   "indices": 11805,
+   "rough": 0.96
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "parent": 274846141,
+ "owner": "Q08",
+ "origin_world": [
+  -1371.83,
+  34,
+  -322.755
+ ],
+ "rotation_xyzw": [
+  0,
+  0,
+  0,
+  1
+ ],
+ "scale": [
+  1,
+  1,
+  1
+ ],
+ "local_unity": "(Blender X, Blender Z, -Blender Y)",
+ "drape_m": 0.012,
+ "colliders": false,
+ "pins": {
+  "q08_patches.bytes": "31a07c60624dc8638771c58dced90ae2854bb8953f6a47fea214076b906d7251",
+  "q08_yard.bytes": "49cbbdc6095565d7f050a1492372a8188bf51e40cd1e14bf08e72c431a6bae51",
+  "q08_ground.bytes": "dfe302632f7e4dc0f0345a7c865204190f60979f2c6c7ae48096ba39f14b8a98",
+  "q08_override.json": "25402fb2c31056350d693cf64e8273d4b19f5189c466ea1a7711351e4ca09100",
+  "Q08-274846141.blend": "53e1e0eb1522f0b8e1008c5ff7248803c00a0ec07dc79f15c487ed4bf366310e",
+  "trace.json": "c5d0d2c953c021be679d370e593795f35ac9ec011ee3aa2fc59efd573c1d741a",
+  "surface.py": "fe51e2616a468b2a061bb7ea67485701c430c056ade293dc7486aa2bd9612c21",
+  "source.json": "ef548af7b360ef0e01cb9eb5a397238092502f04fe27f5e9ecf70ae6c03c152b",
+  "model.py": "2cfe4c9c70ee8d8154d07c2678e3e50dbae468ab3e7e768e15d2d2f62878e0b4",
+  "evidence.md": "b07aa13cfae1eb82a917901009cbe22ccff081d1f133780577860b5b8d142e96"
+ },
+ "remove_material_groups": {
+  "q08_patches.bytes": [
+   "q08_center",
+   "q08_west",
+   "q08_rear",
+   "q08_east"
+  ],
+  "q08_yard.bytes": [
+   "q08_bed",
+   "q08_pale"
+  ]
+ },
+ "retain": [
+  "q08_access",
+  "q08_tread",
+  "q08_margin",
+  "q08_return",
+  "all other yard groups",
+  "house",
+  "ground"
+ ],
+ "variants": {
+  "A24": "2024 default candidate",
+  "GU": "undated alternative only",
+  "P14": "2014 diagnostic only, hide garden patches and strips. No terrain replacement."
+ },
+ "rule": "disable exact groups once before enabling one variant. Never import all variants together."
+}

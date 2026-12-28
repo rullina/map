@@ -1,0 +1,324 @@
+{
+  "inputs": {
+    "q07_ground.bytes": "5f4b4661372d4fff3c8383f4b63115bda18792a05cc486f56b95e9caa30aecea",
+    "q07_house.bytes": "625b90bd250bcc96368ac0ddbd4046a2b140489ea2dc2b3018cc41c7b5c39e25",
+    "q07_yard.bytes": "ca7956e8758a69527da650020f68b65c95d329f32a3aee7b49ed799ed967d44d",
+    "q07_details.bytes": "7ca7570cb735e5c9694e1d0da4b94985d3c86459028edc9b55a50b01ca134bb3",
+    "q07_override.json": "19f2d328d0be6a46bdf2e4cca4dec9d15b9f97e7feb9f3753ea0e708ec4b45d3"
+  },
+  "module": "q07_yard.bytes",
+  "origin_world": [
+    -1519,
+    28,
+    -656
+  ],
+  "index_format": "zero-based int32 LE indices relative to named material. byte_offset absolute. Use original array, never successive shortened offsets.",
+  "selectors": [
+    {
+      "id": "C00",
+      "node": "Y04_Crown_00__bark",
+      "material": "q07_bark",
+      "slot": 0,
+      "index_start": 0,
+      "index_count": 36,
+      "byte_offset": 618080,
+      "index_sha256": "15e4544087ac886e83ea2c6f84406b56b09370208d305b0ed3c2a2cae4bdf76b"
+    },
+    {
+      "id": "C01",
+      "node": "Y04_Crown_01__bark",
+      "material": "q07_bark",
+      "slot": 0,
+      "index_start": 36,
+      "index_count": 36,
+      "byte_offset": 618224,
+      "index_sha256": "c49eaacef31bdf1a0426b204ad700f24eca9f17654a04e0ca7945817dfe07c89"
+    },
+    {
+      "id": "C02",
+      "node": "Y04_Crown_02__bark",
+      "material": "q07_bark",
+      "slot": 0,
+      "index_start": 72,
+      "index_count": 36,
+      "byte_offset": 618368,
+      "index_sha256": "4ed95b227d7e294b28850c8d5bb9ae242ed00a5fe89af92b129985c8ced0d8bc"
+    },
+    {
+      "id": "C03",
+      "node": "Y04_Crown_03__bark",
+      "material": "q07_bark",
+      "slot": 0,
+      "index_start": 108,
+      "index_count": 36,
+      "byte_offset": 618512,
+      "index_sha256": "332771735c7d063d0f451f20553d0bb226e028ecef2935ac1c0dcc9cb48f666e"
+    },
+    {
+      "id": "C04",
+      "node": "Y04_Crown_04__bark",
+      "material": "q07_bark",
+      "slot": 0,
+      "index_start": 144,
+      "index_count": 36,
+      "byte_offset": 618656,
+      "index_sha256": "88dc5616cf9faddc017a9a84691ea3566fe060fd4bbada15a7a50474f1ca0977"
+    },
+    {
+      "id": "C05",
+      "node": "Y04_Crown_05__bark",
+      "material": "q07_bark",
+      "slot": 0,
+      "index_start": 180,
+      "index_count": 36,
+      "byte_offset": 618800,
+      "index_sha256": "4da990c12b800535e5c2085a010c1f1de002cd08c68e9436d286a50565703d41"
+    },
+    {
+      "id": "C06",
+      "node": "Y04_Crown_06__bark",
+      "material": "q07_bark",
+      "slot": 0,
+      "index_start": 216,
+      "index_count": 36,
+      "byte_offset": 618944,
+      "index_sha256": "eafb7745f57c0874dc737b083f06275a0d7c5bf53a6f3602f5abbc0090b21ced"
+    },
+    {
+      "id": "C00",
+      "node": "Y04_Crown_00__canopy",
+      "material": "q07_canopy",
+      "slot": 1,
+      "index_start": 0,
+      "index_count": 258,
+      "byte_offset": 619106,
+      "index_sha256": "7d2f4b3fa214763c2a1ee75ecc13d116a3a1765729f2736eb7722288b5076f26"
+    },
+    {
+      "id": "C01",
+      "node": "Y04_Crown_01__canopy",
+      "material": "q07_canopy",
+      "slot": 1,
+      "index_start": 258,
+      "index_count": 258,
+      "byte_offset": 620138,
+      "index_sha256": "db44a8690f35409127f57cae118ded9d04cbec93e0bec88f6b26b2473a226c58"
+    },
+    {
+      "id": "C02",
+      "node": "Y04_Crown_02__canopy",
+      "material": "q07_canopy",
+      "slot": 1,
+      "index_start": 516,
+      "index_count": 258,
+      "byte_offset": 621170,
+      "index_sha256": "a53c2ba736ba89faa7f09fd89b27d9a7fd3fc43261e5251d9eb3ce270167e067"
+    },
+    {
+      "id": "C03",
+      "node": "Y04_Crown_03__canopy",
+      "material": "q07_canopy",
+      "slot": 1,
+      "index_start": 774,
+      "index_count": 258,
+      "byte_offset": 622202,
+      "index_sha256": "b35826a11458c3a3a7f531dc08542e8b922c9664330fc1387c66ec12a1241d58"
+    },
+    {
+      "id": "C04",
+      "node": "Y04_Crown_04__canopy",
+      "material": "q07_canopy",
+      "slot": 1,
+      "index_start": 1032,
+      "index_count": 258,
+      "byte_offset": 623234,
+      "index_sha256": "1682c640b0ecf18f4d4fcb31c3eaa1d171784d8503f02695f1fa0a9fc2e2c067"
+    },
+    {
+      "id": "C05",
+      "node": "Y04_Crown_05__canopy",
+      "material": "q07_canopy",
+      "slot": 1,
+      "index_start": 1290,
+      "index_count": 258,
+      "byte_offset": 624266,
+      "index_sha256": "f46247eaf8a08a4ae2da2744f0d7a5a7508306b1b7acbebae7c8a73fad899900"
+    },
+    {
+      "id": "C06",
+      "node": "Y04_Crown_06__canopy",
+      "material": "q07_canopy",
+      "slot": 1,
+      "index_start": 1548,
+      "index_count": 258,
+      "byte_offset": 625298,
+      "index_sha256": "d844a062aa4562361c3a41dd3efbba991511575ed973a928b7befbfdc3c230a1"
+    },
+    {
+      "id": "C00",
+      "node": "Y04_Crown_00__leaves",
+      "material": "q07_leaves",
+      "slot": 3,
+      "index_start": 0,
+      "index_count": 516,
+      "byte_offset": 662364,
+      "index_sha256": "fc1195842e21d0e6728dbdf8b0a240a8c516cc84bf40e37fa78065bd95d98437"
+    },
+    {
+      "id": "C01",
+      "node": "Y04_Crown_01__leaves",
+      "material": "q07_leaves",
+      "slot": 3,
+      "index_start": 516,
+      "index_count": 516,
+      "byte_offset": 664428,
+      "index_sha256": "4b3da2b896636893131543c9399613076b81f7d78f2f0d6307425b98795dbd89"
+    },
+    {
+      "id": "C02",
+      "node": "Y04_Crown_02__leaves",
+      "material": "q07_leaves",
+      "slot": 3,
+      "index_start": 1032,
+      "index_count": 516,
+      "byte_offset": 666492,
+      "index_sha256": "04f71a66477871587722ff8bd182bfb64a6f00604654f76fa161524faed1a2a9"
+    },
+    {
+      "id": "C03",
+      "node": "Y04_Crown_03__leaves",
+      "material": "q07_leaves",
+      "slot": 3,
+      "index_start": 1548,
+      "index_count": 516,
+      "byte_offset": 668556,
+      "index_sha256": "1eadec9e7269457a2e82636552215f68eb0f41e2836e9b6e17a1d7bd8f671078"
+    },
+    {
+      "id": "C04",
+      "node": "Y04_Crown_04__leaves",
+      "material": "q07_leaves",
+      "slot": 3,
+      "index_start": 2064,
+      "index_count": 516,
+      "byte_offset": 670620,
+      "index_sha256": "ec7e18a24c79016fd609a997e723ba819a382fd43b8cce3afcbb3b1a22bfd6c8"
+    },
+    {
+      "id": "C05",
+      "node": "Y04_Crown_05__leaves",
+      "material": "q07_leaves",
+      "slot": 3,
+      "index_start": 2580,
+      "index_count": 516,
+      "byte_offset": 672684,
+      "index_sha256": "866fe1a2e9c0010e5d9e2f160d9a9b8fc2ba18f032c1de3e38d5727875962c50"
+    },
+    {
+      "id": "C06",
+      "node": "Y04_Crown_06__leaves",
+      "material": "q07_leaves",
+      "slot": 3,
+      "index_start": 3096,
+      "index_count": 516,
+      "byte_offset": 674748,
+      "index_sha256": "56de646eab56354f55006476fcb49477acb4d330b30e3b1f399a241758f9d1bf"
+    },
+    {
+      "id": "C00",
+      "node": "Y04_Crown_00__moss",
+      "material": "q07_moss",
+      "slot": 4,
+      "index_start": 0,
+      "index_count": 258,
+      "byte_offset": 676828,
+      "index_sha256": "a1a9a42d544000a7cc11c6ebf35a7e411568369e4d63adb1cf0e4f402dbc2eb8"
+    },
+    {
+      "id": "C01",
+      "node": "Y04_Crown_01__moss",
+      "material": "q07_moss",
+      "slot": 4,
+      "index_start": 258,
+      "index_count": 258,
+      "byte_offset": 677860,
+      "index_sha256": "306484f634572695043c029a7efdf970dc9cac7483bd2c89903407fa5603a843"
+    },
+    {
+      "id": "C02",
+      "node": "Y04_Crown_02__moss",
+      "material": "q07_moss",
+      "slot": 4,
+      "index_start": 516,
+      "index_count": 258,
+      "byte_offset": 678892,
+      "index_sha256": "cd37c63fd1dc2c9e9571fb7aa545682808680839f3034c657d7f7e5b54a867e4"
+    },
+    {
+      "id": "C03",
+      "node": "Y04_Crown_03__moss",
+      "material": "q07_moss",
+      "slot": 4,
+      "index_start": 774,
+      "index_count": 258,
+      "byte_offset": 679924,
+      "index_sha256": "4af5eaf0744462c126141519b0cf7b684123cd6d7224389f64a48e532916b7d6"
+    },
+    {
+      "id": "C04",
+      "node": "Y04_Crown_04__moss",
+      "material": "q07_moss",
+      "slot": 4,
+      "index_start": 1032,
+      "index_count": 258,
+      "byte_offset": 680956,
+      "index_sha256": "b402b6014a5e5b4b4002e0b94019e78dafbefe9a5897c1ec198ba7a43374b42d"
+    },
+    {
+      "id": "C05",
+      "node": "Y04_Crown_05__moss",
+      "material": "q07_moss",
+      "slot": 4,
+      "index_start": 1290,
+      "index_count": 258,
+      "byte_offset": 681988,
+      "index_sha256": "40c8e1c7981e6a4a0c0ece085246a9a86deb37f87323b67dc2deacfe05475e14"
+    },
+    {
+      "id": "C06",
+      "node": "Y04_Crown_06__moss",
+      "material": "q07_moss",
+      "slot": 4,
+      "index_start": 1548,
+      "index_count": 258,
+      "byte_offset": 683020,
+      "index_sha256": "53f4eeea2de5500be1f9217a462efe07ac5a2a2e1d4ac9c9c6a1fa661e2dc0b8"
+    }
+  ],
+  "dry_run_removed_retained": {
+    "C00,C01": [
+      712,
+      10108
+    ],
+    "C02,C03": [
+      712,
+      10108
+    ],
+    "C04": [
+      356,
+      10464
+    ],
+    "C05,C06": [
+      712,
+      10108
+    ],
+    "C00,C01,C02,C03,C04,C05,C06": [
+      2492,
+      8328
+    ],
+    "C00,C01,C02,C03,C04": [
+      1780,
+      9040
+    ]
+  }
+}

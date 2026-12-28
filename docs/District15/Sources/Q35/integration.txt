@@ -1,0 +1,13 @@
+Q15 q15_ground.bytes 2740
+Q16 q16_ground.bytes 2820
+Q34 q34_ground.bytes 2420
+Q35 q35_ground.bytes 3154
+Q36 q36_ground.bytes 1304
+Q15/Q16 300 m, 41 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q15/Q34 300 m, 50 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q16/Q35 300 m, 41 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q34/Q35 300 m, 48 knots, max height gap 0.0000 mm, differing material length 0.0000 mm
+Q35/Q36 300 m, 41 knots, max height gap 0.0002 mm, differing material length 0.0000 mm
+Ground triangles 12438
+Material names with unique RGB 9
+Geometry only. No Unity run.

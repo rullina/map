@@ -1,0 +1,754 @@
+{
+ "quarter_id": "Q06",
+ "state": "mixed-date preview only",
+ "source_clone_revision": "fadc35caf3f8cdfb2e1b5e29caba2465e8104ce8",
+ "input_sha256": {
+  "q06_buildings.bytes": "038da648acd0408b5891ac074a6a3aba4e6e9fc13bba7b605f2cb29db480eb61",
+  "q06_buildings.bytes.meta": "54c24481738a82c468fa18e2ea53f189464053786a227bb3ab874fa89c0dee54",
+  "q06_details.bytes": "fd6c522241c5925d2d29f343f0178f7a5e7c7aa2ade26ae6ed5692ab29bb1d60",
+  "q06_details.bytes.meta": "e58e1d700cd6cea2a29a5328dd83aaf619cd904dcf6e9c149f6839c21efca99e",
+  "q06_ground.bytes": "feb9a716ed8433bbb7069fa0714b391c2554cfe827a34c72854e362a24576800",
+  "q06_ground.bytes.meta": "d30843091329de90c58e4b4ea03e23123993a4866cfb0b49fb463bca524c7559",
+  "q06_optional.bytes": "30c619719629a2079aa750f9c8906dc63697ce2cf6ec1bc6425c2769a4c2d7bc",
+  "q06_optional.bytes.meta": "0c6489488b579f6b2b4543363d3d4e5c537494f949b96d380d084b1f5779f463",
+  "q06_override.json": "d2e77c8c01e6464e8f8ae145b2a3941c70f715265ace95fee98b46e74d2a0a24",
+  "q06_override.json.meta": "2c91dd448c089e061d7b1ead52a41d73c3bd3540696496116ac64827c538a502"
+ },
+ "prefab_zip": "Q06-prefabs-fadc35c.zip",
+ "prefab_sha256": "c794d860d53632ccba5abf7cdeff2bc3cd0efcbffae552f9a9045a26e4511051",
+ "overlay_sha256": {
+  "q06_buildings.bytes": "09496b6c3062290e6e34439a83670b4c1c9fdd5d18c4a129dcec57510ea38e48",
+  "q06_buildings.bytes.meta": "54c24481738a82c468fa18e2ea53f189464053786a227bb3ab874fa89c0dee54",
+  "q06_details.bytes": "dc03838106eb1684379d075a2ce63dc2ea961a63ffb5cbce4a041b673a95e8f8",
+  "q06_details.bytes.meta": "e58e1d700cd6cea2a29a5328dd83aaf619cd904dcf6e9c149f6839c21efca99e",
+  "q06_optional.bytes": "75ccdfa09de678ba0506886344c6f8b584247b66433ceb5aa5e26308cca36db9",
+  "q06_optional.bytes.meta": "0c6489488b579f6b2b4543363d3d4e5c537494f949b96d380d084b1f5779f463",
+  "q06_override.json": "7f35056e0809fc5823c5a2f927720b70b1744d0be6dbe3bfc01eb0e0f16519b3",
+  "q06_override.json.meta": "2c91dd448c089e061d7b1ead52a41d73c3bd3540696496116ac64827c538a502"
+ },
+ "module_origin_world": [
+  -1219,
+  28,
+  -656
+ ],
+ "bounds": {
+  "min_x": -1369,
+  "min_z": -806,
+  "max_x": -1069,
+  "max_z": -506
+ },
+ "house_ids": [
+  129126615,
+  129126619,
+  129126930,
+  129127032,
+  129286225,
+  129704235,
+  129704236,
+  129704237,
+  134742254,
+  135152560,
+  135152561,
+  243743668,
+  273447673,
+  274846123,
+  274846125,
+  274846137,
+  274846292,
+  274846293,
+  274900707,
+  274900708,
+  274900710,
+  274900712,
+  274900714,
+  274900716,
+  291269847
+ ],
+ "preview_ids": [
+  129126619,
+  129126930,
+  129127032,
+  129286225,
+  129704235,
+  129704237,
+  135152561,
+  274846123,
+  274846125,
+  274846137,
+  274846292,
+  274846293,
+  274900707,
+  274900708,
+  274900710,
+  274900712,
+  274900714,
+  274900716,
+  291269847
+ ],
+ "held_ids": [
+  129126615,
+  129704236,
+  134742254,
+  135152560,
+  243743668,
+  273447673
+ ],
+ "ground_replacement": false,
+ "original_triangles": 38550,
+ "residual_triangles": 17222,
+ "sites": [
+  {
+   "id": "Q06_129126615",
+   "way": 129126615,
+   "address": "5 Rabochaya Street",
+   "neighbors": [
+    "Q19"
+   ],
+   "held": true,
+   "prefab": "Assets/Q06Review/Q06_129126615/Q06_129126615.prefab",
+   "origin_world": [
+    -1163.6828558897582,
+    26.50345824946058,
+    -784.2409928620867
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "4ff16c1928efd71ad95c3fa5f284e33b99cfc780e4faeba2da6b7a4d032f53a9"
+  },
+  {
+   "id": "Q06_129126619",
+   "way": 129126619,
+   "address": "7 Rabochaya Street",
+   "neighbors": [],
+   "held": false,
+   "prefab": "Assets/Q06Review/Q06_129126619/Q06_129126619.prefab",
+   "origin_world": [
+    -1186.2583445841337,
+    28.737926738985898,
+    -698.2696901788194
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "aed292b89764e651055b4af8e0ce9d63b60e4a0b31c2b6496663afabf66cd81f"
+  },
+  {
+   "id": "Q06_129126930",
+   "way": 129126930,
+   "address": "9 Rabochaya Street",
+   "neighbors": [],
+   "held": false,
+   "prefab": "Assets/Q06Review/Q06_129126930/Q06_129126930.prefab",
+   "origin_world": [
+    -1225.258586807694,
+    29.9995422293431,
+    -598.5025517554365
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "9382e800c00252a12c5105ff77bc2b6a99df568fbcbfd33a9bb1ef8d44c60977"
+  },
+  {
+   "id": "Q06_129127032",
+   "way": 129127032,
+   "address": "62 9 January Street",
+   "neighbors": [],
+   "held": false,
+   "prefab": "Assets/Q06Review/Q06_129127032/Q06_129127032.prefab",
+   "origin_world": [
+    -1146.4841171093726,
+    29.590667032552062,
+    -620.2835686637563
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "5d2bd11cb83affdcd966692660c2876a32fcb633fb873808f107a20cde2a8adc"
+  },
+  {
+   "id": "Q06_129286225",
+   "way": 129286225,
+   "address": "37 9 January Street",
+   "neighbors": [],
+   "held": false,
+   "prefab": "Assets/Q06Review/Q06_129286225/Q06_129286225.prefab",
+   "origin_world": [
+    -1145.7378338989752,
+    28.506863714082932,
+    -662.5368347976897
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "d692224b05e5c3e11395541c905ead1fd570252916adb099a7b46c329ee1b177"
+  },
+  {
+   "id": "Q06_129704235",
+   "way": 129704235,
+   "address": "31 Klyuchevaya Street",
+   "neighbors": [],
+   "held": false,
+   "prefab": "Assets/Q06Review/Q06_129704235/Q06_129704235.prefab",
+   "origin_world": [
+    -1319.465,
+    30.309912506254854,
+    -591.5799999999999
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "acfefd5be79e833f320723ba219f7e61be06ca129062965ac764ee0fa44e51be"
+  },
+  {
+   "id": "Q06_129704236",
+   "way": 129704236,
+   "address": "60 9 January Street",
+   "neighbors": [
+    "Q07"
+   ],
+   "held": true,
+   "prefab": "Assets/Q06Review/Q06_129704236/Q06_129704236.prefab",
+   "origin_world": [
+    -1351.9778997391422,
+    30.611112793945424,
+    -678.9568053972805
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "8bf8769ab4ab056dbe09b10afadf6f418c6be26b6f1b48ae74aeb009f268f188"
+  },
+  {
+   "id": "Q06_129704237",
+   "way": 129704237,
+   "address": "60A 9 January Street",
+   "neighbors": [],
+   "held": false,
+   "prefab": "Assets/Q06Review/Q06_129704237/Q06_129704237.prefab",
+   "origin_world": [
+    -1274.675,
+    29.952748358192995,
+    -653.49
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "88051bfe9ff15c8a8121e5320aa1c08c49eb8a4dd9fce81a0061ebd2ba0db4bf"
+  },
+  {
+   "id": "Q06_134742254",
+   "way": 134742254,
+   "address": "East garage row",
+   "neighbors": [
+    "Q05"
+   ],
+   "held": true,
+   "prefab": "Assets/Q06Review/Q06_134742254/Q06_134742254.prefab",
+   "origin_world": [
+    -1077.662576525804,
+    24.21815863134224,
+    -769.7613508086457
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "47f4145a365cdf880dee7e351919ee622fef58ea6dafbbe240a79a7ef97b1ed7"
+  },
+  {
+   "id": "Q06_135152560",
+   "way": 135152560,
+   "address": "North garage court",
+   "neighbors": [
+    "Q19"
+   ],
+   "held": true,
+   "prefab": "Assets/Q06Review/Q06_135152560/Q06_135152560.prefab",
+   "origin_world": [
+    -1308.6697033711998,
+    22.05413899044001,
+    -793.3497429472751
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "02ac5bfbe362b9c092bec181b4fdec1d69b10cd8d7bcb352e5f79ed5b46b5175"
+  },
+  {
+   "id": "Q06_135152561",
+   "way": 135152561,
+   "address": "South garage court",
+   "neighbors": [],
+   "held": false,
+   "prefab": "Assets/Q06Review/Q06_135152561/Q06_135152561.prefab",
+   "origin_world": [
+    -1314.2167983107904,
+    23.208661371131143,
+    -770.9844489433887
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "0fd64feccca9679c59a052c7e8761494110ddc57ccfea8cf8211cd9b04fce01b"
+  },
+  {
+   "id": "Q06_243743668",
+   "way": 243743668,
+   "address": "10 Rabochaya Street",
+   "neighbors": [
+    "Q07"
+   ],
+   "held": true,
+   "prefab": "Assets/Q06Review/Q06_243743668/Q06_243743668.prefab",
+   "origin_world": [
+    -1366.3102969509787,
+    29.9995422293431,
+    -544.0944774672233
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "3ed51843da7be13247d310268cc7ddf3b82b4ee55b8d466c1be43851feb36269"
+  },
+  {
+   "id": "Q06_273447673",
+   "way": 273447673,
+   "address": "29 9 January Street",
+   "neighbors": [
+    "Q05"
+   ],
+   "held": true,
+   "prefab": "Assets/Q06Review/Q06_273447673/Q06_273447673.prefab",
+   "origin_world": [
+    -1082.417853164733,
+    28.551248321835473,
+    -661.6367495337371
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "9ce0bbb47e0836952e8e67bc9a38e89c8cec2762f43431ec3f0e7aad60e2ca50"
+  },
+  {
+   "id": "Q06_274846123",
+   "way": 274846123,
+   "address": "1A Narodnaya Street",
+   "neighbors": [],
+   "held": false,
+   "prefab": "Assets/Q06Review/Q06_274846123/Q06_274846123.prefab",
+   "origin_world": [
+    -1090.694709322549,
+    30.111293589073345,
+    -548.901929962897
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "c59f69cd8506165801a9adc080c521e431409e8b04eff4fe6f80094a8b133fc7"
+  },
+  {
+   "id": "Q06_274846125",
+   "way": 274846125,
+   "address": "3 Kalinina Passage",
+   "neighbors": [],
+   "held": false,
+   "prefab": "Assets/Q06Review/Q06_274846125/Q06_274846125.prefab",
+   "origin_world": [
+    -1205.861998580816,
+    29.9995422293431,
+    -535.3056112298813
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "b951d1b93555432eaad51896995f5ba9b0a0cd6ffe04c9f89f788adebcf549dc"
+  },
+  {
+   "id": "Q06_274846137",
+   "way": 274846137,
+   "address": "35 Kalinina Street",
+   "neighbors": [],
+   "held": false,
+   "prefab": "Assets/Q06Review/Q06_274846137/Q06_274846137.prefab",
+   "origin_world": [
+    -1100.8494924581782,
+    30.99931334401465,
+    -521.2469961558419
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "5513171debb0b820bc196d90585245e160cf80b13787d7d172f222c0bf7201a2"
+  },
+  {
+   "id": "Q06_274846292",
+   "way": 274846292,
+   "address": "13 Rabochaya Street",
+   "neighbors": [],
+   "held": false,
+   "prefab": "Assets/Q06Review/Q06_274846292/Q06_274846292.prefab",
+   "origin_world": [
+    -1258.8719723664624,
+    28.99977111467155,
+    -538.6808613428204
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "0eace3de0159d891f8d5967a49bac3f1faf05be53f6d60ca9f90a7fd77d44976"
+  },
+  {
+   "id": "Q06_274846293",
+   "way": 274846293,
+   "address": "15 Rabochaya Street",
+   "neighbors": [],
+   "held": false,
+   "prefab": "Assets/Q06Review/Q06_274846293/Q06_274846293.prefab",
+   "origin_world": [
+    -1265.625,
+    28.99977111467155,
+    -519.4499999999999
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "061bf7544b6a168a4893a27e4a2e0f2d0a9e9948545675fea92a392f76306bd6"
+  },
+  {
+   "id": "Q06_274900707",
+   "way": 274900707,
+   "address": "1 Kalinina Passage",
+   "neighbors": [],
+   "held": false,
+   "prefab": "Assets/Q06Review/Q06_274900707/Q06_274900707.prefab",
+   "origin_world": [
+    -1184.3919931407772,
+    30.32719305908914,
+    -531.4260579556225
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "af75bffb7f1408b5111b135a2e1a3beda25336e60f8369ffc82d5a47ac79d95c"
+  },
+  {
+   "id": "Q06_274900708",
+   "way": 274900708,
+   "address": "1A Kalinina Passage",
+   "neighbors": [],
+   "held": false,
+   "prefab": "Assets/Q06Review/Q06_274900708/Q06_274900708.prefab",
+   "origin_world": [
+    -1151.535,
+    30.99931334401465,
+    -520.025
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "e79d66d247edba26013ab6076780a790226e7f54c7af82d535603d55214bc1c6"
+  },
+  {
+   "id": "Q06_274900710",
+   "way": 274900710,
+   "address": "2A Narodnaya Street",
+   "neighbors": [],
+   "held": false,
+   "prefab": "Assets/Q06Review/Q06_274900710/Q06_274900710.prefab",
+   "origin_world": [
+    -1142.336367097725,
+    30.394512270612534,
+    -543.1584757647483
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "b359b886e06a9d9e27f40805ff135e899de930828b4aac0a0ff2bfff9b518569"
+  },
+  {
+   "id": "Q06_274900712",
+   "way": 274900712,
+   "address": "4 Kalinina Passage",
+   "neighbors": [],
+   "held": false,
+   "prefab": "Assets/Q06Review/Q06_274900712/Q06_274900712.prefab",
+   "origin_world": [
+    -1164.8200000000002,
+    30.10103333112698,
+    -549.11
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "1be3ee551c98d0cb33c17a42b82a919e035acb18eab4f0a5e20c9eed5c18ca6f"
+  },
+  {
+   "id": "Q06_274900714",
+   "way": 274900714,
+   "address": "6 Kalinina Passage",
+   "neighbors": [],
+   "held": false,
+   "prefab": "Assets/Q06Review/Q06_274900714/Q06_274900714.prefab",
+   "origin_world": [
+    -1185.412131089678,
+    29.9995422293431,
+    -555.2414816017263
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "f1ffbaa87b69d36bb5a979695a1e6b85749fcd40fb966fc178730dfe63a7d080"
+  },
+  {
+   "id": "Q06_274900716",
+   "way": 274900716,
+   "address": "8 Kalinina Passage",
+   "neighbors": [],
+   "held": false,
+   "prefab": "Assets/Q06Review/Q06_274900716/Q06_274900716.prefab",
+   "origin_world": [
+    -1206.59,
+    29.9995422293431,
+    -564.22
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "86c165c66cbce26c9ea7aad709b36b848e33de4ae990208ab67cc2ba15d125ee"
+  },
+  {
+   "id": "Q06_291269847",
+   "way": 291269847,
+   "address": "25 9 January Street",
+   "neighbors": [],
+   "held": false,
+   "prefab": "Assets/Q06Review/Q06_291269847/Q06_291269847.prefab",
+   "origin_world": [
+    -1278.9216177835604,
+    26.742740450027725,
+    -718.5647984968498
+   ],
+   "rotation_xyzw": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "source_sha256": "6c6f9f9676e2e54745a018744bbb252847a12378384807f472257409bef8502b"
+  }
+ ],
+ "transformer": {
+  "legacy_way": 274779453,
+  "replacement": "129127032/Y_12_transformer",
+  "plan_iou": 0.927468
+ },
+ "fence": {
+  "before_m": 985.4204,
+  "kept_m": 583.5468,
+  "posts_before": 417,
+  "posts_kept": 251
+ },
+ "legacy_synthetic_trees": {
+  "before": 240,
+  "kept": 145,
+  "verified_individuals": 0
+ }
+}

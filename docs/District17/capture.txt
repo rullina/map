@@ -1,0 +1,42 @@
+Unity 6000.3.30f1, Linear, Direct3D12, BC6H 4096 sky, 8 shared surfaces
+Warm 1344x814 target 1x camera MSAA allowed True position (-1134.0000, 38.7190, -145.0000) rotation (355.000, 176.000, 0.000) vertical FOV 45,00
+KirovaRaw 1344x814 target 1x camera MSAA allowed True position (-1134.0000, 38.7190, -145.0000) rotation (355.000, 176.000, 0.000) vertical FOV 45,00
+Kirova 1344x814 target 4x camera MSAA allowed True position (-1134.0000, 38.7190, -145.0000) rotation (355.000, 176.000, 0.000) vertical FOV 45,00
+KirovaRepeat 1344x814 target 1x camera MSAA allowed True position (-1134.0000, 38.7190, -145.0000) rotation (355.000, 176.000, 0.000) vertical FOV 45,00
+Median 1344x814 target 4x camera MSAA allowed True position (-917.0000, 43.0000, -44.0000) rotation (0.000, 106.928, 0.000) vertical FOV 46,00
+District 1344x814 target 4x camera MSAA allowed True position (-1069.0000, 1400.0000, -504.0000) rotation (89.916, 180.000, 0.000) vertical FOV 54,00
+Bazhova 1344x814 target 4x camera MSAA allowed True position (-1702.0000, 52.0000, -241.0000) rotation (31.044, 115.463, 0.000) vertical FOV 50,00
+Road 1344x814 target 4x camera MSAA allowed True position (-1130.0000, 37.7600, -152.0000) rotation (1.203, 250.484, 0.000) vertical FOV 55,00
+Grass 1344x814 target 4x camera MSAA allowed True position (-1134.0000, 37.7500, -149.0000) rotation (16.260, 180.000, 0.000) vertical FOV 53,00
+SchoolParking 1344x814 target 4x camera MSAA allowed True position (-1209.0000, 51.0000, -283.0000) rotation (26.929, 208.301, 0.000) vertical FOV 42,00
+SchoolTrees 1344x814 target 4x camera MSAA allowed True position (-1214.0000, 42.0000, -318.0000) rotation (354.544, 133.452, 0.000) vertical FOV 42,00
+Q18/Q18-129302144 roof y=31,5719 visible materials=26
+Q18Warm 1344x814 target 4x camera MSAA allowed True position (-974.8582, 24.7190, -827.2504) rotation (357.691, 163.526, 0.000) vertical FOV 46,00
+Q18 1344x814 target 4x camera MSAA allowed True position (-974.8582, 24.7190, -827.2504) rotation (357.691, 163.526, 0.000) vertical FOV 46,00
+Q18Rear 1344x814 target 4x camera MSAA allowed True position (-956.1401, 27.2810, -890.5485) rotation (2.136, 343.526, 0.000) vertical FOV 46,00
+Q18Top 1344x814 target 4x camera MSAA allowed True position (-965.4991, 82.1725, -854.8816) rotation (89.948, 180.000, 0.000) vertical FOV 57,00
+Q18Base 1344x814 target 4x camera MSAA allowed True position (-974.8582, 24.7190, -827.2504) rotation (357.691, 163.526, 0.000) vertical FOV 46,00
+Q36/Q36-144903977 roof y=20,4400 visible materials=21
+Q36Warm 1344x814 target 4x camera MSAA allowed True position (-334.1062, 18.2481, -844.5688) rotation (357.007, 340.152, 0.000) vertical FOV 46,00
+Q36 1344x814 target 4x camera MSAA allowed True position (-334.1062, 18.2481, -844.5688) rotation (357.007, 340.152, 0.000) vertical FOV 46,00
+Q36Rear 1344x814 target 4x camera MSAA allowed True position (-347.6872, 23.7499, -806.9449) rotation (10.903, 160.152, 0.000) vertical FOV 46,00
+Q36Top 1344x814 target 4x camera MSAA allowed True position (-341.2578, 75.5729, -826.9588) rotation (89.948, 180.000, 0.000) vertical FOV 57,00
+Q36Base 1344x814 target 4x camera MSAA allowed True position (-334.1062, 18.2481, -844.5688) rotation (357.007, 340.152, 0.000) vertical FOV 46,00
+Q16/Q16-128848227 roof y=38,2800 visible materials=43
+Q16Warm 1344x814 target 4x camera MSAA allowed True position (-621.0302, 23.6462, -694.5717) rotation (348.090, 22.705, 0.000) vertical FOV 51,00
+Q16 1344x814 target 4x camera MSAA allowed True position (-621.0302, 23.6462, -694.5717) rotation (348.090, 22.705, 0.000) vertical FOV 51,00
+Q16Rear 1344x814 target 4x camera MSAA allowed True position (-612.9219, 31.1700, -527.5550) rotation (1.503, 163.002, 0.000) vertical FOV 50,00
+Q16Top 1344x814 target 4x camera MSAA allowed True position (-589.0919, 179.4496, -630.3298) rotation (90.000, 180.000, 0.000) vertical FOV 57,00
+Q16Base 1344x814 target 4x camera MSAA allowed True position (-621.0302, 23.6462, -694.5717) rotation (348.090, 22.705, 0.000) vertical FOV 51,00
+Q33/Q33-128818913 roof y=54,2000 visible materials=25
+Q33Warm 1344x814 target 4x camera MSAA allowed True position (-303.2834, 40.4583, 92.3192) rotation (349.810, 243.936, 0.000) vertical FOV 60,00
+Q33 1344x814 target 4x camera MSAA allowed True position (-303.2834, 40.4583, 92.3192) rotation (349.810, 243.936, 0.000) vertical FOV 60,00
+Q33Rear 1344x814 target 4x camera MSAA allowed True position (-392.2968, 44.7000, 15.4361) rotation (1.216, 48.522, 0.000) vertical FOV 50,00
+Q33Top 1344x814 target 4x camera MSAA allowed True position (-330.0485, 195.6682, 65.0126) rotation (90.000, 180.000, 0.000) vertical FOV 57,00
+Q33Base 1344x814 target 4x camera MSAA allowed True position (-303.2834, 40.4583, 92.3192) rotation (349.810, 243.936, 0.000) vertical FOV 60,00
+Q35/Q35-129401382 roof y=30,1626 visible materials=30
+Q35Warm 1344x814 target 4x camera MSAA allowed True position (-389.2819, 21.7197, -659.6544) rotation (357.064, 159.813, 0.000) vertical FOV 49,00
+Q35 1344x814 target 4x camera MSAA allowed True position (-389.2819, 21.7197, -659.6544) rotation (357.064, 159.813, 0.000) vertical FOV 49,00
+Q35Rear 1344x814 target 4x camera MSAA allowed True position (-395.6143, 21.3754, -720.3472) rotation (356.199, 37.343, 0.000) vertical FOV 50,00
+Q35Top 1344x814 target 4x camera MSAA allowed True position (-378.5436, 80.0480, -693.0576) rotation (89.948, 180.000, 0.000) vertical FOV 57,00
+Q35Base 1344x814 target 4x camera MSAA allowed True position (-389.2819, 21.7197, -659.6544) rotation (357.064, 159.813, 0.000) vertical FOV 49,00

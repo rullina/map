@@ -1,0 +1,67 @@
+{
+  "events": [
+    [
+      "E-Q03-01",
+      "2026-12-26",
+      "Q03",
+      "Kirova east draft",
+      "Terrarium preview, two elevation comparisons, 53 structures, seven paired exits and a batch collider check. No acceptance.",
+      "docs/Q03/REVIEW.md"
+    ]
+  ],
+  "tasks": [
+    [
+      "T-Q03-01",
+      "Q03",
+      "P0",
+      "next",
+      "Survey road and ditch breaks",
+      "Verify Gagarina and both Kirova carriageways in one vertical datum.",
+      "docs/Q03/candidates.csv"
+    ],
+    [
+      "T-Q03-02",
+      "Q03",
+      "P1",
+      "after",
+      "Check loaded seams",
+      "Resolve Uritskogo and clipped footprints, compare material intervals and cross both directions.",
+      "docs/Q03/exits.csv"
+    ]
+  ],
+  "blocked": [
+    [
+      "WEB-Q03-01",
+      "Q03",
+      "P0",
+      "Road inventory",
+      "https://base.garant.ru/412090390/3e22e51c74db8e0b182fad67b502e640/",
+      "Indexed schedule only",
+      "Find as-built survey or bench ties"
+    ],
+    [
+      "WEB-Q03-02",
+      "Q03",
+      "P1",
+      "Yandex panoramas",
+      "https://yandex.ru/maps/20685/tavda/panorama/?ll=65.258600%2C58.044000&z=18",
+      "Mirrors usable, static coverage unresolved",
+      "Check side streets and lot access"
+    ],
+    [
+      "WEB-Q03-03",
+      "Q03",
+      "P1",
+      "Google Street View",
+      "https://www.google.com/maps/@58.0441094,65.2591511,3a,75y,140.07h,90t/data=!3m5!1e1!3m3!1sX4jGIgYU_ZXItqAar6OdKw!2e0",
+      "2018 capture listed but not inspected",
+      "Compare side-road edge with 2014 and 2019"
+    ]
+  ],
+  "attempts": {
+    "WEB-Q03-01": "2026-12-26",
+    "WEB-Q03-02": "2026-12-26",
+    "WEB-Q03-03": "2026-12-26"
+  },
+  "done": []
+}

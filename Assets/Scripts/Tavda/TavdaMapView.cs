@@ -10,6 +10,24 @@ namespace Tavda3D
     {
         private MapViewPass pass;
 
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        // Allow a paired measurement in one build. Preserve the map orientation pass.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        static void ConfigureContactShadows()
+        {
+            bool disabled = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-noTavdaSSAO") >= 0;
+            var pipeline = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
+            if (!pipeline || pipeline.rendererDataList.Length == 0 || !pipeline.rendererDataList[0] ||
+                !pipeline.rendererDataList[0].TryGetRendererFeature<ScreenSpaceAmbientOcclusion>(out var ao))
+            {
+                Debug.LogWarning("[Tavda] Contact shadows unavailable");
+                return;
+            }
+            if (disabled) ao.SetActive(false);
+            Debug.Log($"[Tavda] Contact shadows active={ao.isActive}");
+        }
+#endif
+
         public override void Create()
         {
             pass = new MapViewPass

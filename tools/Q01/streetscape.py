@@ -60,13 +60,14 @@ def decorate(m):
             solid(mat,point(xc,yc),w,d*size,h+lo,h+hi,r,True)
         def section(half,back,front,y):
             return [P(point(x,z),h+y) for x,z in [(-half,back),(-half+.18,back-.13),(half-.18,back-.13),(half,back),(half,front),(half-.18,front+.13),(-half+.18,front+.13),(-half,front)]]
+        # The lateral/longitudinal basis reflects XZ. Reverse only the shell, not wheels or trim.
         rings=[section(.824,-1.97,1.98,.24),section(.901,-2.02,2.04,.65),section(.878,-1.94,1.95,.845),
                section(.84,-1.52,1.13,.91),section(.715,-.99,.54,1.41),section(.67,-.93,.50,1.47)]
         for i,(a,b) in enumerate(zip(rings,rings[1:])):
             for j in range(8):
                 k=(j+1)%8
-                face('car_window' if i==3 and j%2==1 else paint,a[j],b[j],b[k],a[k])
-        face(paint,*rings[-1][::-1]);face('car_tyre',*rings[0])
+                face('car_window' if i==3 and j%2==1 else paint,a[j],a[k],b[k],b[j])
+        face(paint,*rings[-1]);face('car_tyre',*rings[0][::-1])
         for sign in (-1,1):
             slab('car_tyre',0,sign*2.13,1.45,.10,.31,.42)
             slab('car_plate',0,sign*2.18,.46,.048,.465,.565)

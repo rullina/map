@@ -11,7 +11,8 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
-HEADER = ("сторона", "м от западного или северного края", "X", "Z", "Y грунт")
+HEADER = ('side', 'm from west or north edge', 'X', 'Z', 'ground Y')
+LEGACY_HEADER = ("сторона", "м от западного или северного края", "X", "Z", "Y грунт")
 SIDES = ("N", "E", "S", "W")
 POSITION_TOLERANCE_M = 0.0001
 HEIGHT_TOLERANCE_M = 0.001
@@ -89,7 +90,7 @@ def shared_sides(reference: Bounds, neighbor: Bounds) -> tuple[str, str]:
 def load_profiles(path: Path, label: str) -> dict[str, list[Sample]]:
     with path.open(encoding="utf-8-sig", newline="") as stream:
         rows = csv.reader(stream, strict=True)
-        if tuple(next(rows, ())) != HEADER:
+        if tuple(next(rows, ())) not in (HEADER, LEGACY_HEADER):
             raise ProfileError(f"{label}: incorrect boundary CSV header")
         profiles: dict[str, list[Sample]] = {}
         for number, row in enumerate(rows, 2):

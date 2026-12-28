@@ -1,4 +1,5 @@
 using System;
+using System.Buffers;
 using System.IO;
 using System.Collections.Generic;
 using UnityEngine;
@@ -76,12 +77,56 @@ namespace Tavda3D
         static bool Solid(string name)
         {
             // The welded walk surface already covers all terrain, courts, paths and roads.
-            if (name == "terrain_grass" || name == "stadium_grass" || name == "stadium_track_clay" ||
+            if (name.StartsWith("yard_") || name == "terrain_grass" || name == "stadium_grass" || name == "stadium_track_clay" ||
                 name == "paving_asphalt" || name == "sidewalk_grey" || name == "gravel_road" ||
                 name == "sand_road" || name == "unpaved_estimate" || name == "road_shoulder") return false;
+            if (name.StartsWith("paint_q14_"))
+                return name=="paint_q14_Plinth" || name=="paint_q14_Siding" || name=="paint_q14_GateFrame" ||
+                       name=="paint_q14_Panel" || name=="paint_q14_Paling" || name=="paint_q14_Blue";
+            if (name.StartsWith("q07_") && (name=="q07_canopy" || name=="q07_leaves" || name=="q07_reed" || name=="q07_moss")) return false;
+            if (name=="q08_leaf" || name=="q08_hedge" || name=="q08_olive") return false;
             return !(name.StartsWith("print_") || name.StartsWith("bloom_") || name.StartsWith("foliage_") || name.StartsWith("bush_") ||
                      name.StartsWith("paint_") || name.StartsWith("trim_window") ||
-                     name == "road_worn" || name == "glass_s1");
+                     name == "court_net" || name == "road_worn" || name == "glass_s1");
+        }
+
+        // Only the private collider index list is writable. Keep distinct source IDs
+        // even for coincident positions, preserving source order and triangle winding.
+        static void SetCollision(Mesh collision, Vector3[] source, List<int> physical)
+        {
+            var remap = ArrayPool<int>.Shared.Rent(source.Length);
+            try
+            {
+                Array.Clear(remap, 0, source.Length);
+                int count = 0;
+                foreach (int id in physical)
+                {
+                    if (remap[id] != 0) continue;
+                    remap[id] = 1;
+                    count++;
+                }
+                if (count == source.Length) collision.vertices = source;
+                else
+                {
+                    var positions = ArrayPool<Vector3>.Shared.Rent(count);
+                    try
+                    {
+                        int next = 0;
+                        for (int i = 0; i < source.Length; i++)
+                        {
+                            if (remap[i] == 0) continue;
+                            remap[i] = next;
+                            positions[next++] = source[i];
+                        }
+                        collision.SetVertices(positions, 0, count);
+                    }
+                    finally { ArrayPool<Vector3>.Shared.Return(positions); }
+                    for (int i = 0; i < physical.Count; i++)
+                        physical[i] = remap[physical[i]];
+                }
+            }
+            finally { ArrayPool<int>.Shared.Return(remap); }
+            collision.SetTriangles(physical, 0);
         }
 
         internal static GameObject InstantiatePart(Part data, Transform parent, string name, Vector3 origin,
@@ -91,7 +136,9 @@ namespace Tavda3D
             var go = new GameObject(name) { isStatic = true };
             go.transform.SetParent(parent, false);
             go.transform.position = origin;
-            var mesh = new Mesh { name = name, indexFormat = IndexFormat.UInt32 };
+            // Read validates each index against vertex count. Leave 0xffff unused in 16-bit buffers.
+            var format = data.vertices.Length <= ushort.MaxValue ? IndexFormat.UInt16 : IndexFormat.UInt32;
+            var mesh = new Mesh { name = name, indexFormat = format };
             owned.Add(mesh);
             mesh.vertices = data.vertices;
             mesh.normals = data.normals;
@@ -103,14 +150,23 @@ namespace Tavda3D
                 mesh.SetTriangles(data.indices[i], i, false);
                 string key = data.names[i];
                 if (colliders && Solid(key)) physical.AddRange(data.indices[i]);
-                string cacheKey = "Q01M|" + key;
+                bool ground = name.EndsWith("_ground", StringComparison.Ordinal) || name == "q01_roads_seams_nw";
+                string cacheKey = (ground ? "ground|" : "Q01M|") + key;
                 if (!cache.TryGetValue(cacheKey, out var mat) || mat == null)
                 {
+                    mat = ground ? TavdaGround.Create(key) : null;
+                    if (mat)
+                    {
+                        cache[cacheKey] = mats[i] = mat;
+                        continue;
+                    }
                     string file = key.StartsWith("roof_") ? "roof_albedo.png" :
                         key == "paving_asphalt" || key == "sidewalk_grey" || key.Contains("concrete") ? "asphalt_albedo.png" :
                         key.Contains("road") || key == "unpaved_estimate" ? "soil_rock_albedo.png" :
                         key == "wall_brick_red" ? "wall_brick_albedo.png" :
-                        key == "stadium_grass" || key == "terrain_grass" ? "grass_albedo.png" : null;
+                        key == "yard_green" || key == "yard_olive" || key == "yard_edge" ? "grass_ground_diff_1k.jpg" :
+                        key.StartsWith("yard_") ? "soil_rock_albedo.png" :
+                        key == "stadium_grass" ? "grass_albedo.png" : null;
                     Texture2D albedo = file != null && tri != null ? TavdaTextureLoader.LoadTexture(file) : null;
                     mat = new Material(albedo != null ? tri : lit) { name = "Q01_" + key };
                     mat.SetColor("_BaseColor", data.colors[i]);
@@ -133,8 +189,7 @@ namespace Tavda3D
                 // Use visible positions for solid objects, separate from the continuous floor.
                 var collision = new Mesh { name = name + "_collision", indexFormat = IndexFormat.UInt32 };
                 owned.Add(collision);
-                collision.vertices = data.vertices;
-                collision.SetTriangles(physical, 0);
+                SetCollision(collision, data.vertices, physical);
                 go.AddComponent<MeshCollider>().sharedMesh = collision;
             }
             return go;

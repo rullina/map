@@ -1,0 +1,23 @@
+# East of School No. 1 · Q01.14
+
+This is a local review of the Q04 artist handoff 1baf529842fa1433c356b2acd743d9425c987f14 inside the five-cell district. Press Tab and select East. The first two cameras show Pushkina 35 from the street and the rear. The next two show the northern gardens and the block. Each of the following 56 views has a stable way ID. Press U to compare both versions without moving. K still controls Kirova. M switches between the school and district. V and B control the legacy vegetation and illustrative layers. Integrated prefab details stay together.
+
+## What changed
+
+The 56 native studies add 53 houses and three yard-only sites. Their 901 mesh components contain 4,786,156 triangles and 565 mesh colliders. Recorded features include 44 soil patches, 59 bed candidates, 30 possible covers, 33 secondary volumes and 63 paths. The [site register](east-sites.csv) separates house, yard, vegetable garden, hidden, absent and unknown observations. Feature 274846139 may duplicate a nearby compound, 274846167 is an exposed work area and 273447646 is an open corner. No house was added to those three sites. The [district register](../Q01/yard-review.csv) now tracks 84 outdoor studies in Q01, Q02 and Q04 among 198 site IDs. Neither model completeness nor visual identity has been approved.
+
+The new layer retains the previous shells and window details of ways 274846204, 274846277, 274846192, 274846170, 274846148 and 128848219. Neighbor assignments, overlap, entrance placement or road clearance need further checks. In particular, hold 128848219 until the western entrances and low northwest foundation are reconciled. The previous Q04 homes, details and speculative planting and fences are disabled when the study is active. No extra terrain, camera, scene, lighting or second walk collider was imported. The visible district still ends at its outer edges.
+
+## Evidence and color
+
+The artist used [World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=65.2554,58.0448,65.2621,58.0485&bboxSR=4326&size=1184,1235&imageSR=3857&format=jpg&f=image) and site-specific views in the register. Q04 context metadata dates the reference to 2024-09-20 with 0.31 m native resolution and a stated 5 m accuracy. This date is unconfirmed for some edge pixels. Road alignment residuals reach 6.88 m before occlusion and roof parallax. Retain OSM anchors and avoid assuming property ownership, heights, crop types or verified exterior details. See [cell sources](SOURCES.md). Map data © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright). The [CC0 material credits](east-licenses.json) identify creators and original maps. No satellite pixels were used as textures.
+
+The first integrated images showed oversaturated roofs and clipped paths. The incoming materials used linear gains in a gamma project. The importer now applies each recorded sRGB tint divided by the mean encoded map RGB, or the tint alone for an unmapped material. The [material register](east-tints.csv) records all 1,181 inputs. The numerical test checks the gain within 0.001 RGB code units before lighting. The matched views assess output under district light. This adjustment does not establish original paint colors.
+
+## Reproduction
+
+The checked-out project contains ready-to-load prefabs and their dependencies. Run `python tools/east.py` for payload and color checks. To regenerate from the same artist snapshot use `python tools/east.py --source <Unity/Assets/Q04Review> --field <field.csv> --catalog <directory-with-site-folders>`. Use the three inputs from the same handoff. Never import the raw FBX files beside these axis-corrected prefabs. Six retained shells are reconstructed from the original Q04 generator. Verify the asset IDs against [the file hashes](east-files.json).
+
+Run `python tools/verify.py` and the district Editor check in Play Mode. The Editor replay covered both modes, 131 views, 36 crossing legs and 68 Kirova wall probes. The Q04 test checked the original 5,414 approach samples in the joined scene using a 0.34 m radius and capsule centers 0.42 and 1.48 m above the district floor. All were clear. Maximum ground disagreement was 0.000004 m. This compares the two modeled surfaces only. Use `-checkEast` in a visible Windows player to replay transforms, approaches, layer visibility and the Pushkina camera comparison. Review frame time, memory, small fixtures, hidden elevations, disputed borders and physical input separately.
+
+Next review calls for Astra High for the border geometry and Sol Medium for the reference inventory.

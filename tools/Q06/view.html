@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Tavda / Q06 terrain study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f0e8;color:#173739;font:15px 'Segoe UI',sans-serif}main{max-width:1450px;min-width:1020px;margin:auto;padding:22px 34px}header,.row,.tools{display:flex;align-items:center;gap:9px}header{justify-content:space-between;margin-bottom:18px}h1{font:normal 35px Georgia;margin:0}small,.label{font:600 12px 'Segoe UI';letter-spacing:1.6px;text-transform:uppercase}.label{color:#547572}button,select{border:1px solid #a9b9b3;color:#163d3d;background:transparent;padding:8px 12px;border-radius:4px;font:600 14px 'Segoe UI';cursor:pointer}button:hover,button.on{background:#154746;color:white}section{display:grid;grid-template-columns:minmax(620px,1fr) 285px;gap:24px}aside{padding-left:4px}p{line-height:1.47;margin:8px 0 16px}.tools{margin:0 0 11px;flex-wrap:wrap}canvas{width:100%;display:block}#scene{background:#d6e3e5;cursor:grab}figure{margin:0;position:relative}figcaption{position:absolute;left:12px;bottom:12px;background:#123536e8;color:white;padding:8px 12px;font:13px Consolas}#stat{font:30px Georgia;margin:8px 0}hr{border:none;border-top:1px solid #c7cfc7;margin:17px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.legend{display:flex;justify-content:space-between;align-items:center;font-size:13px}i{display:inline-block;width:21px;height:3px;vertical-align:middle;margin-right:5px}footer{font-size:12px;color:#546760;margin:15px 0}input{accent-color:#155353}#chart{cursor:crosshair}a{color:inherit}#pos{width:100%}strong{font-weight:600}
+</style><main>
+<header><h1>Tavda <span style="color:#8b9c93">/</span> North of the school</h1><small>Q06 &nbsp; · &nbsp; 300 × 300 m &nbsp; · &nbsp; Terrain preview</small></header>
+<section><div>
+<div class="tools"><button id="bird">Oblique</button><button id="plan">Plan</button><button id="eye">Eye level</button><button id="back">Turn around</button><label><input type=checkbox id="green" checked>Trees & lamps</label><label><input type=checkbox id="built" checked>Structures</label></div>
+<figure><canvas id="scene" width="1440" height="800"></canvas><figcaption id="caption"></figcaption></figure>
+<div class="legend" style="margin:12px 0 0"><span><i style="background:#15645e"></i>Preview</span><span><i style="background:#bb6229"></i>Copernicus DSM</span><span><i style="background:#80629b"></i>GEDTM30</span><button id="scale">Profile ×5 vertical</button></div>
+<canvas id="chart" width="1440" height="240"></canvas>
+</div><aside>
+<div class="label">Street transect</div><select id="road" style="width:100%;margin:10px 0"></select>
+<div id="stat"></div><div id="detail"></div><input id="pos" type="range" min="0" value="195" max="314">
+<p id="rise"></p><hr><div class="label">Inspect 100 m sectors</div><div class="grid" id="sectors"></div>
+<p>Choose a sector, then switch between plan and eye level. Drag the view to look around. Click the profile to move along a street.</p>
+<hr><div class="label">Field checks</div><p>On Rabochaya, compare stations 195–245 m north of the seam. The models differ by 1.33 m in drop.</p>
+<button id="steep">A1 · inspect 9.2% descent</button><p>All three models show a drop of 2.30–2.43 m in 25 m. No surveyed road grade.</p>
+<p>Buildings and paths use mapped outlines. Heights, finishes, stair marks, lamps and trees are estimates. The sky beyond each edge marks missing context.</p>
+</aside></section>
+<footer>Original 1:1 model render · Target 20 September 2024 · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL 1.0 · Mapzen, USGS SRTM and GMTED2010 · Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, EU and ESA · GEDTM30, Ho et al., CC BY 4.0 · See bundled credits.</footer></main>
+<script>
+const routes=@@ROUTES@@, sectorsData=@@SECTORS@@,layers=@@LAYERS@@.map(s=>new Float32Array(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer))
+const $=s=>document.getElementById(s),W=1440,T=800,ctx=$('scene').getContext('2d'),img=ctx.createImageData(W,T),pix=new Uint32Array(img.data.buffer),zbuf=new Float32Array(W*T),rad=Math.PI/180
+let mode='bird',sec='',yaw=0,pitch=0,mult=5,reverse=false
+for(let k in routes)$('road').add(new Option(k,k))
+for(let j=1;j<=3;j++)for(let k of 'ABC'){let b=document.createElement('button');b.textContent=k+j;b.onclick=()=>{sec=k+j;go(mode=='eye'?'eye':'plan')};$('sectors').append(b)}
+function go(m){mode=m;yaw=pitch=0;reverse=false;render()}
+for(let m of ['plan','bird','eye'])$(m).onclick=()=>{if(mode==m||m=='bird')sec='';go(m)}
+$('back').onclick=()=>{mode='eye';reverse=!reverse;yaw=pitch=0;render()}
+$('green').onchange=$('built').onchange=render
+$('road').onchange=()=>{sec='';$('pos').value=0;go('eye')}
+$('steep').onclick=()=>{$('road').value='A1 service road';$('pos').max=routes[$('road').value].length-1;$('pos').value=12;sec='';go('eye')}
+$('pos').oninput=()=>{sec='';mode='eye';render()}
+$('scale').onclick=()=>{mult=mult==1?5:1;render()}
+$('chart').onclick=e=>{let r=$('chart').getBoundingClientRect();$('pos').value=Math.round(((e.clientX-r.left)/r.width*1440-74)/1326*$('pos').max);$('pos').oninput()}
+$('scene').onpointerdown=e=>$('scene').setPointerCapture(e.pointerId)
+$('scene').onpointermove=e=>{if(e.buttons&&mode!='plan'){yaw+=e.movementX*.22;pitch=Math.min(24,Math.max(-38,pitch-e.movementY*.19));render()}}
+function triangle(a,b,c,color){
+ let lo=Math.max(0,Math.ceil(Math.min(a[0],b[0],c[0]))),hi=Math.min(W-1,Math.floor(Math.max(a[0],b[0],c[0])))
+ let top=Math.max(0,Math.ceil(Math.min(a[1],b[1],c[1]))),bot=Math.min(T-1,Math.floor(Math.max(a[1],b[1],c[1])))
+ if(hi<lo||bot<top)return
+ let bx=b[0]-a[0],by=b[1]-a[1],cx=c[0]-a[0],cy=c[1]-a[1],det=bx*cy-by*cx
+ if(det>=-.00001)return
+ for(let y=top;y<=bot;y++){
+  let v=y-a[1]
+  for(let x=lo;x<=hi;x++){
+   let u=x-a[0],s=(u*cy-v*cx)/det,t=(v*bx-u*by)/det
+   if(s<0||t<0||s+t>1)continue
+   let d=a[2]+s*(b[2]-a[2])+t*(c[2]-a[2]),i=y*W+x
+   if(d>zbuf[i]){zbuf[i]=d;pix[i]=color}
+  }
+ }
+}
+function render(){
+ let name=$('road').value,arr=routes[name],last=arr.length-1
+ $('pos').max=last
+ let n=+$('pos').value,r=arr[n],a=arr[Math.max(0,n-2)],b=arr[Math.min(last,n+2)]
+ let camera=[r[1],r[3]-44+1.72,r[2],Math.atan2(b[1]-a[1],a[2]-b[2])/rad]
+ if(sec)camera=sectorsData[sec][1]
+ let [x,y,z,h]=camera,angle=(h+yaw+(reverse?180:0))*rad,tilt=pitch*rad
+ let ortho=mode!='eye',zoom=1
+ if(ortho){let mid=sec?sectorsData[sec][0]:[-1219,-656];x=mid[0];y=28;z=mid[1];angle=mode=='plan'?0:(-24+yaw)*rad;tilt=mode=='plan'?-Math.PI/2:(-41+pitch)*rad;zoom=sec?7.65:2.42}
+ let co=Math.cos(angle),si=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt)
+ let transform=(X,Y,Z)=>{let u=X-x-1219,v=Y-y+28,w=Z-z-656,f=si*u-co*w;return [co*u+si*w,v*ct-f*st,(ortho?500:0)+v*st+f*ct]}
+ let project=p=>{let k=ortho?zoom:800/p[2];return [W/2+p[0]*k,T/2-p[1]*k,ortho?1000-p[2]:1/p[2]]}
+ zbuf.fill(0)
+ for(let i=0;i<T;i++){let v=Math.min(1,i/450);pix.fill(0xff000000|((222+20*v)<<16)|((198+38*v)<<8)|(162+67*v),i*W,(i+1)*W)}
+ for(let j=0;j<layers.length;j++){
+  if((j==3&&!$('green').checked)||((j==1||j==2)&&!$('built').checked))continue
+  let d=layers[j],rgb=new Uint32Array(d.buffer)
+  for(let i=0;i<d.length;i+=10){
+   let t=[transform(d[i],d[i+1],d[i+2]),transform(d[i+3],d[i+4],d[i+5]),transform(d[i+6],d[i+7],d[i+8])]
+   if(!ortho&&t.some(p=>p[2]<.12)){
+    let out=[]
+    for(let k=0;k<3;k++){let p=t[k],q=t[(k+1)%3];if(p[2]>=.12)out.push(p)
+     if((p[2]<.12)!=(q[2]<.12)){let f=(.12-p[2])/(q[2]-p[2]);out.push([p[0]+f*(q[0]-p[0]),p[1]+f*(q[1]-p[1]),.12])}}
+    t=out
+   }
+   if(t.length<3)continue
+   let p=t.map(project)
+   triangle(p[0],p[1],p[2],rgb[i+9]);if(p.length>3)triangle(p[0],p[2],p[3],rgb[i+9])
+  }
+ }
+ ctx.putImageData(img,0,0)
+ if(ortho){
+  ctx.beginPath();for(let r of arr){let p=project(transform(r[1]+1219,r[3]-72,r[2]+656));ctx.lineTo(...p.slice(0,2))}
+  ctx.strokeStyle='#ffcb56';ctx.lineWidth=5;ctx.stroke()
+ }
+ for(let k of ['eye','bird','plan'])$(k).className=k==mode?'on':''
+ for(let b of $('sectors').children)b.className=b.textContent==sec?'on':''
+ $('caption').textContent=(sec||'Q06')+'  /  '+(ortho?(mode=='plan'?'North up':'Oblique')+' · highlighted route':('Eye +1.72 m · '+((angle/rad+3600)%360).toFixed(0)+'° · X '+x.toFixed(1)+'  Z '+z.toFixed(1)))+'  /  1:1'
+ $('stat').textContent=r[0].toFixed(1)+' m along route'
+ $('detail').textContent='H '+r[3].toFixed(2)+' m   ·   X '+r[1].toFixed(1)+'   Z '+r[2].toFixed(1)
+ $('rise').innerHTML=[10,25,50].map(w=>n+w<=last&&arr[n+w][0]-r[0]>=w-.001?'Next '+w+' m &nbsp; <b>'+((arr[n+w][3]-r[3])*100/w).toFixed(2)+'%</b>':'').filter(Boolean).join('<br>')||'End of profile'
+ let g=$('chart').getContext('2d'),sc=1326/arr[last][0],cx=t=>74+t*sc,cy=h=>112-(h-71)*sc*mult
+ if(mult==5){let vals=arr.flatMap(e=>e.slice(3));let max=Math.max(...vals),min=Math.min(...vals);cy=h=>20+(max-h)*166/(max-min);$('scale').textContent='Fit profile · ×'+(166/(max-min)/sc).toFixed(1)+' vertical'}
+ else $('scale').textContent='Profile 1:1'
+ g.clearRect(0,0,1440,240);g.font='21px Segoe UI';g.fillStyle='#375354'
+ g.save();g.beginPath();g.rect(0,0,1440,204);g.clip()
+ for(let h=60;h<84;h+=mult==1&&sc<10?6:2){if(cy(h)<12||cy(h)>193)continue;g.fillText(h+' m',4,cy(h)+7);g.fillStyle='#c8d3ca';g.fillRect(74,cy(h),1326,1);g.fillStyle='#375354'}
+ for(let k=0;k<3;k++){g.strokeStyle=['#15645e','#bb6229','#80629b'][k];g.lineWidth=k?3:5;g.beginPath();for(let r of arr)g.lineTo(cx(r[0]),cy(r[3+k]));g.stroke()}
+ g.restore();g.fillRect(cx(r[0]),8,2,195);for(let t=0;t<arr[last][0];t+=arr[last][0]<100?10:50)g.fillText(t+' m',cx(t)-14,232)
+}
+render()
+</script></html>

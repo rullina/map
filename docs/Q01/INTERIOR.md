@@ -11,7 +11,7 @@
 
 Rectangular plan areas preserve category totals without establishing room relationships. The reported 1,884 m² and OSM footprint of 1,552.5 m² use different measures. The stadium’s 7,521 m² covers grounds beyond the playing field.
 
-“Точка роста” photos suggest red flooring, computers, pale furniture, contrasting chair backs and a shared table. Treat as finish references. Verify each room belongs to No. 29. Never transfer labels or layouts from 27 Pushkina or 17a Sovetskaya. Room numbers, corridors, routes and furniture positions remain unknown.
+“Point of Growth” (“Точка роста”) photos suggest red flooring, computers, pale furniture, contrasting chair backs and a shared table. Treat as finish references. Verify each room belongs to No. 29. Never transfer labels or layouts from 27 Pushkina or 17a Sovetskaya. Room numbers, corridors, routes and furniture positions remain unknown.
 
 In Unity press I or open Tab. Two independent sections replace the exterior during inspection. Use the free camera. No through route from outside or simulated interior movement exists. In Atlas select the model image in Q01 for both floors, a classroom and the gym.
 

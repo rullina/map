@@ -1,0 +1,157 @@
+{
+ "license": "CC0 1.0",
+ "source": "https://polyhaven.com/license",
+ "assets": {
+  "asphalt_02": {
+   "artist": [
+    "Rob Tuytel"
+   ],
+   "url": "https://polyhaven.com/a/asphalt_02",
+   "metres": 3.0,
+   "files": [
+    {
+     "path": "Assets/StreamingAssets/textures/asphalt_02_diff_2k.jpg",
+     "channel": "Diffuse",
+     "sha256": "28f5ba8690553f192c0e5e1a5ff40f34765b4b93f4cc7059b1a3e9c795b6c28c",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_diff_2k.jpg"
+    },
+    {
+     "path": "Assets/StreamingAssets/textures/asphalt_02_nor_gl_1k.jpg",
+     "channel": "nor_gl",
+     "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg"
+    },
+    {
+     "path": "Assets/StreamingAssets/textures/asphalt_02_arm_1k.jpg",
+     "channel": "arm",
+     "sha256": "56bd8e591a3db579846fcb5185f60b0651e0bd4ea85c3529c339e6746243c9cf",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_arm_1k.jpg"
+    }
+   ]
+  },
+  "grass_ground": {
+   "artist": [
+    "Charlotte Baglioni"
+   ],
+   "url": "https://polyhaven.com/a/grass_ground",
+   "metres": 2.51,
+   "files": [
+    {
+     "path": "Assets/StreamingAssets/textures/grass_ground_diff_1k.jpg",
+     "channel": "Diffuse",
+     "sha256": "a79cc5ed65af0f80261b39a383b64a8c5272c5144d724deb43dbc29f0e4cd19b",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_diff_1k.jpg"
+    },
+    {
+     "path": "Assets/StreamingAssets/textures/grass_ground_nor_gl_1k.jpg",
+     "channel": "nor_gl",
+     "sha256": "7000e2ccd479bb7b66dcdf4faef7b47554324566886314ca620cbf03e274e826",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_nor_gl_1k.jpg"
+    },
+    {
+     "path": "Assets/StreamingAssets/textures/grass_ground_arm_1k.jpg",
+     "channel": "arm",
+     "sha256": "b8c13e5972827dda6465fc98bbb8b3a0e67215bf8e864c729072fc9c1cc502ef",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_arm_1k.jpg"
+    }
+   ]
+  },
+  "sandy_gravel": {
+   "artist": [
+    "Charlotte Baglioni"
+   ],
+   "url": "https://polyhaven.com/a/sandy_gravel",
+   "metres": 2.1,
+   "files": [
+    {
+     "path": "Assets/StreamingAssets/textures/sandy_gravel_diff_1k.jpg",
+     "channel": "Diffuse",
+     "sha256": "38829e669dc246e86b7ce94c4141485709988450b13f82cfc4bc6067dd69ed48",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandy_gravel/sandy_gravel_diff_1k.jpg"
+    },
+    {
+     "path": "Assets/StreamingAssets/textures/sandy_gravel_nor_gl_1k.jpg",
+     "channel": "nor_gl",
+     "sha256": "f2a4c48f31cd5ad5e2b0488e89c94d284c5a2acd4367bec49a5f48f832b7e3da",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandy_gravel/sandy_gravel_nor_gl_1k.jpg"
+    },
+    {
+     "path": "Assets/StreamingAssets/textures/sandy_gravel_arm_1k.jpg",
+     "channel": "arm",
+     "sha256": "ae13c0de981ab78abc39e3bec6147a06448e0865f4162cd57d54ada411df0de7",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandy_gravel/sandy_gravel_arm_1k.jpg"
+    }
+   ]
+  },
+  "stony_dirt_path": {
+   "artist": [
+    "eye-candy.xyz"
+   ],
+   "url": "https://polyhaven.com/a/stony_dirt_path",
+   "metres": 2.17,
+   "files": [
+    {
+     "path": "Assets/StreamingAssets/textures/stony_dirt_path_diff_1k.jpg",
+     "channel": "Diffuse",
+     "sha256": "a662000ff3f7f64e23c25d2b8cd5947b9c8fd893510c5ed49c0daa2847004758",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stony_dirt_path/stony_dirt_path_diff_1k.jpg"
+    },
+    {
+     "path": "Assets/StreamingAssets/textures/stony_dirt_path_nor_gl_1k.jpg",
+     "channel": "nor_gl",
+     "sha256": "2866303f71066f42bd218410bf6d38d9a21cda34c6e3543a8ac92900b7a09c75",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stony_dirt_path/stony_dirt_path_nor_gl_1k.jpg"
+    },
+    {
+     "path": "Assets/StreamingAssets/textures/stony_dirt_path_arm_1k.jpg",
+     "channel": "arm",
+     "sha256": "e38820894100350df10c2490dbe8a1b4c31dc523266a84c6c7a1a829d2792502",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stony_dirt_path/stony_dirt_path_arm_1k.jpg"
+    }
+   ]
+  },
+  "rough_concrete": {
+   "artist": [
+    "Dimitrios Savva"
+   ],
+   "url": "https://polyhaven.com/a/rough_concrete",
+   "metres": 1.23,
+   "files": [
+    {
+     "path": "Assets/StreamingAssets/textures/rough_concrete_diff_1k.jpg",
+     "channel": "Diffuse",
+     "sha256": "dd7fc03e152eb8c2fd511248aa2e9bf7428a645bd0e0b74ac1d887ad136cb0bc",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_concrete/rough_concrete_diff_1k.jpg"
+    },
+    {
+     "path": "Assets/StreamingAssets/textures/rough_concrete_nor_gl_1k.jpg",
+     "channel": "nor_gl",
+     "sha256": "54c85854ad5cafb16840df91a605c857bdf3d07fa79f11921c8327fccf6423ae",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_concrete/rough_concrete_nor_gl_1k.jpg"
+    },
+    {
+     "path": "Assets/StreamingAssets/textures/rough_concrete_arm_1k.jpg",
+     "channel": "arm",
+     "sha256": "1b733bf12c056d680dbc82d53be03dd281ac88ad5555a4a05b5a33ecb579ae1d",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_concrete/rough_concrete_arm_1k.jpg"
+    }
+   ]
+  },
+  "kloofendal_48d_partly_cloudy_puresky": {
+   "artist": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ],
+   "url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+   "metres": null,
+   "files": [
+    {
+     "path": "Assets/Resources/TavdaDay.hdr",
+     "channel": "hdri",
+     "sha256": "3061c00a16ecae748e84fd6c44c04804f539c118bb66325db858bad87b11bf88",
+     "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/kloofendal_48d_partly_cloudy_puresky_4k.hdr"
+    }
+   ]
+  }
+ }
+}

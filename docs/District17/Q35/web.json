@@ -1,0 +1,18 @@
+[
+  {
+    "cell": "Q35",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=XvNakm56Iz0e1CR0_SKJ2w&heading=310",
+    "service": "Google Street View",
+    "reason": "First frame black, retry loaded. East concealed by foliage or earlier season.",
+    "check": "Review corner vegetation and side wall",
+    "date": "2026-12-26"
+  },
+  {
+    "cell": "Q35",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=gRaHC6E-e-kXFUF_n3dpSQ&heading=43",
+    "service": "Google Street View",
+    "reason": "First frame black, retry loaded. East concealed by foliage or earlier season.",
+    "check": "Review corner vegetation and side wall",
+    "date": "2026-12-26"
+  }
+]

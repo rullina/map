@@ -1,0 +1,119 @@
+P001 MATCH original Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/FencesCollider@0.690993
+P002 MATCH separate_door_axis
+P003 MATCH original Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/FencesCollider@0.690993
+P004 MATCH separate_door_axis
+P005 MATCH original Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/FencesCollider@0.690993
+P006 MATCH separate_door_axis
+P007 MATCH original Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/FencesCollider@0.710205
+P008 MATCH separate_door_axis
+P009 MATCH original Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/FencesCollider@0.710205
+P010 MATCH separate_door_axis
+P011 MATCH original Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/FencesCollider@0.710205
+P012 MATCH separate_door_axis
+P013 MATCH side_path_crossing Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/FencesCollider@0.510972
+P014 MATCH side_path_crossing Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/FencesCollider@0.510972
+P015 MATCH side_path_crossing Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/FencesCollider@0.510972
+P016 MATCH side_path_crossing Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/FencesCollider@0.515001
+P017 MATCH side_path_crossing Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/FencesCollider@0.515001
+P018 MATCH side_path_crossing Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/FencesCollider@0.515001
+P019 MATCH side_path_crossing
+P020 MATCH side_path_crossing
+P021 MATCH side_path_crossing
+P022 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/BuildingCollider@0.625333 | Tavda Q01/School District/Q01/q01_ground@0.750001
+P023 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/BuildingCollider@0.508667 | Tavda Q01/School District/Q01/q01_ground@0.750001
+P024 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/BuildingCollider@0.392000 | Tavda Q01/School District/Q01/q01_ground@0.750001
+P025 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/BuildingCollider@0.400000 | Tavda Q01/School District/Q01/q01_ground@0.750001
+P026 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/BuildingCollider@0.400000 | Tavda Q01/School District/Q01/q01_ground@0.750001
+P027 MATCH body_over_stairs
+P028 MATCH body_over_stairs
+P029 MATCH body_over_stairs
+P030 MATCH body_over_stairs
+P031 MATCH closed_control Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/BuildingCollider@0.509999
+P032 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/BuildingCollider@0.625333 | Tavda Q01/School District/Q01/q01_ground@0.750001
+P033 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/BuildingCollider@0.508667 | Tavda Q01/School District/Q01/q01_ground@0.750001
+P034 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/BuildingCollider@0.392000 | Tavda Q01/School District/Q01/q01_ground@0.750001
+P035 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/BuildingCollider@0.400000 | Tavda Q01/School District/Q01/q01_ground@0.750001
+P036 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/BuildingCollider@0.400000 | Tavda Q01/School District/Q01/q01_ground@0.750001
+P037 MATCH body_over_stairs
+P038 MATCH body_over_stairs
+P039 MATCH body_over_stairs
+P040 MATCH body_over_stairs
+P041 MATCH closed_control Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/BuildingCollider@0.488022
+P042 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/BuildingCollider@0.625333 | Tavda Q01/School District/Q01/q01_ground@0.750001
+P043 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/BuildingCollider@0.508667 | Tavda Q01/School District/Q01/q01_ground@0.750001
+P044 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/BuildingCollider@0.392000 | Tavda Q01/School District/Q01/q01_ground@0.750001
+P045 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/BuildingCollider@0.400000 | Tavda Q01/School District/Q01/q01_ground@0.750001
+P046 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/BuildingCollider@0.400000 | Tavda Q01/School District/Q01/q01_ground@0.750001
+P047 MATCH body_over_stairs
+P048 MATCH body_over_stairs
+P049 MATCH body_over_stairs
+P050 MATCH body_over_stairs
+P051 MATCH closed_control Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/BuildingCollider@0.510025
+P052 MATCH original_clear_control
+P053 MATCH original_clear_control
+P054 MATCH original_clear_control
+P055 MATCH original_clear_control
+P056 MATCH original_clear_control
+P057 MATCH original_clear_control
+P058 CHECK_RESIDUAL_OWNER legacy_closure Tavda Q01/School District/Q06/Q06 studied/Retained q06_details.bytes@0.584621
+P059 CHECK_RESIDUAL_OWNER legacy_closure Tavda Q01/School District/Q06/Q06 studied/Retained q06_details.bytes@1.241995
+P060 MATCH path_tangent Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/FencesCollider@0.512322
+P061 MATCH path_tangent Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/FencesCollider@0.512322
+P062 MATCH path_tangent Tavda Q01/School District/Q06/Q06 studied/Q06_274846137/Solid/FencesCollider@0.512322
+P063 MATCH original Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.262992
+P064 MATCH same_xz_above_top_tread
+P065 MATCH original Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.568011
+P066 MATCH same_xz_above_top_tread
+P067 MATCH original Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.266388
+P068 MATCH same_xz_above_top_tread
+P069 MATCH original Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.571408
+P070 MATCH same_xz_above_top_tread
+P071 MATCH original Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.269821
+P072 MATCH same_xz_above_top_tread
+P073 MATCH original Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.554840
+P074 MATCH same_xz_above_top_tread
+P075 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@1.192189 | Tavda Q01/School District/Q01/q01_ground@1.336756
+P076 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@1.032151 | Tavda Q01/School District/Q01/q01_ground@1.326871
+P077 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.872113 | Tavda Q01/School District/Q01/q01_ground@1.316985
+P078 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.712075 | Tavda Q01/School District/Q01/q01_ground@1.307094
+P079 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.552038 | Tavda Q01/School District/Q01/q01_ground@1.297208
+P080 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.392000 | Tavda Q01/School District/Q01/q01_ground@1.287323
+P081 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.400000 | Tavda Q01/School District/Q01/q01_ground@1.269415
+P082 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.400000 | Tavda Q01/School District/Q01/q01_ground@1.257101
+P083 MATCH body_over_stairs
+P084 MATCH body_over_stairs
+P085 MATCH body_over_stairs
+P086 MATCH body_over_stairs
+P087 MATCH closed_control Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.509967
+P088 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@1.192189 | Tavda Q01/School District/Q01/q01_ground@1.355283
+P089 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@1.032151 | Tavda Q01/School District/Q01/q01_ground@1.345397
+P090 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.872113 | Tavda Q01/School District/Q01/q01_ground@1.335512
+P091 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.712075 | Tavda Q01/School District/Q01/q01_ground@1.325626
+P092 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.552038 | Tavda Q01/School District/Q01/q01_ground@1.315741
+P093 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.392000 | Tavda Q01/School District/Q01/q01_ground@1.305853
+P094 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.400000 | Tavda Q01/School District/Q01/q01_ground@1.287947
+P095 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.400000 | Tavda Q01/School District/Q01/q01_ground@1.275624
+P096 MATCH body_over_stairs
+P097 MATCH body_over_stairs
+P098 MATCH body_over_stairs
+P099 MATCH body_over_stairs
+P100 MATCH closed_control Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.487950
+P101 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@1.192189 | Tavda Q01/School District/Q01/q01_ground@1.373807
+P102 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@1.032151 | Tavda Q01/School District/Q01/q01_ground@1.363921
+P103 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.872113 | Tavda Q01/School District/Q01/q01_ground@1.354036
+P104 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.712075 | Tavda Q01/School District/Q01/q01_ground@1.344150
+P105 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.552038 | Tavda Q01/School District/Q01/q01_ground@1.334265
+P106 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.392000 | Tavda Q01/School District/Q01/q01_ground@1.324379
+P107 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.400000 | Tavda Q01/School District/Q01/q01_ground@1.306471
+P108 MATCH support Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.400000 | Tavda Q01/School District/Q01/q01_ground@1.294157
+P109 MATCH body_over_stairs
+P110 MATCH body_over_stairs
+P111 MATCH body_over_stairs
+P112 MATCH body_over_stairs
+P113 MATCH closed_control Tavda Q01/School District/Q06/Q06 studied/Q06_274900707/Solid/BuildingCollider@0.509954
+P114 MATCH original_clear_control
+P115 MATCH original_clear_control
+P116 MATCH original_clear_control
+P117 MATCH original_clear_control
+P118 MATCH original_clear_control
+P119 MATCH original_clear_control

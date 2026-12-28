@@ -1,0 +1,92 @@
+using System;
+using System.IO;
+using System.Globalization;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEditor;
+
+public static class Q06Probe {
+    static readonly string root = Application.streamingAssetsPath + "/quarters/";
+    static readonly List<GameObject> objects = new List<GameObject>();
+    static void Load(string key,Vector3 origin, int layer) {
+        using(var r = new BinaryReader(File.OpenRead(root + key + ".bytes"))) {
+            if (new string(r.ReadChars(4))!="Q01M" || r.ReadInt32()!=1) throw new Exception("header");
+            int nv=r.ReadInt32(), nm=r.ReadInt32();
+            var v=new Vector3[nv];
+            for(int j=0;j<nv;j++){
+                v[j]=new Vector3(r.ReadSingle(),r.ReadSingle(),r.ReadSingle());
+                r.ReadBytes(12);
+            }
+            var ids=new List<int>();
+            for(int j=0;j<nm;j++){
+                string mat=new string(r.ReadChars(r.ReadByte()));
+                r.ReadBytes(3);
+                int n=r.ReadInt32();
+                for(int k=0;k<n;k++){
+                    int a=r.ReadInt32();
+                    if(mat!="road_worn" && mat!="paint_crossing" && !mat.StartsWith("paint_")) ids.Add(a);
+                }
+            }
+            var go=new GameObject(key);
+            go.transform.position=origin;
+            go.layer=layer;
+            var mesh=new Mesh();
+            mesh.indexFormat=UnityEngine.Rendering.IndexFormat.UInt32;
+            mesh.vertices=v;mesh.triangles=ids.ToArray();
+            go.AddComponent<MeshCollider>().sharedMesh=mesh;
+            objects.Add(go);
+        }
+    }
+    static float F(string x)=>float.Parse(x,CultureInfo.InvariantCulture);
+    public static void Run() {
+        Debug.Log("Q06 probe "+Application.unityVersion+" URP "+UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(UnityEngine.Rendering.Universal.UniversalRenderPipeline).Assembly).version);
+        Load("q06_ground",new Vector3(-1219,28,-656),26);
+        Load("q06_buildings",new Vector3(-1219,28,-656),27);
+        foreach(string s in File.ReadLines("q01origins.csv")){
+            var p=s.Split(',');
+            Load(p[0],new Vector3(F(p[1]),F(p[2]),F(p[3])),26);
+        }
+        Physics.SyncTransforms();
+        int n=0,bad=0,blocked=0;
+        float worst=0;
+        foreach(string s in File.ReadLines("probe.csv")){
+            var p=s.Split(',');
+            var a=new Vector3(F(p[0]),F(p[1]),F(p[2]));
+            if(!Physics.Raycast(a+Vector3.up*2,Vector3.down,out var hit,4,1<<26))bad++;
+            else worst=Mathf.Max(worst,Mathf.Abs(hit.point.y-a.y));
+            if(p[3]=="1" && Physics.CheckCapsule(a+Vector3.up*.4f,a+Vector3.up*1.45f,.32f,1<<27))blocked++;
+            n++;
+        }
+        Debug.Log($"Q06 rays {n} missed {bad} max_m {worst:F7} blocked {blocked}");
+        int runs=0, moves=0, fails=0;
+        float drift=0,groundGap=0;
+        CharacterController cc=null;
+        foreach(string s in File.ReadLines("move.csv")){
+            var p=s.Split(',');
+            var a=new Vector3(F(p[0]),F(p[1]),F(p[2]));
+            if(p[3]=="1"){
+                if(cc!=null)UnityEngine.Object.DestroyImmediate(cc.gameObject);
+                var walker=new GameObject("Temporary walker");
+                walker.transform.position=a+Vector3.up*.91f;
+                cc=walker.AddComponent<CharacterController>();
+                cc.height=1.8f; cc.radius=.32f; cc.skinWidth=.025f;
+                cc.stepOffset=.22f; cc.slopeLimit=45; cc.minMoveDistance=0;
+                Physics.SyncTransforms();
+                runs++;
+            }
+            var step=a-cc.transform.position;
+            step.y=-.12f;
+            var flags=cc.Move(step);
+            var err=cc.transform.position-a-Vector3.up*.9f;
+            float gap=Mathf.Abs(err.y); err.y=0;
+            drift=Mathf.Max(drift,err.magnitude);
+            groundGap=Mathf.Max(groundGap,gap);
+            if(err.magnitude>.05f||gap>.06f||(flags&CollisionFlags.Below)==0)fails++;
+            moves++;
+        }
+        UnityEngine.Object.DestroyImmediate(cc.gameObject);
+        Debug.Log($"Q06 controller runs {runs} moves {moves} drift {drift:F6} gap {groundGap:F6} fails {fails}");
+        foreach(var go in objects)UnityEngine.Object.DestroyImmediate(go);
+        if(bad+blocked+fails>0 || worst>.001)throw new Exception("Q06 probe failed");
+    }
+}

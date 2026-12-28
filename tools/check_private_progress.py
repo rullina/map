@@ -22,12 +22,12 @@ def is_backup(path):
 
 def main():
     if sys.argv[1:] in (["-h"], ["--help"]):
-        print("Из рабочей копии: python3 tools/check_private_progress.py")
-        print("Проверяет подготовленные к коммиту пути; ничего не меняет.")
-        print("0 — совпадений нет, 1 — найдена резервная копия, 2 — ошибка проверки.")
+        print("From a working copy, run python3 tools/check_private_progress.py")
+        print("Checks staged paths without modifying anything.")
+        print("0 — no matches, 1 — backup found, 2 — check failed.")
         return 0
     if sys.argv[1:]:
-        print("Неизвестные аргументы. Используйте --help.", file=sys.stderr)
+        print("Unknown arguments. Use --help.", file=sys.stderr)
         return 2
     try:
         result = subprocess.run(
@@ -40,12 +40,12 @@ def main():
             check=True,
         )
     except (OSError, subprocess.CalledProcessError):
-        print("Не удалось проверить подготовленные к коммиту пути.", file=sys.stderr)
+        print("Cannot check staged paths.", file=sys.stderr)
         return 2
     if any(is_backup(path) for path in result.stdout.split(b"\0")):
         print(
-            "В коммит подготовлена локальная резервная копия. "
-            "Уберите её из индекса перед коммитом.",
+            "A local backup is staged. "
+            "Unstage it before committing.",
             file=sys.stderr,
         )
         return 1

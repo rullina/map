@@ -1,0 +1,31 @@
+# Q21 ground evidence · 26 December 2026
+
+## Terrain and road geometry
+
+This 300 × 300 m tile covers district X [−1969, −1669) and Z [−1106, −806). Neighbor IDs are Q42 north, Q20 east, Q22 south and Q44 west. North and west own seam features. Surface triangles include the closing edges. Keep the full footprint of every property with its center owner.
+
+The frozen Q21 survey supplies the full OSM paths, bridge, pond outline, river axis, control outlines and dated measurements. [Source register](sources.csv) · [Width picks](road_width_picks.csv) · [Corridor observations](corridor_review.csv) · [Rebuild inputs](input.json)
+
+The Mapzen Terrarium tile at 12/2790/1232 reproduces all 361 Q01 height codes after flooring (H − 44) × 65535 / 70. The cropped integer matrix begins at Q01 grid column −30, row −30. Its step is 20.26774951 × 20.27457926 m. The native split joins the northeast and southwest vertices of each quad at u + v = 1. All 510 intersecting source triangles contribute to the material partition. Heights retain the Q01 scale. Over 25,730 coordinates from intersections of source facets and exported triangles, the largest vertical error was 0.000555 mm. This quantifies digital agreement. The 169 [Copernicus comparison points](terrain_controls.csv) differ by −2.13 to +3.57 m from the preview. Ground datum, local grades and water levels need independent field control.
+
+The tile spans H 58.000–65.999 m. [Road profiles](road_profiles.csv) contain 1,172 actual mesh samples. January 9 Street falls 6.000 m westward over 271.44 m, and Michurina falls 3.536 m northward over 312.83 m. Every [route summary](road_grades.csv) follows its OSM direction.
+
+Widths on the shared Lenina, Michurina and January 9 routes are 6 m. The I24 apparent bands are 6.49, 6.09 and 5.77 m respectively, with edge-pick radii 1.30–1.63 m. Q22's north measurements bracket the same scale. The west connector and Sovetskaya use local 5.06 and 6.18 m picks. Widths remain estimates, including the shared 1.70 m walking strip and 0.65 m soft shoulder. Unknown road materials retain the district's unpaved_estimate key. The grass base represents unresolved ground between measured features. [Widths and classification](widths.csv)
+
+Full, unclipped buffers include Chapaeva way 46033697. The axis ends 0.2473 m beyond Q21. Its 0.5825 m² overlap spans 2.1391 m on the south edge entirely under January 9 asphalt. The lower-priority gravel yields to asphalt. Both neighboring meshes agree. Keep this twelfth strip separate from the eleven genuine centerline exits. [Coverage](coverage.csv) · [Road exits](seams.csv) · [South intervals](intervals_Q22.csv)
+
+## Dated paint and drainage
+
+The school porch and long wing on the north side, opposite the brick block on the south, identify both views. The June 2019 image has worn white center dashes. The September 2014 image has a dark travel surface with no matching clear dashes. [June 2019, 287°](https://www.google.com/maps/@?api=1&map_action=pano&pano=osbiO9qacVrk3ePCWda2Uw&heading=287&pitch=0&fov=80&hl=en) · [September 2014, 287°](https://www.google.com/maps/@?api=1&map_action=pano&pano=dY0umLLJsYZtUtGFCrRU4w&heading=287&pitch=0&fov=75&hl=en)
+
+The four measured visible paint segments use one dated material, paint_q21_201906. They partition the same draped surface as the asphalt. The nearest segment terminates at the image boundary. No repeated pattern was extrapolated. [Markings](markings.csv) uses approximate along-axis distance west from the projection of the G4 camera at 58.0507822 N, 65.2444814 E. For a 2042 × 1009 view at 80° horizontal FOV and zero pitch, apparent pavement edges at rows 750, 700 and 630 were (520,1238), (627,1190) and (776,1125) px. A linear fit of span against row gives range ≈ focal length in pixels × R04 width / span. Scale and center alignment are estimates. Shoulder ambiguity, nonplanar terrain, image projection, OSM registration and assuming comparable pavement width in 2019 and 2024 limit confidence. The 2024 overhead cannot confirm the paint. For a different target date, remap just these faces to paving_asphalt and regenerate. Removing faces would open holes.
+
+The OSM pond 334456614 is also visible west of the turn in the April 2021 capture. The mesh follows its 598.38 m² in-cell outline using a dedicated plan tint and retains the native relief. Within the outline terrain H ranges from 58.00 to about 59.00 m. That slope prevents treating this tint as a level water surface. The continuous mapped river axis 117493320 forms mesh edges for 42.585 m and ends at two Q44 contacts. It crosses the mapped footbridge 246778665 at (−1967.3571, −1062.8896). The bridge has a plan trace only. The terrain profile rises and falls along the river and cannot establish hydraulic flow. Water surface, bed, channel width, crossing clearance, roadside ditch sections and invert levels remain unresolved. Use the 47 river and 682 roadside probes for field control. No drainage depths or raised decks were inferred. [Hydrology](hydrology.csv) · [River profile](river_profile.csv) · [Cross sections](drainage.csv)
+
+## Property holds
+
+- Q20 house 129703800 and way 129101945 overlap by 0.337871 m² in Q21. Q20 predicted 0.337857 m². The local axis clearance is 0.7911 m versus the full footprint's 0.7585 m closest distance across cells. All 53 Q21 seating checks put the base at least 0.265 m below the native mesh. Keep the house on hold pending measured wall and path widths.
+- Q21 school 129749596 and loop 194228683 overlap by 1.917055 m² near a shared entrance vertex. The wide approach and portico are visible in G2. Verify porch projections, steps and wall base before fitting the end of the loop.
+- Six footprints cross the two checked edges. Eighteen paired sample heights agree within 0.001 mm. Property colliders and entrances remain open. [Cross sections](building_seams.csv) · [Footprint overlaps](footprint_conflicts.csv) · [House base checks](q20_wall_check.csv)
+
+The owner rejected the low-poly tree shapes behind 57–59 Kirova. This is a project-wide visual constraint. Q21 ground contains no tree, shrub or property instances. Any later vegetation requires its own dated image match, stem and crown evidence, editable model and owner review. The earlier study's envelopes must stay evidence only.

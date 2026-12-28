@@ -1,0 +1,43 @@
+{
+ "source": {
+  "q01_roads_seams_nw.bytes": "f26f8e2dda3f4dd33570c814e5e2a0cdc6f71e9d07d0b35fca6087838dd8c08c",
+  "q01_ground.bytes": "1f8cf889e23145a611b9f854ef207fd1d3a3878f99156c03fa82f334e53fa26a",
+  "q02_ground.bytes": "8b2aaa5047f667cf9b7df48cd11fda382db0e8f3dccee87732e68ba5fb3d35d5",
+  "q03_ground.bytes": "132d5c4498ab2c7a27b3d4b3d640d2db295025729985c3d9438c4cb17d715da9",
+  "q04_ground.bytes": "992d396886f12619ac464f4effc6ab08822f7c778e847143b71e3185a1640715",
+  "q06_ground.bytes": "feb9a716ed8433bbb7069fa0714b391c2554cfe827a34c72854e362a24576800",
+  "q05_ground.bytes": "fee19c7de0a59253e0bb44930cc6e655b4e2ff2cec7afca0cf5a7c64117f9569",
+  "q07_ground.bytes": "5f4b4661372d4fff3c8383f4b63115bda18792a05cc486f56b95e9caa30aecea",
+  "q08_ground.bytes": "dbeb4d66ca11f251cc419da795e626bb280835e68168de5e6fdca8616fbc121e",
+  "q14_ground.bytes": "d12edd97e41bf581109853965f2001a385eef0e4ed241c2c989c085b458b06c1",
+  "q09_ground.bytes": "93c38cc9e6c2c5356a2c4934fc6529120057aa33a0a3729f5f35cc21cd560642",
+  "q15_ground.bytes": "76c7780b2719ef3f0de6a4b25b8dc8247e55debe57d637176de899b67170eb18",
+  "q16_ground.bytes": "a21ededeed595f9ee43cecde992a74f658b3fb630784f01a1e81878c9326acf6",
+  "q17_ground.bytes": "5043a91473f23959e18a6462fcde3395c0d222b1789bb09f8b4bf6a243aac284",
+  "q18_ground.bytes": "3a4b7547799e758abf12a2ad9432ae3d0e2ed0c2f1b83bd69da079f92fa20cab",
+  "q20_ground.bytes": "3dbfeaa00668209a6832a4194336b378a498b1c0101c91160af092c571b6d11d",
+  "q22_ground.bytes": "e78a54f44e6f8fb99604860963b37f51fc1ab35ab51b6c351f042e3cb54c1a66",
+  "q23_ground.bytes": "bc94926b749bcb06a151ada63c7da3b3a61ddfe84da53a89e1be42db03884f5a",
+  "q19_ground.bytes": "16fce0f14e4659d11632de839c64665f2a57f4cccb726d6fd4aed52277459cbb",
+  "q21_ground.bytes": "14f109804896b5dc07070eefe9674aa331c6801b08318072209b43a6978eee6c",
+  "q24_ground.bytes": "b1af342eef94c1d08bd2a32997e840f8d574d44df38515eccc0679d63e9371cf",
+  "q33_ground.bytes": "08216f41c94abe66bc3b74048e0bbb33dee404612aba6a1f9dfbc9ed872d3425",
+  "q34_ground.bytes": "c16fb167f692b07f54db3351f70b7e59fb9baf0463c6d5e788f51ca19579eb07",
+  "q35_ground.bytes": "6a5bc707ef0fae2666de107012799b28474287fb550e9b203d2e1036e9cdeb9b",
+  "q36_ground.bytes": "e4a6d74b6ef534701a0e2fd17cf73a9caf09bec901f046862c2397c0ea6be835"
+ },
+ "digest": "09d30d209feb15999d6f8c62fa9e64e508f0c963ff99de76e8a6c101b089c5c9",
+ "raw_coverage_px": [
+  860596,
+  7538617
+ ],
+ "grid": [
+  3600,
+  2400
+ ],
+ "metres_per_pixel": 0.5,
+ "materials": [
+  "road and path",
+  "grass"
+ ]
+}

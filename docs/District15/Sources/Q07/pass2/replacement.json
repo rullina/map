@@ -1,0 +1,189 @@
+{
+  "parent": "Q07-873129326",
+  "target": "2024-09-20 foliage interpretation, provisional axes",
+  "frame": "Raw GLB XYZ deltas plus origin_world once, east up south metres",
+  "source": "selectors.json",
+  "entries": [
+    {
+      "id": "Q07-873129326-C00",
+      "coverage": "NW",
+      "confidence": "medium group / low individual",
+      "basis": "west foliage along north run",
+      "decision": "group review",
+      "selector_id": "C00",
+      "glb": "Q07_873129326_C00.glb",
+      "origin_world": [
+        -1431.5601842503645,
+        28.224422714211507,
+        -708.8136761504153
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "guides": 10,
+      "sprays": 630,
+      "sha256": "43571bb46c0266193da4c8ac42139af128c4f9254dbc139971ac72462c45345a",
+      "height_m_estimate": 5.125,
+      "mesh_roles": [
+        "axis_provisional",
+        "branches",
+        "sprays"
+      ]
+    },
+    {
+      "id": "Q07-873129326-C01",
+      "coverage": "NW",
+      "confidence": "medium group / low individual",
+      "basis": "central lobe near fence post",
+      "decision": "group review",
+      "selector_id": "C01",
+      "glb": "Q07_873129326_C01.glb",
+      "origin_world": [
+        -1428.4962588554888,
+        28.257193976058538,
+        -708.1491002144705
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "guides": 12,
+      "sprays": 756,
+      "sha256": "378ea42a35e6c42751ac2e0e1f3d44d3e7fb430236568c8ee6d5a51f49b5a607",
+      "height_m_estimate": 5.527,
+      "mesh_roles": [
+        "axis_provisional",
+        "branches",
+        "sprays"
+      ]
+    },
+    {
+      "id": "Q07-873129326-C02",
+      "coverage": "NE",
+      "confidence": "medium group / low individual",
+      "basis": "strongest junction shadow",
+      "decision": "group review",
+      "selector_id": "C02",
+      "glb": "Q07_873129326_C02.glb",
+      "origin_world": [
+        -1418.1269588288917,
+        28.413610515852252,
+        -704.9770950192647
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "guides": 14,
+      "sprays": 882,
+      "sha256": "6c8578578ded5925cbf27cbd32a33af2b20b298f1bfe93a69e31a54699dc27e0",
+      "height_m_estimate": 6.816,
+      "mesh_roles": [
+        "axis_provisional",
+        "branches",
+        "sprays"
+      ]
+    },
+    {
+      "id": "Q07-873129326-C03",
+      "coverage": "NE",
+      "confidence": "medium-low group / low individual",
+      "basis": "narrow eastern margin",
+      "decision": "group review",
+      "selector_id": "C03",
+      "glb": "Q07_873129326_C03.glb",
+      "origin_world": [
+        -1415.9786461214446,
+        28.590446316368933,
+        -701.3910034823654
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "guides": 11,
+      "sprays": 693,
+      "sha256": "79cfb2677fda5f142fd812f9c8926dc734c4a1dc1ac231a14aa6cda916da3e12",
+      "height_m_estimate": 5.916,
+      "mesh_roles": [
+        "axis_provisional",
+        "branches",
+        "sprays"
+      ]
+    },
+    {
+      "id": "Q07-873129326-C04",
+      "coverage": "W",
+      "confidence": "low / optional",
+      "basis": "green patch, shrub unconfirmed",
+      "decision": "optional study",
+      "selector_id": "C04",
+      "glb": "Q07_873129326_C04.glb",
+      "origin_world": [
+        -1436.653422920249,
+        28.404079727355175,
+        -703.295866815943
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "guides": 9,
+      "sprays": 567,
+      "sha256": "7be00386a0dc0ee2f7254b90464f39f9d13b7158211f393f52a0e621b431ed89",
+      "height_m_estimate": 2.259,
+      "mesh_roles": [
+        "axis_provisional",
+        "branches",
+        "sprays"
+      ]
+    },
+    {
+      "id": "Q07-873129326-C05",
+      "coverage": "SW",
+      "confidence": "unresolved",
+      "basis": "unidentified southwest mark",
+      "decision": "no asset",
+      "selector_id": "C05"
+    },
+    {
+      "id": "Q07-873129326-C06",
+      "coverage": "SW",
+      "confidence": "unresolved",
+      "basis": "second mark near garden corner",
+      "decision": "no asset",
+      "selector_id": "C06"
+    }
+  ]
+}

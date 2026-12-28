@@ -1,0 +1,47 @@
+{
+ "source": "https://api.openstreetmap.org/api/0.6/map.json?bbox=65.2498,58.0422,65.2566,58.0454",
+ "credit": "OpenStreetMap contributors, ODbL 1.0",
+ "mapped": {
+  "Uritskogo": {
+   "way": 46033689,
+   "nodes": [
+    586497383,
+    586497387,
+    586497391,
+    586497396
+   ],
+   "width_estimate_m": 6
+  },
+  "Sverdlova": {
+   "way": 46033688,
+   "nodes": [
+    586497373,
+    586497376,
+    586497393
+   ],
+   "width_estimate_m": 6
+  },
+  "Narodnaya": {
+   "way": 128848239,
+   "nodes": [
+    586497377,
+    586497376,
+    586497387,
+    586497386,
+    586497384,
+    1450344111,
+    1422751306
+   ],
+   "width_estimate_m": 4.5
+  },
+  "ZavodskayaSouth": {
+   "way": 130410551,
+   "nodes": [
+    586497393,
+    586497391,
+    586497399
+   ],
+   "width_estimate_m": 5
+  }
+ }
+}

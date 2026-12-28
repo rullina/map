@@ -1,0 +1,428 @@
+{
+ "visual": {
+  "file": "Q16-128848227.glb",
+  "sha256": "73dc40a0c15995ed8793fab3a1d950c219eacd407f9e8679ae330ea5973524d1",
+  "objects": 208,
+  "triangles": 134855,
+  "material_count": 43,
+  "images": 86,
+  "matching_original_maps": 86,
+  "max_normal_tangent_dot": 0.00010165572166442871,
+  "normal_dot_min": 0.9999998934409753,
+  "uv_degenerate": 0,
+  "tangent_min": 0.9999447464942932,
+  "triangle_area_min": 8.996495887992014e-06,
+  "world_XZ_bounds": [
+   [
+    -640.8504063853608,
+    -689.3566645304612
+   ],
+   [
+    -537.9451596507416,
+    -569.7581146876267
+   ]
+  ],
+  "height_range": [
+   20.60416805744171,
+   40.226999282836914
+  ]
+ },
+ "solid": {
+  "file": "Q16-128848227-solid.glb",
+  "sha256": "11690d8210615a7a3f4e05d6d70696569bce54994166de903da12debf8515b8e",
+  "objects": 10,
+  "triangles": 1190,
+  "material_count": 0,
+  "images": 0,
+  "matching_original_maps": 0,
+  "max_normal_tangent_dot": 0,
+  "normal_dot_min": 0.9999998959808141,
+  "uv_degenerate": 0,
+  "tangent_min": null,
+  "triangle_area_min": 0.0037839626928999337,
+  "world_XZ_bounds": [
+   [
+    -640.2078568705903,
+    -688.1440633456162
+   ],
+   [
+    -537.9759747752533,
+    -572.6154221217088
+   ]
+  ],
+  "height_range": [
+   20.619168043136597,
+   38.28000068664551
+  ]
+ },
+ "placement_sha256": "0e8264fcb868ca9b7bedee3289bcb17d504a750a52e1cc23f1d069eb1620947b",
+ "base_cache_sha256": "a21ededeed595f9ee43cecde992a74f658b3fb630784f01a1e81878c9326acf6",
+ "blend_sha256": "0a87bd650a3abb758b69c67a6f7edd85634230b3915cf46d9d1225ce5a307d3c",
+ "owner_center": [
+  -600.2773380046256,
+  -628.7151676337318
+ ],
+ "proxy_conflict": [],
+ "footprint_delta_m2": 1.4962632030702718,
+ "wall_Hausdorff_m": 0.009936145237120669,
+ "contacts_m": {
+  "Solid | west wing": [
+   -2.3832632787689096,
+   16.412949673550184
+  ],
+  "Solid | south wing": [
+   -2.3832632787689096,
+   16.135327761464964
+  ],
+  "Solid | 276481442": [
+   -0.9210879417937997,
+   3.4739076755645963
+  ],
+  "Solid | playground run 1": [
+   -0.15071780041278887,
+   1.9307177853456547
+  ],
+  "Solid | playground run 2": [
+   -0.15230729644184865,
+   1.9323076797710335
+  ],
+  "Solid | playground run 3": [
+   -0.150717716122734,
+   1.9307176299967295
+  ],
+  "Solid | playground run 4": [
+   -0.1523077987128718,
+   1.9323076655897222
+  ],
+  "Solid | north vestibule": [
+   -0.6254652295940341,
+   4.090501250973681
+  ],
+  "Solid | northwest steps": [
+   -0.19159335900176488,
+   3.9894118466479354
+  ],
+  "Solid | west return": [
+   -0.24242746493878853,
+   1.0972026650735418
+  ]
+ },
+ "fence_ray_hits_m": [
+  1.4510003269293195,
+  1.4510014276296421,
+  1.4510001019856484,
+  1.4509991496563766
+ ],
+ "road144905066_buffer_overlap_m2": 2.595679120431125,
+ "asphalt_overlap_m2": {},
+ "min_axis_clearance_m": 1.0381274045631195,
+ "east_fence_gap_m": 3.986178193880907,
+ "door_probes": [
+  {
+   "node": 2459756420,
+   "hit_m": 1.996341003944051,
+   "axis_XZ_error_m": 0.006340872092299518
+  },
+  {
+   "node": 2459756402,
+   "hit_m": 1.5217963715964036,
+   "axis_XZ_error_m": 0.0017961015385142376
+  },
+  {
+   "node": 2459756411,
+   "hit_m": 1.5264892843677007,
+   "axis_XZ_error_m": 0.006488956307271149
+  },
+  {
+   "node": 1463659205,
+   "hit_m": 1.5247125708893277,
+   "axis_XZ_error_m": 0.004287494236006399
+  },
+  {
+   "node": 1463659210,
+   "hit_m": 1.524808086158258,
+   "axis_XZ_error_m": 0.004192253246984071
+  },
+  {
+   "node": 1463659212,
+   "hit_m": 1.5247486466957978,
+   "axis_XZ_error_m": 0.004251992632716311
+  },
+  {
+   "node": 1463659209,
+   "hit_m": 1.5216335448403115,
+   "axis_XZ_error_m": 0.007367382080338795
+  },
+  {
+   "node": 1463659207,
+   "hit_m": 1.5255914529704835,
+   "axis_XZ_error_m": 0.005592519869299973
+  },
+  {
+   "node": 1463659219,
+   "hit_m": 1.5243514303388976,
+   "axis_XZ_error_m": 0.004351774301753278
+  },
+  {
+   "node": 1463659220,
+   "hit_m": 1.5292357177913523,
+   "axis_XZ_error_m": 0.00923532467756922
+  },
+  {
+   "node": 1463659218,
+   "hit_m": 1.5253643140458597,
+   "axis_XZ_error_m": 0.005363175151898784
+  },
+  {
+   "node": 1463659217,
+   "hit_m": 1.5283106092289187,
+   "axis_XZ_error_m": 0.008308778314306141
+  }
+ ],
+ "image_checks": {
+  "front": {
+   "eye_above_terrain": 1.7200000000000026,
+   "outside_solids": true,
+   "sha256": "7a0907c8114b4bf667c71b2e417d0065b8146f9dbba18bc04ee886a7403e414e",
+   "black_fraction": 0.0008492063492063492,
+   "white_fraction": 0.0
+  },
+  "shop": {
+   "eye_above_terrain": 1.7199999999999953,
+   "outside_solids": true,
+   "sha256": "365dc664da3612b656071ce52ebfebc72ab9782abe38bd377b0ba2acde06bb22",
+   "black_fraction": 0.0018993868450390189,
+   "white_fraction": 0.0
+  },
+  "return": {
+   "eye_above_terrain": 1.7199999999999989,
+   "outside_solids": true,
+   "sha256": "d1679eb983603aed087a08ed6bda1d7f2ce606a184acf70a8697976481c250c7",
+   "black_fraction": 0.0022541688155406567,
+   "white_fraction": 0.0
+  },
+  "side": {
+   "eye_above_terrain": 1.7199999999999989,
+   "outside_solids": true,
+   "sha256": "1d870a17790ce2002856c1ad6d140799bc8f328b50b98e762639439f5cea6404",
+   "black_fraction": 1.5044380923724989e-05,
+   "white_fraction": 0.0
+  },
+  "rear": {
+   "eye_above_terrain": 6.00575060384692,
+   "outside_solids": true,
+   "sha256": "87894b1c07a700117719373741977b5da06d51b153ad9c24fd221cc414b88dc3",
+   "black_fraction": 0.0,
+   "white_fraction": 0.0
+  },
+  "court": {
+   "eye_above_terrain": 8.754163224950634,
+   "outside_solids": true,
+   "sha256": "6008a7578c8981eda5db5fc92c0eaf86063e84bd68d74a4684b0a97d9855470a",
+   "black_fraction": 0.0,
+   "white_fraction": 0.0
+  },
+  "east": {
+   "eye_above_terrain": 1.7199999999999984,
+   "outside_solids": true,
+   "sha256": "036cfd1439116e654f5ce7a399d2899936a92c3f46ed855ce3d70d948df60a11",
+   "black_fraction": 0.0,
+   "white_fraction": 0.0
+  },
+  "overhead": {
+   "eye_above_terrain": 146.87253587606426,
+   "outside_solids": true,
+   "sha256": "0831beea58e941f708446dca6374475900dc41b6f52b0b597a442a262c18dd91",
+   "black_fraction": 0.0,
+   "white_fraction": 0.0
+  },
+  "approach": {
+   "eye_above_terrain": 1.719999999999996,
+   "outside_solids": true,
+   "sha256": "688528d9139c6f55b0b0cde2556036157a4a2733af89b15504b08bb6183f7348",
+   "black_fraction": 0.00010942515319521448,
+   "white_fraction": 0.0
+  }
+ },
+ "room_access": "Closed doors. Exterior only.",
+ "owner_approval": false,
+ "unity": "lead only",
+ "steps": {
+  "northwest steps": {
+   "heights": [
+    0.6243331196934362,
+    0.8003450036048889,
+    0.9631528854370108,
+    1.1259607076644906,
+    1.2887685298919687,
+    1.4515764713287354,
+    1.6143842935562134,
+    1.7771921157836914,
+    1.940000057220458
+   ],
+   "rises": [
+    0.17601188391145273,
+    0.16280788183212191,
+    0.1628078222274798,
+    0.16280782222747803,
+    0.1628079414367667,
+    0.16280782222747803,
+    0.16280782222747803,
+    0.1628079414367667
+   ],
+   "tread_diff_m": [
+    8.881784197001252e-16,
+    1.1920928955078125e-07,
+    2.3841857821338408e-07,
+    4.768371573149466e-07,
+    -4.768371573149466e-07,
+    -2.384185799897409e-07,
+    -1.1920928955078125e-07,
+    1.7763568394002505e-15
+   ],
+   "old_probe_max_error_m": 4.768371590913034e-07,
+   "curve_test": {
+    "samples": 966,
+    "max_error_m": 4.768371599794818e-07
+   }
+  },
+  "north vestibule": {
+   "heights": [
+    0.12204868941254488,
+    0.25999999046325684,
+    0.42800000309944064,
+    0.5960000157356253,
+    0.7639999985694876,
+    0.9319999814033499,
+    1.1000000238418588,
+    1.2680000066757202,
+    1.4359999895095825,
+    1.603999972343444,
+    1.7719999551773071
+   ],
+   "rises": [
+    0.13795130105071196,
+    0.1680000126361838,
+    0.1680000126361847,
+    0.1679999828338623,
+    0.1679999828338623,
+    0.16800004243850886,
+    0.16799998283386142,
+    0.1679999828338623,
+    0.16799998283386142,
+    0.1679999828338632
+   ],
+   "rise_to_landing_m": 0.16800010204315186
+  },
+  "west return": {
+   "heights": [
+    0.8742548229650753,
+    1.0099999904632577,
+    1.1649999618530265,
+    1.3200000524520874,
+    1.475000023841858,
+    1.6299999952316275,
+    1.784999966621399,
+    1.940000057220458
+   ],
+   "rises": [
+    0.13574516749818244,
+    0.15499997138976873,
+    0.15500009059906095,
+    0.1549999713897705,
+    0.15499997138976962,
+    0.1549999713897714,
+    0.15500009059905917
+   ],
+   "rise_to_landing_m": 8.881784197001252e-16
+  }
+ },
+ "fence_height_m": [
+  [
+   1.9299995762970723,
+   1.9300004531223969
+  ],
+  [
+   1.8984151897091945,
+   1.9342430299893871
+  ],
+  [
+   1.9218461839388148,
+   1.9300003983706513
+  ],
+  [
+   1.917613919637551,
+   1.9426246559812181
+  ]
+ ],
+ "collision_volume_m3": [
+  [
+   "Solid | west wing",
+   21012.263807795858
+  ],
+  [
+   "Solid | south wing",
+   17178.7836878876
+  ],
+  [
+   "Solid | 276481442",
+   398.58769496237613
+  ],
+  [
+   "Solid | playground run 1",
+   3.3457617762351783
+  ],
+  [
+   "Solid | playground run 2",
+   6.602975716137574
+  ],
+  [
+   "Solid | playground run 3",
+   3.345765360423279
+  ],
+  [
+   "Solid | playground run 4",
+   6.602999025231772
+  ],
+  [
+   "Solid | north vestibule",
+   68.36686339646299
+  ],
+  [
+   "Solid | northwest steps",
+   3.5352886026440813
+  ],
+  [
+   "Solid | west return",
+   5.792771967634864
+  ]
+ ],
+ "clearance_test_notes": "Post heights at 71 evenly spaced interior points per run. Exterior doors closed. Ray intersections measure geometry only.",
+ "base_ids": [
+  128848226,
+  175953974,
+  175953973,
+  132434601
+ ],
+ "road_physical_pass": true,
+ "tangents": {
+  "before": "cf65b69d4523b5ecaf0fa57c622eb6b7217c8d04664513fced59749e0d95ec0e",
+  "after": "73dc40a0c15995ed8793fab3a1d950c219eacd407f9e8679ae330ea5973524d1",
+  "added_primitives": 49,
+  "max_orthogonal_error": 6.025057536218625e-11,
+  "existing_binary_bytes_unchanged": 36320752
+ },
+ "authored_epoch": "unknown",
+ "reviewed_images": [
+  "front",
+  "shop",
+  "return",
+  "side",
+  "rear",
+  "court",
+  "east",
+  "overhead",
+  "approach"
+ ],
+ "post_export_notes": "Curved collider replaces editable stair guides. Blender previews precede tangent completion. Visual geometry and materials unchanged."
+}

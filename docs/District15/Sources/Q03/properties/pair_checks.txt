@@ -1,0 +1,33 @@
+PAIR_BAKE triangles 2791584 boxes 1067 max error 0,0000000 mats 29
+PAIR_RELOAD 36 sites 7079147 vertices 2791584 triangles 1067 box rays 2377 path stations 1531 patch vertices max 0,0000076 edge clearance 1,4586
+Q03_SIDE 2205 clear capsule stations
+PAIR_VIEW Kirova-east (-975.0000, 38.7190, -99.3900) pink 0 dark 0
+PAIR_VIEW Kirova-west (-915.0000, 39.3652, -81.7000) pink 0 dark 0
+PAIR_VIEW Proletarskaya (-901.0000, 39.7199, -77.9000) pink 0 dark 0
+PAIR_VIEW Cleared (-1048.0000, 39.7199, -121.6200) pink 0 dark 0
+PAIR_VIEW Kirova-74 (-960.4530, 38.7190, -55.8040) pink 0 dark 0
+PAIR_VIEW Kirova-78 (-871.8980, 39.7199, -30.4790) pink 0 dark 0
+PAIR_VIEW Garage-control (-871.8980, 39.7199, -30.4790) pink 0 dark 0
+PAIR_VIEW Gable-control (-826.9960, 39.7199, -17.9670) pink 0 dark 0
+PAIR_VIEW Kirova-82 (-806.5570, 39.7199, -11.4330) pink 0 dark 0
+PAIR_VIEW Uritskogo (-982.8537, 40.7196, 54.6022) pink 0 dark 0
+PAIR_VIEW Rear-15 (-909.6700, 39.8061, 18.2700) pink 0 dark 0
+PAIR_VIEW Rear-16 (-984.1700, 39.7199, -2.0700) pink 0 dark 0
+PAIR_PASS road 3927 passage 49 dependency count 208 GPU Direct3D11
+PAIR_HOLDS residual house 1233246651 hit twice, original 63 and 74 absent
+PAIR_RELOAD 36 sites 7079147 vertices 2791584 triangles 1067 box rays 2377 path stations 1531 patch vertices max 0,0000076 edge clearance 1,4586
+PAIR_WINDING 2791584 faces, 0 collapsed, 0 reversed vs normals
+Q03_SIDE 2205 clear capsule stations
+PAIR_VIEW Kirova-east (-975.0000, 38.7190, -99.3900) pink 0 dark 0
+PAIR_VIEW Kirova-west (-915.0000, 39.3652, -81.7000) pink 0 dark 0
+PAIR_VIEW Proletarskaya (-901.0000, 39.7199, -77.9000) pink 0 dark 0
+PAIR_VIEW Cleared (-1048.0000, 39.7199, -121.6200) pink 0 dark 0
+PAIR_VIEW Kirova-74 (-960.4530, 38.7190, -55.8040) pink 0 dark 0
+PAIR_VIEW Kirova-78 (-871.8980, 39.7199, -30.4790) pink 0 dark 0
+PAIR_VIEW Garage-control (-871.8980, 39.7199, -30.4790) pink 0 dark 0
+PAIR_VIEW Gable-control (-826.9960, 39.7199, -17.9670) pink 0 dark 0
+PAIR_VIEW Kirova-82 (-806.5570, 39.7199, -11.4330) pink 0 dark 0
+PAIR_VIEW Uritskogo (-982.8537, 40.7196, 54.6022) pink 0 dark 0
+PAIR_VIEW Rear-15 (-909.6700, 39.8061, 18.2700) pink 0 dark 0
+PAIR_VIEW Rear-16 (-984.1700, 39.7199, -2.0700) pink 0 dark 0
+PAIR_PASS road 3927 passage 49 dependency count 208 GPU Direct3D11

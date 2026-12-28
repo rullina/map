@@ -1,0 +1,399 @@
+{
+  "parent": "Q14-274846255",
+  "feature": 274846255,
+  "origin_world": [
+    -747.5792081180135,
+    36.99900816357671,
+    -49.99358331562844
+  ],
+  "units": "m",
+  "rotation": [
+    0,
+    0,
+    0
+  ],
+  "scale": [
+    1,
+    1,
+    1
+  ],
+  "basis": "Unity local XYZ = (-Blender X, Blender Z, Blender Y)",
+  "control_SE": [
+    10.463976053712827,
+    0,
+    3.194869385918942
+  ],
+  "variants": {
+    "2014-09": "W14",
+    "2019-06": "F19",
+    "2024-09-20": "Plan24",
+    "2026-07-08": "Front26"
+  },
+  "default_enabled": [],
+  "parts": {
+    "T14.274846255.W14": {
+      "date": "2014-09",
+      "source": "G28 G27",
+      "role": "street tree",
+      "note": "one visible trunk, history only. medium silhouette, low registration and depth",
+      "pivot_local": [
+        2.7264474577688134,
+        0.0,
+        -23.27844840423856
+      ],
+      "pivot_world": [
+        -744.8527606602447,
+        36.99900816357671,
+        -73.272031719867
+      ],
+      "min_local": [
+        1.7132207836579632,
+        0.0,
+        -24.81299605188552
+      ],
+      "max_local": [
+        3.6264501735290433,
+        4.506739616394043,
+        -21.724117888821095
+      ],
+      "vertices": 34450,
+      "triangles": 50592
+    },
+    "T14.274846255.F19": {
+      "date": "2019-06",
+      "source": "G30 G26 G23",
+      "role": "east front crown",
+      "note": "partial behind old pickets. medium position, low depth",
+      "pivot_local": [
+        9.245929132694528,
+        0.0,
+        4.33905377582353
+      ],
+      "pivot_world": [
+        -738.333278985319,
+        36.99900816357671,
+        -45.65452953980491
+      ],
+      "min_local": [
+        8.871409535717184,
+        1.1236751079559326,
+        3.9686336775287123
+      ],
+      "max_local": [
+        9.66321915064505,
+        2.1524126529693604,
+        4.693595478604903
+      ],
+      "vertices": 3144,
+      "triangles": 4716
+    },
+    "T14.274846255.F26G": {
+      "date": "2026-07-08",
+      "source": "Y1 Y2",
+      "role": "green front mass",
+      "note": "partial, count unknown. medium silhouette, low position",
+      "pivot_local": [
+        0.4563489066464399,
+        0.0,
+        2.272299622016206
+      ],
+      "pivot_world": [
+        -747.1228592113671,
+        36.99900816357671,
+        -47.721283693612236
+      ],
+      "min_local": [
+        -1.0561053171080363,
+        1.171431541442871,
+        1.3806122393754454
+      ],
+      "max_local": [
+        1.8667302791007139,
+        2.0047411918640137,
+        3.0124170189159933
+      ],
+      "vertices": 9112,
+      "triangles": 13668
+    },
+    "T14.274846255.F26P": {
+      "date": "2026-07-08",
+      "source": "Y1 Y2",
+      "role": "pale front mass",
+      "note": "partial, count unknown. medium silhouette, low position",
+      "pivot_local": [
+        2.835918086546485,
+        0.0,
+        2.8001729397709454
+      ],
+      "pivot_world": [
+        -744.743290031467,
+        36.99900816357671,
+        -47.193410375857496
+      ],
+      "min_local": [
+        1.8006673404930287,
+        1.1794183254241943,
+        2.2586889551535343
+      ],
+      "max_local": [
+        3.9873162288344504,
+        1.5863142013549805,
+        3.227324585410047
+      ],
+      "vertices": 4088,
+      "triangles": 6132
+    },
+    "T14.274846255.B24A": {
+      "date": "2024-09-20",
+      "source": "A1",
+      "role": "plan only",
+      "note": "Strong lobed light strip with a broad southern bright section.",
+      "pivot_local": [
+        19.632775701047876,
+        0.0,
+        -13.378344362334403
+      ],
+      "pivot_world": [
+        -727.9464324169656,
+        36.99900816357671,
+        -63.371927677962844
+      ],
+      "min_local": [
+        18.329007734853906,
+        0.012,
+        -16.855003870127202
+      ],
+      "max_local": [
+        20.857527636005546,
+        0.012,
+        -9.58562465161615
+      ],
+      "vertices": 8,
+      "triangles": 6
+    },
+    "T14.274846255.B24B": {
+      "date": "2024-09-20",
+      "source": "A1",
+      "role": "plan only",
+      "note": "Bright middle with weak extension to southwest.",
+      "pivot_local": [
+        22.3983448269139,
+        0.0,
+        -13.753666307189157
+      ],
+      "pivot_world": [
+        -725.1808632910996,
+        36.99900816357671,
+        -63.7472496228176
+      ],
+      "min_local": [
+        20.85752763600557,
+        0.012,
+        -16.855003870127202
+      ],
+      "max_local": [
+        23.702112524801255,
+        0.012,
+        -10.533805301656976
+      ],
+      "vertices": 8,
+      "triangles": 6
+    },
+    "T14.274846255.B24C": {
+      "date": "2024-09-20",
+      "source": "A1",
+      "role": "plan only",
+      "note": "Curved taper, isolated by dark interspaces.",
+      "pivot_local": [
+        25.55899369300664,
+        0.0,
+        -13.67465097457793
+      ],
+      "pivot_world": [
+        -722.0202144250069,
+        36.99900816357671,
+        -63.66823429020637
+      ],
+      "min_local": [
+        24.3342425000891,
+        0.012,
+        -16.538944180498298
+      ],
+      "max_local": [
+        26.86276240124085,
+        0.012,
+        -10.849865469033292
+      ],
+      "vertices": 8,
+      "triangles": 6
+    },
+    "T14.274846255.B24D": {
+      "date": "2024-09-20",
+      "source": "A1",
+      "role": "plan only",
+      "note": "Narrow light eastern margin. May be a path.",
+      "pivot_local": [
+        26.96153329733238,
+        0.0,
+        -13.279577236417097
+      ],
+      "pivot_world": [
+        -720.6176748206811,
+        36.99900816357671,
+        -63.27316055204554
+      ],
+      "min_local": [
+        26.072599932130892,
+        0.012,
+        -16.38091432619218
+      ],
+      "max_local": [
+        28.127022351816695,
+        0.012,
+        -10.217745110551483
+      ],
+      "vertices": 8,
+      "triangles": 6
+    },
+    "T14.274846255.B24W": {
+      "date": "2024-09-20",
+      "source": "A1",
+      "role": "plan only",
+      "note": "Faint west alignment outside most of the parent strips polygon. Review only.",
+      "pivot_local": [
+        17.945214604045077,
+        0.0,
+        -13.604101570426359
+      ],
+      "pivot_world": [
+        -729.6339935139684,
+        36.99900816357671,
+        -63.5976848860548
+      ],
+      "min_local": [
+        16.906715290456148,
+        0.012,
+        -16.538944180498305
+      ],
+      "max_local": [
+        18.961137710141845,
+        0.012,
+        -10.849865469033295
+      ],
+      "vertices": 7,
+      "triangles": 5
+    },
+    "T14.274846255.E24": {
+      "date": "2024-09-20",
+      "source": "A1",
+      "role": "plan only",
+      "note": "Merged eastern foliage or shadow. Unresolved stems. Southern end less certain. No ownership claim.",
+      "pivot_local": [
+        28.759152559150266,
+        0.0,
+        0.49958554130989796
+      ],
+      "pivot_world": [
+        -718.8200555588633,
+        36.99900816357671,
+        -49.493997774318544
+      ],
+      "min_local": [
+        25.598502450664917,
+        0.012,
+        -5.160778623206525
+      ],
+      "max_local": [
+        32.235867191188056,
+        0.012,
+        6.217419472323258
+      ],
+      "vertices": 11,
+      "triangles": 9
+    },
+    "T14.274846255.N24": {
+      "date": "2024-09-20",
+      "source": "A1",
+      "role": "plan only",
+      "note": "Northern obscuration zone, mixed shadow and possible vegetation. Open extent.",
+      "pivot_local": [
+        9.737786771784727,
+        0.0,
+        -22.31421268096919
+      ],
+      "pivot_world": [
+        -737.8414213462288,
+        36.99900816357671,
+        -72.30779599659763
+      ],
+      "min_local": [
+        2.841823340300067,
+        0.012,
+        -25.38860600634647
+      ],
+      "max_local": [
+        18.645072722497986,
+        0.012,
+        -17.803182788729096
+      ],
+      "vertices": 11,
+      "triangles": 9
+    },
+    "T14.274846255.P24A": {
+      "date": "2024-09-20",
+      "source": "A1",
+      "role": "plan only",
+      "note": "Western pale feature, possible cover. No inferred height.",
+      "pivot_local": [
+        24.571292225201205,
+        0.0,
+        -18.830376372945224
+      ],
+      "pivot_world": [
+        -723.0079158928123,
+        36.99900816357671,
+        -68.82395968857367
+      ],
+      "min_local": [
+        21.48965761129357,
+        0.012,
+        -20.015599388541983
+      ],
+      "max_local": [
+        27.810957364172666,
+        0.012,
+        -17.6451529858362
+      ],
+      "vertices": 4,
+      "triangles": 2
+    },
+    "T14.274846255.P24B": {
+      "date": "2024-09-20",
+      "source": "A1",
+      "role": "plan only",
+      "note": "Eastern pale feature, possible cover. No inferred height.",
+      "pivot_local": [
+        31.919802503131677,
+        0.0,
+        -16.85500465081789
+      ],
+      "pivot_world": [
+        -715.6594056148818,
+        36.99900816357671,
+        -66.84858796644633
+      ],
+      "min_local": [
+        29.07521731474848,
+        0.012,
+        -18.11924237869545
+      ],
+      "max_local": [
+        34.764387092339724,
+        0.012,
+        -15.590764960535854
+      ],
+      "vertices": 4,
+      "triangles": 2
+    }
+  }
+}

@@ -1,0 +1,35 @@
+name: Live Atlas
+on:
+  push:
+    branches: [main, 'work/Q*']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: live-atlas
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Publish one JSON file from current refs
+        run: |
+          set -eu
+          git fetch --prune origin '+refs/heads/work/Q*:refs/remotes/origin/work/Q*'
+          python3 tools/cell.py snapshot > "$RUNNER_TEMP/status.json"
+          blob=$(git hash-object -w "$RUNNER_TEMP/status.json")
+          tree=$(printf '100644 blob %s\tstatus.json\n' "$blob" | git mktree)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          parent=()
+          if git rev-parse --verify --quiet origin/atlas-live; then
+            if [ "$(git rev-parse origin/atlas-live^{tree})" = "$tree" ]; then exit 0; fi
+            parent=(-p origin/atlas-live)
+          fi
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "Refresh cell status")
+          git push origin "$commit:refs/heads/atlas-live"

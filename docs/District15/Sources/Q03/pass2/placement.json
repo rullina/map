@@ -1,0 +1,240 @@
+{
+ "cell": "Q03",
+ "ground_sha256": "132d5c4498ab2c7a27b3d4b3d640d2db295025729985c3d9438c4cb17d715da9",
+ "axes": "+X east, +Y up, +Z south. Local numeric GLB axes. Add position once.",
+ "target": "2024-09-20",
+ "variant": "July 2018 stems, interpreted early autumn",
+ "replaceSet": [
+  "Q03-170179926-01",
+  "Q03-170179926-02",
+  "Q03-170179926-03",
+  "Q03-170179926-04",
+  "Q03-170179926-05",
+  "Q03-170179926-06",
+  "Q03-170179926-07",
+  "Q03-170179926-08",
+  "Q03-170179926-09"
+ ],
+ "trees": [
+  {
+   "id": "Q03-KM01",
+   "asset": "Q03-KM01.glb",
+   "position": [
+    -906.65452,
+    37.999847412109375,
+    -53.5239
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "confidence": "medium 2018 stem, low 2024 continuity",
+   "surface": "terrain_grass",
+   "distanceToRoadOrWalk": 4.9914
+  },
+  {
+   "id": "Q03-KM02",
+   "asset": "Q03-KM02.glb",
+   "position": [
+    -898.60618,
+    37.999847412109375,
+    -51.43432
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "confidence": "medium 2018 stem, low 2024 continuity",
+   "surface": "terrain_grass",
+   "distanceToRoadOrWalk": 4.7593
+  },
+  {
+   "id": "Q03-KM03",
+   "asset": "Q03-KM03.glb",
+   "position": [
+    -890.6794,
+    37.999847412109375,
+    -49.31135
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "confidence": "medium 2018 stem, low 2024 continuity",
+   "surface": "terrain_grass",
+   "distanceToRoadOrWalk": 4.5931
+  },
+  {
+   "id": "Q03-KM04",
+   "asset": "Q03-KM04.glb",
+   "position": [
+    -885.09564,
+    37.99984741210938,
+    -48.09368
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "confidence": "medium 2018 stem, low 2024 continuity",
+   "surface": "terrain_grass",
+   "distanceToRoadOrWalk": 4.2093
+  },
+  {
+   "id": "Q03-KM05",
+   "asset": "Q03-KM05.glb",
+   "position": [
+    -880.39302,
+    37.999847412109375,
+    -46.64549
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "confidence": "medium 2018 stem, low 2024 continuity",
+   "surface": "terrain_grass",
+   "distanceToRoadOrWalk": 4.292
+  },
+  {
+   "id": "Q03-KM06",
+   "asset": "Q03-KM06.glb",
+   "position": [
+    -875.03354,
+    37.999847412109375,
+    -45.54915
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "confidence": "medium 2018 stem, low 2024 continuity",
+   "surface": "terrain_grass",
+   "distanceToRoadOrWalk": 3.854
+  },
+  {
+   "id": "Q03-KM07",
+   "asset": "Q03-KM07.glb",
+   "position": [
+    -872.51244,
+    37.999847412109375,
+    -44.75708
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "confidence": "medium 2018 stem, low 2024 continuity",
+   "surface": "terrain_grass",
+   "distanceToRoadOrWalk": 3.9134
+  },
+  {
+   "id": "Q03-KM08",
+   "asset": "Q03-KM08.glb",
+   "position": [
+    -870.54171,
+    37.999847412109375,
+    -44.10257
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "confidence": "medium 2018 stem, low 2024 continuity",
+   "surface": "terrain_grass",
+   "distanceToRoadOrWalk": 3.9937
+  },
+  {
+   "id": "Q03-KM09",
+   "asset": "Q03-KM09.glb",
+   "position": [
+    -867.98238,
+    37.999847412109375,
+    -43.43755
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "confidence": "medium 2018 stem, low 2024 continuity",
+   "surface": "terrain_grass",
+   "distanceToRoadOrWalk": 3.9205
+  },
+  {
+   "id": "Q03-KM10",
+   "asset": "Q03-KM10.glb",
+   "position": [
+    -863.19404,
+    37.999847412109375,
+    -41.73039
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "confidence": "medium 2018 stem, low 2024 continuity",
+   "surface": "terrain_grass",
+   "distanceToRoadOrWalk": 4.2281
+  }
+ ]
+}

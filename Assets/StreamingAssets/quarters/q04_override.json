@@ -1,0 +1,197 @@
+{
+  "quarter_id": "Q04",
+  "name": "Tavda | East of School No. 1",
+  "bounds": {
+    "min_x": -1069,
+    "min_z": -506,
+    "max_x": -769,
+    "max_z": -206
+  },
+  "seam_owner_edges": [
+    "north",
+    "west"
+  ],
+  "strictly_static": true,
+  "unity_obj_x_negated": true,
+  "mesh_version": 1,
+  "seed": 240920,
+  "terrain": "q04_ground.bytes",
+  "house_ids": [
+    128848219,
+    272552389,
+    272552390,
+    272552392,
+    272552393,
+    272552394,
+    272552395,
+    273447645,
+    273447646,
+    274846087,
+    274846092,
+    274846101,
+    274846102,
+    274846104,
+    274846107,
+    274846112,
+    274846117,
+    274846119,
+    274846138,
+    274846139,
+    274846144,
+    274846145,
+    274846146,
+    274846148,
+    274846150,
+    274846152,
+    274846154,
+    274846156,
+    274846159,
+    274846163,
+    274846167,
+    274846170,
+    274846192,
+    274846196,
+    274846198,
+    274846202,
+    274846204,
+    274846206,
+    274846209,
+    274846216,
+    274846220,
+    274846222,
+    274846225,
+    274846227,
+    274846229,
+    274846231,
+    274846237,
+    274846240,
+    274846244,
+    274846249,
+    274846251,
+    274846254,
+    274846257,
+    274846265,
+    274846272,
+    274846275,
+    274846276,
+    274846277,
+    274846284,
+    274846286,
+    283605764,
+    283605765
+  ],
+  "modules": [
+    {
+      "file": "q04_ground.obj",
+      "origin_world": [
+        -919,
+        34,
+        -356
+      ],
+      "static": true,
+      "cache": "q04_ground.bytes",
+      "triangles": 2870,
+      "vertices": 8610
+    },
+    {
+      "file": "q04_homes.obj",
+      "origin_world": [
+        -919,
+        34,
+        -356
+      ],
+      "static": true,
+      "cache": "q04_homes.bytes",
+      "triangles": 1411,
+      "vertices": 4233
+    },
+    {
+      "file": "q04_details.obj",
+      "origin_world": [
+        -919,
+        34,
+        -356
+      ],
+      "static": true,
+      "cache": "q04_details.bytes",
+      "triangles": 4860,
+      "vertices": 14580
+    },
+    {
+      "file": "q04_estimates.obj",
+      "origin_world": [
+        -919,
+        34,
+        -356
+      ],
+      "static": true,
+      "cache": "q04_estimates.bytes",
+      "triangles": 19466,
+      "vertices": 58398
+    }
+  ],
+  "road_profiles": [
+    {
+      "id": 46033690,
+      "width_m": 6.0,
+      "surface": "unpaved"
+    },
+    {
+      "id": 46033695,
+      "width_m": 6.0,
+      "surface": "unpaved"
+    },
+    {
+      "id": 95543832,
+      "width_m": 5.8,
+      "surface": "unknown"
+    },
+    {
+      "id": 129834803,
+      "width_m": 5.8,
+      "surface": "sand"
+    },
+    {
+      "id": 129876268,
+      "width_m": 5.0,
+      "surface": "unpaved"
+    },
+    {
+      "id": 130410552,
+      "width_m": 5.8,
+      "surface": "compacted"
+    },
+    {
+      "id": 132400847,
+      "width_m": 1.7,
+      "surface": "unknown"
+    },
+    {
+      "id": 132400848,
+      "width_m": 3.5,
+      "surface": "unknown"
+    },
+    {
+      "id": 132400849,
+      "width_m": 3.5,
+      "surface": "unknown"
+    },
+    {
+      "id": 132644215,
+      "width_m": 1.7,
+      "surface": "unknown"
+    },
+    {
+      "id": 168349910,
+      "width_m": 4.5,
+      "surface": "unpaved"
+    }
+  ],
+  "estimates": {
+    "trees": 174,
+    "fence_m": 2052.81,
+    "well": 1
+  },
+  "collider": "q04_ground.bytes",
+  "preview_only": true
+}

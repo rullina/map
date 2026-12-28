@@ -1,0 +1,593 @@
+{
+ "worker_base": "397586e901314ed311f2f2493cc1ba7ed3ba6f4e",
+ "sites": {
+  "274469299": {
+   "colliders": 10,
+   "road_clearance_m": 0.05499679237800903,
+   "hashes": {
+    "placement.json": "4b1950866f8b417b7b638c79a0c8ae915aae0c7fb5f1a88d720ab51a35410da5",
+    "property.q2p": "5d7bbcb570e2094a31355ce92156fa033e354a6554910c373a4c58ea4a10ab01",
+    "property.glb": "f50ae359dfaa1c07b422d7a465898c8efc6bda5a3b166712956889f43303d1af",
+    "property.blend": "719480515ed6555b8ceeda8aa33ab7e639a22e86ddff15a28f1e0de037809a85"
+   }
+  },
+  "274469301": {
+   "colliders": 10,
+   "road_clearance_m": 0.05498294629992406,
+   "hashes": {
+    "placement.json": "7b46d016395c5103c1c3a7f307c4e68388a0342b3d14cea93de44c0afee29f16",
+    "property.q2p": "fcd58ab90e7ebdcb807dff81b07aa74b5520bdd15707231c3f7b1e987624ec5f",
+    "property.glb": "2ddc1fe38b151783ff69bbfcf013d599d17007b76a24d6b5959d93629888305c",
+    "property.blend": "4dcd9ecc1b05f95c18c10ed9d31de76223d0f42700526cc6e34461b3b620d0ff"
+   }
+  },
+  "274469304": {
+   "colliders": 12,
+   "road_clearance_m": 0.05498836303192478,
+   "hashes": {
+    "placement.json": "3d53da33dca05c5f25291a072ce51152bd4dc306b32e66211539c5ded041e588",
+    "property.q2p": "16778f8931065de5b0c7f4939834b8eda8f1cd374ebb3b8fe1aa71a71e452df0",
+    "property.glb": "dae2e277906a1dce0f16a49a1e58850d778634a77a663b0a54e55aec8cb99054",
+    "property.blend": "8e893f8640fbc4e19c27dd94173b859f0e087951cf2952528719e813f457ea6c"
+   }
+  },
+  "274469306": {
+   "colliders": 8,
+   "road_clearance_m": 0.054983841893829766,
+   "hashes": {
+    "placement.json": "031ad0827a5e568d61d2290c25e5506dffd7207c4a512dd24bf65f04817255aa",
+    "property.q2p": "0068af641f41b9ef6d63e854e81d4b077cf5dbd93c22f3d87b839bef4ed6e608",
+    "property.glb": "39006f4555a390ecbf23a01410d1e5475997077e070882032c4824aa117bf46f",
+    "property.blend": "d71d602b204e1574df4ec17b4f3a4c8d94deda1d9b4fef125a5fbe7a133b20e6"
+   }
+  },
+  "274469307": {
+   "colliders": 15,
+   "road_clearance_m": 0.05498775034399417,
+   "hashes": {
+    "placement.json": "891a7e1b455d1297c1f9c1ee603d13955d347a410b183dd17e46e4b3547c6de2",
+    "property.q2p": "860f750e496a3f71f6aef0dc969c9ff3e2f620039be7bc60423e2ae4685e0c6d",
+    "property.glb": "2aab5736008fb1ad6a3b3efc3ec12afa16e739d7d7d7f036c0e01d819f8f9960",
+    "property.blend": "a19d110920bed3fbae0f0854cc0dbf8207a658cb8c52b76808c1acd642db1566"
+   }
+  },
+  "274469310": {
+   "colliders": 8,
+   "road_clearance_m": 1.6958398231182565,
+   "hashes": {
+    "placement.json": "51e4ccbe158021bc05c8a1ca08af401486e7b6b59b9e84fe46036b385033b3ce",
+    "property.q2p": "ea399ee5bb29e8fd7f0c60002edc26862b5f82191390d155b4a62a4d9ef5dd37",
+    "property.glb": "1dd398f7e9a2dc36937869e619ddadd3244406e500f5c9b39729ab3e6528988e",
+    "property.blend": "2756e802ca0f8bb3c1b6b038db1e1a5781059ea3f3f25ef068d7242061b40ee6"
+   }
+  },
+  "274469313": {
+   "colliders": 12,
+   "road_clearance_m": 1.536284500062317,
+   "hashes": {
+    "placement.json": "01f43ed7188b58fb17bd021e00416017f6e414b2180c7c9073c552dcc2ef9d98",
+    "property.q2p": "f1420ba6195c988adb9e6dc3d9d6427f0bcf519275cd1fb800921eda3f312e88",
+    "property.glb": "e782ba09593049e35c4d54f3c4e6438efd232cfea8279576a91901c4c4b1eaa7",
+    "property.blend": "89f709db4749dd5c5abaf0051a43c248c85fb4df857591af1f4f48da1adbd8dc"
+   }
+  },
+  "274469316": {
+   "colliders": 12,
+   "road_clearance_m": 0.05499010855744091,
+   "hashes": {
+    "placement.json": "b4bd6da31541debf87f36aab7bd5bdeaab2c297eabcbb1ad7d21abad7c8c1ed1",
+    "property.q2p": "0b163c26f1c2282566dbbb5845cfe33594c6f9c46a8257fbf9b9433a5388b101",
+    "property.glb": "19f4e92478bd5eb9f9d5c91ff9a945d599230cd0c4a3fe992213e10c5676a121",
+    "property.blend": "e5541de05639227f66b0af4fafef3c22e9ec4b55b7481d562d2ae726e89c9251"
+   }
+  },
+  "274469330": {
+   "colliders": 13,
+   "road_clearance_m": 1.6321224529094085,
+   "hashes": {
+    "placement.json": "61a2cf8ce12a1efec37ad13a57a9e68f4e3da6e7bf479be4ce74c68938ec8346",
+    "property.q2p": "e36631f6fe7d5e8c70fc69a02edd6ed51413dce26501514899c1cb62879a0e33",
+    "property.glb": "fa73f03442cec29e5955e778492211d375cdc129b43bc0dd5f7e9286c216d447",
+    "property.blend": "22dc78927aeb160e6ed023a0513801f6a23880245b857ee2470ff57811a83636"
+   }
+  },
+  "274469331": {
+   "colliders": 11,
+   "road_clearance_m": 1.1624769423879773,
+   "hashes": {
+    "placement.json": "bbc00c79b72e6023c75b6e799c27048f0dc4fcc601b935c1bda4ca1036be3796",
+    "property.q2p": "4a4f0c379f1cae3d1617f5b9203edb10dbb182d52fffe8e34a03ea1455948b17",
+    "property.glb": "f12ae3bf83f1908c606240ad0de83976040b0d0d2990c79384e24b1d583b329d",
+    "property.blend": "e57b3d71f859a093bf0a604e0badd512d7322a83ab54753e4f4f553949564956"
+   }
+  },
+  "274469332": {
+   "colliders": 0,
+   "road_clearance_m": 15.065060370177953,
+   "hashes": {
+    "placement.json": "7c79621d08fa966af9337b2c1615ae4cd77e92465d493ca58276a8c5554295bd",
+    "property.q2p": "0f1bfdae7c88403667b8ef799cabe2f759f103fa3ee1c42c165df0bb6dfb3ae6",
+    "property.glb": "e2cba407556aade80969c186e40ff00257b676d6d2f5d4b79485efd2641d973f",
+    "property.blend": "0c5b6dd9702fe8b1cec48d7a68e32306ee97bf5cdde87edfaedaebe2f9600837"
+   }
+  },
+  "274846179": {
+   "colliders": 8,
+   "road_clearance_m": 7.001299240647089,
+   "hashes": {
+    "placement.json": "4eadca7f761ee58f183508a6dfa6891b95ab85f6053cbdd899019f3ae88c0f74",
+    "property.q2p": "9ea726eeada10179c5f2ad9d5b9b0690a557c0ed479099287fe205454a019c48",
+    "property.glb": "34ec904db0b808b9c419c182c3aee16f9e95fa242b09f38863abc61d4d36b62b",
+    "property.blend": "a42bfb793f943b1bd5c485806ec1676aa53f41a330312223cb15659b0336bebc"
+   }
+  },
+  "274846187": {
+   "colliders": 9,
+   "road_clearance_m": 7.3588863976408305,
+   "hashes": {
+    "placement.json": "764d1bae0ed9e938895d3a589f1425bc576bdedee3674b059285e747220a60e6",
+    "property.q2p": "2b88b3df1f9bdcbf7dca6abf25866f3ac212643c6e4d5ae0b2fbb03742df5740",
+    "property.glb": "47627c555e4e05f5f813ccb57f11d9c73105c53e8fface2ad15a7c8bb002290c",
+    "property.blend": "3146e5c9b91fb09e2fe574d7bfc8b9480ff6868f694fbe0a2a01baa270013f49"
+   }
+  },
+  "274846200": {
+   "colliders": 12,
+   "road_clearance_m": 6.614391133809791,
+   "hashes": {
+    "placement.json": "502f3ae77e66532ae04193506a918afac4d21e38b715f7ea1dc5348cc853b818",
+    "property.q2p": "743b3f72731c44e7b33ea1bcf1e83e75f23cd5108f6e6b88defdd235c259fc07",
+    "property.glb": "d8f1962abe4742c10aff5b386555ebe56c8dc2008c29eac27f0890ae79168eea",
+    "property.blend": "4b04d1f102b9977ac0c05c074d070a0d576749eb2c9ad7ef687eeda14a7e4f47"
+   }
+  },
+  "274846201": {
+   "colliders": 12,
+   "road_clearance_m": 2.947870398325346,
+   "hashes": {
+    "placement.json": "2d4e7c7057e2a9ede26e76d7c28aaaa439f79d8ac43e925efe81b6b4dc5d8e22",
+    "property.q2p": "75d3593da392301e0c7413176709e299b965ffa966246a4538c0c696b6ba6766",
+    "property.glb": "bdcf9a6497faa2ee568668a944b6f70a231a021932be14cb0ec00f00968d8bbc",
+    "property.blend": "0624f70770ceb9c4485e48637cddee6eb10c90f00f804836f135e55c63fb99ae"
+   }
+  },
+  "274846205": {
+   "colliders": 19,
+   "road_clearance_m": 2.681845202174296,
+   "hashes": {
+    "placement.json": "59f629e4ee12dbfe7d6bd01fde10f7f3321a6cdc36e5dc2bb3227e0461c92176",
+    "property.q2p": "f8304aa5c85a37f441fe41bbfa792f2b5b2e55f74657eb72434ea6314b5615db",
+    "property.glb": "7afe2358a06a316e6424b86496565fdf53eca5f8cfab9c4eb688ef85a8d6b0c8",
+    "property.blend": "392f2396322588323eb828ca16f300fe6e72fb597aecc2644201df02b7a0ea53"
+   }
+  },
+  "274846208": {
+   "colliders": 14,
+   "road_clearance_m": 5.140125488211426,
+   "hashes": {
+    "placement.json": "8b8d35e3c25feaded14724da26bb702fa9974351747972577931ae1c9b2685ce",
+    "property.q2p": "6cf29908ec7f61be2f26bc9495210a8e7d2c4390a56df43a2ac7e7e49d4e6893",
+    "property.glb": "55c055e86557022742148ec528fa886807e99917aefad6d6f21ce81b4622ba20",
+    "property.blend": "b4ac74a93a1261be6c1f5f88361b0fcb6897ba366b51c7b47d2bc5bac2bf4730"
+   }
+  },
+  "274846215": {
+   "colliders": 15,
+   "road_clearance_m": 4.151802693501384,
+   "hashes": {
+    "placement.json": "164e404bb274ad83f50e6f0018b4523b56e47c2ef09f3aca3d6b43ec0cdfd99b",
+    "property.q2p": "d422a8d7eb4640acd9c31e560c38b656f6b67edb511ebf02fac3a93152bdfee8",
+    "property.glb": "7cda67d45d23b01ce9ad3d0006287d66bc9ca9545f2ae5dc673403d54d286675",
+    "property.blend": "5dbb75a1cdc01672c18833ae598ca45e1b91a710ba860eb2acb8c04ea9cc8fdc"
+   }
+  }
+ },
+ "materials": {
+  "Russet": {
+   "metres": [
+    2.08,
+    1.8
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Plinth": {
+   "metres": [
+    1.5,
+    1.5
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Ash": {
+   "metres": [
+    1.5,
+    1.5
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Chalk": {
+   "metres": [
+    1.5,
+    1.5
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Coal": {
+   "metres": [
+    3,
+    0.68
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Pine": {
+   "metres": [
+    3,
+    0.68
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Gable": {
+   "metres": [
+    3,
+    0.68
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Log": {
+   "metres": [
+    3,
+    0.81
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Jade": {
+   "metres": [
+    2,
+    0.76
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Tin": {
+   "metres": [
+    2,
+    2
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Iron": {
+   "metres": [
+    2,
+    2
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Fibre": {
+   "metres": [
+    2,
+    2
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Maroon": {
+   "metres": [
+    2,
+    2
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Soil": {
+   "metres": [
+    2,
+    2
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Grass": {
+   "metres": [
+    2,
+    2
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "DarkLeaf": {
+   "metres": [
+    1,
+    1
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Ochre": {
+   "metres": [
+    1,
+    1
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Glass": {
+   "metres": [
+    1,
+    1
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Void": {
+   "metres": [
+    1,
+    1
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Mint": {
+   "metres": [
+    1.5,
+    1.5
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA",
+   "relief": "Ash",
+   "estimated_srgb": [
+    156,
+    192,
+    135
+   ]
+  },
+  "Olive": {
+   "metres": [
+    2,
+    0.76
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA",
+   "relief": "Jade",
+   "estimated_srgb": [
+    82,
+    111,
+    78
+   ]
+  },
+  "Sky": {
+   "metres": [
+    2,
+    0.76
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA",
+   "relief": "Jade",
+   "estimated_srgb": [
+    88,
+    138,
+    180
+   ]
+  },
+  "Cobalt": {
+   "metres": [
+    2,
+    2
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA",
+   "relief": "Maroon",
+   "estimated_srgb": [
+    50,
+    101,
+    165
+   ]
+  },
+  "WhiteBrick": {
+   "metres": [
+    2.08,
+    1.8
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA",
+   "relief": "Russet",
+   "estimated_srgb": [
+    184,
+    179,
+    161
+   ]
+  },
+  "Ruby": {
+   "metres": [
+    2,
+    2
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA",
+   "relief": "Maroon",
+   "estimated_srgb": [
+    156,
+    54,
+    43
+   ]
+  },
+  "Loam": {
+   "metres": [
+    2.56,
+    2.56
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Fallow": {
+   "metres": [
+    3.8,
+    3.8
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Lawn": {
+   "metres": [
+    3.25,
+    3.25
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Gravel": {
+   "metres": [
+    1.92,
+    1.92
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  },
+  "Poly": {
+   "metres": [
+    1.4,
+    1.4
+   ],
+   "rights": "Original procedural material by Q02 worker, no external imagery",
+   "seed": 59713,
+   "packing": "sRGB base, linear tangent normal +Y, linear AO roughness metal smoothness RGBA"
+  }
+ },
+ "files": {
+  "Ash_base.png": "73e4cfbb389b4f000d34bca23f8c036c79dd386f2abd5e2d0b5758bd16936eca",
+  "Ash_normal.png": "efe42af48394a8f86324fab445538044a953638a816684c4d1119c93c2457a17",
+  "Ash_orm.png": "7eea2fd2ed7bef459ceab525f6dec05728bd24202f7fd0acb17a244716c5d3a5",
+  "Chalk_base.png": "ae11a67883e13d6812150d04954931094aac6baffa26856e8e13dab923a6d6e3",
+  "Chalk_normal.png": "54d930688811d57cfb86967bcba8c3d876d2a52e0a736077407792c62ad2a924",
+  "Chalk_orm.png": "7b0d78824a3c7966ac6c632f6fdd8d43ef7257dae602edca907a205597921f47",
+  "Coal_base.png": "0a27727a1e976a35d960b1622597bbdc66066f561db5bb9f56ca6b1c8d894ff4",
+  "Coal_normal.png": "74d2500e1c5251313587508851dbe89a0b8a7e39d1c18cdb15bf6378c8626931",
+  "Coal_orm.png": "4423f4e20344ab901a330c5bc74f08ce77b0ebefafd5f8bba06ef92d620316b0",
+  "Cobalt_base.png": "baec853ab5755bfc4b3e34d2b74c616d289190714f84b21b5bd0f19c84b52e63",
+  "Cobalt_normal.png": "b16e50a2a3026eea4169981b81b5a99a78bd34a8d53872f6863b92508af8baf0",
+  "Cobalt_orm.png": "18951cc93f541e949939ea926aeff06416f12dadb2e8b9420809e6f81f7c3873",
+  "DarkLeaf_base.png": "ea0c0aa97e28bbe510cdcceeed874d036e47957bb5d9dfaa16d41f1613c601e3",
+  "DarkLeaf_normal.png": "4d72e85242c55da814cf0d0c5a0c53e55abf9d947d7c9cee28c39618f6c1faa6",
+  "DarkLeaf_orm.png": "ce7c9dfd2fc959e82eb766f5652cec0f5460186141fd57f02c43052aa7bc1c23",
+  "Fallow_base.png": "50c9f28b25258fa2a7ea6f16a7124143efd5211fe1e4774a756d7ea9d1c6a825",
+  "Fallow_normal.png": "75ced9a4735f4acea311b0e0247314d6e7a36f9f0702e9c8d9256ab486b01474",
+  "Fallow_orm.png": "2f4ab12f30e0e41ca735b58fea214a1cb2affe1c233f636680e87f0bfab5aa16",
+  "Fibre_base.png": "2f282cf777bcfdc6e90a53b2855ca8e765d0c06d733581dbfc4675addbda6a01",
+  "Fibre_normal.png": "9cb25ed707e3f418ef4a33fbbf6d74cbb7239da5d1cebe350dbee4a8d4bdb88a",
+  "Fibre_orm.png": "ac32b13997a8b404960044a7a0cf35611251ac95cd71d11884236afe45b8d367",
+  "Gable_base.png": "73d8f3744ff0fdd99946de88d9c9fa169c2ac2f324c2e5ddb480970dd04bd154",
+  "Gable_normal.png": "ed61b200dd1c89c951219c55a0834055a9a40406e7ae10deab788c7bdc8bef0f",
+  "Gable_orm.png": "221dff22f3c43cec1875161189b3d5e6b42f366d2698b352578ea98aeea2b356",
+  "Glass_base.png": "6a922f444e79132b51fb700c06a890f85f5631d51ead63c498c82b5ed761577f",
+  "Glass_normal.png": "ee42a5e1d43af06131a575a54ee238b4a0d1ea7a0ff98e40cec8f6fec6b0d9c2",
+  "Glass_orm.png": "82a840ed5dcadba7a50ef04f52d6eefc1fcdf3438c063f94a3b4240938918244",
+  "Grass_base.png": "bfcdb3e72adc6a31df2266820ddc5726db31e2d9bd29cd11d7b3fc37fdbcf728",
+  "Grass_normal.png": "9cb25ed707e3f418ef4a33fbbf6d74cbb7239da5d1cebe350dbee4a8d4bdb88a",
+  "Grass_orm.png": "e12d7e2cba008d70642e2738e6c720af69fc9f17801cb4643973772dc2d58377",
+  "Gravel_base.png": "d8f6b55c50fa7c2d85a6a0c661c099cb30f95100becdbb7811267b7b423568bb",
+  "Gravel_normal.png": "ce129638ca542e8fb2b7ffea8654312d0bc3c14a2578cee90a494ac9c4241801",
+  "Gravel_orm.png": "245d734a0905bf71ba0af0de24dfbbbc5c1b84beef0fc1e3659166ffb1eb5c66",
+  "Iron_base.png": "d1719879a20f7f7ff87193cf976d594a14ac0458f4be9b46e65cdc2357df1270",
+  "Iron_normal.png": "b16e50a2a3026eea4169981b81b5a99a78bd34a8d53872f6863b92508af8baf0",
+  "Iron_orm.png": "c2d6b6a7c282f47c47a9944c6fcc416b57805badc6f4021c4741353a49182cd1",
+  "Jade_base.png": "2797de2ad5b173d2f1f13f1cf155c2a84e447dff4043c8ddf221a7892c7a4e3f",
+  "Jade_normal.png": "958a3a9632a0f198f7676433bd88e658030f982d2e9a144a96ffabc0b1e276e6",
+  "Jade_orm.png": "e239f355fcead4ad447cfb6bd186ed22b66f4b4cdda5c7cf4a434ec5a9073beb",
+  "Lawn_base.png": "66b716759779adb6efc36d8d3f5d30108bb99da7be9455d9d816c06f0135c386",
+  "Lawn_normal.png": "f1043c733897990f1d73dda0676d0e6e48398199933b57d5174f1c1c35f10436",
+  "Lawn_orm.png": "eae3a1d57c01a6eb9419003b6a95b68c05fc6838ec9eeff03540667cd6f25627",
+  "Loam_base.png": "77f4bd7456fd1ad33fbee3084b5eab5b4cbcc06751d427526298c8de28c92e8c",
+  "Loam_normal.png": "78025f208555e3b1644aa847a219949e1d0d3f09f6a771982b963da13658c811",
+  "Loam_orm.png": "c25ddfc0975785d1f845fa23340da8e70463303902e2d0755588bcda822a0a0c",
+  "Log_base.png": "9fb6a271942d82c78f059b96dce097ddf39cb8813aeefd93f474cd533e1e8c37",
+  "Log_normal.png": "80536f0f541618e1f2515eed57e736e22d13d04941bc2b63fa47aa7e58af9491",
+  "Log_orm.png": "48d8ddbb4d632e84d876cd7418213e5d50356de6a7c569c3193abf3a3c86f04b",
+  "Maroon_base.png": "fb1f29b7400546f311af91b5a2e6a193f66a60760da7c0f1fb1e99de0cb6d151",
+  "Maroon_normal.png": "b16e50a2a3026eea4169981b81b5a99a78bd34a8d53872f6863b92508af8baf0",
+  "Maroon_orm.png": "18951cc93f541e949939ea926aeff06416f12dadb2e8b9420809e6f81f7c3873",
+  "Mint_base.png": "785c58938530d6e2b35f4bc12475339f5b83610d3217ed8eb3ed0f99ce8dca45",
+  "Mint_normal.png": "efe42af48394a8f86324fab445538044a953638a816684c4d1119c93c2457a17",
+  "Mint_orm.png": "7eea2fd2ed7bef459ceab525f6dec05728bd24202f7fd0acb17a244716c5d3a5",
+  "Ochre_base.png": "f71757c9f055472ece3724e197a964defce2d7fc7e47c808bf575a1648b37ca2",
+  "Ochre_normal.png": "4d72e85242c55da814cf0d0c5a0c53e55abf9d947d7c9cee28c39618f6c1faa6",
+  "Ochre_orm.png": "4fc59415f7216e1a9075d23b812836fcffa6513675d8bea1d6b45de61662e756",
+  "Olive_base.png": "b699d7b4aeef6727b016b2ae55c83de75bad74e414827e280d88bd898ae6013d",
+  "Olive_normal.png": "958a3a9632a0f198f7676433bd88e658030f982d2e9a144a96ffabc0b1e276e6",
+  "Olive_orm.png": "e239f355fcead4ad447cfb6bd186ed22b66f4b4cdda5c7cf4a434ec5a9073beb",
+  "Pine_base.png": "0a0c16c64889fbc47f34086d1f73f1a7c9fea2f05d1d09aa52974e4eb9b8f55b",
+  "Pine_normal.png": "ed61b200dd1c89c951219c55a0834055a9a40406e7ae10deab788c7bdc8bef0f",
+  "Pine_orm.png": "d7ede99f46855950ebf555fb846b68b73247be992655d5db296b48437ff1c648",
+  "Plinth_base.png": "74efc73bd7b6eb3a6327132ce2f398e497254827d88946e43b4534f92a7c80fd",
+  "Plinth_normal.png": "efe42af48394a8f86324fab445538044a953638a816684c4d1119c93c2457a17",
+  "Plinth_orm.png": "5a89df3111ffddac142a868cb63f55d6c53862d698978a49380d040bde90df1f",
+  "Poly_base.png": "c918f39a8a34064ee870873cacc0afb9ceddb86aaea7290a57f88f6fb0276d6f",
+  "Poly_normal.png": "823226d0bac84f623f438593c0d865c3b4322c560e3a5c63f37dac605aee67c9",
+  "Poly_orm.png": "e655d51f4899380e2a922563f76e082642a67977725bdcb26040cfbd1d13bbfc",
+  "q02_furniture.bytes": "f92ea07c811177bfe4a1087b507c26f5b7280dcc5c0e03867b796d90c950643c",
+  "q02_green.bytes": "f0bb713cb15accd6394cad3918bde123bc196b1c8db481934eaf8e4a149796f6",
+  "q02_optional.bytes": "14ce73362271e41943d94ee83b924c30100a1e8d0d6dc29867e928abb17dce63",
+  "row.bytes": "9ec958aebe09e8aaa90703329217f746f5068e55d24f612717c897107c0efa0d",
+  "Ruby_base.png": "4801394081bc74a9d21ee79e579f7c665c74b0aecf8979a3b14a2a52b7494741",
+  "Ruby_normal.png": "b16e50a2a3026eea4169981b81b5a99a78bd34a8d53872f6863b92508af8baf0",
+  "Ruby_orm.png": "18951cc93f541e949939ea926aeff06416f12dadb2e8b9420809e6f81f7c3873",
+  "Russet_base.png": "14ba8a0d5c6a6dc1796de6068dfd60647c86993a25a8d325b17b988ee51a4c4e",
+  "Russet_normal.png": "fda10f02281e36d213d4dd8b6a5057b6e898eb3fc0fa1824dfb826bb155f8bfd",
+  "Russet_orm.png": "90c10fe241d30b776bda38973fc4c3c1ade7a490cc21ba8f0fb7db86b48eb9a8",
+  "sites.json": "ca126384fd8b30841738c40a9f4165339bc575a3847d77430a9e096d67d62cc5",
+  "Sky_base.png": "2687d8263ad3b8ee1ee5a5113247bbeb3316fb210ad58430f76798748ff1104d",
+  "Sky_normal.png": "958a3a9632a0f198f7676433bd88e658030f982d2e9a144a96ffabc0b1e276e6",
+  "Sky_orm.png": "e239f355fcead4ad447cfb6bd186ed22b66f4b4cdda5c7cf4a434ec5a9073beb",
+  "Soil_base.png": "60cf93afe077e6e1f58c7b34dcf5d4854a575ecabb86d5a652e4378d17c8ad28",
+  "Soil_normal.png": "9cb25ed707e3f418ef4a33fbbf6d74cbb7239da5d1cebe350dbee4a8d4bdb88a",
+  "Soil_orm.png": "22643199986cc5e2bc85afa1eb8c9a78049d5e07aab12624d61609c65b403b0d",
+  "Tin_base.png": "d9f2e4493c97b22f8a3cfeb174ce561d0ec90d0dd838eed43361058716b107b9",
+  "Tin_normal.png": "b16e50a2a3026eea4169981b81b5a99a78bd34a8d53872f6863b92508af8baf0",
+  "Tin_orm.png": "c83d82022f2d21eeb2bdba1a2550d59af55b8349bd625c1cd9c1a2d8f56bc13b",
+  "Void_base.png": "62a5db97e6a7d46ce92982a2541363d251d8b30637c8f06bb814937ff78e137a",
+  "Void_normal.png": "ee42a5e1d43af06131a575a54ee238b4a0d1ea7a0ff98e40cec8f6fec6b0d9c2",
+  "Void_orm.png": "f465b25dc8817bfc7aec21e2a7572d21aed49f094778a3f9935f02dfc72bbace",
+  "WhiteBrick_base.png": "23bc979b5da86afdec86b842accfca6a4fc2bdb23215f05c9dd282abe7b9a83a",
+  "WhiteBrick_normal.png": "fda10f02281e36d213d4dd8b6a5057b6e898eb3fc0fa1824dfb826bb155f8bfd",
+  "WhiteBrick_orm.png": "90c10fe241d30b776bda38973fc4c3c1ade7a490cc21ba8f0fb7db86b48eb9a8"
+ },
+ "updates": {
+  "274846205": "dfe29d119e32d3a8af574ef78b35a11a4d330f1c"
+ }
+}

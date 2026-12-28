@@ -1,0 +1,544 @@
+{
+ "id": "Q04_274846148",
+ "way": 274846148,
+ "cell": "Q04",
+ "tags": {
+  "addr:housenumber": "39",
+  "building": "house",
+  "building:levels": "1",
+  "start_date": "1950"
+ },
+ "metres_per_unit": 1,
+ "center": [
+  -1040.0491065,
+  31.425936647806566,
+  -501.96741375
+ ],
+ "x_axis_xz": [
+  0.9497877482234334,
+  0.3128949237757938
+ ],
+ "yaw_degrees": -18.233778941087266,
+ "length": 7.799828325250068,
+ "depth": 6.847517986474816,
+ "wall_plan_local": [
+  [
+   -3.8999142408486565,
+   -3.423758755790436
+  ],
+  [
+   -3.891509543307145,
+   3.4237582808966343
+  ],
+  [
+   3.8999140844014115,
+   3.4237592306843805
+  ],
+  [
+   3.8915096997548226,
+   -3.423758755790436
+  ]
+ ],
+ "wall_plan_world": [
+  [
+   -1044.824474,
+   -499.935833
+  ],
+  [
+   -1042.673938,
+   -506.436891
+  ],
+  [
+   -1035.273739,
+   -503.998995
+  ],
+  [
+   -1037.424275,
+   -497.497936
+  ]
+ ],
+ "terrain_samples": [
+  31.526117062171295,
+  31.20553975592877,
+  31.325756208786046,
+  31.646333564340125
+ ],
+ "glb_to_unity_world_rows": [
+  [
+   0.9497877482234334,
+   0,
+   -0.3128949237757938,
+   -1040.0491065
+  ],
+  [
+   0,
+   1,
+   0,
+   31.425936647806566
+  ],
+  [
+   0.3128949237757938,
+   0,
+   0.9497877482234334,
+   -501.96741375
+  ],
+  [
+   0,
+   0,
+   0,
+   1
+  ]
+ ],
+ "blender_to_unity_local": "(x,y,z) -> (x,z,-y), then yaw_degrees about Unity Y and translate by center",
+ "source": "https://www.openstreetmap.org/way/274846148",
+ "credit": "\u00a9 OpenStreetMap contributors, ODbL 1.0",
+ "yard_pass": true,
+ "ownership": "Q04",
+ "model_status": "Unverified site study. No owner acceptance.",
+ "edge_review": true,
+ "house_state": "hypothesis",
+ "pass2": {
+  "w": 12.25,
+  "d": 10.2,
+  "cy": 2.1,
+  "floor": 32.00094790745995,
+  "doors": [
+   {
+    "number": 1,
+    "side": 1,
+    "offset": 0.39,
+    "local_xy": [
+     6.125,
+     2.49
+    ],
+    "center": [
+     -1033.4525481819298,
+     -502.4159038349496
+    ],
+    "landing": 0.91,
+    "width": 1.49,
+    "steps": 4,
+    "rise": 0.14224211171542406,
+    "tread": 0.305,
+    "end": 1.8250000000000002,
+    "threshold": 32.00094790745995
+   }
+  ],
+  "profile": {
+   "shape": "G",
+   "eave": 3.14,
+   "rise": 1.64,
+   "roof": "893c34",
+   "wall_rows": [
+    "-2.4 .03 2.29",
+    "d.39",
+    "1.12",
+    ""
+   ],
+   "stack": null,
+   "walls": "98836e",
+   "trim": "536662",
+   "confidence": "Roof interpretation only. Heights, elevations and finishes estimated."
+  },
+  "replace_once": true,
+  "active": false,
+  "trees": 0
+ },
+ "items": [
+  {
+   "object": "01_Footing_0",
+   "faces": 26,
+   "triangles": 44,
+   "vertices": 24,
+   "minimum": [
+    -6.125,
+    -3.002500057220459,
+    -0.22399814426898956
+   ],
+   "maximum": [
+    6.125,
+    -2.7874999046325684,
+    0.5450112819671631
+   ]
+  },
+  {
+   "object": "01_Facade_0",
+   "faces": 1976,
+   "triangles": 3344,
+   "vertices": 1824,
+   "minimum": [
+    -6.125,
+    -3.2049999237060547,
+    0.5280112624168396
+   ],
+   "maximum": [
+    6.125,
+    -2.819999933242798,
+    3.2550113201141357
+   ]
+  },
+  {
+   "object": "01_Footing_1",
+   "faces": 26,
+   "triangles": 44,
+   "vertices": 24,
+   "minimum": [
+    5.91249942779541,
+    -3.0,
+    -0.5127110481262207
+   ],
+   "maximum": [
+    6.127500534057617,
+    7.199999809265137,
+    0.5450112819671631
+   ]
+  },
+  {
+   "object": "01_Facade_1",
+   "faces": 208,
+   "triangles": 352,
+   "vertices": 192,
+   "minimum": [
+    5.944999694824219,
+    -3.0,
+    0.5280112624168396
+   ],
+   "maximum": [
+    6.219000339508057,
+    7.199999809265137,
+    3.2550110816955566
+   ]
+  },
+  {
+   "object": "04_Entry_1_closed",
+   "faces": 446,
+   "triangles": 788,
+   "vertices": 420,
+   "minimum": [
+    6.01800012588501,
+    1.9199998378753662,
+    0.5200112462043762
+   ],
+   "maximum": [
+    6.255073070526123,
+    3.059999942779541,
+    2.8180112838745117
+   ]
+  },
+  {
+   "object": "05_Stair_1",
+   "faces": 208,
+   "triangles": 352,
+   "vertices": 192,
+   "minimum": [
+    6.126999855041504,
+    1.7449997663497925,
+    -0.2969774007797241
+   ],
+   "maximum": [
+    7.959000110626221,
+    3.234999895095825,
+    0.5750112533569336
+   ]
+  },
+  {
+   "object": "04_Entry_1_canopy",
+   "faces": 1096,
+   "triangles": 2032,
+   "vertices": 1056,
+   "minimum": [
+    6.088098049163818,
+    1.6299997568130493,
+    0.12828493118286133
+   ],
+   "maximum": [
+    7.8228254318237305,
+    3.3499999046325684,
+    3.1301217079162598
+   ]
+  },
+  {
+   "object": "01_Footing_2",
+   "faces": 26,
+   "triangles": 44,
+   "vertices": 24,
+   "minimum": [
+    -6.125,
+    6.987499237060547,
+    -0.6966233253479004
+   ],
+   "maximum": [
+    6.125,
+    7.202500343322754,
+    0.5450112819671631
+   ]
+  },
+  {
+   "object": "01_Facade_2",
+   "faces": 780,
+   "triangles": 1320,
+   "vertices": 720,
+   "minimum": [
+    -6.125,
+    7.0199995040893555,
+    0.5280112624168396
+   ],
+   "maximum": [
+    6.125,
+    7.40500020980835,
+    3.2550113201141357
+   ]
+  },
+  {
+   "object": "01_Footing_3",
+   "faces": 26,
+   "triangles": 44,
+   "vertices": 24,
+   "minimum": [
+    -6.127500534057617,
+    -3.0,
+    -0.6966233253479004
+   ],
+   "maximum": [
+    -5.91249942779541,
+    7.199999809265137,
+    0.5450112819671631
+   ]
+  },
+  {
+   "object": "01_Facade_3",
+   "faces": 130,
+   "triangles": 220,
+   "vertices": 120,
+   "minimum": [
+    -6.219000339508057,
+    -3.0,
+    0.5280112624168396
+   ],
+   "maximum": [
+    -5.944999694824219,
+    7.199999809265137,
+    3.2550110816955566
+   ]
+  },
+  {
+   "object": "02_Roof",
+   "faces": 2402,
+   "triangles": 4242,
+   "vertices": 2270,
+   "minimum": [
+    -6.525000095367432,
+    -3.5890727043151855,
+    0.25318220257759094
+   ],
+   "maximum": [
+    6.525000095367432,
+    7.789072513580322,
+    5.029011249542236
+   ]
+  }
+ ],
+ "surfaces": [
+  {
+   "name": "Stone",
+   "rgb": [
+    1.62767,
+    1.57142,
+    1.69988
+   ],
+   "metal": 0,
+   "rough": 0.85,
+   "normalScale": 0.6,
+   "maps": true,
+   "normal": "concrete_wall_004_normal.jpg",
+   "baseMap": "concrete_wall_004_color.jpg",
+   "mask": "concrete_wall_004_85_0_mask.png"
+  },
+  {
+   "name": "Tin",
+   "rgb": [
+    4.03468,
+    5.92424,
+    19.02136
+   ],
+   "metal": 0.68,
+   "rough": 0.46,
+   "normalScale": 0.35,
+   "maps": true,
+   "normal": "metal_plate_normal.jpg",
+   "baseMap": "metal_plate_color.jpg",
+   "mask": "metal_plate_46_68_mask.png"
+  },
+  {
+   "name": "Iron",
+   "rgb": [
+    0.82849,
+    1.39474,
+    4.59479
+   ],
+   "metal": 0.62,
+   "rough": 0.56,
+   "normalScale": 0.4,
+   "maps": true,
+   "normal": "metal_plate_normal.jpg",
+   "baseMap": "metal_plate_color.jpg",
+   "mask": "metal_plate_56_62_mask.png"
+  },
+  {
+   "name": "Board",
+   "rgb": [
+    2.13127,
+    1.76101,
+    1.7234
+   ],
+   "metal": 0,
+   "rough": 0.8,
+   "normalScale": 0.62,
+   "maps": true,
+   "normal": "weathered_brown_planks_normal.jpg",
+   "baseMap": "weathered_brown_planks_color.jpg",
+   "mask": "weathered_brown_planks_80_0_mask.png"
+  },
+  {
+   "name": "OldOak",
+   "rgb": [
+    0.97699,
+    0.85917,
+    0.85208
+   ],
+   "metal": 0,
+   "rough": 0.82,
+   "normalScale": 0.6,
+   "maps": true,
+   "normal": "weathered_brown_planks_normal.jpg",
+   "baseMap": "weathered_brown_planks_color.jpg",
+   "mask": "weathered_brown_planks_82_0_mask.png"
+  },
+  {
+   "name": "Chalk",
+   "rgb": [
+    10.19572,
+    10.1209,
+    10.50299
+   ],
+   "metal": 0,
+   "rough": 0.71,
+   "normalScale": 0.43,
+   "maps": true,
+   "normal": "wood_peeling_paint_weathered_normal.jpg",
+   "baseMap": "wood_peeling_paint_weathered_color.jpg",
+   "mask": "wood_peeling_paint_weathered_71_0_mask.png"
+  },
+  {
+   "name": "Yard",
+   "rgb": [
+    1.06155,
+    1.40373,
+    1.39651
+   ],
+   "metal": 0,
+   "rough": 0.72,
+   "normalScale": 0.6,
+   "maps": true,
+   "normal": "grass_ground_normal.jpg",
+   "baseMap": "grass_ground_color.jpg",
+   "mask": "grass_ground_72_0_mask.png"
+  },
+  {
+   "name": "Dust",
+   "rgb": [
+    1.95222,
+    2.82111,
+    3.1414
+   ],
+   "metal": 0,
+   "rough": 0.72,
+   "normalScale": 0.6,
+   "maps": true,
+   "normal": "gravel_road_normal.jpg",
+   "baseMap": "gravel_road_color.jpg",
+   "mask": "gravel_road_72_0_mask.png"
+  },
+  {
+   "name": "Shadow",
+   "rgb": [
+    0.010397802292555288,
+    0.007155037004573032,
+    0.0055217448502396585
+   ],
+   "metal": 0,
+   "rough": 0.72,
+   "normalScale": 0.6,
+   "maps": false
+  },
+  {
+   "name": "Glass",
+   "rgb": [
+    0.013473396940142641,
+    0.030256518852388652,
+    0.03994717100152558
+   ],
+   "metal": 0.54,
+   "rough": 0.13,
+   "normalScale": 0.6,
+   "maps": false
+  },
+  {
+   "name": "Ceramic",
+   "rgb": [
+    0.39929329990267437,
+    0.4590798924241601,
+    0.4423229488192018
+   ],
+   "metal": 0,
+   "rough": 0.22,
+   "normalScale": 0.6,
+   "maps": false
+  },
+  {
+   "name": "Siding",
+   "rgb": [
+    4.73065,
+    5.57268,
+    5.92424
+   ],
+   "metal": 0,
+   "rough": 0.72,
+   "normalScale": 0.67,
+   "maps": true,
+   "normal": "weathered_plank_siding_normal.jpg",
+   "baseMap": "weathered_plank_siding_color.jpg",
+   "mask": "weathered_plank_siding_72_0_mask.png"
+  },
+  {
+   "name": "Trim",
+   "rgb": [
+    1.40995,
+    2.6057,
+    3.29437
+   ],
+   "metal": 0,
+   "rough": 0.65,
+   "normalScale": 0.42,
+   "maps": true,
+   "normal": "wood_peeling_paint_weathered_normal.jpg",
+   "baseMap": "wood_peeling_paint_weathered_color.jpg",
+   "mask": "wood_peeling_paint_weathered_65_0_mask.png"
+  },
+  {
+   "name": "Roof",
+   "rgb": [
+    5.93007,
+    1.56135,
+    4.2287
+   ],
+   "metal": 0.37,
+   "rough": 0.54,
+   "normalScale": 0.24,
+   "maps": true,
+   "normal": "metal_plate_normal.jpg",
+   "baseMap": "metal_plate_color.jpg",
+   "mask": "metal_plate_54_37_mask.png"
+  }
+ ]
+}

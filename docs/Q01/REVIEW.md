@@ -1,5 +1,7 @@
 # School No. 1, Tavda · Independent Q01 review
 
+[Street grades](RELIEF.md) · [Q01.10 Unity evidence and crossing update](FIELD_REVIEW.md) · Earlier Blender comparisons below.
+
 **Before corrections.** The draft offered a geographic base. Launch was blocked by game script compilation failures and a mask removing school roads without adequate replacements. Accurate OSM exterior walls established neither entrance positions, heights nor street appearance.
 
 [Atlas](../ATLAS.md) · [Sources](SOURCES.md)
@@ -97,11 +99,11 @@ The owner tested `0c8ed0f9b4b612b38c5f19104cba1d563b0acfdb` in Unity **6000.3.30
 
 ### Entrance sign readability · Q01.8
 
-The generator placed letters along −u for the original camera. Atlas orientation then mirrored both lines. “ШКОЛА 1” and “ПУШКИНА 29” now read along +u from the street. Winding keeps letter fronts street-facing. [Sign generator](../../tools/Q01/streetscape.py)
+The generator placed letters along −u for the original camera. Atlas orientation then mirrored both lines. School 1 (“ШКОЛА 1”) and 29 Pushkina (“ПУШКИНА 29”) now read along +u from the street. Winding keeps letter fronts street-facing. [Sign generator](../../tools/Q01/streetscape.py)
 
 Offline projection checks every cell in both lines against cached triangles. It caught mirroring in 0c8ed0f and passed the new cache. Only `print_gold` changed among `q01_optional.bytes` materials. All 106,297 triangles, colliders and GUIDs were checked. Verify the sign in Game and Win64 Player, plus right-button rotation in Player. [Cache check](../../tools/Q01/validate.py)
 
-The revised “У ворот” view used Blender and Q01.8 cache at 1344 × 814. The camera moved slightly right of the game position to clear a post. XYZ (−1227.75, 37.719, −318.02), target (−1225.08, 38.889, −331.64), vertical FOV 60°. [Gate view](../views/fresh_eye.webp)
+The revised **Gate** (“У ворот”) view used Blender and Q01.8 cache at 1344 × 814. The camera moved slightly right of the game position to clear a post. XYZ (−1227.75, 37.719, −318.02), target (−1225.08, 38.889, −331.64), vertical FOV 60°. [Gate view](../views/fresh_eye.webp)
 
 ## Correction log
 
@@ -114,7 +116,7 @@ The revised “У ворот” view used Blender and Q01.8 cache at 1344 × 814
 | Entrance 1754460608, gate 2047562343 | Original door center offset 17.66 m. Entrance axis now crosses the node. Door projects 0.09 m. Gate approach 14.81 m. Added steps and canopy. Updated fence 93323430. Dimensions estimated. | High registration, low appearance |
 | Sports yard QA1–QB2 | Terrain hid parts of the old field and strip. Rebuilt separate green field, red track and two red courts from overhead evidence. Field about 40 × 20 m. | Medium, illustrative markings |
 | Residential area and vegetation | Kept 39 other footprints. Removed 33 speculative outbuildings from an interim version. Separate layer of 251 trees, seed 290924. Entrances, colors and fences partly speculative. | High outlines, low decoration, gates and species |
-| Street | Toggle set B has six cars and two flower beds. Signs read “ШКОЛА 1” and “ПУШКИНА 29”. Tonal wear replaced dark pothole marks. No inferred depths. | Temporary scale objects, illustrative text and typography |
+| Street | Toggle set B has six cars and two flower beds. Signs read School 1 (“ШКОЛА 1”) and 29 Pushkina (“ПУШКИНА 29”). Tonal wear replaced dark pothole marks. No inferred depths. | Temporary scale objects, illustrative text and typography |
 | School follow-up | Yellow gable canopy, red door and call button from photos. Refined nets and field lighting. Added two independent [sections](INTERIOR.md). | Features better supported than placement. Classrooms hypothetical. |
 
 Minimum plan distances from school outline to axes are Pushkina 32.29 m, Narodnaya 7.39 m, Kuybysheva 29.51 m, Rabochaya 72.22 m and sidewalk 130553494 17.49 m. Assuming 6 and 2 m widths gives about 29.3 and 16.5 m to Pushkina and sidewalk edges. Path 163764145 reaches the entrance. These minima exclude walking routes. Treat roads.csv widths as estimates.
@@ -150,3 +152,19 @@ Own north and west edges. Join continuous surfaces at boundaries. Building 27484
 The original description conflated the kilometer chunk and replacement area. Missing task history makes this a possible cause only. Source limits constrain heights, tree species and decoration. Compilation failures, missing road segments, incorrect north and mismatched terrain sampling were implementation errors. Preserve one origin, separate modules, ID checks and reproducible generation.
 
 [Outlines](buildings.csv) · [Roads](roads.csv) · [Node heights](junctions.csv) · [Imagery comparison](visual_check.csv) · [Address checks](addresses.csv) · [Exits](seams.csv) · [Profiles](border_heights.csv)
+
+### Stadium · Q01.9
+
+[Updated school view](../views/fresh_bird.webp) · [Pitch and track](../views/fresh_sport.webp) · [Overhead](../views/fresh_top.webp)
+
+The school photograph shows a red pitch surround, two running lanes, curved penalty areas, striped frames, tall screens and braced lights. Replaced the rectangular goal areas and plain frames, added lane lines, screen threads and light brackets. Estimated field proportions, 3 m goal openings and post spacing are modeling choices. Screen threads and painted bands are visual only. The terrain collider remains continuous. Real post spacing, individual trees, asphalt margins, drainage, accessibility ramp location and neighboring elevations remain unresolved.
+
+The Q01.9 buffers contain 108,577 triangles across all alternatives and 79,829 on the decorated exterior. Both offline builds matched. [Validation](validation.txt) covers 40 footprints, 12 axes and both sign lines. [Terrain checks](terrain_check.txt) cover 17,010 samples and 16 exits. Blender 4.3.2 rendered the updated views directly from the caches with [render.py](../../tools/Q01/render.py). Interior and gate views retain their earlier geometry. No Q01.9 Unity run or complete street survey is recorded.
+
+Reproduce with `blender -b -t 2 -P tools/Q01/render.py -- ../views` from the repository root. Cameras and framing are in the script. Use the result to review placement, not Unity shading or performance.
+
+## Desktop render indices · 2026-12-28
+
+The desktop loader now uses 16-bit indices for render meshes with at most 65,535 vertices. It keeps 32-bit indices for larger meshes and leaves the collider path unchanged.
+
+On the 24-cell Build1 snapshot with runtime sources matching 92171e2, both the clean pair and the instrumented pair passed the Windows walk check. All 36 images matched byte for byte in each pair. Vertex, normal and triangle digests matched for 99 render meshes and 68 collision meshes. Narrowing 1,387,242 indices across 90 meshes reduced the raw index payload by 2,774,484 bytes. Unity reported 38,547,276 versus 36,752,440 bytes for the render meshes. These counters do not measure total game memory or frame rate.

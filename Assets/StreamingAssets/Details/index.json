@@ -1,0 +1,4054 @@
+{
+ "version": 1,
+ "objects": [
+  {
+   "key": "T11-N1",
+   "mode": "strip",
+   "origin": [
+    -1142.5145337294261,
+    35.999237048905165,
+    -240.75914252205752
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T11",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "T11-N1.bytes",
+    "vertices": 177432,
+    "triangles": 177432,
+    "materials": [
+     {
+      "name": "T11-N1 Leaf",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.72,
+      "both": true,
+      "leaf": true,
+      "indices": 532296
+     }
+    ],
+    "low": [
+     -4.087352275848389,
+     0.008118214085698128,
+     -2.2107129096984863
+    ],
+    "high": [
+     4.079641342163086,
+     1.441826581954956,
+     1.5513960123062134
+    ],
+    "source": "5de8a61be14e121068f08510d9f842010d0e935f02567431b188d05d281c7bf8",
+    "sha256": "270b0b694cffac2ee408df768bc5170a9db84815b4489bad5e46ea986509313c",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "T11-S1",
+   "mode": "strip",
+   "origin": [
+    -1142.8305987170702,
+    36.16377831453724,
+    -211.36676583527577
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T11",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "T11-S1.bytes",
+    "vertices": 265288,
+    "triangles": 265288,
+    "materials": [
+     {
+      "name": "T11-S1 Leaf",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.72,
+      "both": true,
+      "leaf": true,
+      "indices": 795864
+     }
+    ],
+    "low": [
+     -2.489859104156494,
+     -0.03350880742073059,
+     -2.480877637863159
+    ],
+    "high": [
+     2.1914939880371094,
+     3.709982395172119,
+     3.0388269424438477
+    ],
+    "source": "ae970d26426ba963cce0ec255b1e833ce23d8a0feb3c6103255fba6d0d08d480",
+    "sha256": "74be681ed745bbde7a6523a7a54fc6c43e71618689464f024e3ce3ec8c93721a",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "T11-S2",
+   "mode": "strip",
+   "origin": [
+    -1146.3073135811537,
+    36.17929637208714,
+    -207.5741852850827
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T11",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "T11-S2.bytes",
+    "vertices": 187944,
+    "triangles": 187944,
+    "materials": [
+     {
+      "name": "T11-S2 Leaf",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.72,
+      "both": true,
+      "leaf": true,
+      "indices": 563832
+     }
+    ],
+    "low": [
+     -2.2122154235839844,
+     -0.08394946902990341,
+     -2.4982693195343018
+    ],
+    "high": [
+     1.7426962852478027,
+     2.041354179382324,
+     1.89543616771698
+    ],
+    "source": "79b138a8eac687bc6e2a3a9c0c6a848996e51446a18c5d6024af4ea35cf8f800",
+    "sha256": "398c4942b22e697d4c7fdee5f1d9caca3e1e9205fb6fdd836a066b28935a6d0f",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "T11-W1",
+   "mode": "strip",
+   "origin": [
+    -1157.685653136336,
+    35.999237048905165,
+    -237.9147284619146
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T11",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "T11-W1.bytes",
+    "vertices": 245696,
+    "triangles": 245696,
+    "materials": [
+     {
+      "name": "T11-W1 Leaf",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.72,
+      "both": true,
+      "leaf": true,
+      "indices": 737088
+     }
+    ],
+    "low": [
+     -2.826486587524414,
+     0.008008076809346676,
+     -3.746563673019409
+    ],
+    "high": [
+     2.510817766189575,
+     1.9870976209640503,
+     2.4234888553619385
+    ],
+    "source": "c26b7c92976d53502474709fd4583c5681c94eb9370268d35f036634cf1bda97",
+    "sha256": "81f073f3deea2b6c27977711a10b5d11bf94d7cf4e94b2313b1cb108c090679c",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "T12-S1",
+   "mode": "outline",
+   "origin": [
+    -1127.86471,
+    36.8578,
+    -209.36396
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T12",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "T12-S1.bytes",
+    "vertices": 81968,
+    "triangles": 81968,
+    "materials": [
+     {
+      "name": "Early autumn | leaf lamina",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.79,
+      "both": true,
+      "leaf": true,
+      "indices": 245904
+     }
+    ],
+    "low": [
+     -2.1196186542510986,
+     0.8919132351875305,
+     -2.197166681289673
+    ],
+    "high": [
+     1.8931281566619873,
+     3.3331801891326904,
+     2.172344446182251
+    ],
+    "source": "8e3c63f3ded837f758e00096172a3efc66f77a2266bd6e1260cce02c060275d8",
+    "sha256": "e984de54014decc96e795071eb72a4b418d8ab31853f27c493ffcccb7ab51459",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "T12-S2",
+   "mode": "outline",
+   "origin": [
+    -1123.75586,
+    36.92793,
+    -207.94174
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T12",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "T12-S2.bytes",
+    "vertices": 68152,
+    "triangles": 68152,
+    "materials": [
+     {
+      "name": "Early autumn | leaf lamina",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.79,
+      "both": true,
+      "leaf": true,
+      "indices": 204456
+     }
+    ],
+    "low": [
+     -1.8912179470062256,
+     1.1608587503433228,
+     -1.7358907461166382
+    ],
+    "high": [
+     1.8611369132995605,
+     4.081762790679932,
+     1.7241623401641846
+    ],
+    "source": "f7fdc55a88f2eb10b65658787a4b22c8fa0437f149d6fc5b4e557b836a408dee",
+    "sha256": "93a0b2c3e13e43daa232b9a645ab29d2c1e5509bd7fc1e440a467abe85d68bc7",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "T12-S3",
+   "mode": "outline",
+   "origin": [
+    -1119.80505,
+    36.99027,
+    -206.67755
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T12",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "T12-S3.bytes",
+    "vertices": 64816,
+    "triangles": 64816,
+    "materials": [
+     {
+      "name": "Early autumn | leaf lamina",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.79,
+      "both": true,
+      "leaf": true,
+      "indices": 194448
+     }
+    ],
+    "low": [
+     -2.0441207885742188,
+     1.4116588830947876,
+     -1.980281114578247
+    ],
+    "high": [
+     2.0535855293273926,
+     4.382555961608887,
+     1.405747413635254
+    ],
+    "source": "11f49049be5306fd2f20b691c0954c73d9f761493f7a532e9ee2ca8494e38a9b",
+    "sha256": "023ad378901d02a149e593441f0d33f6409e8c0626aa840a08c86ff578582bdd",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "T12-W1",
+   "mode": "outline",
+   "origin": [
+    -1134.18601,
+    36.4396,
+    -214.42073
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T12",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "T12-W1.bytes",
+    "vertices": 144504,
+    "triangles": 144504,
+    "materials": [
+     {
+      "name": "Early autumn | leaf lamina",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.79,
+      "both": true,
+      "leaf": true,
+      "indices": 433512
+     }
+    ],
+    "low": [
+     -2.1798343658447266,
+     0.48086944222450256,
+     -2.2084527015686035
+    ],
+    "high": [
+     4.061854839324951,
+     3.5529022216796875,
+     2.703512191772461
+    ],
+    "source": "8822d1a039b3abbe08531373ef136e5ce32bad50ae827d2a29876eb11b3aa200",
+    "sha256": "8e67ddaeb915767ef9b1d32e664d8b434f860df45f13b3360a976d96a06bcdc1",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "T12-W2",
+   "mode": "outline",
+   "origin": [
+    -1133.23781,
+    35.99924,
+    -224.8503
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T12",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "T12-W2.bytes",
+    "vertices": 188632,
+    "triangles": 188632,
+    "materials": [
+     {
+      "name": "Early autumn | leaf lamina",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.79,
+      "both": true,
+      "leaf": true,
+      "indices": 565896
+     }
+    ],
+    "low": [
+     -2.4390151500701904,
+     0.791053831577301,
+     -4.4246506690979
+    ],
+    "high": [
+     2.807297945022583,
+     3.968230724334717,
+     3.120443344116211
+    ],
+    "source": "b0b149609ddd8cd08c6663b1a7564ec6d6257fcdba4569b20caef23dee30f5eb",
+    "sha256": "173b3f76bcdd73d831a815691399a2d9a075c7e19afa917ffd2f702faeca9c8c",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "T12-N1",
+   "mode": "outline",
+   "origin": [
+    -1130.39323,
+    35.99924,
+    -234.3317
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T12",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "T12-N1.bytes",
+    "vertices": 95048,
+    "triangles": 95048,
+    "materials": [
+     {
+      "name": "Early autumn | leaf lamina",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.79,
+      "both": true,
+      "leaf": true,
+      "indices": 285144
+     }
+    ],
+    "low": [
+     -1.869574785232544,
+     0.7206839323043823,
+     -2.8084583282470703
+    ],
+    "high": [
+     2.1593122482299805,
+     3.1838326454162598,
+     2.1602165699005127
+    ],
+    "source": "a4dd9151b6bb3769c4714abd229865dbd3ad609116d7e06d2a4fd59fa3a195a1",
+    "sha256": "a76d7e6ed4574d3035809ba41cdce37016dea50990a9214126221e91fc679b83",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "T12-N2",
+   "mode": "outline",
+   "origin": [
+    -1127.54864,
+    35.99924,
+    -230.53914
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T12",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "T12-N2.bytes",
+    "vertices": 82208,
+    "triangles": 82208,
+    "materials": [
+     {
+      "name": "Early autumn | leaf lamina",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.79,
+      "both": true,
+      "leaf": true,
+      "indices": 246624
+     }
+    ],
+    "low": [
+     -1.8291029930114746,
+     0.42216330766677856,
+     -1.8917770385742188
+    ],
+    "high": [
+     2.1655192375183105,
+     2.866136312484741,
+     2.4851226806640625
+    ],
+    "source": "10ec3e04bf5d9f79fff2dacc5b57fd900de8961a5f4c5b1b9c8e2ced704aac3f",
+    "sha256": "98769ed713c44140bb1889b5fc48ccecf630fb391113c4c90e124a522c899f91",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "T13-A",
+   "mode": "strip",
+   "origin": [
+    -1108.1563849922175,
+    35.88622630906743,
+    -229.06666212203947
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T13",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "T13-A.bytes",
+    "vertices": 315448,
+    "triangles": 270384,
+    "materials": [
+     {
+      "name": "Leaf tissue",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.81,
+      "both": true,
+      "leaf": true,
+      "indices": 811152
+     }
+    ],
+    "low": [
+     -3.7802743911743164,
+     -0.1768033504486084,
+     -4.905577659606934
+    ],
+    "high": [
+     3.9903087615966797,
+     1.317371129989624,
+     4.967594146728516
+    ],
+    "source": "4b5fce363b130a1f47dfb81e62bd71d688e9121db97346884fed222666ab5344",
+    "sha256": "da7ce274159b5b9237bb0bb988a45fde1e51a805a08ddc75b79f8c7b3e120faf",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "T13-B",
+   "mode": "strip",
+   "origin": [
+    -1102.467215214626,
+    36.43169376646486,
+    -218.00500707472133
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T13",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "T13-B.bytes",
+    "vertices": 107429,
+    "triangles": 92082,
+    "materials": [
+     {
+      "name": "Leaf tissue",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.81,
+      "both": true,
+      "leaf": true,
+      "indices": 276246
+     }
+    ],
+    "low": [
+     -1.8642830848693848,
+     -0.1216588243842125,
+     -2.6955578327178955
+    ],
+    "high": [
+     2.1604814529418945,
+     1.030301809310913,
+     3.0344951152801514
+    ],
+    "source": "6d89a2f4f2668708805f4dc0eb025f8d237f318f640986765a6952f7d52c45ef",
+    "sha256": "600f98b76e8abac5ed3801362fe4bfda3c080b3348d24027810a3bd738664ac7",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "T15-52S",
+   "mode": "outline",
+   "origin": [
+    -1096.55497,
+    35.869676,
+    -229.40229
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T15",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "T15-52S.bytes",
+    "vertices": 380744,
+    "triangles": 380744,
+    "materials": [
+     {
+      "name": "52S | folded leaves",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.79,
+      "both": true,
+      "leaf": true,
+      "indices": 1142232
+     }
+    ],
+    "low": [
+     -3.370882749557495,
+     1.6400623321533203,
+     -2.872314691543579
+    ],
+    "high": [
+     3.203908920288086,
+     6.836223602294922,
+     3.463144063949585
+    ],
+    "source": "c817465edff1c1aaec5e1b209364bcc4abfe6998f2b0e4dcab14e6c6a8347548",
+    "sha256": "2f2daa7d9cabee3e3cd6659c3155e596bacca84caab5f573a4264c0354e56c5b",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "T01-T001",
+   "mode": "gate",
+   "origin": [
+    -1194.582,
+    35.999237048905165,
+    -337.158
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T01",
+   "epoch": "2020-07",
+   "mesh": {
+    "file": "T01-T001.bytes",
+    "vertices": 59124,
+    "triangles": 48052,
+    "materials": [
+     {
+      "name": "T01 hanging leaves",
+      "albedo": "a5360e3966cadc49c2c7a190.bytes",
+      "normal": "",
+      "cutoff": 0.46000000834465027,
+      "metallic": 0,
+      "rough": 0.7300000190734863,
+      "both": true,
+      "leaf": true,
+      "indices": 39816
+     },
+     {
+      "name": "T01 mottled pale bark",
+      "albedo": "3f67e276eae3419667b8ede4.bytes",
+      "normal": "1c05de1fa2abf0e9174b2fdb.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8199999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 13620
+     },
+     {
+      "name": "T01 fine wood",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8600000143051147,
+      "both": false,
+      "leaf": false,
+      "indices": 90720
+     }
+    ],
+    "low": [
+     -5.035447120666504,
+     -0.10000000149011612,
+     -4.644692420959473
+    ],
+    "high": [
+     4.415613174438477,
+     19.544647216796875,
+     4.718769073486328
+    ],
+    "source": "008a1e3767f60419c80fd7402ad20cd0305a865fbb6849f0b5c10f809ce5940b",
+    "sha256": "8b4170cb5cbedc26517c00fba49a58d20dbf061a08152bf5d34182c1fe05e802",
+    "degenerate": 0,
+    "opposed": 32
+   }
+  },
+  {
+   "key": "V01-06",
+   "mode": "parking",
+   "origin": [
+    -1209.4960015522076,
+    35.999237048905165,
+    -301.6872558156722
+   ],
+   "yaw": -9.39892915764717,
+   "parent": "",
+   "kind": "car",
+   "solid": true,
+   "owner": "V01",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "V01-06.bytes",
+    "vertices": 12900,
+    "triangles": 4300,
+    "materials": [
+     {
+      "name": "V01_pale",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.23,
+      "rough": 0.3,
+      "both": false,
+      "leaf": false,
+      "indices": 4776
+     },
+     {
+      "name": "V01_glazing",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.34,
+      "rough": 0.17,
+      "both": false,
+      "leaf": false,
+      "indices": 942
+     },
+     {
+      "name": "V01_lower",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.03,
+      "rough": 0.53,
+      "both": false,
+      "leaf": false,
+      "indices": 1470
+     },
+     {
+      "name": "V01_rubber",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.0,
+      "rough": 0.72,
+      "both": false,
+      "leaf": false,
+      "indices": 4296
+     },
+     {
+      "name": "V01_unresolved_disc",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.52,
+      "rough": 0.47,
+      "both": false,
+      "leaf": false,
+      "indices": 1416
+     }
+    ],
+    "low": [
+     -0.9164549112319946,
+     0.0,
+     -2.322139024734497
+    ],
+    "high": [
+     0.9164549112319946,
+     1.4769999980926514,
+     2.322139024734497
+    ],
+    "source": "c501afa65aeceb5389d6c2301423b4d2d318d9d254c8362278fff07b7b5f959a",
+    "sha256": "6a3304e842ad3411cd1d032889fc874bc8e760caf4de2ec0176ece04b8401a1c",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "V01-01",
+   "mode": "parking",
+   "origin": [
+    -1244.1000746967409,
+    35.999237048905165,
+    -312.4784739941865
+   ],
+   "yaw": -9.605940644737514,
+   "parent": "",
+   "kind": "car",
+   "solid": true,
+   "owner": "V01",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "V01-01.bytes",
+    "vertices": 12900,
+    "triangles": 4300,
+    "materials": [
+     {
+      "name": "V01_pale",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.23,
+      "rough": 0.3,
+      "both": false,
+      "leaf": false,
+      "indices": 4806
+     },
+     {
+      "name": "V01_glazing",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.34,
+      "rough": 0.17,
+      "both": false,
+      "leaf": false,
+      "indices": 912
+     },
+     {
+      "name": "V01_lower",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.03,
+      "rough": 0.53,
+      "both": false,
+      "leaf": false,
+      "indices": 1470
+     },
+     {
+      "name": "V01_rubber",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.0,
+      "rough": 0.72,
+      "both": false,
+      "leaf": false,
+      "indices": 4296
+     },
+     {
+      "name": "V01_unresolved_disc",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.52,
+      "rough": 0.47,
+      "both": false,
+      "leaf": false,
+      "indices": 1416
+     }
+    ],
+    "low": [
+     -0.8690520524978638,
+     0.0,
+     -2.0831708908081055
+    ],
+    "high": [
+     0.8690520524978638,
+     1.4570000171661377,
+     2.0831708908081055
+    ],
+    "source": "89e25120d2257ec897f5d73882e198d4a93254518416653aab03d7b992f94afc",
+    "sha256": "2779a7343870e6f0c1c82221e7c97d7320e8e82c7e59118449f69e5434907afa",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "V01-02",
+   "mode": "parking",
+   "origin": [
+    -1239.8496200498791,
+    35.999237048905165,
+    -311.5620905662385
+   ],
+   "yaw": -9.884878811983015,
+   "parent": "",
+   "kind": "car",
+   "solid": true,
+   "owner": "V01",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "V01-02.bytes",
+    "vertices": 12900,
+    "triangles": 4300,
+    "materials": [
+     {
+      "name": "V01_deep",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.22,
+      "rough": 0.32,
+      "both": false,
+      "leaf": false,
+      "indices": 4776
+     },
+     {
+      "name": "V01_glazing",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.34,
+      "rough": 0.17,
+      "both": false,
+      "leaf": false,
+      "indices": 942
+     },
+     {
+      "name": "V01_lower",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.03,
+      "rough": 0.53,
+      "both": false,
+      "leaf": false,
+      "indices": 1470
+     },
+     {
+      "name": "V01_rubber",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.0,
+      "rough": 0.72,
+      "both": false,
+      "leaf": false,
+      "indices": 4296
+     },
+     {
+      "name": "V01_unresolved_disc",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.52,
+      "rough": 0.47,
+      "both": false,
+      "leaf": false,
+      "indices": 1416
+     }
+    ],
+    "low": [
+     -0.9006539583206177,
+     0.0,
+     -2.116990089416504
+    ],
+    "high": [
+     0.9006539583206177,
+     1.4670000076293945,
+     2.116990089416504
+    ],
+    "source": "6d08d259bbbd3fcd8d8d7c1c2471fa5511491c3e2acea78838efac090e006f08",
+    "sha256": "65bba62651907b6cca7ba3dc7a036213449f1664bccfa3ec1df87bba8704867c",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "V01-03",
+   "mode": "parking",
+   "origin": [
+    -1224.8387207410312,
+    35.999237048905165,
+    -306.4587791104081
+   ],
+   "yaw": -12.670753678322255,
+   "parent": "",
+   "kind": "car",
+   "solid": true,
+   "owner": "V01",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "V01-03.bytes",
+    "vertices": 12900,
+    "triangles": 4300,
+    "materials": [
+     {
+      "name": "V01_deep",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.22,
+      "rough": 0.32,
+      "both": false,
+      "leaf": false,
+      "indices": 4776
+     },
+     {
+      "name": "V01_glazing",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.34,
+      "rough": 0.17,
+      "both": false,
+      "leaf": false,
+      "indices": 942
+     },
+     {
+      "name": "V01_lower",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.03,
+      "rough": 0.53,
+      "both": false,
+      "leaf": false,
+      "indices": 1470
+     },
+     {
+      "name": "V01_rubber",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.0,
+      "rough": 0.72,
+      "both": false,
+      "leaf": false,
+      "indices": 4296
+     },
+     {
+      "name": "V01_unresolved_disc",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.52,
+      "rough": 0.47,
+      "both": false,
+      "leaf": false,
+      "indices": 1416
+     }
+    ],
+    "low": [
+     -0.8453506231307983,
+     0.0,
+     -2.089040994644165
+    ],
+    "high": [
+     0.8453506231307983,
+     1.4470000267028809,
+     2.089040994644165
+    ],
+    "source": "c847a3cc49830253ad82c4d90f0e345e48975bb7607e37369dc5d4b158d7353a",
+    "sha256": "be67860f370407e288ff027c4a0fc60317054317b201cc651e75916b934e68cc",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "V01-04",
+   "mode": "parking",
+   "origin": [
+    -1217.3806739260956,
+    35.999237048905165,
+    -304.420612468918
+   ],
+   "yaw": -7.316076034259448,
+   "parent": "",
+   "kind": "car",
+   "solid": true,
+   "owner": "V01",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "V01-04.bytes",
+    "vertices": 12900,
+    "triangles": 4300,
+    "materials": [
+     {
+      "name": "V01_pale",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.23,
+      "rough": 0.3,
+      "both": false,
+      "leaf": false,
+      "indices": 4902
+     },
+     {
+      "name": "V01_glazing",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.34,
+      "rough": 0.17,
+      "both": false,
+      "leaf": false,
+      "indices": 816
+     },
+     {
+      "name": "V01_lower",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.03,
+      "rough": 0.53,
+      "both": false,
+      "leaf": false,
+      "indices": 1470
+     },
+     {
+      "name": "V01_rubber",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.0,
+      "rough": 0.72,
+      "both": false,
+      "leaf": false,
+      "indices": 4296
+     },
+     {
+      "name": "V01_unresolved_disc",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.52,
+      "rough": 0.47,
+      "both": false,
+      "leaf": false,
+      "indices": 1416
+     }
+    ],
+    "low": [
+     -0.9322558641433716,
+     0.0,
+     -2.357556104660034
+    ],
+    "high": [
+     0.9322558641433716,
+     1.4869999885559082,
+     2.357556104660034
+    ],
+    "source": "334675c170e7b7bee7f72ddbb1be3f7199f4fe3a57e270eba0ae6c71f0ca0a21",
+    "sha256": "4f536b0ba51bcb6cb902f6d41647cd7c4cf122311203c4fd8f9f4fd725e900dc",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "V01-05",
+   "mode": "parking",
+   "origin": [
+    -1212.545584253926,
+    35.999237048905165,
+    -302.9828356214471
+   ],
+   "yaw": -8.973295193905145,
+   "parent": "",
+   "kind": "car",
+   "solid": true,
+   "owner": "V01",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "V01-05.bytes",
+    "vertices": 12900,
+    "triangles": 4300,
+    "materials": [
+     {
+      "name": "V01_deep",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.22,
+      "rough": 0.32,
+      "both": false,
+      "leaf": false,
+      "indices": 4776
+     },
+     {
+      "name": "V01_glazing",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.34,
+      "rough": 0.17,
+      "both": false,
+      "leaf": false,
+      "indices": 942
+     },
+     {
+      "name": "V01_lower",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.03,
+      "rough": 0.53,
+      "both": false,
+      "leaf": false,
+      "indices": 1470
+     },
+     {
+      "name": "V01_rubber",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.0,
+      "rough": 0.72,
+      "both": false,
+      "leaf": false,
+      "indices": 4296
+     },
+     {
+      "name": "V01_unresolved_disc",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.52,
+      "rough": 0.47,
+      "both": false,
+      "leaf": false,
+      "indices": 1416
+     }
+    ],
+    "low": [
+     -0.8848530054092407,
+     0.0,
+     -2.127403974533081
+    ],
+    "high": [
+     0.8848530054092407,
+     1.4570000171661377,
+     2.127403974533081
+    ],
+    "source": "b3bca40f886d3093a595af2d97626bab66825a9a7feb7f96fc185f56f07bf6cf",
+    "sha256": "2a67b56f0ce5d39ed2107941c21763be9ddf8c373d2b432102b8be36b6792c64",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "V01-07",
+   "mode": "edge",
+   "origin": [
+    -1206.4780207437605,
+    35.999237048905165,
+    -301.73465509006445
+   ],
+   "yaw": -2.7832303562280614,
+   "parent": "",
+   "kind": "car",
+   "solid": true,
+   "owner": "V01",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "V01-07.bytes",
+    "vertices": 12900,
+    "triangles": 4300,
+    "materials": [
+     {
+      "name": "V01_deep",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.22,
+      "rough": 0.32,
+      "both": false,
+      "leaf": false,
+      "indices": 4566
+     },
+     {
+      "name": "V01_glazing",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.34,
+      "rough": 0.17,
+      "both": false,
+      "leaf": false,
+      "indices": 1152
+     },
+     {
+      "name": "V01_lower",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.03,
+      "rough": 0.53,
+      "both": false,
+      "leaf": false,
+      "indices": 1470
+     },
+     {
+      "name": "V01_rubber",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.0,
+      "rough": 0.72,
+      "both": false,
+      "leaf": false,
+      "indices": 4296
+     },
+     {
+      "name": "V01_unresolved_disc",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.52,
+      "rough": 0.47,
+      "both": false,
+      "leaf": false,
+      "indices": 1416
+     }
+    ],
+    "low": [
+     -0.9480568170547485,
+     0.0,
+     -2.2778520584106445
+    ],
+    "high": [
+     0.9480568170547485,
+     1.496999979019165,
+     2.2778520584106445
+    ],
+    "source": "2fafb6aff2664e507aab26094ea81262d6746bc9cd3ff6cc3f26691411257399",
+    "sha256": "86e76133286f4c87ba87cae862eb6aec36978b769482fb0858fa013ae355f09c",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "T02-E01",
+   "mode": "june19",
+   "origin": [
+    -1143.182468264548,
+    36.81025094081156,
+    -157.355658027242
+   ],
+   "yaw": -19.254288293642045,
+   "parent": "274846201",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T02",
+   "epoch": "2019-06",
+   "mesh": {
+    "file": "T02-E01.bytes",
+    "vertices": 12764,
+    "triangles": 5760,
+    "materials": [
+     {
+      "name": "T02 • shoot",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8700000047683716,
+      "both": false,
+      "leaf": false,
+      "indices": 1332
+     },
+     {
+      "name": "T02 • new wood",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8100000023841858,
+      "both": false,
+      "leaf": false,
+      "indices": 3510
+     },
+     {
+      "name": "T02 • green",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7300000190734863,
+      "both": true,
+      "leaf": true,
+      "indices": 2106
+     },
+     {
+      "name": "T02 • olive",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7300000190734863,
+      "both": true,
+      "leaf": true,
+      "indices": 4140
+     },
+     {
+      "name": "T02 • tips",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7300000190734863,
+      "both": true,
+      "leaf": true,
+      "indices": 2070
+     },
+     {
+      "name": "T02 • summer",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7300000190734863,
+      "both": true,
+      "leaf": true,
+      "indices": 4122
+     }
+    ],
+    "low": [
+     -0.5640580058097839,
+     -0.0434279665350914,
+     -0.4254883825778961
+    ],
+    "high": [
+     0.9542185664176941,
+     2.2329459190368652,
+     0.24295823276042938
+    ],
+    "source": "19b4622d474eb4c164c65fca80b71639cfd2fab11defdf3feeaae314ae8f954f",
+    "sha256": "a7c8b69d9ce9f8bbf3125c6fc834e35031d58643a35de3935c7cc0b97c880e31",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "T02-E02",
+   "mode": "june19",
+   "origin": [
+    -1147.2711712572877,
+    36.54127077712966,
+    -158.7202853892579
+   ],
+   "yaw": -19.254288293642045,
+   "parent": "274846201",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T02",
+   "epoch": "2019-06",
+   "mesh": {
+    "file": "T02-E02.bytes",
+    "vertices": 698656,
+    "triangles": 299436,
+    "materials": [
+     {
+      "name": "T02 • shade",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7300000190734863,
+      "both": true,
+      "leaf": true,
+      "indices": 148374
+     },
+     {
+      "name": "T02 • green",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7300000190734863,
+      "both": true,
+      "leaf": true,
+      "indices": 330840
+     },
+     {
+      "name": "T02 • olive",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7300000190734863,
+      "both": true,
+      "leaf": true,
+      "indices": 256554
+     },
+     {
+      "name": "T02 • tips",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7300000190734863,
+      "both": true,
+      "leaf": true,
+      "indices": 54108
+     },
+     {
+      "name": "T02 • summer",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7300000190734863,
+      "both": true,
+      "leaf": true,
+      "indices": 108252
+     },
+     {
+      "name": "T02 • shoot",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8700000047683716,
+      "both": false,
+      "leaf": false,
+      "indices": 180
+     }
+    ],
+    "low": [
+     -3.310664176940918,
+     -0.07473491132259369,
+     -1.5693941116333008
+    ],
+    "high": [
+     3.224796772003174,
+     3.729280710220337,
+     1.6146740913391113
+    ],
+    "source": "dd651704d2c0ccee9a1c2652da1c1a924c3e2d07767bc71c184c7a0c48c8921b",
+    "sha256": "3552bafc2c24dc22a0a96ea6200ab5927759560c3c547a7d473f379f348aed8d",
+    "degenerate": 0,
+    "opposed": 0,
+    "lower": {
+     "file": "T02-E02-LOD1.bytes",
+     "vertices": 1160,
+     "triangles": 596,
+     "materials": [
+      {
+       "name": "T02 • shade",
+       "albedo": "",
+       "normal": "",
+       "cutoff": 0,
+       "metallic": 0,
+       "rough": 0.7300000190734863,
+       "both": true,
+       "leaf": true,
+       "indices": 810
+      },
+      {
+       "name": "T02 • green",
+       "albedo": "",
+       "normal": "",
+       "cutoff": 0,
+       "metallic": 0,
+       "rough": 0.7300000190734863,
+       "both": true,
+       "leaf": true,
+       "indices": 606
+      },
+      {
+       "name": "T02 • olive",
+       "albedo": "",
+       "normal": "",
+       "cutoff": 0,
+       "metallic": 0,
+       "rough": 0.7300000190734863,
+       "both": true,
+       "leaf": true,
+       "indices": 186
+      },
+      {
+       "name": "T02 • summer",
+       "albedo": "",
+       "normal": "",
+       "cutoff": 0,
+       "metallic": 0,
+       "rough": 0.7300000190734863,
+       "both": true,
+       "leaf": true,
+       "indices": 186
+      }
+     ],
+     "low": [
+      -3.0999999046325684,
+      0.14948223531246185,
+      -1.326482892036438
+     ],
+     "high": [
+      3.0299999713897705,
+      3.4401564598083496,
+      1.446903944015503
+     ],
+     "source": "bd98d84e2242120aa5508e163eca2008bc5492bef0b27d7285e4b913503d1bfe",
+     "sha256": "bdde18f9bd557155bdd3a7f4fed223bc0d7348fbc623aaeafc98d81f4a64daa5",
+     "degenerate": 0,
+     "opposed": 0
+    }
+   }
+  },
+  {
+   "key": "T02-W01",
+   "mode": "june19",
+   "origin": [
+    -1162.990965822507,
+    35.99923704890517,
+    -171.92292704188068
+   ],
+   "yaw": -18.547903871832112,
+   "parent": "274846200",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T02",
+   "epoch": "2019-06",
+   "mesh": {
+    "file": "T02-W01.bytes",
+    "vertices": 214326,
+    "triangles": 91854,
+    "materials": [
+     {
+      "name": "T02 • shade",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7300000190734863,
+      "both": true,
+      "leaf": true,
+      "indices": 101988
+     },
+     {
+      "name": "T02 • green",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7300000190734863,
+      "both": true,
+      "leaf": true,
+      "indices": 156888
+     },
+     {
+      "name": "T02 • olive",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7300000190734863,
+      "both": true,
+      "leaf": true,
+      "indices": 16686
+     }
+    ],
+    "low": [
+     -1.7950894832611084,
+     0.00800000037997961,
+     -0.6839743852615356
+    ],
+    "high": [
+     1.723218560218811,
+     1.0176689624786377,
+     0.7748931050300598
+    ],
+    "source": "d6e5c8aa58645f94b8d6403775fd53228388f9d3a6c9fddc3d7775f494db93f5",
+    "sha256": "0d60620ba57abc02ee3bc7d8e0a9620827ba49e299163c1a124e51c03f7694ac",
+    "degenerate": 0,
+    "opposed": 0,
+    "lower": {
+     "file": "T02-W01-LOD1.bytes",
+     "vertices": 760,
+     "triangles": 396,
+     "materials": [
+      {
+       "name": "T02 • shade",
+       "albedo": "",
+       "normal": "",
+       "cutoff": 0,
+       "metallic": 0,
+       "rough": 0.7300000190734863,
+       "both": true,
+       "leaf": true,
+       "indices": 540
+      },
+      {
+       "name": "T02 • green",
+       "albedo": "",
+       "normal": "",
+       "cutoff": 0,
+       "metallic": 0,
+       "rough": 0.7300000190734863,
+       "both": true,
+       "leaf": true,
+       "indices": 408
+      },
+      {
+       "name": "T02 • olive",
+       "albedo": "",
+       "normal": "",
+       "cutoff": 0,
+       "metallic": 0,
+       "rough": 0.7300000190734863,
+       "both": true,
+       "leaf": true,
+       "indices": 120
+      },
+      {
+       "name": "T02 • summer",
+       "albedo": "",
+       "normal": "",
+       "cutoff": 0,
+       "metallic": 0,
+       "rough": 0.7300000190734863,
+       "both": true,
+       "leaf": true,
+       "indices": 120
+      }
+     ],
+     "low": [
+      -1.649999976158142,
+      0.05626307800412178,
+      -0.5833775997161865
+     ],
+     "high": [
+      1.5700000524520874,
+      0.8845136165618896,
+      0.6864019632339478
+     ],
+     "source": "624755b54437edefdc141523f33c91476d11542be46870757f90e0228c134350",
+     "sha256": "17d18eaa919a00a7500ca92169b4306f3209cf51edb98cc7e4d511e60aac3300",
+     "degenerate": 0,
+     "opposed": 0
+    }
+   }
+  },
+  {
+   "key": "T02-E03",
+   "mode": "june19",
+   "origin": [
+    -1135.2832921662873,
+    37.679184823970935,
+    -169.39419912896983
+   ],
+   "yaw": -19.254288293642045,
+   "parent": "274846201",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T02",
+   "epoch": "2019-06",
+   "mesh": {
+    "file": "T02-E03.bytes",
+    "vertices": 204836,
+    "triangles": 176772,
+    "materials": [
+     {
+      "name": "T02_Bark_Furrow",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8299999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 2580
+     },
+     {
+      "name": "T02_Bark_Ridge",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8299999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 5250
+     },
+     {
+      "name": "T02_Bark_Cambium",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8299999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 48090
+     },
+     {
+      "name": "T02_Bark_Shoot",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8299999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 29004
+     },
+     {
+      "name": "T02_June_Shade",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.5799999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 83304
+     },
+     {
+      "name": "T02_June_Deep",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.5799999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 155832
+     },
+     {
+      "name": "T02_June_Olive",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.5799999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 152256
+     },
+     {
+      "name": "T02_June_Light",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.5799999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 54000
+     }
+    ],
+    "low": [
+     -1.3267955780029297,
+     -0.011535406112670898,
+     -1.2699429988861084
+    ],
+    "high": [
+     2.5165772438049316,
+     3.8135595321655273,
+     0.79881352186203
+    ],
+    "source": "74b0ac1d8666f6f84b3240ec9b770eb8cc5360930b469d26f1b08b808247f3e8",
+    "sha256": "83f42db22494d6cf0c6aabcdc4c7b1ccc27839e1f577a435856ced5dc5cd6028",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "T02-N01",
+   "mode": "june24",
+   "origin": [
+    -1123.826080812954,
+    36.99900816357672,
+    -156.0946803630813
+   ],
+   "yaw": -18.853686624078644,
+   "parent": "274846205",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T02",
+   "epoch": "2024-06-11",
+   "mesh": {
+    "file": "T02-N01.bytes",
+    "vertices": 22152,
+    "triangles": 18588,
+    "materials": [
+     {
+      "name": "T02_Bark_Cambium",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8299999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 6588
+     },
+     {
+      "name": "T02_Bark_Shoot",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8299999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 4320
+     },
+     {
+      "name": "T02_June_Shade",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.5799999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 1992
+     },
+     {
+      "name": "T02_June_Deep",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.5799999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 13152
+     },
+     {
+      "name": "T02_June_Olive",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.5799999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 16320
+     },
+     {
+      "name": "T02_June_Light",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.5799999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 11784
+     },
+     {
+      "name": "T02_June_Tip",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.5799999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 1608
+     }
+    ],
+    "low": [
+     -0.5568679571151733,
+     0.29655584692955017,
+     -0.2966099977493286
+    ],
+    "high": [
+     0.5709384083747864,
+     1.1023073196411133,
+     0.36618509888648987
+    ],
+    "source": "d181a8e2dd0b56d6bcc284d0c533e64e8473a5755c10e34436c12065e2be727c",
+    "sha256": "e4768f074c1be320eeac015805c78c185add25be0d701ce026490f6df751e5e2",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "T02-N02",
+   "mode": "june24",
+   "origin": [
+    -1121.7154961645517,
+    36.99900816357672,
+    -155.40567205984476
+   ],
+   "yaw": -18.853686624078644,
+   "parent": "274846205",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T02",
+   "epoch": "2024-06-11",
+   "mesh": {
+    "file": "T02-N02.bytes",
+    "vertices": 34896,
+    "triangles": 29644,
+    "materials": [
+     {
+      "name": "T02_Bark_Cambium",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8299999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 9684
+     },
+     {
+      "name": "T02_Bark_Shoot",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8299999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 6360
+     },
+     {
+      "name": "T02_June_Shade",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.5799999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 5352
+     },
+     {
+      "name": "T02_June_Deep",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.5799999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 23160
+     },
+     {
+      "name": "T02_June_Olive",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.5799999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 26592
+     },
+     {
+      "name": "T02_June_Light",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.5799999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 16656
+     },
+     {
+      "name": "T02_June_Tip",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.5799999833106995,
+      "both": true,
+      "leaf": true,
+      "indices": 1128
+     }
+    ],
+    "low": [
+     -0.6826676726341248,
+     0.2566823959350586,
+     -0.34836098551750183
+    ],
+    "high": [
+     0.6688931584358215,
+     1.3178788423538208,
+     0.4218916594982147
+    ],
+    "source": "adba11485c37c73365f1dd856562cc5a60073cf10ce7305d28d42d95b4d0be79",
+    "sha256": "c7ac27fe0d64fb18b13cc746e6550ddcd7b9043ea715a3a2b22788ac1a13e715",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "V02-274846201-201906-M01",
+   "mode": "june19",
+   "origin": [
+    -1151.447263035251,
+    36.011237038820646,
+    -167.02174655353667
+   ],
+   "yaw": -11,
+   "parent": "274846201",
+   "kind": "car",
+   "solid": true,
+   "owner": "V02",
+   "epoch": "2019-06",
+   "mesh": {
+    "file": "V02-274846201-201906-M01.bytes",
+    "vertices": 58328,
+    "triangles": 35864,
+    "materials": [
+     {
+      "name": "Tyre and saddle",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7400000095367432,
+      "both": false,
+      "leaf": false,
+      "indices": 18780
+     },
+     {
+      "name": "Dull steel",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.6299999952316284,
+      "rough": 0.38999998569488525,
+      "both": false,
+      "leaf": false,
+      "indices": 28920
+     },
+     {
+      "name": "Weathered steel",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.4699999988079071,
+      "rough": 0.550000011920929,
+      "both": false,
+      "leaf": false,
+      "indices": 16716
+     },
+     {
+      "name": "Dark enamel",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.30000001192092896,
+      "rough": 0.32499998807907104,
+      "both": false,
+      "leaf": false,
+      "indices": 24240
+     },
+     {
+      "name": "Dark frame",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.3199999928474426,
+      "rough": 0.5199999809265137,
+      "both": false,
+      "leaf": false,
+      "indices": 7680
+     },
+     {
+      "name": "Unlit lens",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.3700000047683716,
+      "rough": 0.1599999964237213,
+      "both": false,
+      "leaf": false,
+      "indices": 4596
+     },
+     {
+      "name": "Red reflector",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.2199999988079071,
+      "rough": 0.25,
+      "both": false,
+      "leaf": false,
+      "indices": 552
+     },
+     {
+      "name": "Translucent shield",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.23999999463558197,
+      "both": false,
+      "leaf": false,
+      "indices": 1140
+     },
+     {
+      "name": "Indigo",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.3499999940395355,
+      "both": false,
+      "leaf": false,
+      "indices": 4968
+     }
+    ],
+    "low": [
+     -0.9676101803779602,
+     -1.1596716642525706e-11,
+     -1.1567522287368774
+    ],
+    "high": [
+     0.8406400680541992,
+     1.6373610496520996,
+     1.1955000162124634
+    ],
+    "source": "804634907b6bc8f1d7cf9f098427d159dbf01e8d6700638de12a60cff6f72847",
+    "sha256": "7e5a5c9b9d12d620ec3133ba380e6af391a038322472eed1824ef4e2ceb63051",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "V02-274846208-20260708-T01",
+   "mode": "truck",
+   "origin": [
+    -1102.5240863119218,
+    37.218153380442814,
+    -149.21138548322764
+   ],
+   "yaw": -17,
+   "parent": "274846208",
+   "kind": "car",
+   "solid": true,
+   "owner": "V02",
+   "epoch": "2026-07-08",
+   "mesh": {
+    "file": "V02-274846208-20260708-T01.bytes",
+    "vertices": 94504,
+    "triangles": 54388,
+    "materials": [
+     {
+      "name": "Tyre and saddle",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7400000095367432,
+      "both": false,
+      "leaf": false,
+      "indices": 13824
+     },
+     {
+      "name": "Dull steel",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.6299999952316284,
+      "rough": 0.38999998569488525,
+      "both": false,
+      "leaf": false,
+      "indices": 50592
+     },
+     {
+      "name": "Weathered steel",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.4699999988079071,
+      "rough": 0.550000011920929,
+      "both": false,
+      "leaf": false,
+      "indices": 45276
+     },
+     {
+      "name": "Dark frame",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.3199999928474426,
+      "rough": 0.5199999809265137,
+      "both": false,
+      "leaf": false,
+      "indices": 37176
+     },
+     {
+      "name": "Cab enamel",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.12999999523162842,
+      "rough": 0.38999998569488525,
+      "both": false,
+      "leaf": false,
+      "indices": 9144
+     },
+     {
+      "name": "Glazing study",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.3400000035762787,
+      "rough": 0.14499999582767487,
+      "both": false,
+      "leaf": false,
+      "indices": 1260
+     },
+     {
+      "name": "Red reflector",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.2199999988079071,
+      "rough": 0.25,
+      "both": false,
+      "leaf": false,
+      "indices": 552
+     },
+     {
+      "name": "Indigo",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.6499999761581421,
+      "both": false,
+      "leaf": false,
+      "indices": 2676
+     },
+     {
+      "name": "Canvas field",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7900000214576721,
+      "both": false,
+      "leaf": false,
+      "indices": 1272
+     },
+     {
+      "name": "Folded rear",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.7099999785423279,
+      "both": false,
+      "leaf": false,
+      "indices": 1392
+     }
+    ],
+    "low": [
+     -1.1390000581741333,
+     -0.11175946891307831,
+     -2.890000104904175
+    ],
+    "high": [
+     1.1390000581741333,
+     2.8202691078186035,
+     2.8994998931884766
+    ],
+    "source": "6aef652d66f85168cf92bbf0b7ff59dec2c4db8c4fb7c4b271dbfa7bea4ee818",
+    "sha256": "11dfc59389d3f17b6de8965922c0e88a0a03ef348483ff343eace82b482d8e97",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "T01-T002",
+   "mode": "gate",
+   "origin": [
+    -1195.688,
+    35.99923998117447,
+    -335.104
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T01",
+   "epoch": "2020-07",
+   "mesh": {
+    "file": "T01-T002.bytes",
+    "vertices": 44741,
+    "triangles": 41200,
+    "materials": [
+     {
+      "name": "T002 July foliage",
+      "albedo": "88272973741d0ac1c7a94d18.bytes",
+      "normal": "",
+      "cutoff": 0.46000000834465027,
+      "metallic": 0,
+      "rough": 0.7300000190734863,
+      "both": true,
+      "leaf": true,
+      "indices": 52128
+     },
+     {
+      "name": "T002 twig periderm",
+      "albedo": "e882003f1f524d4b95d81e67.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8600000143051147,
+      "both": false,
+      "leaf": false,
+      "indices": 67296
+     },
+     {
+      "name": "T002 collar",
+      "albedo": "04941daa104ea6a2fc12c5b8.bytes",
+      "normal": "97adbba7f667519cba0039e8.bytes",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8199999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 4176
+     }
+    ],
+    "low": [
+     -3.825727701187134,
+     -0.07500000298023224,
+     -2.874208450317383
+    ],
+    "high": [
+     4.165836811065674,
+     18.009235382080078,
+     4.557892322540283
+    ],
+    "source": "dbd61ee07212db35efa758579be6dfb4c5109d9b6c76014fb6958deeac9e765b",
+    "sha256": "f5ff2492b421560b5330324dedbf4daae3fa69bd0293e2bcb0105e52a2b60c8e",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "T02-SM1",
+   "mode": "outline",
+   "origin": [
+    -1110.684904893369,
+    36.99900816357671,
+    -204.73098042048213
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "T02",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "T02-SM1.bytes",
+    "vertices": 177221,
+    "triangles": 193332,
+    "materials": [
+     {
+      "name": "T02-SM1 Sep blade",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.0,
+      "rough": 0.77,
+      "both": true,
+      "leaf": true,
+      "indices": 579996
+     }
+    ],
+    "low": [
+     -1.521212100982666,
+     0.6434466242790222,
+     -1.5135493278503418
+    ],
+    "high": [
+     1.5742794275283813,
+     3.433129072189331,
+     1.6472607851028442
+    ],
+    "source": "a31d193edb0e437a1ae78577f7496ad94ffc366446c03b8b71c4781424cc707f",
+    "sha256": "9b0911b583f8b3cc9792612d0b080c90d9ebb9f23011192fcba62109d6c530f2",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "Q03-KM01",
+   "mode": "district",
+   "origin": [
+    -906.65452,
+    37.999847412109375,
+    -53.5239
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "Q03",
+   "epoch": "2018-07",
+   "mesh": {
+    "file": "Q03-KM01.bytes",
+    "vertices": 34660,
+    "triangles": 27950,
+    "materials": [
+     {
+      "name": "Bark fissures",
+      "albedo": "96cabeca86944585f9a9be7a.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": false,
+      "leaf": false,
+      "indices": 51996
+     },
+     {
+      "name": "Pale bark",
+      "albedo": "c546e4d9603a6af4649d253e.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": false,
+      "leaf": false,
+      "indices": 1464
+     },
+     {
+      "name": "Leaf hanging",
+      "albedo": "2b0ce34e00269599ce2f8c3b.bytes",
+      "normal": "",
+      "cutoff": 0.47,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": true,
+      "leaf": true,
+      "indices": 30390
+     }
+    ],
+    "low": [
+     -4.903619766235352,
+     -0.22276662290096283,
+     -4.932852268218994
+    ],
+    "high": [
+     5.671031475067139,
+     15.366942405700684,
+     5.310164451599121
+    ],
+    "source": "26963fca20dbde12856849332908cc9322c7c30c9dc093542ef5df6b0d617404",
+    "sha256": "f5f1314a28f8b2e2b2a6e1b847a885f333a4d695a5e4501a8bde34e81d68cef1",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "Q03-KM02",
+   "mode": "district",
+   "origin": [
+    -898.60618,
+    37.999847412109375,
+    -51.43432
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "Q03",
+   "epoch": "2018-07",
+   "mesh": {
+    "file": "Q03-KM02.bytes",
+    "vertices": 6745,
+    "triangles": 6308,
+    "materials": [
+     {
+      "name": "Bark fissures",
+      "albedo": "96cabeca86944585f9a9be7a.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": false,
+      "leaf": false,
+      "indices": 13590
+     },
+     {
+      "name": "Pale bark",
+      "albedo": "c546e4d9603a6af4649d253e.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": false,
+      "leaf": false,
+      "indices": 468
+     },
+     {
+      "name": "Leaf broad",
+      "albedo": "31c3b10177494020f73ce239.bytes",
+      "normal": "",
+      "cutoff": 0.47,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": true,
+      "leaf": true,
+      "indices": 4866
+     }
+    ],
+    "low": [
+     -1.821940302848816,
+     -0.2228478193283081,
+     -1.71881902217865
+    ],
+    "high": [
+     1.580895185470581,
+     6.118072509765625,
+     1.7494436502456665
+    ],
+    "source": "40c3a8826045c41bdc5d9150ca8f4f1290449735a340b142140b1cf311f25016",
+    "sha256": "9cfecc069982228d56b0da0974941b3d0b133c27c1cb0481b4567f4491832b73",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "Q03-KM03",
+   "mode": "district",
+   "origin": [
+    -890.6794,
+    37.999847412109375,
+    -49.31135
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "Q03",
+   "epoch": "2018-07",
+   "mesh": {
+    "file": "Q03-KM03.bytes",
+    "vertices": 46612,
+    "triangles": 33416,
+    "materials": [
+     {
+      "name": "Bark fissures",
+      "albedo": "96cabeca86944585f9a9be7a.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": false,
+      "leaf": false,
+      "indices": 54678
+     },
+     {
+      "name": "Pale bark",
+      "albedo": "c546e4d9603a6af4649d253e.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": false,
+      "leaf": false,
+      "indices": 1464
+     },
+     {
+      "name": "Leaf hanging",
+      "albedo": "2b0ce34e00269599ce2f8c3b.bytes",
+      "normal": "",
+      "cutoff": 0.47,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": true,
+      "leaf": true,
+      "indices": 44106
+     }
+    ],
+    "low": [
+     -4.399335861206055,
+     -0.3064846396446228,
+     -5.098639011383057
+    ],
+    "high": [
+     4.998339653015137,
+     17.101957321166992,
+     5.2917327880859375
+    ],
+    "source": "c5a101a06d4864c500a7dcd87d056a2585203935101bc039f869690b8485d535",
+    "sha256": "c6b520cfedda7f41129571680a099b02d77a1f67909f8d5a4b9144c3e012ef7c",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "Q03-KM04",
+   "mode": "district",
+   "origin": [
+    -885.09564,
+    37.99984741210938,
+    -48.09368
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "Q03",
+   "epoch": "2018-07",
+   "mesh": {
+    "file": "Q03-KM04.bytes",
+    "vertices": 6736,
+    "triangles": 6308,
+    "materials": [
+     {
+      "name": "Bark fissures",
+      "albedo": "96cabeca86944585f9a9be7a.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": false,
+      "leaf": false,
+      "indices": 13590
+     },
+     {
+      "name": "Pale bark",
+      "albedo": "c546e4d9603a6af4649d253e.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": false,
+      "leaf": false,
+      "indices": 468
+     },
+     {
+      "name": "Leaf broad",
+      "albedo": "31c3b10177494020f73ce239.bytes",
+      "normal": "",
+      "cutoff": 0.47,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": true,
+      "leaf": true,
+      "indices": 4866
+     }
+    ],
+    "low": [
+     -1.3113380670547485,
+     -0.22707606852054596,
+     -1.284495234489441
+    ],
+    "high": [
+     1.2717071771621704,
+     5.44252872467041,
+     1.419430136680603
+    ],
+    "source": "8ed43e8931ec1069ede0e4f1fbd140101396bb1f67a3ee5fa17b80064f16cee3",
+    "sha256": "34c41b8c035bb46604b1308f6d3909984aec0fc9aa3a06e38a3ff12cc2142a41",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "Q03-KM05",
+   "mode": "district",
+   "origin": [
+    -880.39302,
+    37.999847412109375,
+    -46.64549
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "Q03",
+   "epoch": "2018-07",
+   "mesh": {
+    "file": "Q03-KM05.bytes",
+    "vertices": 6757,
+    "triangles": 6308,
+    "materials": [
+     {
+      "name": "Bark fissures",
+      "albedo": "96cabeca86944585f9a9be7a.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": false,
+      "leaf": false,
+      "indices": 13590
+     },
+     {
+      "name": "Pale bark",
+      "albedo": "c546e4d9603a6af4649d253e.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": false,
+      "leaf": false,
+      "indices": 468
+     },
+     {
+      "name": "Leaf broad",
+      "albedo": "31c3b10177494020f73ce239.bytes",
+      "normal": "",
+      "cutoff": 0.47,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": true,
+      "leaf": true,
+      "indices": 4866
+     }
+    ],
+    "low": [
+     -1.279613733291626,
+     -0.22063355147838593,
+     -1.4562408924102783
+    ],
+    "high": [
+     1.6468666791915894,
+     5.4673686027526855,
+     1.3459508419036865
+    ],
+    "source": "a0bda1b4627bf1baff16a4b9715d48085381659ab22cc3b1e2654b995fe7ee2a",
+    "sha256": "d4413ccd58071ec721c93b1411394cc3c306d93a8e2902db7530da35aedfe95c",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "Q03-KM06",
+   "mode": "district",
+   "origin": [
+    -875.03354,
+    37.999847412109375,
+    -45.54915
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "Q03",
+   "epoch": "2018-07",
+   "mesh": {
+    "file": "Q03-KM06.bytes",
+    "vertices": 6643,
+    "triangles": 6308,
+    "materials": [
+     {
+      "name": "Bark fissures",
+      "albedo": "96cabeca86944585f9a9be7a.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": false,
+      "leaf": false,
+      "indices": 13590
+     },
+     {
+      "name": "Pale bark",
+      "albedo": "c546e4d9603a6af4649d253e.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": false,
+      "leaf": false,
+      "indices": 468
+     },
+     {
+      "name": "Leaf broad",
+      "albedo": "31c3b10177494020f73ce239.bytes",
+      "normal": "",
+      "cutoff": 0.47,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": true,
+      "leaf": true,
+      "indices": 4866
+     }
+    ],
+    "low": [
+     -1.697034239768982,
+     -0.22610509395599365,
+     -1.6746991872787476
+    ],
+    "high": [
+     1.41753351688385,
+     5.448830604553223,
+     1.3483468294143677
+    ],
+    "source": "1da3b33c3ba0990f777a4714fe881f6e138b49a846dcb310fec3f44128e4cb11",
+    "sha256": "b2b428d6f79204958d6b40ef7ce62879cb24b9d8426b44435902b0c64669829a",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "Q03-KM07",
+   "mode": "district",
+   "origin": [
+    -872.51244,
+    37.999847412109375,
+    -44.75708
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "Q03",
+   "epoch": "2018-07",
+   "mesh": {
+    "file": "Q03-KM07.bytes",
+    "vertices": 6709,
+    "triangles": 6308,
+    "materials": [
+     {
+      "name": "Bark fissures",
+      "albedo": "96cabeca86944585f9a9be7a.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": false,
+      "leaf": false,
+      "indices": 13590
+     },
+     {
+      "name": "Pale bark",
+      "albedo": "c546e4d9603a6af4649d253e.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": false,
+      "leaf": false,
+      "indices": 468
+     },
+     {
+      "name": "Leaf broad",
+      "albedo": "31c3b10177494020f73ce239.bytes",
+      "normal": "",
+      "cutoff": 0.47,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": true,
+      "leaf": true,
+      "indices": 4866
+     }
+    ],
+    "low": [
+     -1.4957821369171143,
+     -0.21726226806640625,
+     -1.3943567276000977
+    ],
+    "high": [
+     1.374032974243164,
+     5.166489601135254,
+     1.7293403148651123
+    ],
+    "source": "6a0a1672bdb1a06390cbb779abaebd7785155d744e85984e4ffbf19a17934b9a",
+    "sha256": "04bdcc7c2796390732881433423427b2b614e7283e20ddc69e7147591064ef7b",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "Q03-KM08",
+   "mode": "district",
+   "origin": [
+    -870.54171,
+    37.999847412109375,
+    -44.10257
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "Q03",
+   "epoch": "2018-07",
+   "mesh": {
+    "file": "Q03-KM08.bytes",
+    "vertices": 6754,
+    "triangles": 6308,
+    "materials": [
+     {
+      "name": "Bark fissures",
+      "albedo": "96cabeca86944585f9a9be7a.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": false,
+      "leaf": false,
+      "indices": 13590
+     },
+     {
+      "name": "Pale bark",
+      "albedo": "c546e4d9603a6af4649d253e.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": false,
+      "leaf": false,
+      "indices": 468
+     },
+     {
+      "name": "Leaf broad",
+      "albedo": "31c3b10177494020f73ce239.bytes",
+      "normal": "",
+      "cutoff": 0.47,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": true,
+      "leaf": true,
+      "indices": 4866
+     }
+    ],
+    "low": [
+     -1.3185216188430786,
+     -0.22526758909225464,
+     -1.4105737209320068
+    ],
+    "high": [
+     1.2094240188598633,
+     5.515913009643555,
+     1.3633878231048584
+    ],
+    "source": "433ae2dfb58f18ddd35a7dd5010070decb2ed4f2daf70320b5a61814a429ae68",
+    "sha256": "eb7f479807ec5f13b7aa4ee5c2419b725902e8a2a1da6affe4dc25f062f7e018",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "Q03-KM09",
+   "mode": "district",
+   "origin": [
+    -867.98238,
+    37.999847412109375,
+    -43.43755
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "Q03",
+   "epoch": "2018-07",
+   "mesh": {
+    "file": "Q03-KM09.bytes",
+    "vertices": 6694,
+    "triangles": 6308,
+    "materials": [
+     {
+      "name": "Bark fissures",
+      "albedo": "96cabeca86944585f9a9be7a.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": false,
+      "leaf": false,
+      "indices": 13590
+     },
+     {
+      "name": "Pale bark",
+      "albedo": "c546e4d9603a6af4649d253e.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": false,
+      "leaf": false,
+      "indices": 468
+     },
+     {
+      "name": "Leaf broad",
+      "albedo": "31c3b10177494020f73ce239.bytes",
+      "normal": "",
+      "cutoff": 0.47,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": true,
+      "leaf": true,
+      "indices": 4866
+     }
+    ],
+    "low": [
+     -1.7930794954299927,
+     -0.236456960439682,
+     -1.9452571868896484
+    ],
+    "high": [
+     1.4820780754089355,
+     5.463598728179932,
+     1.561759114265442
+    ],
+    "source": "243f26e4ff295a98a68cfd3c4d7978555d5b8b15e16df59944e81f825076b0cb",
+    "sha256": "e5aad90808f3f8bb172b18526f57cd7e17bc699b100557bda8dab26844e8321a",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "Q03-KM10",
+   "mode": "district",
+   "origin": [
+    -863.19404,
+    37.999847412109375,
+    -41.73039
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "Q03",
+   "epoch": "2018-07",
+   "mesh": {
+    "file": "Q03-KM10.bytes",
+    "vertices": 54736,
+    "triangles": 40500,
+    "materials": [
+     {
+      "name": "Bark fissures",
+      "albedo": "96cabeca86944585f9a9be7a.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": false,
+      "leaf": false,
+      "indices": 66522
+     },
+     {
+      "name": "Pale bark",
+      "albedo": "c546e4d9603a6af4649d253e.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": false,
+      "leaf": false,
+      "indices": 2298
+     },
+     {
+      "name": "Leaf hanging",
+      "albedo": "2b0ce34e00269599ce2f8c3b.bytes",
+      "normal": "",
+      "cutoff": 0.47,
+      "metallic": 0,
+      "rough": 0.86,
+      "both": true,
+      "leaf": true,
+      "indices": 52680
+     }
+    ],
+    "low": [
+     -5.704097747802734,
+     -0.25360870361328125,
+     -5.7003493309021
+    ],
+    "high": [
+     6.483130931854248,
+     19.49674415588379,
+     6.499398708343506
+    ],
+    "source": "6f16727c2e80e7b32dc3a9d5e3bfecc6f19ff6dd341d3ebef07f1f480a4f1f6c",
+    "sha256": "4f2905c83da8e83e236ae1c034c35284bec77d6cf9797d4f7e122e7128efc3dd",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "Q07-873129326-C00",
+   "mode": "district",
+   "origin": [
+    -1431.5601842503645,
+    28.224422714211507,
+    -708.8136761504153
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "Q07",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "Q07-873129326-C00.bytes",
+    "vertices": 8120,
+    "triangles": 8776,
+    "materials": [
+     {
+      "name": "Q07_bark_sRGB",
+      "albedo": "89079c54a942e1eb682735fd.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8199999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 11208
+     },
+     {
+      "name": "Q07_north_sRGB",
+      "albedo": "77e8a1d43b2c4ac26bf6c7cd.bytes",
+      "normal": "",
+      "cutoff": 0.43,
+      "metallic": 0,
+      "rough": 0.6899999976158142,
+      "both": true,
+      "leaf": true,
+      "indices": 15120
+     }
+    ],
+    "low": [
+     -2.165013313293457,
+     -0.1325596123933792,
+     -2.164207935333252
+    ],
+    "high": [
+     1.8968347311019897,
+     5.125438690185547,
+     1.5318273305892944
+    ],
+    "source": "43571bb46c0266193da4c8ac42139af128c4f9254dbc139971ac72462c45345a",
+    "sha256": "1f034a1396af3bb27cc081aaa5c9797ace3ffb9aa865492ebe669ff420247b88",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "Q07-873129326-C01",
+   "mode": "district",
+   "origin": [
+    -1428.4962588554888,
+    28.257193976058538,
+    -708.1491002144705
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "Q07",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "Q07-873129326-C01.bytes",
+    "vertices": 9734,
+    "triangles": 10512,
+    "materials": [
+     {
+      "name": "Q07_bark_sRGB",
+      "albedo": "89079c54a942e1eb682735fd.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8199999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 13392
+     },
+     {
+      "name": "Q07_north_sRGB",
+      "albedo": "77e8a1d43b2c4ac26bf6c7cd.bytes",
+      "normal": "",
+      "cutoff": 0.43,
+      "metallic": 0,
+      "rough": 0.6899999976158142,
+      "both": true,
+      "leaf": true,
+      "indices": 18144
+     }
+    ],
+    "low": [
+     -2.011420249938965,
+     -0.1443708837032318,
+     -2.1066806316375732
+    ],
+    "high": [
+     2.5106773376464844,
+     5.526764392852783,
+     1.603809118270874
+    ],
+    "source": "378ea42a35e6c42751ac2e0e1f3d44d3e7fb430236568c8ee6d5a51f49b5a607",
+    "sha256": "c984a31fb95ff924fc2d8b945e6a63df94ede01d32e69766d5a139341e3d5181",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "Q07-873129326-C02",
+   "mode": "district",
+   "origin": [
+    -1418.1269588288917,
+    28.413610515852252,
+    -704.9770950192647
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "Q07",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "Q07-873129326-C02.bytes",
+    "vertices": 11348,
+    "triangles": 12248,
+    "materials": [
+     {
+      "name": "Q07_bark_sRGB",
+      "albedo": "89079c54a942e1eb682735fd.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8199999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 15576
+     },
+     {
+      "name": "Q07_bend_sRGB",
+      "albedo": "30d8e3d7428d41a98144c2ec.bytes",
+      "normal": "",
+      "cutoff": 0.43,
+      "metallic": 0,
+      "rough": 0.6899999976158142,
+      "both": true,
+      "leaf": true,
+      "indices": 21168
+     }
+    ],
+    "low": [
+     -2.1426889896392822,
+     -0.1264115571975708,
+     -2.605036497116089
+    ],
+    "high": [
+     2.680842638015747,
+     6.816458225250244,
+     1.5665628910064697
+    ],
+    "source": "6c8578578ded5925cbf27cbd32a33af2b20b298f1bfe93a69e31a54699dc27e0",
+    "sha256": "c09dcfbb617f53dd12e8aa8accccd2b0b71db7962be605276fa2a993401a29d5",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "Q07-873129326-C03",
+   "mode": "district",
+   "origin": [
+    -1415.9786461214446,
+    28.590446316368933,
+    -701.3910034823654
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "Q07",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "Q07-873129326-C03.bytes",
+    "vertices": 8927,
+    "triangles": 9644,
+    "materials": [
+     {
+      "name": "Q07_bark_sRGB",
+      "albedo": "89079c54a942e1eb682735fd.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8199999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 12300
+     },
+     {
+      "name": "Q07_bend_sRGB",
+      "albedo": "30d8e3d7428d41a98144c2ec.bytes",
+      "normal": "",
+      "cutoff": 0.43,
+      "metallic": 0,
+      "rough": 0.6899999976158142,
+      "both": true,
+      "leaf": true,
+      "indices": 16632
+     }
+    ],
+    "low": [
+     -0.9829039573669434,
+     -0.12756763398647308,
+     -2.154413938522339
+    ],
+    "high": [
+     1.4536442756652832,
+     5.915719985961914,
+     2.601825714111328
+    ],
+    "source": "79cfb2677fda5f142fd812f9c8926dc734c4a1dc1ac231a14aa6cda916da3e12",
+    "sha256": "e0a684d77e773fce1a346cb4a87dc5b3d1b6d918e129d006032d10f54d9465b2",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "Q07-873129326-C04",
+   "mode": "northExtra",
+   "origin": [
+    -1436.653422920249,
+    28.404079727355175,
+    -703.295866815943
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "Q07",
+   "epoch": "2024-09-20",
+   "mesh": {
+    "file": "Q07-873129326-C04.bytes",
+    "vertices": 7303,
+    "triangles": 7888,
+    "materials": [
+     {
+      "name": "Q07_bark_sRGB",
+      "albedo": "89079c54a942e1eb682735fd.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.8199999928474426,
+      "both": false,
+      "leaf": false,
+      "indices": 10056
+     },
+     {
+      "name": "Q07_west_sRGB",
+      "albedo": "e5b24287555683f140593d0a.bytes",
+      "normal": "",
+      "cutoff": 0.43,
+      "metallic": 0,
+      "rough": 0.6899999976158142,
+      "both": true,
+      "leaf": true,
+      "indices": 13608
+     }
+    ],
+    "low": [
+     -1.204688310623169,
+     -0.0984652042388916,
+     -1.1729298830032349
+    ],
+    "high": [
+     1.066670536994934,
+     2.258551597595215,
+     1.0952967405319214
+    ],
+    "source": "7be00386a0dc0ee2f7254b90464f39f9d13b7158211f393f52a0e621b431ed89",
+    "sha256": "48168875a3a19d5246e658a048584352f1e085593c86a272bfc8e1835fc5241f",
+    "degenerate": 0,
+    "opposed": 0
+   }
+  },
+  {
+   "key": "Q23-T01",
+   "mode": "district",
+   "origin": [
+    -1689.8828641882683,
+    36.01153830571923,
+    -246.8000395205722
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "Q23",
+   "epoch": "2026-07-27",
+   "mesh": {
+    "file": "Q23-T01.bytes",
+    "vertices": 22360,
+    "triangles": 19748,
+    "materials": [
+     {
+      "name": "T01_bark",
+      "albedo": "dd6e384a680d51ee8e885b58.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.88,
+      "both": false,
+      "leaf": false,
+      "indices": 2484
+     },
+     {
+      "name": "T01_branch",
+      "albedo": "dd6e384a680d51ee8e885b58.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.88,
+      "both": false,
+      "leaf": false,
+      "indices": 24600
+     },
+     {
+      "name": "T01_tips",
+      "albedo": "49b830ae0c2c7cecfc8cc591.bytes",
+      "normal": "",
+      "cutoff": 0.46,
+      "metallic": 0,
+      "rough": 0.76,
+      "both": true,
+      "leaf": true,
+      "indices": 27516
+     },
+     {
+      "name": "T01_inner",
+      "albedo": "49b830ae0c2c7cecfc8cc591.bytes",
+      "normal": "",
+      "cutoff": 0.46,
+      "metallic": 0,
+      "rough": 0.76,
+      "both": true,
+      "leaf": true,
+      "indices": 4644
+     }
+    ],
+    "low": [
+     -7.917642116546631,
+     -0.12363465130329132,
+     -7.017237186431885
+    ],
+    "high": [
+     5.023513317108154,
+     13.101211547851562,
+     7.020853042602539
+    ],
+    "source": "49815941b1ec609fff584ff80e62a38224aa3034b70758da1084d14176f3112e",
+    "sha256": "ab8dc675a1b8e8216eb144c36f5ba13db28b473610de54919ae15def8da1b1b7",
+    "degenerate": 0,
+    "opposed": 37,
+    "lower": {
+     "file": "Q23-T01-LOD1.bytes",
+     "vertices": 9272,
+     "triangles": 6954,
+     "materials": [
+      {
+       "name": "T01_bark",
+       "albedo": "dd6e384a680d51ee8e885b58.bytes",
+       "normal": "",
+       "cutoff": 0,
+       "metallic": 0,
+       "rough": 0.88,
+       "both": false,
+       "leaf": false,
+       "indices": 1596
+      },
+      {
+       "name": "T01_branch",
+       "albedo": "dd6e384a680d51ee8e885b58.bytes",
+       "normal": "",
+       "cutoff": 0,
+       "metallic": 0,
+       "rough": 0.88,
+       "both": false,
+       "leaf": false,
+       "indices": 9660
+      },
+      {
+       "name": "T01_tips",
+       "albedo": "49b830ae0c2c7cecfc8cc591.bytes",
+       "normal": "",
+       "cutoff": 0.46,
+       "metallic": 0,
+       "rough": 0.76,
+       "both": true,
+       "leaf": true,
+       "indices": 8316
+      },
+      {
+       "name": "T01_inner",
+       "albedo": "49b830ae0c2c7cecfc8cc591.bytes",
+       "normal": "",
+       "cutoff": 0.46,
+       "metallic": 0,
+       "rough": 0.76,
+       "both": true,
+       "leaf": true,
+       "indices": 1290
+      }
+     ],
+     "low": [
+      -7.980540752410889,
+      -0.12373148649930954,
+      -6.949084758758545
+     ],
+     "high": [
+      5.094326019287109,
+      13.212844848632812,
+      7.004171371459961
+     ],
+     "source": "60a786fbf78a26fb125aecea66d8012b849fd1b8ad3167fd36b36304eed414dd",
+     "sha256": "3988ce241cb9801e9736ca00c8634467014628ec1064814953be66aee319871e",
+     "degenerate": 0,
+     "opposed": 22
+    }
+   }
+  },
+  {
+   "key": "Q23-T02",
+   "mode": "district",
+   "origin": [
+    -1685.1943875694456,
+    35.99923644120001,
+    -258.06994133890015
+   ],
+   "yaw": 0,
+   "parent": "",
+   "kind": "plant",
+   "solid": false,
+   "owner": "Q23",
+   "epoch": "2026-07-27",
+   "mesh": {
+    "file": "Q23-T02.bytes",
+    "vertices": 3483,
+    "triangles": 3668,
+    "materials": [
+     {
+      "name": "T02_bark",
+      "albedo": "637568fe178687aa69c91a82.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.88,
+      "both": false,
+      "leaf": false,
+      "indices": 1560
+     },
+     {
+      "name": "T02_branch",
+      "albedo": "637568fe178687aa69c91a82.bytes",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0,
+      "rough": 0.88,
+      "both": false,
+      "leaf": false,
+      "indices": 5760
+     },
+     {
+      "name": "T02_inner",
+      "albedo": "285927e1223357e6cffe1b4d.bytes",
+      "normal": "",
+      "cutoff": 0.46,
+      "metallic": 0,
+      "rough": 0.76,
+      "both": true,
+      "leaf": true,
+      "indices": 1140
+     },
+     {
+      "name": "T02_tips",
+      "albedo": "285927e1223357e6cffe1b4d.bytes",
+      "normal": "",
+      "cutoff": 0.46,
+      "metallic": 0,
+      "rough": 0.76,
+      "both": true,
+      "leaf": true,
+      "indices": 2544
+     }
+    ],
+    "low": [
+     -2.446498394012451,
+     -0.07421913743019104,
+     -2.0312790870666504
+    ],
+    "high": [
+     2.2275357246398926,
+     5.662055492401123,
+     1.9491360187530518
+    ],
+    "source": "5e5ea93226e227cf111b020e273e3a8e7c4dd66a3a6127b9fb32d7bb93f30a3d",
+    "sha256": "a76c61b69a102b6d39bd545bf9bd298024e9f8f7b60584d2b795de241202b35f",
+    "degenerate": 0,
+    "opposed": 6,
+    "lower": {
+     "file": "Q23-T02-LOD1.bytes",
+     "vertices": 1553,
+     "triangles": 1532,
+     "materials": [
+      {
+       "name": "T02_bark",
+       "albedo": "637568fe178687aa69c91a82.bytes",
+       "normal": "",
+       "cutoff": 0,
+       "metallic": 0,
+       "rough": 0.88,
+       "both": false,
+       "leaf": false,
+       "indices": 996
+      },
+      {
+       "name": "T02_branch",
+       "albedo": "637568fe178687aa69c91a82.bytes",
+       "normal": "",
+       "cutoff": 0,
+       "metallic": 0,
+       "rough": 0.88,
+       "both": false,
+       "leaf": false,
+       "indices": 2580
+      },
+      {
+       "name": "T02_inner",
+       "albedo": "285927e1223357e6cffe1b4d.bytes",
+       "normal": "",
+       "cutoff": 0.46,
+       "metallic": 0,
+       "rough": 0.76,
+       "both": true,
+       "leaf": true,
+       "indices": 348
+      },
+      {
+       "name": "T02_tips",
+       "albedo": "285927e1223357e6cffe1b4d.bytes",
+       "normal": "",
+       "cutoff": 0.46,
+       "metallic": 0,
+       "rough": 0.76,
+       "both": true,
+       "leaf": true,
+       "indices": 672
+      }
+     ],
+     "low": [
+      -2.5725698471069336,
+      -0.07385244965553284,
+      -1.9181076288223267
+     ],
+     "high": [
+      1.8276033401489258,
+      5.7810492515563965,
+      2.0483291149139404
+     ],
+     "source": "727f8ecad84b8be6bdb973608109e4744fd044fd501abd7a285c6bf9113339dc",
+     "sha256": "c1f347ef64950aefad11f9f372a7763a0209188d3a228109b91e4eb8c8cc2701",
+     "degenerate": 0,
+     "opposed": 5
+    }
+   }
+  }
+ ],
+ "selectors": [
+  {
+   "mode": "june19",
+   "feature": 274846201,
+   "group": "06 Garden and hedge",
+   "part": "Roadside oval hedge twigs",
+   "material": "Log",
+   "triangles": 3772
+  },
+  {
+   "mode": "june19",
+   "feature": 274846201,
+   "group": "06 Garden and hedge",
+   "part": "Roadside oval hedge",
+   "material": "Grass",
+   "triangles": 2868
+  },
+  {
+   "mode": "june19",
+   "feature": 274846201,
+   "group": "06 Garden and hedge",
+   "part": "Roadside oval hedge.001",
+   "material": "Ochre",
+   "triangles": 3138
+  },
+  {
+   "mode": "june19",
+   "feature": 274846201,
+   "group": "06 Garden and hedge",
+   "part": "Roadside oval hedge.002",
+   "material": "DarkLeaf",
+   "triangles": 5934
+  },
+  {
+   "mode": "june19",
+   "feature": 274846200,
+   "group": "06 Front planting and service",
+   "part": "Low shrubs twigs",
+   "material": "Log",
+   "triangles": 11316
+  },
+  {
+   "mode": "june19",
+   "feature": 274846200,
+   "group": "06 Front planting and service",
+   "part": "Low shrubs",
+   "material": "Grass",
+   "triangles": 1416
+  },
+  {
+   "mode": "june19",
+   "feature": 274846200,
+   "group": "06 Front planting and service",
+   "part": "Low shrubs.001",
+   "material": "DarkLeaf",
+   "triangles": 2964
+  },
+  {
+   "mode": "june19",
+   "feature": 274846200,
+   "group": "06 Front planting and service",
+   "part": "Low shrubs.002",
+   "material": "Ochre",
+   "triangles": 1686
+  },
+  {
+   "mode": "june24",
+   "feature": 274846205,
+   "group": "08 Dark sheets and growth estimate",
+   "part": "Street shrub twigs",
+   "material": "Log",
+   "triangles": 7544
+  },
+  {
+   "mode": "june24",
+   "feature": 274846205,
+   "group": "08 Dark sheets and growth estimate",
+   "part": "Street shrub",
+   "material": "DarkLeaf",
+   "triangles": 2502
+  },
+  {
+   "mode": "june24",
+   "feature": 274846205,
+   "group": "08 Dark sheets and growth estimate",
+   "part": "Street shrub.001",
+   "material": "Ochre",
+   "triangles": 1266
+  },
+  {
+   "mode": "june24",
+   "feature": 274846205,
+   "group": "08 Dark sheets and growth estimate",
+   "part": "Street shrub.002",
+   "material": "Grass",
+   "triangles": 1272
+  },
+  {
+   "mode": "district",
+   "feature": 274469313,
+   "group": "03 Garden",
+   "part": "Stem",
+   "solid": true,
+   "material": "Log",
+   "triangles": 552
+  },
+  {
+   "mode": "district",
+   "feature": 274469313,
+   "group": "03 Garden",
+   "part": "Fork",
+   "solid": false,
+   "material": "Log",
+   "triangles": 1536
+  },
+  {
+   "mode": "district",
+   "feature": 274469313,
+   "group": "03 Garden",
+   "part": "Crown twigs",
+   "solid": false,
+   "material": "Log",
+   "triangles": 3680
+  },
+  {
+   "mode": "district",
+   "feature": 274469313,
+   "group": "03 Garden",
+   "part": "Crown",
+   "solid": false,
+   "material": "Grass",
+   "triangles": 6528
+  },
+  {
+   "mode": "district",
+   "feature": 274469313,
+   "group": "03 Garden",
+   "part": "Crown.001",
+   "solid": false,
+   "material": "DarkLeaf",
+   "triangles": 13236
+  },
+  {
+   "mode": "district",
+   "feature": 274469313,
+   "group": "03 Garden",
+   "part": "Crown.002",
+   "solid": false,
+   "material": "Ochre",
+   "triangles": 6156
+  },
+  {
+   "mode": "district",
+   "feature": 274469313,
+   "group": "03 Garden",
+   "part": "Lime wash",
+   "solid": false,
+   "material": "Chalk",
+   "triangles": 552
+  }
+ ],
+ "parts": [
+  {
+   "file": "plants-strip.bytes",
+   "vertices": 102532,
+   "triangles": 35732,
+   "origin": [
+    -1219.0,
+    35.0,
+    -356.0
+   ],
+   "target": "Q01/q01_vegetation",
+   "mode": "strip",
+   "solid": true
+  },
+  {
+   "file": "plants-gate.bytes",
+   "vertices": 89583,
+   "triangles": 31203,
+   "origin": [
+    -1219.0,
+    35.0,
+    -356.0
+   ],
+   "target": "Q01/q01_vegetation",
+   "mode": "gate",
+   "solid": true
+  },
+  {
+   "file": "parking-clear.bytes",
+   "vertices": 4636,
+   "triangles": 2582,
+   "origin": [
+    -1219.0,
+    35.0,
+    -356.0
+   ],
+   "target": "Q01/q01_optional",
+   "mode": "parking",
+   "solid": true
+  },
+  {
+   "file": "median.bytes",
+   "vertices": 36444,
+   "triangles": 12148,
+   "origin": [
+    -919.0,
+    37.0,
+    -56.0
+   ],
+   "target": "Q03/Q03 studied/Retained q03_estimates.bytes",
+   "mode": "district",
+   "solid": true
+  },
+  {
+   "file": "northwest-4.bytes",
+   "vertices": 21912,
+   "triangles": 9396,
+   "origin": [
+    -1519,
+    28,
+    -656
+   ],
+   "target": "Q07/q07_yard",
+   "mode": "north",
+   "solid": true
+  },
+  {
+   "file": "northwest-5.bytes",
+   "vertices": 20952,
+   "triangles": 9040,
+   "origin": [
+    -1519,
+    28,
+    -656
+   ],
+   "target": "Q07/q07_yard",
+   "mode": "northExtra",
+   "solid": true
+  }
+ ],
+ "historical": {
+  "feature": 274846205,
+  "label": "59",
+  "triangles": 201062,
+  "origin_world": [
+   -1125.861328125,
+   36.99900816357672,
+   -166.65919494628906
+  ],
+  "yaw_y_deg": -18.853686624078644,
+  "yard": [
+   -1121.98352,
+   80.99901,
+   -178.01535,
+   18.8537,
+   90.0,
+   57.0
+  ],
+  "front": [
+   -1132.64758,
+   -146.7859,
+   18.8537
+  ]
+ }
+}

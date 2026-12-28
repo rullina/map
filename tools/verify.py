@@ -1,15 +1,21 @@
 """Rebuild twice, diff hashes and test Q01, Unity metadata and Atlas. Run in a working copy."""
-import hashlib, os, re, subprocess, sys
+import argparse, hashlib, os, re, subprocess, sys
 from pathlib import Path
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--final', action='store_true', help='Include school, car shell and desktop walkthrough checks')
+args=parser.parse_args()
 root=Path(__file__).resolve().parents[1]
 def run(*args):
     env=os.environ.copy()
     env.pop('PYTHONOPTIMIZE',None)
     subprocess.run([sys.executable,'-B','-X','utf8',*args],check=True,cwd=root,env=env)
 def snapshot():
-    files=list((root/'Assets/StreamingAssets/quarters').glob('*'))+list((root/'tools/Q01/models').glob('*'))+[root/'tools/Q01/rooms.json']
+    files=list((root/'Assets/StreamingAssets/quarters').glob('*'))+list((root/'tools/Q01/models').glob('*'))+[root/'tools/Q01/rooms.json',root/'tools/Q01/plants.csv',root/'docs/Q01/seams.csv']
     return {p.relative_to(root):hashlib.sha256(p.read_bytes()).hexdigest() for p in files if p.is_file()}
-run('tools/check_border_profile.py','--neighbor','Q02')
+run('tools/district.py','--check')
+run('tools/kirova.py')
+run('tools/yard_register.py')
+run('tools/east.py')
 before=snapshot()
 run('tools/Q01/generate.py')
 first=snapshot()
@@ -18,8 +24,9 @@ second=snapshot()
 if first!=second:raise SystemExit('Non-deterministic bake')
 changes=[str(k) for k,v in second.items() if k.parts[:3]!=('tools','Q01','models') and before.get(k)!=v]
 print('Repeat build OK. Updated files:',changes,flush=True)
-run('tools/Q01/validate.py')
+run('tools/Q01/validate.py', *(['--final'] if args.final else []))
 run('tools/Q01/terrain_check.py')
+run('tools/district.py','--check')
 guids={}
 for p in (root/'Assets').rglob('*'):
     if p.name.startswith('.'):continue
@@ -34,4 +41,7 @@ for p in [root/'ProjectSettings'/f for f in ('EditorBuildSettings.asset','Graphi
         if not key.startswith('0000000000000000') and key not in guids:raise SystemExit(f'{p.name} unresolved GUID {key}')
 print(len(guids),'unique Unity GUIDs',flush=True)
 run('map/build.py','--check')
+if args.final:
+    run('tools/District19/Walkthrough/check_parcels.py')
+    run('tools/District19/Walkthrough/check_evidence.py')
 print('Offline checks passed. Unity Play Mode check is separate.')

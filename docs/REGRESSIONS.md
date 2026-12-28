@@ -1,0 +1,99 @@
+# Final checklist only
+
+Open this file only during final acceptance or a requested final regression review. It is not a startup reading list or a CI input.
+
+1. Record candidate revision, environment and scope. Replay every applicable existing ID before recording new defects. Include closed IDs. Mark unrelated ones N/A with a reason.
+2. Fix returns at the source. Repeat the failing case and affected neighboring checks on the rebuilt candidate. Keep the same ID and original evidence.
+3. Append new defects, even when fixed during this review. Give each a stable ID, affected revision, reproduction pose or command, expected and observed behavior, cause if known, fix, evidence and retest. Never replace prior history.
+4. Append one dated result per ID or group with identical outcome. Use PASS, FAIL, BLOCKED or N/A. Identify pending evidence. Withhold sign-off on any applicable failure or missing check.
+
+## Backfilled issues from earlier reviews
+
+| ID | Symptom and cause | Replay and expected result |
+|---|---|---|
+| MAP-01 | Missing C# types, invalid members and URP references prevented startup. | Open TavdaMain in the pinned editor, Play, rebuild twice and launch a fresh Windows Player. Inspect logs and materials. |
+| MAP-02 | A 1 km background chunk replaced the site. Rebuilding could obscure duplicate geometry. | Require one active Q01, 12 modules, no legacy chunks and one active school variant. |
+| MAP-03 | The view was mirrored and horizontal movement was reversed. | Face north in Game and Player. East must be right. Verify A/D and mouse rotation against landmarks in both. |
+| MAP-04 | A mask left 382.90 m of road axes bare. | Intersect all 12 axes with delivered surfaces. Require full coverage within validator tolerance. |
+| MAP-05 | The entrance was 17.66 m from its mapped node. | Compare the generated door center with node 1754460608. Baseline error 0.09 m. |
+| MAP-06 | Separate movement surfaces produced a 65 mm road step. | Test heights against the ground mesh, then cross the porch, street edges, field and slope with a capsule in both directions. |
+| MAP-07 | The gate sign read backwards in the displayed frame. | Check the baked glyphs and read both lines from the street in Game and Player. See the sign pose in the field review. |
+| MAP-08 | Unverified outbuildings and surface damage appeared factual. | Verify 40 owned footprints, no speculative sheds or excavations, and separately switchable illustrative cars and plants. |
+
+Earlier evidence is in [Q01 review](Q01/REVIEW.md) and Atlas events E-01 through E-11.
+
+## 2026-12-26 · Q01.10 · first review 5fe256f, integrated on d67e0dc · Unity 6000.3.30f1 / URP 17.3.0
+
+- PASS MAP-01/02/04/05/08 for the tested cache, rebuilds, launch and scripted switches. See [field review](Q01/FIELD_REVIEW.md) and [geometry report](Q01/validation.txt).
+- BLOCKED MAP-03 for current physical inputs and Player frame comparison. Earlier checks at 0c8ed0f are historical.
+- BLOCKED MAP-06 for the complete route. Height comparisons and the changed Rabochaya crossing passed both ways. Other routes have historical evidence only.
+- BLOCKED MAP-07 for Player lettering. Game and cache passed.
+
+### New defects
+
+| ID | Reproduction at 5fe256f | Cause and repair | Retest on Q01.10 |
+|---|---|---|---|
+| MAP-09 | View the upper rear school wall above the link from (-1210,43,-375) toward (-1217,42,-354), FOV 38°. Street and trees showed through a solid wall. | A hand-entered edge ran in reverse. Derive both upper faces from shared connector edges, facing out. | PASS. Wall hides the background and all four connector triangles face out. |
+| MAP-10 | Enable illustrative details at parking view 9, (-1208,46,-287) toward (-1226,36,-321). Roofs and outer panels disappeared, exposing inner parts. | A reflected car basis inverted sides and caps. Reverse body loops only. | PASS. Six closed outward shells. Inspect each roof, side and end against the saved Game frame. |
+| MAP-11 | Free flight over the school hid changes in elevation. Compare uphill and downhill travel on Narodnaya. | Add level presets, collider-following eye height and 50 m grade readings. | PASS in scripted Game checks. Manual G key pending. |
+
+Use `python tools/verify.py --final` for the geometry portion only. This tests the rebuilt Unity buffers. Compare [matching Game frames](Q01/FIELD_REVIEW.md) separately. Final acceptance remains open.
+
+## 2026-12-26 · Q01.15 · local integration from 8c99b0e · Unity 6000.3.30f1
+
+- PASS MAP-02/08/09/10/11 for Play Mode rebuilds, single school, stable collision and vegetation switches, visible rear join, six earlier shells, opaque replacement silhouettes and scripted ground controls. See [review](District15/README.md) and the [rear wall](District15/captures/RearJoin.png).
+- PASS MAP-04/05 for the regenerated Q01 road coverage and entrance alignment. Source geometry validation is distinct from visual acceptance.
+- BLOCKED MAP-01/03/07 for a new standalone launch and physical inputs. Editor rebuilds, wall and sign inspection passed. The owner stopped new processes. [Gate sign](District15/captures/GateSign.png)
+- BLOCKED MAP-06 for a full manual route. The combined district passed all 328 scripted crossover legs. The side approach to 35 Kalinina remains unresolved.
+
+| ID | Reproduction | Cause and action | Retest |
+|---|---|---|---|
+| MAP-12 | Q01.14, Kirova 57–59, eye (−1134,38.719,−145), bearing 4°, pitch +5°, VFOV 45° | Seeded Q01 crowns looked like individual surveyed trees. Pin 24 strip keys and switch their triangles and trunk collisions together. | PASS for exact mask and rollback. BLOCKED for individual photo identity and more distant proxies. |
+| MAP-13 | Q01.15 with 19 cells, way 132401373, crossing Q15/Q16 in both directions | The 12 m route extended 2.07 m past the loaded perimeter. Include Q35 and test the complete path. | PASS, zero failures among 328 legs. |
+| MAP-14 | Q14/Q33, X −469, Z 89.747 to 94 | The Srednyaya centerline missed Q14 while its corridor overlapped it. The old 4.25282 m material discontinuity required clipping the road and shoulder before the border comparison. | PASS across all 38 joins. |
+| MAP-15 | Q01.15, rear view from (−1125.6,38.53,−195.4) | T12 and T15 leaf-only studies were suspended above the surface. Isolate unsupported volumes in the explicitly labeled diagnostic state and exclude them from ordinary walking. | PASS for isolation and rollback, BLOCKED for ground supports and stem identity. |
+| MAP-16 | Q06 approaches 274846137 and 274900707 | Six hits are stair risers. Six additional hits intersect the side fence, with no evidence for cutting an opening. | BLOCKED at 35 Kalinina. PASS for reproducing all 119 diagnostic predictions, including two retained detail contacts. |
+| MAP-17 | Q01.15, Survey · Full district | Camera Y 1590 exceeded the 1500 m far range. Use Y 1400 and VFOV 54°. | PASS, [all 24 tiles visible](District15/captures/MergedDistrict.png). |
+
+## 2026-12-27 · Q01.18 · c25ce93 with e555fe9
+
+Windows desktop, Unity 6000.3.30f1 compiler and URP 17.3.0. See [closeout](District18/Closeout.md). Geometry checks ran with `python tools/verify.py --final`. The previous district Play run predates the interior merge.
+
+- PASS MAP-04/05/09/10/14 for road coverage, 0.09 m door error, outward school faces, six closed outward car bodies and all 38 terrain joins. Combined Player visuals remain unverified.
+- BLOCKED MAP-01/02/03/06/07/08/11/13/17 for fresh combined runtime checks. The editor and player C# configurations compile. The offline checks cover 40 footprints, the sign glyphs and 164 shared exits. They do not replay controls, the complete walking route, camera visibility or build startup.
+- BLOCKED MAP-12/15/16 for individual foliage evidence, support geometry and fence contacts at 35 Kalinina. Retain the diagnostic states and collision holds.
+- MAP-18 · K65 stopped the draft export at texture 607ceb49281719a368af424e. The packer assumed PNG. Preserve PNG for cutout albedo, allow verified JPEG on other channels and select the matching browser MIME type. PASS after re-export. All 14 models decoded offline, including 90,064 triangles at K65.
+- MAP-19 · The 57 Kirova comparison implied two dates. Both images use June 2024. The labels now distinguish previous and detailed models. PASS for the saved camera pair and revised labels. Fence details at 59 remain interpretive.
+- MAP-20 · At 7969e46, Q03 menu labels treated K and Z as part of a Kirova house number. Two Pushkina views and one Zavodskaya view were mislabeled. Decode both prefixes before the fallback. PASS offline for five sites and three controls with tools/District18/T6/check_fronts.py. The two new lines leave camera positions unchanged. In-game button inspection remains open.
+
+## 2026-12-27 · [Combined Play Mode and Win64](District18/Desktop.md)
+
+- PASS MAP-01/02/04/05/07/09/10/13/14/17. Two rebuilds, 12 Q01 modules, full road coverage, 0.09 m door error, readable gate sign, opaque rear join and six closed car bodies. All 328 legs passed. The district fits the survey view.
+- PARTIAL MAP-03/06/08/11/12/15/16. Checked paired frames, 40 footprints, collision heights and downhill ground following. Physical keys, uninterrupted porch route, every illustrative toggle, individual foliage and 35 Kalinina contacts remain open.
+- MAP-18/19/20. Keep the earlier export and dating checks. Both runtimes reported two Pushkina entries and one Zavodskaya entry. Physical menu clicks remain open.
+- MAP-21. Editor import warned about 143 Q06 mesh names. Pair each file with its embedded mesh name and move its original meta file too. Keep the staging script consistent. PASS on reimport, GUIDs unchanged and no console warnings.
+- MAP-22. Two browser tests assumed five seeded items and an empty Q07. Compare against the fixture count and use a genuine unused cell for the empty-record case. PASS 28/28 on desktop.
+- MAP-23. Clean Windows compilation failed with CS0103 for ScreenCapture. Editor tooling supplied the module transitively. Declare com.unity.modules.screencapture in the base manifest. PASS with the base manifest and no editor automation dependency.
+- MAP-24. A frame-count loop could finish before asynchronous PNG output. Capture synchronously at end of frame after splash, check pixels and save. A hidden window still produced black. The identical executable passed in a normal window with HUD and a populated 1600 × 900 frame. Keep the blank-frame failure and require a visible player for this check.
+- MAP-25. A03's 0.1 m slider step missed exact route endpoints. Allow fractional endpoints, clamp distance and press End on each route in Chrome. PASS at 182.41 m and 319.09 m.
+- MAP-26. E16 allowed freezing an empty basin. Disable the action at zero volume, then check that reset re-enables it. PASS for freeze, thaw, drainage and reset in Chrome.
+- MAP-27. The live snapshot rejected Q03, Q04 and Q06 because they cited a Q01 document. Keep evidence under its owning cell. Validate every checked-in record and run the snapshot against committed files before publication.
+
+## 2026-12-27 · District 19 · cfc1ff6
+
+Unity 6000.3.30f1, URP 17.3.0, D3D11, Windows x64, two job workers. [Desktop evidence](District19/Desktop.md) · [35 paired views](District19/frames.json) · [Physical review pending](NEXT.md).
+
+- PASS MAP-01/02/04/05/07/09/10/13/14/17. Two Play Mode rebuilds each matched 3,688 collider heights and 112,406 triangles. One Q01, 12 modules, 12 covered axes, 0.09 m door offset, 38 terrain joins and 328 traversal legs with zero failures. Both sign lines read in order. The rear wall is opaque. The six closed vehicle shells retain their roofs and side panels. The survey view includes all 24 cells.
+- PASS MAP-08/11 for 40 footprints, scripted switches, three terrain presets and recovery to flight. The physical G key and the apparent grade still need a human check.
+- BLOCKED MAP-03/06 for physical movement and the complete porch, street, field and slope route. The automated controller crossed Q01/Q06 both ways. Two 293.08 m school traversals checked eight faces and four blocked approaches each. These runs end outside.
+- BLOCKED MAP-12/15/16 for individual stem and crown evidence, supports for T12 and T15, and the side fence at 35 Kalinina. Preserve the separate mask, diagnostics and held geometry.
+- PASS MAP-18/19/20/21. Desktop Chrome opened all 29 model payloads. The two 57 Kirova views retain June 2024. Both Unity runs checked two Pushkina labels and one Zavodskaya label. The Q06 mesh-name warning did not return.
+- PASS MAP-22/23/24/25/26/27. 28 Chromium import checks and four live snapshot tests passed. The standalone build used the repository manifest. Both visible Player runs saved a nonblank 1600 × 900 framebuffer. Chrome reached the 182.41 m and 319.09 m endpoints and disabled freezing at zero volume.
+
+### Defects reproduced and fixed
+
+- PASS MAP-28. At c363568, start a cold Editor at 59 Kirova, sample six light settings and restore. The pose matched while 7,903 pane pixels differed. Synchronous compilation alone at 807a256 left 7,901 changed pixels. Using a uniform in one shader program removed the separate pane variant. The first and restored PNGs now match byte for byte in each runtime. The test fails on drift.
+- PASS MAP-29. The first District 19 captures of 63–67 Kirova showed abrupt grass edges and old driveway wear. Match the leading 51 and 408 triangles at 65 and 67 to district grass without the old wear mask. Taper the street edge at 63. Both runtimes loaded the grouped edition and restored adjacent lots. The shoulder and yard edges still need review in motion.
+- PASS MAP-30. The 244-face source solid at [22 Lenina](District19/Q20/review.md) omitted four low braces seen from the rear landing. Copy the 96 original support faces into the same collision batch after verifying both inputs. Require four upward hits from Y 21, each 1.371 ± 0.006 m, and no stale hits when switched off. Both runtimes passed.
+- PASS MAP-31. The [53 Kirova](District19/K53/review.md) east gatepost let a horizontal probe through a 5 mm slit. Move four collider vertices 10 mm inside the post. The model and camera stay fixed. Both runtimes detected the post and released it on switching.
+- PASS MAP-32. At c363568 the inspection sheet still recorded manifest 494dea92 after the Q20 correction changed it to 139a6d44. Regenerate with tools/District19/Walkthrough/parcels.py --update. The same 26 menu entries now match. Final verification checks the projection, local evidence links and route data.

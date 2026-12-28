@@ -1,0 +1,103 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+using Tavda3D;
+var c=Camera.main;
+var f=c.GetComponent<TavdaFreeCameraController>();
+var world=f.Source;
+var dir=Path.Combine(Application.temporaryCachePath,"District17");
+Directory.CreateDirectory(dir);
+var results=new List<string>();
+void Require(bool v,string message){ if(!v)throw new InvalidDataException(message); }
+void Snap(string name,int w=1344,int h=814,int aa=4)
+{
+ var prev=RenderTexture.active;var old=c.targetTexture;
+ var target=RenderTexture.GetTemporary(w,h,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB,aa);
+ var resolved=RenderTexture.GetTemporary(w,h,0,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB,1);
+ var tex=new Texture2D(w,h,TextureFormat.RGB24,false);
+ try{
+  c.targetTexture=target;c.aspect=(float)w/h;
+  c.Render();
+  Graphics.Blit(target,resolved);
+  RenderTexture.active=resolved;tex.ReadPixels(new Rect(0,0,w,h),0,0);tex.Apply();
+  var path=Path.Combine(dir,name+".png");
+  File.WriteAllBytes(path,tex.EncodeToPNG());
+  results.Add($"{name} {w}x{h} target {target.antiAliasing}x camera MSAA allowed {c.allowMSAA} position {c.transform.position.ToString("F4")} rotation {c.transform.eulerAngles.ToString("F3")} vertical FOV {c.fieldOfView:F2}");
+ }finally{
+  c.targetTexture=old;c.ResetAspect();RenderTexture.active=prev;
+  RenderTexture.ReleaseTemporary(target);RenderTexture.ReleaseTemporary(resolved);UnityEngine.Object.Destroy(tex);
+ }
+}
+void View(string name){
+ var v=f.teleportPoints.Find(p=>p.Name==name);
+ Require(v.Name==name,"Missing view "+name);
+ f.MoveTo(v);
+}
+void Shot(string name,Vector3 eye,Vector3 point,float angle) {
+ f.MoveTo(new TavdaTeleportPoint {Name=name,Position=eye,LookTarget=point,VerticalFieldOfView=angle});Snap(name);
+}
+Require(QualitySettings.activeColorSpace==ColorSpace.Linear,"Color space");
+Require(UnityEditor.PlayerSettings.colorSpace==ColorSpace.Linear,"Player color space");
+Require(world.ActiveGroup.childCount==24,"Tiles");
+var sky=RenderSettings.skybox.GetTexture("_Daylight") as Texture2D;
+Require(sky && sky.width==4096 && sky.height==2048,"Missing original sky");
+var mats=world.ActiveGroup.GetComponentsInChildren<MeshRenderer>(true).SelectMany(x=>x.sharedMaterials).Where(x=>x && x.shader.name=="Tavda3D/URP/DistrictGround").Distinct().ToArray();
+Require(mats.Length>=5,"Missing physical ground");
+var grade=mats.First().GetTexture("_Grade");
+var coverage=mats.First().GetTexture("_Coverage");
+Require(mats.All(m=>m.shader.isSupported && m.GetTexture("_Grade")==grade && m.GetTexture("_Coverage")==coverage),"Ground texture mismatch");
+Require(grade.width==901 && coverage.width==3600,"Incorrect dimensions");
+results.Add($"Unity {Application.unityVersion}, {QualitySettings.activeColorSpace}, {SystemInfo.graphicsDeviceType}, {sky.format} {sky.width} sky, {mats.Length} shared surfaces");
+world.SetStudy(true,0);
+View("Kirova · 57 and 59"); Snap("Warm",1344,814,1); Snap("KirovaRaw",1344,814,1); Snap("Kirova"); Snap("KirovaRepeat",1344,814,1);
+View("Survey · Kirova median"); Snap("Median");
+View("Survey · Full district");Snap("District");
+View("Survey · Bazhova 17");Snap("Bazhova");
+Shot("Road",new Vector3(-1130,37.76f,-152),new Vector3(-1209,36,-180),55);
+Shot("Grass",new Vector3(-1134,37.75f,-149),new Vector3(-1134,36,-155),53);
+View("Survey · School parking");Snap("SchoolParking");
+world.SetStudy(true,2);
+View("Survey · School trees · July 2020");Snap("SchoolTrees");
+world.SetStudy(true,0);View("Kirova · 57 and 59");
+var studies=world.Studies;
+Require(studies.ParcelCount==5 && studies.ActiveParcel==-1,"Default parcels");
+var keys=new[]{"Q18/Q18-129302144","Q36/Q36-144903977","Q16/Q16-128848227","Q33/Q33-128818913","Q35/Q35-129401382"};
+var roofs=new[]{new Vector3(-963.08213f,29.27000f,-855.43661f),new Vector3(-339.17529f,20.44000f,-823.65343f),new Vector3(-618.72377f,38.28000f,-654.22031f),new Vector3(-311.69040f,54.20000f,71.67873f),new Vector3(-380.51216f,27.62600f,-696.01746f)};
+var counts=new[]{72,256,1190,1032,1012};
+for (int i=0;i<keys.Length;i++){
+ var view=studies.InspectParcel(i);
+ var lot=world.ActiveGroup.Find(keys[i]);
+ var solid=lot.GetComponentInChildren<MeshCollider>();
+ var visible=lot.GetComponentsInChildren<MeshRenderer>();
+ Require(lot.gameObject.activeInHierarchy && solid && visible.Length==1 && solid.sharedMesh.triangles.Length==counts[i]*3,"Parcel layers");
+ Require(visible[0].sharedMaterials.All(m=>m && m.shader.isSupported),"Missing material");
+ var ray=new Ray(roofs[i]+Vector3.up*35,Vector3.down);
+ Require(solid.Raycast(ray,out var hit,40) && hit.point.y>lot.position.y+2,"Roof test "+keys[i]);
+ results.Add($"{keys[i]} roof y={hit.point.y:F4} visible materials={visible[0].sharedMaterials.Length}");
+ f.MoveTo(view);
+ var id=keys[i].Substring(0,3);
+ Snap(id+"Warm");Snap(id);
+ if(i==2) Shot(id+"Rear",new Vector3(-612.92186f,31.17000f,-527.55500f),new Vector3(-594.09213f,29.48000f,-589.15118f),50);
+ if(i==3) Shot(id+"Rear",new Vector3(-392.29674f,44.70000f,15.43609f),new Vector3(-352.41956f,43.57000f,50.68960f),50);
+ if(i==4) Shot(id+"Rear",new Vector3(-395.61435f,21.37538f,-720.34718f),new Vector3(-378.40816f,23.26000f,-697.79607f),50);
+ if(i<2) Shot(id+"Rear",2*lot.position-view.Position+Vector3.up*8,view.LookTarget,46);
+ Shot(id+"Top",solid.bounds.center+new Vector3(0,i==2 || i==3 ? 150 : 55,0.05f),solid.bounds.center,57);
+ f.MoveTo(view);
+ world.SetStudy(true,0);
+ Require(!solid.gameObject.activeInHierarchy && !visible[0].gameObject.activeInHierarchy && studies.ActiveParcel==-1,"Parcel reset");
+ Snap(id+"Base");
+}
+for(int i=0;i<keys.Length;i++){
+ studies.InspectParcel(i);
+ Require(keys.Count(k=>world.ActiveGroup.Find(k).gameObject.activeInHierarchy)==1,"Overlapping studies");
+}
+studies.InspectParcel(0); studies.InspectParcel(1);
+Require(!world.ActiveGroup.Find(keys[0]).gameObject.activeInHierarchy,"Duplicate parcel");
+world.SetStudy(false,0);
+Require(!world.ActiveGroup.Find(keys[1]).gameObject.activeInHierarchy,"T left collider");
+world.SetStudy(true,0);View("Kirova · 57 and 59");
+File.WriteAllLines(Path.Combine(dir,"capture.txt"),results);
+return String.Join("\n",results);

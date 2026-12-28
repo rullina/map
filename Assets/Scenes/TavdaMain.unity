@@ -48,7 +48,7 @@ Transform:
   m_ObjectHideFlags: 0
   m_GameObject: {fileID: 100}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.0593, y: -0.9395, z: 0.2387, w: 0.238}
+  m_LocalRotation: {x: 0.059305977, y: -0.939594702, z: 0.238724061, w: 0.238023990}
   m_LocalPosition: {x: -1166, y: 125, z: -225}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
@@ -62,8 +62,10 @@ Camera:
   m_ClearFlags: 1
   m_BackGroundColor: {r: 0.54, g: 0.72, b: 0.92, a: 0}
   field of view: 60
+  m_AllowMSAA: 1
+  m_HDR: 1
   near clip plane: 0.075
-  far clip plane: 750
+  far clip plane: 1500
   m_TargetDisplay: 0
 --- !u!114 &103
 MonoBehaviour:
@@ -135,3 +137,4 @@ MonoBehaviour:
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 2014b8eecf01895961aad9c756431d23, type: 3}
   buildOnStart: 1
+  loadDistrict: 1

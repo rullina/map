@@ -1,0 +1,84 @@
+{
+  "way": "132401373",
+  "version": "6",
+  "identical_nodes": 12,
+  "segment": [
+    "1450316730",
+    "1450316743"
+  ],
+  "start": [
+    -471.2197944313041,
+    -502.12383870162483
+  ],
+  "end": [
+    -467.8750019607862,
+    -513.6482633436261
+  ],
+  "q16_length_m": 3.92776437428736,
+  "width_m": 1.7,
+  "crossings": [
+    {
+      "pair": [
+        "Q15",
+        "Q16"
+      ],
+      "xyz": [
+        -470.09479639209036,
+        21.227236032485962,
+        -506.0
+      ],
+      "station_m": 4.036117812856331,
+      "mesh_Y": [
+        21.227236032485962,
+        21.227236032485962
+      ],
+      "expected_edge_span_m": 1.7701534465895348,
+      "mesh_spans_m": [
+        1.7701568603515625,
+        1.7701568603515625
+      ],
+      "full_edge_profile_knots": 379,
+      "full_edge_profile_peak_mm": 0.0003748584802565347,
+      "full_edge_mesh_peak_mm": 0,
+      "full_edge_material_mismatch_mm": 0
+    },
+    {
+      "pair": [
+        "Q16",
+        "Q35"
+      ],
+      "xyz": [
+        -469.0,
+        21.041227903391448,
+        -509.772102045251
+      ],
+      "station_m": 7.963882187143691,
+      "mesh_Y": [
+        21.041227903391448,
+        21.04122790339144
+      ],
+      "expected_edge_span_m": 6.099033102894335,
+      "mesh_spans_m": [
+        6.0990447998046875,
+        6.0990447998046875
+      ],
+      "full_edge_profile_knots": 379,
+      "full_edge_profile_peak_mm": 0.0003462873330306593,
+      "full_edge_mesh_peak_mm": 0,
+      "full_edge_material_mismatch_mm": 0
+    }
+  ],
+  "axis_gap_m": 0.0,
+  "area_m2": 20.400000000000045,
+  "nominal_strip_missing_m2": 1.8883610839375736e-05,
+  "extended_1mm_inset_covered_m": 27.92776437428738,
+  "distance_to_Q34_m": 0.20140820991499925,
+  "mesh_hits": 363,
+  "material": "sidewalk_grey",
+  "rgb": "909087",
+  "delta_Y": -0.41890982422272316,
+  "walk_arrays": [
+    "Q15",
+    "Q35"
+  ]
+}

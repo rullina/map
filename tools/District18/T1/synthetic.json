@@ -1,0 +1,14 @@
+[
+  {
+    "id": "TestWest", "bounds": [0, 0, 10, 10],
+    "curbs": {"north-top": [[2, 1], [4, 1.02]], "south-top": [[7, 1.1]]},
+    "roads": [["main", "TestEast", 10, 5], ["spur", "TestEast", 10, 8], ["west", null, 0, 6]],
+    "objects": [["lamp-1", "lamp", 9, 1, 4], ["sign-1", "sign", 10, 1, 6]]
+  },
+  {
+    "id": "TestEast", "bounds": [10, 0, 20, 10],
+    "curbs": {"north-top": [[2, 1], [3, 1.022], [4, 1.02]], "south-top": [[7, 1.101]]},
+    "roads": [["main", "TestWest", 10, 5.001], ["inner", null, 14, 2]],
+    "objects": [["lamp-1", "lamp", 12, 1, 4], ["sign-2", "sign", 10, 1, 6]]
+  }
+]

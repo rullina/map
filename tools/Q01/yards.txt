@@ -1,0 +1,113 @@
+# Q01 observation anchors. Local pixel coordinates in docs/Q01/YARDS.md.
+# ID,label. Subsequent records use kind, unique name and (u,v) pairs.
+# Edge = apparent divider, not a claim of fence or ownership.
+# Crown = centre and radius in pixels. Cap = end centres and width in pixels.
+@ 274846157 K43
+earth west -100 51 -79 57 -86 77 -102 70
+olive south -105 74 -84 80 -72 94 -78 112 -99 100 -112 87
+edge west -101 51 -110 84 -118 110
+edge return -98 50 -78 56 -85 77
+edge rear -108 94 -88 106 -69 115
+crown west-belt -123 99 10
+crown corner -116 113 9
+crown inside -104 111 7
+@ 334456645 K43-east
+earth back -73 58 -15 73 -23 103 -31 132 -44 112 -54 92 -80 77
+loam east -29 83 -16 86 -29 129 -39 118
+track passage -79 74 -75 75 -69 59 -72 58
+cap pale-strip -66 99 -71 116 7
+edge common -78 56 -55 63 -15 72
+edge east -10 65 -20 103 -26 131 -33 153
+crown gap -62 125 7
+crown southeast -41 156 12
+crown southeast-2 -43 174 9
+@ 274846161 K45
+loam north 0 43 60 59 50 88 5 77 -4 68
+olive divider -6 85 39 93 34 103 -10 96
+earth west -8 98 14 105 9 122 -19 136
+earth east 22 109 37 113 32 141 19 136
+olive north-east 63 71 81 76 75 98 56 93
+loam east-return 54 97 75 102 73 116 49 114
+edge back -1 39 44 51 62 57 83 64
+edge mid -4 79 20 85 49 92
+edge short 39 96 31 144
+edge west -4 41 -11 64
+cap silver 13 97 31 101 6
+cap pale-end 11 130 20 132 5
+cap short-north 65 64 82 69 6
+track gate -16 178 -4 182 -11 211 -23 209
+crown shelter -12 140 9
+crown side 24 151 8
+crown north 42 106 6
+@ 274846165 K47
+loam large-patch 87 69 120 78 138 83 129 108 128 139 103 133 78 125 80 107
+olive east-margin 140 85 153 89 143 112 131 117
+earth east-strip 136 117 155 110 149 141 131 137
+olive inner 87 131 112 141 103 166 91 163
+edge northwest 85 68 75 105 72 120
+edge return 76 124 98 133 125 142 147 148
+edge west 46 120 40 147 28 187
+edge east 129 144 119 176 110 204
+track long-approach 48 122 55 124 39 183 31 181
+pale apron 32 194 56 201 51 215 48 231 32 226 35 214 24 210
+crown gap 110 154 6
+crown side 107 177 7
+crown far 155 122 7
+@ 274846171 K49
+earth east-plot 192 156 230 165 225 187 210 209 186 207 180 225 164 221 170 192
+loam narrow 207 126 245 135 241 156 234 160 191 151 197 134
+olive strip 187 209 204 214 199 230 182 225
+olive west-margin 181 157 189 160 183 181 175 180
+track narrow-path 187 161 190 162 186 177 183 179
+edge west 172 153 165 177 161 194
+edge back 182 151 212 157 233 163
+edge east 237 161 224 197 207 226
+edge corner 163 224 199 235
+cap white-north 206 101 235 108 8
+cap small-return 155 109 161 95 7
+cap north-west 133 153 160 161 5
+crown belt 168 137 10
+crown belt-end 177 147 8
+crown belt-start 170 109 7
+crown south 157 185 6
+@ 274846283 R21
+earth rear -54 2 -5 15 -17 66 -49 55 -69 47
+loam rear-west -65 -3 -56 0 -63 30 -72 27
+olive green -22 18 -8 21 -14 38 -28 34
+edge east -3 15 -11 55
+edge gap -52 4 -61 36
+cap light-line -22 10 1 16 4
+crown south -48 49 6
+@ 873129313 P38
+earth south -92 -49 -68 -40 -61 -36 -35 -31 -39 -8 -67 -14 -97 -28
+olive patch -34 -31 -11 -27 -20 1 -40 -5
+edge southern -95 -20 -40 -4 -13 5
+cap pair-west -67 -66 -71 -55 8
+cap pair-east -54 -63 -57 -52 8
+crown roadside -89 -61 7
+@ 873129312 P40
+green long -1 -34 33 -23 16 42 -2 39 -19 33
+earth east 59 -4 80 4 69 51 38 44 49 13
+edge split 54 -23 40 14 36 36
+edge west -1 -28 -11 9 -17 30
+crown large 36 -53 10
+crown rear 60 4 7
+@ 873129311 P40A
+olive south 82 -8 113 2 94 66 77 59 86 32
+edge strip 83 1 69 49
+crown near 104 -13 9
+crown middle 111 22 8
+crown far 104 46 10
+crown end 96 61 8
+@ 873129310 P44
+earth broad 130 10 160 22 165 42 188 53 181 76 121 69 116 58
+loam west 129 16 139 22 127 55 119 51
+earth east 210 -25 255 -15 259 21 230 24 210 19
+loam east-return 216 34 249 43 243 66 211 57
+edge back 122 71 145 78 181 83 190 81
+edge east 202 7 198 40 186 89
+cap silver-west 163 42 188 50 5
+cap silver-north 172 27 184 31 5
+cap silver-east 223 39 242 44 5
+crown eastern 200 31 8
+crown tip 202 66 8

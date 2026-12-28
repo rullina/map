@@ -34,7 +34,7 @@ for spec in cfg['modules']:
         mat=f.read(f.read(1)[0]).decode()
         f.read(3);size=struct.unpack('<i',f.read(4))[0]
         tri=v[np.frombuffer(f.read(size*4),dtype='<i4').reshape(-1,3)]
-        if mat in ('paving_asphalt','sidewalk_grey','sand_road','gravel_road','unpaved_estimate','stadium_grass','stadium_track_clay','road_shoulder','terrain_grass'):
+        if mat in ('paving_asphalt','sidewalk_grey','sand_road','gravel_road','unpaved_estimate','stadium_grass','stadium_track_clay','road_shoulder','terrain_grass','yard_pale','yard_track','yard_olive','yard_edge','yard_green','yard_earth','yard_loam'):
             allp=np.concatenate([tri.reshape(-1,3),tri.mean(1),((tri+np.roll(tri,1,axis=1))/2).reshape(-1,3)])
             dy=allp[:,1]-sample(allp[:,::2])
             assert abs(dy).max()<.0003

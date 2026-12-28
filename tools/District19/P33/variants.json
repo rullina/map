@@ -1,0 +1,34 @@
+{
+  "P31A_control_sha256": "f71b50be2e2c8af4434553adf01f66b12b786295c6240d023656344acabe0f52",
+  "Q01P_control_sha256": "2ac651fb620f755be4888545d6a227e74427fadcc1ded9c7818bf77630efe3b5",
+  "q01_g3_ne_row.bytes": {
+    "vertices": 3630,
+    "triangles": 1592,
+    "removed": 244,
+    "sha256": "6ff07ee36bf33ac7c503f3ceaaebd36f9901f8c2353bdaa1a52e0a0b54035e6e"
+  },
+  "q01_static_details.bytes": {
+    "vertices": 23236,
+    "triangles": 11862,
+    "removed": 96,
+    "sha256": "e615235828714cb4fe250f7eaeafa77cb9e8a218b4dec41c644f4b430a90bd88"
+  },
+  "q01_vegetation.bytes": {
+    "vertices": 107202,
+    "triangles": 37120,
+    "removed": 242,
+    "sha256": "db63776ae17d10a85a037be414ffbe5721fdb1690e37369b64ab92f171be3558"
+  },
+  "plants-strip.bytes": {
+    "vertices": 102532,
+    "triangles": 35490,
+    "removed": 242,
+    "sha256": "9f1f178e952fb52866d8cbbbee46251747438656e7cc946f3da6101b315e4714"
+  },
+  "plants-gate.bytes": {
+    "vertices": 89583,
+    "triangles": 30961,
+    "removed": 242,
+    "sha256": "f3e04ff352f9a104c0772cc2fcf0041eee753ea7909bad921c798a2c1ce2c670"
+  }
+}

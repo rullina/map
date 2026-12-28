@@ -1,0 +1,23 @@
+# Q01.16 · District lighting and two property studies
+
+Local desktop review on 26 December 2026, based on 6f08a3e. Open TavdaMain in district mode. Press Tab and choose either **Inspect** button. Tab → **Return to district at this position** removes the property and its collision together. Selecting another study also clears the previous property. All other cells keep their own observation dates. These views are optional and await visual review.
+
+| Property | Study and sources | Checks |
+| --- | --- | --- |
+| [57 Lenina](captures/Q18.png) · [rear](captures/Q18Rear.png) | [OSM 129302144](https://www.openstreetmap.org/way/129302144) · [Yandex Mirrors, July 2026](https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.257900%2C58.050970&mrc%5Bid%5D=3026252860&mrc%5BsegmentIndex%5D=100&z=19) · [September 2024 overhead](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/78884/178591). Two-storey timber exterior, 20.04 × 15.51 m. Five upper surrounds, mixed lower sashes, an east screen and a bench. Rear openings and access are estimates. Garden beds and exact stem positions remain unknown. | [63,174 visible triangles, 72 solid](Q18/checks.json) · [evidence](Q18/evidence.md) · [inventory](Q18/inventory.json) · [materials](Q18/materials.json) |
+| [92A Maksima Gorkogo](captures/Q36.png) · [rear](captures/Q36Rear.png) | [OSM 144903977](https://www.openstreetmap.org/way/144903977) · [Google Street View, July 2018](https://www.google.com/maps/@?api=1&map_action=pano&pano=zeeKvxHxnq8Yk3JOleQ5Uw&heading=199&pitch=-4&fov=58) · [September 2024 overhead](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/78885/178599). 14.00 × 8.36 m shop, grille, arched entrance and railings. The rear, surrounding properties, signage and current condition need confirmation. | [121,588 visible triangles, 256 solid](Q36/checks.json) · [evidence](Q36/evidence.md) · [inventory](Q36/inventory.csv) · [materials](Q36/material-notes.md) |
+
+Both sets use original textures. No street frames are distributed. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Retain [source terms](Q18/licence.md) and [Q18](Q18/TERRAIN_ATTRIBUTION.md) and [Q36](Q36/TERRAIN_ATTRIBUTION.md) terrain credits. Check rights before publication. The north elevation of 40 Lenina remains unconfirmed and its model stays outside Unity.
+
+## Ground
+
+[Road](captures/Road.png) · [Kirova 57–59](captures/Kirova.png) · [gradient measurements](grade.json) · [verge mask](verges.json) · [Poly Haven material and sky credits](materials.json)
+
+Use linear color, metric surface maps and the original 24-cell walk mesh. The filtered gradient affects shading only. The 2 m sample grid spans 10.9996–39.8210 m in local Y. At 1,201 samples on each of 38 shared borders the largest measured normal difference was 0.00000171°. The road and grass mask uses 0.5 m samples in a single 8.64 MB channel. The sky is an artistic daylight reference. The terrain data cannot establish every individual pothole, curb or bump. Angular trees still appear behind Kirova.
+
+## Reproduction
+
+- Run `python tools/District16/grade.py --check` and `python tools/District16/verges.py --check`. Omit the flag to rebuild. The [Q01.17 update](../District17/README.md) expands the script and source list to five addresses. To rebake all optional models run `python tools/District16/parcels.py PATH_TO_MODEL16` against [pinned sources](sources.json).
+- In a disposable desktop copy use Unity 6000.3.30f1, URP 17.3.0 and Pipeline 1.2.0. Pipeline topics used include editor lifecycle and observability, compilation, runtime, wait, scenes, scripts and capture. Open the main scene, start Play Mode and evaluate [the inspection script](../../tools/District16/Lighting.cs.txt) twice. Compare the [camera and ray results](capture.txt) and PNG hashes. Stop Play Mode, restore ticking and close the disposable editor.
+- Direct3D 12, Linear, eight shared ground materials, 4096 × 2048 BC6H sky. All 21 PNGs including warmups matched byte for byte between runs. Both roof probes hit. Changing properties or leaving comparison mode disabled the previous renderer and collider. Console reported zero errors and warnings. Editor exited 0. The native log still shows a 25,151,616-byte upload request above 16 MiB, matching the existing T02-E02 vertex buffer. Recheck that upload in the next editor window.
+- Open work for Astra High includes testing the next dated lots against current proxies, checking missing rear and garden references, and reviewing tree silhouettes. No new Player, performance, manual input or final acceptance claim.

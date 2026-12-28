@@ -1,0 +1,26 @@
+{
+  "Q07": {
+    "hashes": {
+      "border_heights.csv": "dce54c57a448f5ce42d0653b7d742dc29170b11f56f0b162a254e5391365c33d",
+      "seams.csv": "f3d5e11caac44daad9d0966fe5392a56f6ccb4daca36f14ea488051580ab792b"
+    },
+    "knots": 343,
+    "max_mm": 0.0,
+    "pair": "PASS",
+    "surface": {
+      "intervals": 43,
+      "max_vertical_mm": 0.0002384185791015625,
+      "different_runs": 0,
+      "different_m": 0
+    }
+  },
+  "Q19": {
+    "hashes": {
+      "border_heights.csv": "8b88fa29f426874abf2c7ca54dfd4c9b4ad75754472d0a9f81ed882b29b3fbdf"
+    },
+    "knots": 384,
+    "max_mm": 0.00020999596728188408
+  },
+  "Q21": "awaiting profile",
+  "Q41": "awaiting profile"
+}
