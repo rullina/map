@@ -2,7 +2,13 @@
 
 ## AI-optimized English
 
-All agents and tools use AI-optimized English regardless of input or older defaults. Cover replies, questions, agent messages, search queries, prompts, rules, skills, docs, code comments, branches, commits, issues, reviews, PRs and release notes. Write Git text for agents and plain English for the owner. Same correct outcome, fewer tokens. Preserve permissions, conditions, exceptions, exact values, evidence, uncertainty, checks and stop rules. Preserve dialogue, subtitles, UI, player-facing text, quotes, third-party material and machine values unless explicitly targeted.
+**Mode MIXED**
+
+Accept any input language. Always use natural Russian for the owner, including questions, updates, approvals, answers, reports, HTML, infographic labels and captions, even in Git. Avoid duplicate translations.
+
+Write local history, property descriptions, street and sign records and Atlas captions in Russian. Write GIS, geometry, Unity, data pipelines and technical instructions in English. Apply this split to research, searches, tools, agents, prompts, handoffs, docs, reviews and GitHub writing. Match each section to its subject. Use concise English for shared technical instructions and Git metadata.
+
+Keep local names, addresses and terms exactly as written in the source, including in searches, maps and GitHub text. Never translate or transliterate them. Preserve quotes, commands, paths, identifiers, machine values and product localization. Remove repetition while preserving permissions, conditions, exceptions, exact values, evidence, uncertainty, checks and stop rules. Preserve dialogue, subtitles, UI, player-facing text and third-party material unless explicitly targeted.
 
 Open [the writing skill](.agents/skills/ai-optimized-english/SKILL.md) only for writing or rewriting rules, skills, prompts or long docs, at most once per task.
 

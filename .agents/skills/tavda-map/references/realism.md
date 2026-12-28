@@ -6,6 +6,7 @@ For buildings and street details apply the [per-property requirements](propertie
 
 ## Locate the place
 
+- Check each local name, address, abbreviation and sign against its source. Keep spelling, script, punctuation and house suffixes exact in queries, records and labels. Record conflicting forms separately with their sources. Keep existing IDs and aliases stable. Never infer an original spelling from a romanized ID.
 - For street-level work, Google Street View and Yandex Maps road photos (Mirrors) are sufficient when they cover the question. A missing 2GIS panorama is no blocker. Check imagery direction, dates and two location clues. Mirrors frames are directional. A satellite copyright date is not a capture date. One loaded page does not establish street coverage.
 - Tie features to the correct address and side of the road. Compare both approaches at junctions. Preserve parallel carriageways, median paths and side roads separately. Check the street interval against the actual grid. At School No. 1 the initial Kirova pair is Rabochaya → Narodnaya → Zavodskaya. The SKhT direction runs west along Kirova. North and east are separate expansion directions.
 - Log source URLs, date, pose, scope, occlusion, rights and confidence in the assigned cell. Separate observations from inferred dimensions, illustrative objects and unknowns. Preserve attribution. Keep restricted images, people, plates and credentials out of shared files. For Q01 use the target period in docs/Q01/SOURCES.md. Flag later changes.
