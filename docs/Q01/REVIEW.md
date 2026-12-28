@@ -162,3 +162,9 @@ The school photograph shows a red pitch surround, two running lanes, curved pena
 The Q01.9 buffers contain 108,577 triangles across all alternatives and 79,829 on the decorated exterior. Both offline builds matched. [Validation](validation.txt) covers 40 footprints, 12 axes and both sign lines. [Terrain checks](terrain_check.txt) cover 17,010 samples and 16 exits. Blender 4.3.2 rendered the updated views directly from the caches with [render.py](../../tools/Q01/render.py). Interior and gate views retain their earlier geometry. No Q01.9 Unity run or complete street survey is recorded.
 
 Reproduce with `blender -b -t 2 -P tools/Q01/render.py -- ../views` from the repository root. Cameras and framing are in the script. Use the result to review placement, not Unity shading or performance.
+
+## Desktop render indices · 2026-12-28
+
+The desktop loader now uses 16-bit indices for render meshes with at most 65,535 vertices. It keeps 32-bit indices for larger meshes and leaves the collider path unchanged.
+
+On the 24-cell Build1 snapshot with runtime sources matching 92171e2, both the clean pair and the instrumented pair passed the Windows walk check. All 36 images matched byte for byte in each pair. Vertex, normal and triangle digests matched for 99 render meshes and 68 collision meshes. Narrowing 1,387,242 indices across 90 meshes reduced the raw index payload by 2,774,484 bytes. Unity reported 38,547,276 versus 36,752,440 bytes for the render meshes. These counters do not measure total game memory or frame rate.

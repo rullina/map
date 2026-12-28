@@ -136,7 +136,9 @@ namespace Tavda3D
             var go = new GameObject(name) { isStatic = true };
             go.transform.SetParent(parent, false);
             go.transform.position = origin;
-            var mesh = new Mesh { name = name, indexFormat = IndexFormat.UInt32 };
+            // Read validates each index against vertex count. Leave 0xffff unused in 16-bit buffers.
+            var format = data.vertices.Length <= ushort.MaxValue ? IndexFormat.UInt16 : IndexFormat.UInt32;
+            var mesh = new Mesh { name = name, indexFormat = format };
             owned.Add(mesh);
             mesh.vertices = data.vertices;
             mesh.normals = data.normals;

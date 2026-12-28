@@ -1,6 +1,6 @@
-# Tavda Atlas · Q01.19
+# Tavda Atlas · Q01.19.1
 
-2026-12-27 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
+2026-12-28 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 Unity **6000.3.30f1** · URP 17.3.0
 
@@ -297,6 +297,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Plan
 
+### T-17 · P2 · Q01 · Done
+
+**Reduce render index memory**. Keep geometry and colliders unchanged. Compare all desktop captures and measure loaded mesh memory. [Source](../docs/Q01/REVIEW.md)
+
 ### T-16 · P0 · Q01 · In progress
 
 **Walk the school route and slopes**. Press P on clear ground. Check the gate, steps, closed door and return to Pushkina. Verify boundary recovery and the Tab and F6 pauses with physical input. [Source](../docs/District19/S01/review.md)
@@ -362,6 +366,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 **Isolate the first cell**. M switches to school-only mode. Play Mode verifies neighboring geometry is absent. [Source](../docs/Q01/DISTRICT.md)
 
 ## Journal
+
+### E-54 · Q01 · 2026-12-28 · Reduce render mesh memory
+
+90 of 99 render meshes use 16-bit indices. Unity reported 1,794,836 fewer mesh bytes. All 36 views matched in each of two Windows comparisons. Geometry matched for all 99 render meshes and 68 collision meshes. [Materials](../docs/Q01/REVIEW.md)
 
 ### E-53 · Q01 · 2026-12-27 · Verify the Windows walkthrough
 
