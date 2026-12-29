@@ -33,11 +33,9 @@ def _profile(src, sign, count, detail):
         # A shallow V joint keeps a visible concrete surface under every footfall.
         seam = (knots == np.floor(knots)) & (knots > 0) & (knots < count)
         crest -= seam * RECESS
-        offsets = [OUTER, OUTER, OUTER+BEVEL, INNER-BEVEL, INNER, INNER]
-        levels = [bottom, crest-DROP, crest, crest, crest-DROP, bottom]
-    else:
-        offsets = [OUTER, OUTER, INNER, INNER]
-        levels = [bottom, crest, crest, bottom]
+    # Contact follows both visible bevels. The 1 mm block joints stay visual.
+    offsets = [OUTER, OUTER, OUTER+BEVEL, INNER-BEVEL, INNER, INNER]
+    levels = [bottom, crest-DROP, crest, crest, crest-DROP, bottom]
     points = np.empty((len(knots), len(offsets), 3))
     points[:, :, ::2] = edge[:, None] + np.outer(offsets, inward)
     points[:, :, 1] = np.column_stack(levels)
@@ -97,5 +95,7 @@ def visual(mesh, source=None):
         joint = (s == np.floor(s)) & (s > 0) & (s < count)
         shade = shade + np.array([-68, -8, 4, 4, -8, -68])[ids] - joint*55
         rgb = shade[..., None] + np.array([1, 0, -6])
+        from kerb_age import aged_rgb
+        rgb = aged_rgb(rgb, s, ids, sign, count)
         mesh.add(src.STONE, triangles, rgb.reshape(-1, 3), uv.reshape(-1, 2)/1.6,
                  np.arange(faces.size).reshape(-1, 3), np.repeat(normals, 3, axis=0))

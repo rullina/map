@@ -42,8 +42,9 @@ def test_wheel():
     ground = ground[np.array(district['walk_triangles']).reshape(-1, 3)]
     vertices = [[p[k] for k in 'xyz'] for p in doc['kerbVertices']]
     solid = np.array(vertices, 'f4').astype(float)[np.array(doc['kerbFaces']).reshape(-1, 3)]
-    # Check both flares against the independent full-profile sweep in millimetres.
-    stations = [(0, 0), (2.5, 15.91), (2.9, 79.24), (3.3, 142.56), (3.9, 147.24), (6.9, 147.24)]
+    # On a planar crossfall the peak occurs at the inner end of the flat crest.
+    # Moving that edge 7 mm towards the road at 4.716% grade reduces each peak by 0.330 mm.
+    stations = [(0, 0), (2.5, 15.58), (2.9, 78.91), (3.3, 142.23), (3.9, 146.91), (6.9, 146.91)]
     x = np.linspace(-.55, .50, 1051)
     for sign in (-1, 1):
         tangent = unit(ROAD[2+sign]-ROAD[2])

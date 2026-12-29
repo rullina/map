@@ -12,6 +12,10 @@ from shapely.geometry import LineString, Point, Polygon
 
 from ground import ROOT, PLAN, height
 from check_routes import walk_mesh
+from growth import HABIT, branch_habit, leaders, on_axis
+from pollards import pollard
+from park_tufts import grass_tufts
+from root_collars import collars, tail
 
 sys.path.insert(0, str(ROOT / "tools/District20/TREE"))
 from canopy import ATLAS, LAYOUT, UP, TAU, encode, foliage, radial, require, tubes, unit
@@ -22,7 +26,7 @@ ORIGIN = np.array([-620., 19., -780.])
 NAME = "Park-trees"
 
 
-def trunk(line, radii, color, rng, frontage=False):
+def trunk(line, radii, color, rng):
     """Flared collar and a closed, textured stem with a continuous seam."""
     sides, levels = 16, len(line)
     tube, _ = tubes(line[None], radii[None], sides, color[None])
@@ -45,23 +49,22 @@ def trunk(line, radii, color, rng, frontage=False):
         for k in range(sides):
             i = j*(sides+1)+k
             idx.extend(((i,i+1,i+sides+1), (i+1,i+sides+2,i+sides+1)))
-    if frontage:
-        # The flare changes the surface after tubes() supplies the normals.
-        # Join both copies of the UV seam, excluding the two hard cap rims.
-        faces = np.asarray(idx)
-        a, b, c = wall["pos"].reshape(-1, 3)[faces].astype(float).transpose(1, 0, 2)
-        sums = np.zeros((wall.size, 3))
-        np.add.at(sums, faces, np.cross(b-a, c-a)[:, None, :])
-        sums = sums.reshape(*wall.shape, 3)
-        sums[:, 0] += sums[:, -1]
-        sums[:, -1] = sums[:, 0]
-        wall["normal"] = unit(sums)
-        require(np.array_equal(wall["normal"][:, 0], wall["normal"][:, -1]), "bark seam")
-        # This bark contains a dark basal band. Never repeat it up the stem.
-        # Preserve its authored scale unless a tall stem needs more coverage.
-        v = line[:, 1]-line[0, 1]
-        wall["uv"][:, :, 1] = (.004 + v / max(10.7, v[-1]/.992))[:, None]
-        require(wall["uv"][:, :, 1].max() < 1, "bark wraps into base")
+    # The flare changes the surface after tubes() supplies the normals.
+    # Join both copies of the UV seam, excluding the two hard cap rims.
+    faces = np.asarray(idx)
+    a, b, c = wall["pos"].reshape(-1, 3)[faces].astype(float).transpose(1, 0, 2)
+    sums = np.zeros((wall.size, 3))
+    np.add.at(sums, faces, np.cross(b-a, c-a)[:, None, :])
+    sums = sums.reshape(*wall.shape, 3)
+    sums[:, 0] += sums[:, -1]
+    sums[:, -1] = sums[:, 0]
+    wall["normal"] = unit(sums)
+    require(np.array_equal(wall["normal"][:, 0], wall["normal"][:, -1]), "bark seam")
+    # This bark contains a dark basal band. Never repeat it up the stem.
+    # Preserve its authored scale unless a tall stem needs more coverage.
+    v = line[:, 1]-line[0, 1]
+    wall["uv"][:, :, 1] = (.004 + v / max(10.7, v[-1]/.992))[:, None]
+    require(wall["uv"][:, :, 1].max() < 1, "bark wraps into base")
     a = wall.size
     b = a+sides
     # The ridged collar can be concave. Fan from the axis, not a perimeter vertex.
@@ -90,23 +93,36 @@ def specimen(row, base):
     if not clipped:
         radii[3:] *= np.linspace(1,.067,len(t)-3)
     tint = np.array([239,236,229] if pale else [124,114,100])*rng.uniform(.92,1.04)
-    body, stem_faces = trunk(line, radii, tint, rng, label[0] in "WEB")
+    body, stem_faces = trunk(line, radii, tint, rng)
+    axes, leaders_radii = [line], [radii]
+    for axis, sizes in leaders(label, line, base, length, r, clipped):
+        axes.append(axis)
+        leaders_radii.append(sizes)
+        # Subordinate leaders have their own bark seam and share the parent.
+        v, faces = trunk(axis, sizes, tint*.97, rng)
+        stem_faces = np.vstack((stem_faces, faces+len(body)))
+        body = np.concatenate((body,v))
     branches, shoots = [], []
-    start = rng.uniform(0,TAU)
-    count = 16 if clipped else 20
-    for k in range(count):
-        layer = (k+rng.uniform(.1,.9))/count
-        bearing = start+k*2.39996+rng.uniform(-.34,.34)
+    start = rng.random()
+    habit = HABIT[label]
+    for k in range(habit[0]):
+        layer, bearing, lateral, lift, droop = branch_habit(habit,start,k,rng)
         aim = radial(bearing)
         side = radial(bearing+math.pi/2)
-        reach = radius*(.52+.36*math.sin(math.pi*(.05+layer)))*rng.uniform(.74,1.03)
+        reach = radius*lateral*(.52+.36*math.sin(math.pi*(.05+layer)))*rng.uniform(.74,1.03)
         if layer > .80:
             reach *= 1-2.4*(layer-.80)
         # Spawn on the stem centre line, never on a detached radial shell.
-        anchor = fork*(.59+.45*layer) if clipped else fork+(length-fork)*layer*.87
-        a = np.array([np.interp(anchor, length*t, col) for col in line.T])
-        tip_y = fork+(h-fork)*(.10+.83*layer) + rng.uniform(-.18,.18)
-        b = base+lean+aim*reach+UP*tip_y
+        axis = axes[k%len(axes)]
+        top = axis[-1,1]-base[1]
+        low = fork*(.61 if clipped else 1.)
+        anchor = low+(top-low)*layer*(.97 if clipped else .87)
+        a = on_axis(axis, anchor+base[1])
+        tip_y = fork+(h-fork)*(.10+.83*lift) + rng.uniform(-.18,.18)
+        # Each fork carries a lobe of the crown. Do not make all secondary
+        # branches cross back through the original leader.
+        drift = (axis[-1]-line[-1])*[.78,0.,.78]
+        b = base+lean+drift+aim*reach+UP*tip_y
         f = np.linspace(0.,1.,6)[:,None]
         arc = np.sin(f*math.pi)
         curve = a+(b-a)*f + arc*(rng.uniform(-.15,.15)*radius*side +
@@ -116,11 +132,10 @@ def specimen(row, base):
         for j in range(6):
             start_index = 2+j//2
             p = curve[start_index]+(curve[start_index+1]-curve[start_index])*rng.uniform(.02,.98)
-            slope = rng.uniform(-.40,.44) if pale else rng.uniform(-.12,.73)
+            slope = rng.uniform(-.56,.31) if pale else rng.uniform(-.12,.73)
             transverse = (1 if j%2 else -1)*side*rng.uniform(.36,1.)
             direction = unit(transverse+aim*rng.uniform(-.05,.68)+UP*slope)
             extent = rng.uniform(.13,.29)*radius
-            droop = .27 if pale else .095
             u = np.linspace(0,1,4)[:,None]
             shoots.append(p+u*extent*direction+UP*extent*(.23*u-droop*1.9*u*u))
 
@@ -135,6 +150,13 @@ def specimen(row, base):
         v, faces = tubes(paths, widths, sides, colors)
         wood_ix.append(faces+sum(map(len,wood)))
         wood.append(v)
+    if clipped:
+        for i, (axis,sizes) in enumerate(zip(axes,leaders_radii,strict=True)):
+            name = label+"-fork" if i else label
+            v, faces = pollard(name, axis, sizes, limbs, tint*.97 if i else tint, LAYOUT)
+            require(len(v), "missing cut on "+name)
+            wood_ix.append(faces+sum(map(len,wood)))
+            wood.append(v)
     wood = np.concatenate(wood)
     # Reuse the original four masked, folded leaf sprays and their UV roots.
     row = (0, base, min(2.55,radius), h, "foliage_"+palette)
@@ -152,7 +174,7 @@ def specimen(row, base):
 def records():
     rows = json.loads((HERE/"crowns.json").read_bytes())
     plants = rows["frontage"]+rows["alley"]
-    assert len({row[0] for row in plants}) == len(plants)
+    require(len(HABIT)==len(plants) and {row[0] for row in plants}==set(HABIT), "tree profiles")
     park = Polygon(json.loads((HERE/"observations.json").read_bytes())["park_xz"])
     paths = [LineString(f["xz"]).buffer(f["width"]/2) for k in ("Q16","Q17")
              for f in PLAN[k] if "width" in f]
@@ -198,12 +220,22 @@ def check_faces(vertices, batches):
 def bake():
     require(hashlib.sha256((DATA/"Textures/N2-sprays.bytes").read_bytes()).hexdigest()==ATLAS,"leaf atlas")
     vertices, groups = [], [[],[],[]]
+    roots = []
     for row, base in records():
         v, parts = specimen(row,base)
+        roots.extend(collars(row,base,v,ORIGIN,height))
         require(v["pos"][:,1].min() < base[1]-.12, row[0]+" collar")
         for group,faces in zip(groups,parts,strict=True):
             group.append(faces+sum(map(len,vertices)))
         vertices.append(v)
+    lobes, faces = tail(roots, sum(map(len,vertices)))
+    vertices.append(np.array(lobes, dtype=LAYOUT))
+    groups[0].append(np.array(faces))
+    # This reversible study uses only areas classified as turf in the
+    # packed Q16 floor. No individual blade is a surveyed point.
+    turf, turf_ix = grass_tufts(ORIGIN,LAYOUT,model_preview=True)
+    groups[1].append(turf_ix+sum(map(len,vertices)))
+    vertices.append(turf)
     v = np.concatenate(vertices)
     indices = [np.concatenate(g).astype("<u4") for g in groups]
     check_faces(v, indices)

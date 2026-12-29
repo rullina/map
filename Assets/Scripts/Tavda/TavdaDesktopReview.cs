@@ -493,6 +493,21 @@ namespace Tavda3D
             EntranceShot("Crossing",new Vector3(-620.54f,22.69f,-735.82f),new Vector3(-634.85f,21.99f,-744.1f),53);
             EntranceShot("Iron",new Vector3(-628.16f,21.75f,-753.34f),new Vector3(-630.48f,21.66f,-759.02f),57);
             Debug.Log("[Desktop] Park entrance visibility and three detail views passed");
+            var field = Directory.CreateDirectory(Path.Combine(Path.GetDirectoryName(dir),"Field"));
+            void Detail(string name, Vector3 position, Vector3 target, float angle)
+            {
+                f.MoveTo(new TavdaTeleportPoint {Name=name,Position=position,LookTarget=target,VerticalFieldOfView=angle});
+                Frame(c,Path.Combine(field.FullName,name+".png"));
+            }
+            Detail("RowWest",new Vector3(-649.900635f,22.329821f,-741.541077f),new Vector3(-646.138489f,24.536823f,-753.566589f),70);
+            Detail("OpeningRear",new Vector3(-624.342346f,21.162855f,-765.206177f),new Vector3(-626.616028f,21.795935f,-757.640442f),44);
+            Detail("PathEdge",new Vector3(-605.796265f,19.719084f,-823.013306f),new Vector3(-612.277344f,19.866343f,-800.815552f),49);
+            Detail("KerbLow",new Vector3(-635.443726f,21.007435f,-739.967163f),new Vector3(-634.756653f,20.644615f,-742.214478f),44);
+            Detail("Pale",new Vector3(-604.64f,21.08f,-730.24f),new Vector3(-599.3f,24.93f,-739.31f),73);
+            Detail("Crotch",new Vector3(-611.12f,21.58f,-740.09f),new Vector3(-612.36f,22.96f,-743.23f),52);
+            Detail("Roots",new Vector3(-636.8f,20.92f,-749.27f),new Vector3(-636.02f,20.26f,-750.5f),45);
+            Detail("Frontage",new Vector3(-618.22f,21.95f,-728.77f),new Vector3(-610.9f,23.25f,-742.72f),49);
+            Debug.Log("[Desktop] Eight park field views saved");
             View("Survey · улица Ленина · западнее ворот");
             Check(f.FollowingGround && Mathf.Abs(c.transform.position.y-22.89893f)<.001f,"Park west level");
             Photo("ParkWest");

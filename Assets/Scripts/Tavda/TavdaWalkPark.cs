@@ -97,6 +97,20 @@ namespace Tavda3D
                 }
             }
 
+            // Verify both bevels on the west ramp and on the full-height run.
+            foreach (float station in new[] { 2.9625f, 6.9f })
+            {
+                var axis = origin + west * station;
+                Require(Sample(kerb,axis + inward * .081f,out var crest), "Missing park crest");
+                foreach (float offset in new[] { .0115f, .1505f })
+                {
+                    var point = axis + inward * offset;
+                    Require(Sample(floor,point,out var terrain), "Missing floor under park bevel");
+                    float h = camera.Source.Studies.SupportedHeight(point,terrain.point.y);
+                    Require(Mathf.Abs(crest.point.y - h - .0034f * 4 / 7) < .0005f,
+                        $"Park W{station} bevel support at {offset}: {h:F5}");
+                }
+            }
             Traverse(6.9f, .28f, true);
             Traverse(0, 1.2f, false);
             Require(camera.Ground == floor && camera.FollowingGround == following && view.position == saved,
