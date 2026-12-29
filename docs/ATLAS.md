@@ -1,4 +1,4 @@
-# Tavda Atlas · Q01.21
+# Tavda Atlas · Q01.22
 
 2026-12-29 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -309,6 +309,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Plan
 
+### T-20 · P0 · Q16 · In progress
+
+**Деревья у входа в ГПКиО**. Сверить интервалы в рядах и высоты крон с земли. Для дома № 48 проверить подъём на площадку в режиме ходьбы. [Source](../docs/Park/Trees.md)
+
 ### T-19 · P0 · Q16 · In progress
 
 **От улицы Ленина к парку**. Две ветви аллеи и стык площадки проверены по рельефу. Уточнить входы, покрытие и расположение деревьев на месте. [Source](../docs/Park/index.html)
@@ -386,6 +390,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 **Isolate the first cell**. M switches to school-only mode. Play Mode verifies neighboring geometry is absent. [Source](../docs/Q01/DISTRICT.md)
 
 ## Journal
+
+### E-60 · Q16 · 2026-12-29 · Деревья в ГПКиО и вдоль улицы Ленина
+
+В модели появились 14 деревьев по сторонам входа и 4 кроны внутри парка. Добавлены два вида улицы и два ракурса входа в дом № 48. На схеме можно проверить профиль 313,5 м дороги. [Materials](../docs/Park/index.html)
 
 ### E-59 · Q17 · 2026-12-29 · Аллея и площадка в ГПКиО
 

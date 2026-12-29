@@ -10,7 +10,7 @@ from shapely import LineString, Point, Polygon, box
 import ground as g
 
 OUT = g.ROOT/'docs/Park/index.html'
-CLIP = box(-769, -970, -469, -698)
+CLIP = box(-769, -970, -469, -678)
 SURVEY = json.loads((g.HERE/'survey.json').read_bytes())
 OBS = json.loads((g.HERE/'observations.json').read_bytes())
 
@@ -38,6 +38,39 @@ def surface(css, shape):
     return f'<path class="{css}" d="{path(shape)}"/>'
 
 
+def profile(line, mark):
+    length = line.length
+    distances = {line.project(Point(p)) for p in line.coords}
+    for triangle in g.native(line):
+        for x, z in geo.get_coordinates(triangle.boundary & line):
+            distances.add(line.project(Point(x,z)))
+    distances.update([line.project(mark), length, *range(math.ceil(length))])
+    samples = []
+    for s in sorted(distances):
+        if samples and round(s,4)==samples[-1][0]:
+            continue
+        p = line.interpolate(s)
+        samples.append([round(s,4),round(p.x,4),round(p.y,4),round(g.height(p.x,p.y),4)])
+    return dict(points=points(line.coords), samples=samples, length=round(length,4),
+                seam=round(line.project(mark),4))
+
+
+def street_profile():
+    axes = {w['id']: w for w in g.PLAN['Q16']}
+    coords = []
+    for way in (129297456,172869995,172869996):
+        part = axes[way]
+        require(part['material']=='paving_asphalt' and part['width']==7.5, 'Road profile changed')
+        require(not coords or coords[-1]==part['xz'][0], 'Disconnected road')
+        coords.extend(part['xz'][1:] if coords else part['xz'])
+    line = LineString(coords) & g.BOUNDS['Q16']
+    crossing = Point(axes[275868778]['xz'][1])
+    require(line.is_simple and line.covered_by(CLIP) and line.covers(crossing), 'Road intersection')
+    result = profile(line, crossing)
+    require(abs(result['length']-313.532718)<.001 and abs(result['seam']-142.050087)<.001, 'Road extent')
+    return result
+
+
 def routes(sidewalk):
     paths = {w['id']: w['xz'] for w in g.PLAN['Q16']}
     northern = {w['id']: w['xz'] for w in g.PLAN['Q17']}
@@ -60,20 +93,7 @@ def routes(sidewalk):
         require(abs(seam.x+611.55202452) < .0001 and seam.y == -806, 'Shifted crossing')
         gap = street.distance(Point(coords[-1]))
         require(abs(gap-32.443691) < .001, 'Check the unverified north end')
-        length = line.length
-        distances = {line.project(Point(p)) for p in coords}
-        for triangle in g.native(line):
-            for x, z in geo.get_coordinates(triangle.boundary & line):
-                distances.add(line.project(Point(x, z)))
-        distances.update([line.project(seam), length, *range(math.ceil(length))])
-        samples = []
-        for s in sorted(distances):
-            if samples and round(s, 4) == samples[-1][0]:
-                continue
-            p = line.interpolate(s)
-            samples.append([round(s, 4), round(p.x, 4), round(p.y, 4), round(g.height(p.x, p.y), 4)])
-        routes.append(dict(points=points(coords), samples=samples, length=round(length, 4),
-                           seam=round(line.project(seam), 4)))
+        routes.append(profile(line,seam))
     return routes
 
 
@@ -126,9 +146,20 @@ def build():
         vegetation.append(surface('vegetation', shape))
     paths = routes(geo.union_all(sidewalks))
     check_cameras(paths)
+    paths.append(street_profile())
+    study = json.loads((g.HERE/'crowns.json').read_bytes())
+    crowns = []
+    for zone in ('frontage','alley'):
+        for tag, x, z, radius, *_ in study[zone]:
+            require(CLIP.contains(geo.Point(x,z)) and 0 < radius < 6, f'Check crown {tag}')
+            group = 'Улица' if zone == 'frontage' else 'Парк'
+            crowns.append(f'<circle class="{zone}" cx="{x}" cy="{z}" r="{radius}">'
+                          f'<title>{group} · {tag} · радиус модели {str(radius).replace(".",",")} м</title></circle>')
+    require((len(study["frontage"]),len(study["alley"])) == (14,4), 'Update the tree legend')
     html = (g.HERE/'template.html').read_text(encoding='utf-8')
     for key, value in dict(BASE=''.join(base), PARK=surface('park', park), CHANGES=''.join(changes),
                            BUILDINGS=surface('buildings',geo.union_all(buildings)),
+                           TREES=''.join(crowns),
                            GREEN=''.join(vegetation), ROUTES=json.dumps(paths,separators=(',',':'))).items():
         require(html.count('@@'+key+'@@') == 1, 'Missing template slot '+key)
         html = html.replace('@@'+key+'@@', value)

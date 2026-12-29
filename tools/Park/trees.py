@@ -163,6 +163,21 @@ def records():
         yield row, np.array([x,y,z])-ORIGIN
 
 
+def check_faces(vertices, batches):
+    for name, indices in zip(("bark", "shoots", "sprays"), batches, strict=True):
+        abc = indices.reshape(-1,3)
+        require(abc.max() < len(vertices), name+" index")
+        a,b,c = vertices["pos"][abc].astype(float).transpose(1,0,2)
+        front = np.cross(b-a,c-a)
+        normal = vertices["normal"][abc].sum(axis=1)
+        require(np.all(np.einsum("ij,ij->i",front,normal)>0), name+" winding")
+        if name != "shoots":  # No texture on twig tubes.
+            a,b,c = vertices["uv"][abc].astype(float).transpose(1,0,2)
+            u,v = (b-a).T
+            s,t = (c-a).T
+            require(np.all(np.abs(u*t-v*s)>1e-12), name+" UV area")
+
+
 def bake():
     require(hashlib.sha256((DATA/"Textures/N2-sprays.bytes").read_bytes()).hexdigest()==ATLAS,"leaf atlas")
     vertices, groups = [], [[],[],[]]
@@ -174,6 +189,7 @@ def bake():
         vertices.append(v)
     v = np.concatenate(vertices)
     indices = [np.concatenate(g).astype("<u4") for g in groups]
+    check_faces(v, indices)
     raw = struct.pack("<4sIII",b"TVD1",len(v),sum(ix.size for ix in indices),3)
     raw += v.tobytes()+b"".join(ix.tobytes() for ix in indices)
     materials = [dict(name="Park bark",albedo="N2-bark.bytes",normal="N2-normal.bytes",rough=.90),

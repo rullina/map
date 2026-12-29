@@ -40,15 +40,17 @@ article:last-child{border:0}.metric{font-variant-numeric:tabular-nums;font-weigh
 .stops b{flex:none;text-align:center;display:inline-block;background:#184d42;color:#fff;width:21px;line-height:21px;font-size:12px;border-radius:50%}
 footer{border-top:1px solid #c7d3c6;padding-top:12px;margin-top:16px;flex-wrap:wrap}a{color:inherit}
 [hidden]{display:none!important}
+.map .frontage{fill:#174e41}.map .alley{fill:#92591a}
+#treeNote{line-height:1.5;margin-top:8px}
 </style>
 <main>
 <header><div><div class="tag">Тавда &nbsp; / &nbsp; Центр &nbsp; / &nbsp; Q16 + Q17</div>
 <h1>От улицы Ленина к парку</h1></div>
-<div class="small">План местности и профиль аллеи<br>Наблюдения на 20 сентября 2024 года</div>
+<div class="small">Покрытие и кроны · сентябрь 2024<br>Виды с улицы · июнь 2019 и июль 2026</div>
 </header>
 <div class="layout">
 <figure>
-<svg class="map" viewBox="-769 -970 300 272" role="img" aria-labelledby="title desc">
+<svg class="map" viewBox="-769 -970 300 292" role="img" aria-labelledby="title desc">
 <title id="title">ГПКиО между улицами Ленина и Максима Горького</title>
 <desc id="desc">Вход на юге, спортплощадка на западе. Две ветви сходятся у центральной аллеи. Север наверху.</desc>
 <defs>
@@ -56,11 +58,12 @@ footer{border-top:1px solid #c7d3c6;padding-top:12px;margin-top:16px;flex-wrap:w
 </defs>
 @@PARK@@@@BASE@@@@BUILDINGS@@
 <g id="changes">@@CHANGES@@</g>
+<g id="trees" stroke="#f2f5dc" stroke-width=".32" fill-opacity=".86">@@TREES@@</g>
 <g id="vegetation" style="display:none">@@GREEN@@</g>
 <path d="M-769 -806H-469" fill="none" stroke="#4d7164" stroke-dasharray="2 2" stroke-width=".52"/>
 <g><text x="-486" y="-809">Q17</text><text x="-486" y="-799">Q16</text></g>
 <text class="street" transform="translate(-687 -947.4) rotate(13.35)">улица Максима Горького</text>
-<text class="street" transform="translate(-660 -744.1) rotate(17)">улица Ленина</text>
+<text class="street" transform="translate(-679 -741.4) rotate(17)">улица Ленина</text>
 <text class="place" transform="translate(-654 -818) rotate(-73)">ГПКиО</text>
 <g id="pitch"><text class="number" text-anchor="middle" transform="translate(-713 -807) rotate(16)">Спорт</text></g>
 <g class="line"><polyline id="glow"/><polyline id="track"/></g>
@@ -81,20 +84,22 @@ footer{border-top:1px solid #c7d3c6;padding-top:12px;margin-top:16px;flex-wrap:w
 </div>
 <article>
 <h2 id="headline">Что изменилось в модели</h2>
-<p id="note">На месте сплошного газона появились семь участков дорожек и открытого грунта. Спортплощадка пересекает границу двух кварталов.</p>
+<p id="note">Добавлены деревья по сторонам входа, кроны вдоль аллеи и семь участков дорожек и грунта. Спортплощадка пересекает границу кварталов.</p>
+<p class="small" id="treeNote"><b style="color:#174e41">● 14 деревьев вдоль улицы</b> &nbsp; <b style="color:#80581a">● 4 кроны в парке</b><br>Круги показывают модель. Число стволов и высоты на месте не измерены. <a href="Trees.md">Снимки и привязка</a></p>
 <p id="greenNote" class="small" hidden>Штриховка показывает три зоны зелени и четыре возможных контура крон. Положение отдельных стволов неизвестно.</p>
 <div class="numbers"><div><span class="metric">3 737 м²</span><span class="small">уточнено в модели</span></div><div><span class="metric">952 м²</span><span class="small">из них площадка</span></div></div>
 </article>
 <article>
-<div class="row"><h2>Профиль пути</h2><div class="actions" role="group" aria-label="Выбрать ветвь входа"><button id="east" aria-pressed="true">Восток</button><button id="west" aria-pressed="false">Запад</button></div></div>
-<div class="numbers"><div><span id="length" class="metric"></span><span class="small">от тротуара</span></div><div><span id="drop" class="metric"></span><span class="small">снижение к северу</span></div></div>
+<div class="row"><h2>Профиль пути</h2><div class="actions" role="group" aria-label="Выбрать путь"><button id="east" aria-pressed="true">Восток</button><button id="west" aria-pressed="false">Запад</button><button id="street" aria-pressed="false">Ленина</button></div></div>
+<div class="numbers"><div><span id="length" class="metric"></span><span class="small" id="origin">от тротуара</span></div><div><span id="drop" class="metric"></span><span class="small" id="direction">снижение к северу</span></div></div>
 <svg class="profile" viewBox="0 0 400 82" preserveAspectRatio="none" role="img" aria-label="Снижение поверхности от входа к северному концу аллеи">
 <path stroke="#bbc9b8" stroke-dasharray="4 4" fill="none" d="M0 10H400M0 43H400M0 76H400"/>
 <path id="area" fill="#c3dac3"/><path id="line" fill="none" stroke="#126758" stroke-width="2.3"/>
 <path id="cross" fill="none" stroke="#557c62" stroke-dasharray="3 2"/><path id="pointer" stroke="#cf6231" stroke-width="1.6"/>
 <circle id="dot" r="4.5" fill="#eb6b34" stroke="white" stroke-width="1.6"/></svg>
 <input type="range" id="dist" aria-label="Положение на аллее в метрах" min="0" step="any" value="98">
-<div class="ticks"><span>Вход</span><output id="read" for="dist" class="read"></output><span>Север</span></div>
+<div class="ticks"><span id="start">Вход</span><output id="read" for="dist" class="read"></output><span id="end">Север</span></div>
+<p class="small" id="profileHint"></p>
 </article>
 <article><h2>Где заканчивается маршрут</h2>
 <ol class="stops"><li><b>1</b>От тротуара две дорожки ведут через вход в парк.</li>
@@ -109,9 +114,9 @@ const paths=@@ROUTES@@;
 const el=id=>document.getElementById(id);
 const fmt=x=>x.toFixed(1).replace('.',',')+' м';
 const pressed=(id,on)=>el(id).setAttribute('aria-pressed',String(on));
-let route;
+let route,high,low;
 const X=d=>d*400/route.length;
-const Y=y=>10+(20.1-y)*20;
+const Y=y=>10+(high-y)*64/(high-low);
 function position(){
   const d=Number(el('dist').value), s=route.samples;
   const i=Math.max(1,s.findIndex(p=>p[0]>=d)), a=s[i-1], b=s[i];
@@ -120,13 +125,24 @@ function position(){
     el(id).setAttribute('cx',x);el(id).setAttribute('cy',y);
   }
   el('pointer').setAttribute('d','M'+X(d)+' 2V82');
-  el('read').textContent=fmt(d)+' · спуск '+fmt(route.samples[0][3]-p[3]);
+  const h=p[3]-route.samples[0][3];
+  el('read').textContent=fmt(d)+' · '+(Math.abs(h)<.05?'на уровне начала':(h>0?'подъём ':'спуск ')+fmt(Math.abs(h)));
   el('dist').setAttribute('aria-valuetext',el('read').textContent);
 }
 function select(n){
+  const road=n===2,wasRoad=route===paths[2];
   route=paths[n];
-  pressed('east',n===0);pressed('west',n===1);
+  pressed('east',n===0);pressed('west',n===1);pressed('street',road);
   const s=route.samples;
+  const heights=s.map(p=>p[3]);
+  high=Math.max(...heights);low=Math.min(...heights);
+  el('start').textContent=road?'Запад':'Вход';
+  el('end').textContent=road?'Восток':'Север';
+  el('origin').textContent=road?'в границах Q16':'от тротуара';
+  el('direction').textContent=road?'снижение к востоку':'снижение к северу';
+  el('profileHint').textContent=road?'Пунктир — переход к парку, '+fmt(route.seam)+' от западной границы Q16. Высоты взяты по оси дороги. Ширина в модели — 7,5 м.':'Пунктир — стык Q16 и Q17, '+fmt(route.seam)+' от тротуара.';
+  el('dist').setAttribute('aria-label',road?'Положение вдоль улицы Ленина в метрах':'Положение на аллее в метрах');
+  document.querySelector('.profile').setAttribute('aria-label',road?'Рельеф улицы Ленина с запада на восток':'Рельеф аллеи от входа к северному концу');
   for(const id of ['glow','track'])el(id).setAttribute('points',route.points);
   el('length').textContent=fmt(route.length);
   el('drop').textContent=fmt(s[0][3]-s[s.length-1][3]);
@@ -135,16 +151,18 @@ function select(n){
   el('line').setAttribute('d',line);
   el('cross').setAttribute('d','M'+X(route.seam)+' 0V82');
   el('dist').max=route.length;
+  if(road||wasRoad)el('dist').value=route.seam;
   position();
 }
 function update(on){
   pressed('before',!on);pressed('after',on);
-  for(const id of ['changes','pitch'])el(id).style.display=on?'':'none';
+  for(const id of ['changes','pitch','trees','treeNote'])el(id).style.display=on?'':'none';
   el('headline').textContent=on?'Что изменилось в модели':'Прежнее покрытие';
   el('note').textContent=on?current:'На плане уже были основные аллеи. Место спортплощадки и участки открытого грунта в модели занимал газон.';
 }
 const current=el('note').textContent;
 el('east').onclick=()=>select(0);el('west').onclick=()=>select(1);
+el('street').onclick=()=>select(2);
 el('before').onclick=()=>update(false);el('after').onclick=()=>update(true);
 el('green').onchange=()=>{el('vegetation').style.display=el('green').checked?'':'none';el('greenNote').hidden=!el('green').checked};
 el('dist').oninput=position;
