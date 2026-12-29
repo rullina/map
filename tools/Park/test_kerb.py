@@ -59,7 +59,7 @@ def gap(support, visible):
         coeff = np.linalg.solve(matrix, tris[:, :, 1:2])[:, :, 0]
         return (np.column_stack([xz, np.ones(len(k))])*coeff[ids[k]]).sum(1)
     error = abs(y(b, i)-y(a, j)).max()
-    assert error <= .005, 'support gap'
+    assert error <= .0011, 'support gap'
     return error
 
 
@@ -79,7 +79,7 @@ def test():
     xyz, faces = kerb.collider()
     check_closed(xyz, faces)
     axis, opening = clearance(xyz, faces)
-    reject('crossing blocked', clearance, xyz, np.vstack([faces, [0, 2, 148]]))
+    reject('crossing blocked', clearance, xyz, np.vstack([faces, [0, 2, 222]]))
     reject('open strip', check_closed, xyz, faces[:-1])
     offset = 0
     deviation = 0.
@@ -88,20 +88,21 @@ def test():
         p = park.unit(park.ROAD[2+sign]-park.ROAD[2])
         normal = sign*np.array([p[1], -p[0]])
         ns = int(round(end-2.4))+8
-        r = xyz[offset:offset+ns*4].reshape(-1, 4, 3)
-        offset += ns*4
+        r = xyz[offset:offset+ns*6].reshape(-1, 6, 3)
+        offset += ns*6
         s = (r[:, 0, ::2]-park.CURB) @ p
         assert np.allclose(s[[0, -1]], [2.4, end], rtol=0, atol=1e-9)
         assert np.allclose((r[:, :, ::2]-park.CURB) @ normal,
-                           [.0085, .0085, .1535, .1535], rtol=0, atol=1e-9)
+                           [.0085, .0085, .0155, .1465, .1535, .1535], rtol=0, atol=1e-9)
         for t, ring in zip(s, r):
             edge = park.CURB + p*t
             deviation = max(deviation, reference.distance(geo.Point(edge)))
-            rise = ring[1:3, 1] - park.base(edge)[1]
+            assert np.allclose(ring[2:4, 1]-ring[[1, 4], 1], .0034, rtol=0, atol=1e-9)
+            rise = ring[2:4, 1] - park.base(edge)[1]
             assert np.allclose(rise, .004+.136*min(t-2.4, 1)**2*(3-2*min(t-2.4, 1)))
         for a, b in zip(r, r[1:]):
             for d in np.linspace(0, 1, 21):
-                for v in (a+(b-a)*d)[[0, 3]]:
+                for v in (a+(b-a)*d)[[0, 5]]:
                     low = min(low, park.base(v[::2])[1]-v[1])
     assert offset == len(xyz) and low >= .02 and deviation < .0001
     mesh = park.Mesh()
@@ -120,6 +121,12 @@ def test():
     assert np.allclose(xyz, loaded, rtol=0, atol=3e-6), 'kerb serialization changed'
     check_closed(loaded, faces)
     clearance(loaded, faces)
+    # SupportedHeight must accept both ramp bevels while excluding vertical sides and caps.
+    for points in (loaded, loaded.astype('<f4').astype(float)):
+        a, b, c = points[faces].transpose(1, 0, 2)
+        normals = np.cross(b-a, c-a)
+        ny = normals[:, 1] / np.linalg.norm(normals, axis=1)
+        assert (ny > .87).sum() == 348 and (ny[ny <= .87] < .01).all(), 'bevel support'
     top_gap = max(top_gap, gap(loaded[faces], visual[f]))
     print(f'PASS collider {len(xyz)}v/{len(faces)}t, STONE {len(f)}t, gap {opening:.6f}m, '
           f'path {axis:.6f}m, grade embed {low*1000:.4f}mm, asphalt edge delta {deviation*1000:.5f}mm, '

@@ -29,6 +29,7 @@ function popup(_,html){
   status={textContent:html.match(/id="ledgerStatus" role="status">([^<]*)</)[1]};
 }
 const context={
+  DISTRICT:{buildings:Array(1234)},
   ANNEX:{ledger:rows}, cardBySource:new Map(rows.map(row=>[row.id,row.id])),
   models:rows.map(row=>row.id), TAVDA_MODELS:{},
   popup, labs:[], $:()=>modal
@@ -40,6 +41,7 @@ function check(inspections,review) {
   modal.open=false;
   context.progress();
   assert.ok(body.includes('41 Model16 records from 36 handoffs'));
+  assert.ok(body.includes('all 1234 building footprints'));
   assert.ok(body.includes('Optional inspections · '+inspections+'.'));
   const controls=buttons;
   for(const i of [0,1,2,0]){

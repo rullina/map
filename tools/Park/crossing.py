@@ -99,7 +99,10 @@ def _drape(node, basis, asphalt):
 
 def paint():
     """Return world XYZ metres, uint8 sRGB and upward triangle indices for TVD1."""
-    return _drape(*_street())
+    from paint_finish import paint_rgb
+    node, basis, asphalt = _street()
+    pos, rgb, faces = _drape(node, basis, asphalt)
+    return pos, paint_rgb(pos, rgb, faces, node, basis), faces
 
 
 def _check(mesh, node, basis, asphalt):

@@ -49,7 +49,7 @@ namespace Tavda3D
             // Two closed strips only. Keep the opening, paint and rail out of the walk mesh.
             var points = entrance.kerbVertices;
             var faces = entrance.kerbFaces;
-            if (points == null || points.Length != 240 || faces == null || faces.Length != 472*3)
+            if (points == null || points.Length != 360 || faces == null || faces.Length != 712*3)
                 throw new InvalidDataException("Park kerb topology");
             foreach (var point in points)
                 if (!(Mathf.Abs(point.x) < 40 && Mathf.Abs(point.z) < 25 && Mathf.Abs(point.y) < 3))
@@ -68,7 +68,8 @@ namespace Tavda3D
             if (!ParkKerb || !ParkKerb.enabled || !ParkKerb.gameObject.activeInHierarchy)
                 return floor;
             at.y = floor+.25f;
-            if (ParkKerb.Raycast(new Ray(at,Vector3.down),out var hit,.25f) && hit.normal.y > .9f)
+            // On the ramp the 7 mm by 3.4 mm bevel has an upward normal component as low as 0.883.
+            if (ParkKerb.Raycast(new Ray(at,Vector3.down),out var hit,.25f) && hit.normal.y > .87f)
                 return Mathf.Max(floor,hit.point.y);
             return floor;
         }

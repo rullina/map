@@ -1,18 +1,18 @@
 {
  "file": "Park-trees.bytes",
- "vertices": 326298,
- "triangles": 247760,
+ "vertices": 355709,
+ "triangles": 266054,
  "low": [
-  -38.417625427246094,
+  -38.4579963684082,
   -1.2935209274291992,
-  -52.24427032470703
+  -52.35708999633789
  ],
  "high": [
-  33.96392822265625,
-  14.282432556152344,
-  43.903934478759766
+  33.48835754394531,
+  14.328103065490723,
+  43.948814392089844
  ],
- "sha256": "ee86a4829edbc14afcdea1df436823ff91646d98916d7c331be714e6dc90b64c",
+ "sha256": "cd755df51cbd7d85b845a6626efef219ec6c8d9b3bb1744518827f07beb55c60",
  "opposed": 0,
  "origin": [
   -620.0,
@@ -29,7 +29,7 @@
    "cutoff": 0,
    "name": "Park bark",
    "rough": 0.9,
-   "indices": 19008
+   "indices": 32904
   },
   {
    "normal": "",
@@ -40,7 +40,7 @@
    "cutoff": 0,
    "name": "Park shoots",
    "rough": 0.87,
-   "indices": 178224
+   "indices": 207114
   },
   {
    "normal": "",
@@ -51,7 +51,7 @@
    "cutoff": 0.29,
    "name": "Park sprays",
    "rough": 0.76,
-   "indices": 546048
+   "indices": 558144
   }
  ]
 }

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><title>ГПКиО · Две грунтовые полосы</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-width:1000px;background:#f5f3ed;color:#192e29;font:16px/1.46 "Segoe UI",sans-serif}
+main{max-width:1420px;padding:28px 4% 20px;margin:auto}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:18px}
+h1,h2,p{margin:0}h1{font-size:34px;letter-spacing:-1.1px}h2{font-size:20px}
+small{font-size:12px;color:#376c5d;letter-spacing:1.5px;font-weight:700;text-transform:uppercase}
+.tag{padding:7px 14px;background:#ffdfa1;border-radius:7px;font-weight:650;color:#643912}
+.grid{display:grid;grid-template-columns:minmax(500px,1.6fr) minmax(410px,1fr);gap:16px;margin-top:22px}
+section{border-radius:16px;background:white;padding:22px}
+.scene{background:#152b28;color:#f8fbef;position:relative}
+canvas{display:block;width:100%}#terrain{height:384px;cursor:grab;touch-action:none}
+#terrain:active{cursor:grabbing}
+p,footer{font-size:14px;color:#49615a}.scene p{color:#c6d7cf}
+#cut{height:206px;margin:10px 0 5px}
+button{cursor:pointer;font:inherit;border:1px solid #9cb1a6;border-radius:9px;background:transparent;color:inherit;padding:7px 14px}
+button[aria-pressed=true]{background:#f4c06c;color:#172e29;border-color:#f4c06c}
+input{flex:1;min-width:128px;accent-color:#176b54}
+input:focus-visible,button:focus-visible{outline:3px solid #28ad91;outline-offset:3px}
+#station{font-size:23px;color:#006a58;font-weight:700;min-width:70px;text-align:right}
+.read{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:22px 0}
+.read div{background:#eef2eb;border-radius:10px;padding:14px 10px}
+.read b{font-size:23px;display:block}.read span{font-size:13px}
+.rule{border-top:1px solid #d8e2d9;padding-top:12px}strong{color:#203c36}
+footer{margin-top:20px;max-width:1100px}footer p{margin-top:6px}
+</style>
+<main>
+<header><div><small>Тавда &nbsp; / &nbsp; ГПКиО &nbsp; / &nbsp; Q17</small><h1>Как меняется опора колеса</h1></div>
+<div class="tag">Опыт на модели · глубина на месте неизвестна</div></header>
+<p>Участок от 42 до 78 м вдоль двух грунтовых полос. В середине сохраняется трава.</p>
+<div class="grid">
+<section class="scene">
+<div class="row"><h2><span id="window"></span></h2><div>
+<button id="plain" aria-pressed="false">Исходная</button>
+<button id="test" aria-pressed="true">Проба · <span id="amount"></span></button></div></div>
+<canvas id="terrain" tabindex="0" aria-label="Объёмная схема дорожки. Стрелками влево и вправо можно её повернуть"></canvas>
+<div class="row"><p>Потяните мышью для поворота.<br>Жёлтая линия отмечает выбранное сечение.</p><button id="zoom" aria-pressed="true">Весь участок</button><button id="ex" aria-pressed="true">Глубина × 8</button></div>
+</section>
+<section>
+<div class="row"><h2>Поперечный профиль</h2><output id="station" for="where"></output></div>
+<label class="row">42 м<input aria-label="Место сечения, метры" id="where" type="range" min="42" max="78" step="1" value="60">78 м</label>
+<canvas id="cut" aria-label="Исходная поверхность показана пунктиром. Сплошная линия показывает границу сетки с выбранной глубиной"></canvas>
+<p>Пунктир показывает исходный профиль. Вертикальные деления в миллиметрах отсчитываются от травы в центре.</p>
+<div class="read" aria-live="polite"><div><span>Первая полоса</span><b id="left"></b></div><div><span>Трава</span><b id="middle"></b></div><div><span>Вторая полоса</span><b id="right"></b></div></div>
+<p class="rule"><strong>Насколько опускается ось</strong><br>Для каждой полосы рассчитана опора отдельного жёсткого диска радиусом 30 см вдоль дорожки. Подвеска, скорость и деформация шин в расчёт не входят.</p></section>
+</div>
+<footer>
+<p><strong>Что подтверждено.</strong> На снимке сверху различимы края полос. В карте проверены 123 поперечных сечения. Обе полосы и трава между ними непрерывны в 101 сечении. Шаг сечений вдоль оси 1 м.</p>
+<p><strong>Как устроен опыт.</strong> Глубина задана для проверки. На первых и последних 6 м она плавно сходит к нулю. У сетки и опоры одни и те же вершины. Исходная карта осталась без этих углублений. Чтобы перенести профиль в игру, нужны замеры поперёк обеих полос.</p>
+</footer></main>
+<script>
+"use strict";
+const a=@@MESH@@, probe=@@PROBE@@;
+const el=id=>document.getElementById(id), fmt=v=>v.toLocaleString("ru-RU",{maximumFractionDigits:1}), mm=v=>fmt(Math.abs(v*1000)<.001?0:v*1000)+" мм";
+el("amount").textContent=mm(a.depth_m);
+let active=true, high=true, zoom=true, yaw=0.31;
+const mid=a.xyz[18*a.columns+20], end=a.xyz[36*a.columns+20];
+const theta=Math.atan2(end[2]-mid[2],end[0]-mid[0]);
+function canvas(id){
+ const c=el(id),d=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
+ c.width=Math.round(w*d);c.height=Math.round(h*d);const g=c.getContext("2d");g.scale(d,d);g.lineJoin="round";
+ return {g,w,h};
+}
+function line(g,ps,c,size=1,fill=false){
+ g.beginPath();ps.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));
+ if(fill){g.closePath();g.fillStyle=c;g.fill()}
+ g.strokeStyle=c;g.lineWidth=size;g.stroke();
+}
+function terrain(row){
+ const {g,w,h}=canvas("terrain"), c=Math.cos(theta+yaw),s=Math.sin(theta+yaw);
+ const start=zoom?Math.max(0,Math.min(24,row-6)):0,end=zoom?start+12:36;
+ el("window").textContent=start+42+"–"+(end+42)+" м";
+ const dots=a.xyz.map(([x,y,z],i)=>{
+   x-=mid[0];z-=mid[2];const u=x*c+z*s, v=z*c-x*s;
+   const z1=a.base_y[i]-mid[1]+(active?y-a.base_y[i]:0)*(high?8:1);
+   return [u, .74*v-.673*z1, .673*v+.74*z1];
+ });
+ const span=k=>{const r=dots.slice(start*a.columns,(end+1)*a.columns).map(p=>p[k]);return [Math.min(...r),Math.max(...r)]};
+ const [l,r]=span(0),[t,b]=span(1), scale=Math.min((w-76)/(r-l),(h-74)/(b-t));
+ const pts=dots.map(p=>[w/2+scale*(p[0]-(l+r)/2),h/2+scale*(p[1]-(t+b)/2)]);
+ const tris=a.bands.map((band,i)=>{
+  const ids=a.indices.slice(3*i,3*i+3);
+  if(ids[0]<start*a.columns||ids[0]>=end*a.columns)return null;
+  const delta=active?ids.reduce((q,j)=>q+a.base_y[j]-a.xyz[j][1],0)/(3*Math.max(1e-8,a.depth_m)):0;
+  const color=band===1?"#709c6f":"hsl(33 37% "+(70-31*delta)+"%)";
+  return [ids.reduce((q,j)=>q+dots[j][2],0),ids.map(j=>pts[j]),color]
+ });
+ tris.filter(Boolean).sort((a,b)=>a[0]-b[0]).forEach(([,ps,col])=>line(g,ps,col,1,true));
+ for(const i of a.edge_columns)line(g,a.stations_m.slice(start,end+1).map((_,k)=>pts[(k+start)*a.columns+i]),"#eedeb58a",1);
+ for(let i=start;i<=end;i++){
+   const p=pts.slice(i*a.columns,(i+1)*a.columns);
+   if(i%2===0)line(g,p,"#17393242",.8);
+   if(i===row){line(g,p,"#122721",5);line(g,p,"#ffcb68",3)}
+ }
+ g.fillStyle="#e9eee3";g.font="bold 14px Segoe UI";g.textAlign="center";
+ for(const i of [start,end]){
+  const [x,y]=pts[i*a.columns+20];g.fillText(a.stations_m[i]+" м",x,y+(y<h/2?-15:25));
+ }
+}
+function section(row){
+ const {g,w,h}=canvas("cut"), off=row*a.columns;
+ const ps=a.xyz.slice(off,off+a.columns), base=a.base_y.slice(off,off+a.columns);
+ const x=ps.map(p=>Math.hypot(p[0]-ps[0][0],p[2]-ps[0][2]));
+ const X=i=>42+x[i]/x.at(-1)*(w-60), Y=v=>h*.4-(v-base[20])*1000*factor;
+ const extent=Math.max(60,...ps.map((p,i)=>Math.max(Math.abs(p[1]-base[20]),Math.abs(base[i]-base[20]))*1000));
+ const factor=(h*.35)/extent;
+ g.font="12px Segoe UI";g.textAlign="right";g.fillStyle="#597066";
+ for(let z=-Math.floor(extent/20)*20;z<=extent;z+=20){
+  const y=Y(base[20]+z/1000);line(g,[[41,y],[w-12,y]],"#dee5dd");g.fillText(z,34,y+4)
+ }
+ const y=i=>Y(active?ps[i][1]:base[i]);
+ a.edge_columns.slice(0,-1).forEach((lo,k)=>{
+  const hi=a.edge_columns[k+1],col=k===1?"#3f8056":"#98612e";
+  const q=Array.from({length:hi-lo+1},(_,j)=>[X(lo+j),y(lo+j)]);
+  line(g,[[X(lo),h-26],...q,[X(hi),h-26]],col+"24",.2,true);line(g,q,col,3)
+  g.fillStyle=col;g.textAlign="center";g.fillText(fmt(x[hi]-x[lo])+" м",(X(lo)+X(hi))/2,h-7);
+ });
+ g.setLineDash([5,4]);line(g,base.map((v,i)=>[X(i),Y(v)]),"#203f40",1.5);g.setLineDash([]);
+ a.centre_columns.forEach(i=>{g.beginPath();g.arc(X(i),y(i),4,0,Math.PI*2);g.fillStyle="#1c3933";g.fill()});
+}
+function show(){
+ const st=Number(el("where").value), row=st-a.stations_m[0];
+ el("station").value=st+" м";
+ ["west_outer","between","west_inner"].forEach((k,i)=>{
+  const p=probe.profiles[k][row];el(["left","middle","right"][i]).textContent=mm(active?p[7]:0)
+ });
+ el("plain").setAttribute("aria-pressed",!active);el("test").setAttribute("aria-pressed",active);
+ el("ex").setAttribute("aria-pressed",high);el("ex").textContent="Глубина × "+(high?8:1);
+ el("zoom").setAttribute("aria-pressed",zoom);el("zoom").textContent=zoom?"Весь участок":"Ближе";
+ terrain(row);section(row)
+}
+el("where").oninput=show;el("plain").onclick=()=>{active=false;show()};el("test").onclick=()=>{active=true;show()};
+el("zoom").onclick=()=>{zoom=!zoom;show()};el("ex").onclick=()=>{high=!high;show()};const c=el("terrain");let start;
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);start=[e.clientX,yaw]};
+c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId)){yaw=start[1]+(e.clientX-start[0])*.008;show()}};
+c.onkeydown=e=>{if(["ArrowLeft","ArrowRight"].includes(e.key)){yaw+=e.key==="ArrowRight"?.1:-.1;show();e.preventDefault()}};
+window.onresize=show;show()
+</script></html>
