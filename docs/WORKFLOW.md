@@ -4,6 +4,8 @@
 
 ## From request to patch
 
+Check [write scope](AGENT_TASKS.md#write-scope) first. On a worker branch, keep records in the assigned cell and run regenerating checks in a separate copy. The cell status is the worker's Atlas update. Shared builds and updates below belong to the integrator.
+
 1. Record the commit and the cell ID and bounds from [cells.csv](../map/cells.csv). Identify neighbors, the owner’s request and acceptance criteria. Distinguish scene observations, objects created on Play, files on disk and report claims. Save comparable views before editing.
 2. Create a cell record in `docs/Qxx`. For a new cell, reuse the [Q01](Q01/REVIEW.md) table structure with fresh observations. For each of nine 100 m sectors, record overhead and eye-level views, elevations and gaps. Check edges, private yards, vacant lots and shortcuts separately.
 3. Fix startup, scale and alignment first. Then address terrain and roads, major structures and entrances, fences and trees. Refine small objects and textures after validating the basics. For each edit record sector, ID, observation, link, date, accuracy, conclusion, code change and test result.

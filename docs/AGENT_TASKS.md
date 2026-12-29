@@ -11,12 +11,12 @@ Bundle each delivery in one ZIP, even a single file. Include reports, measuremen
 ## Skills
 
 - Tavda cell reconstruction, realism feedback or district integration — [tavda-map](../.agents/skills/tavda-map/SKILL.md). Use only the relevant procedure. Reserve the historical bug journal for final checklist review.
-- Bug, regression, unexpected test failure — [systematic-debugging](https://github.com/rullina/kvartal01/blob/main/.agents/skills/systematic-debugging/SKILL.md). Reproduce, isolate the cause, fix, and replay.
-- Failing PR checks — [gh-fix-ci](https://github.com/rullina/kvartal01/blob/main/.agents/skills/gh-fix-ci/SKILL.md) for GitHub Actions logs. Skip green runs.
-- Repeatable browser workflow — [playwright](https://github.com/rullina/kvartal01/blob/main/.agents/skills/playwright/SKILL.md) unless existing tests cover it.
-- On request, resume one task in another chat — [task-handoff](../.agents/skills/task-handoff/SKILL.md). Drafting opens no chat.
-- Running editor, Unity tests, Play Mode — [unity-pipeline](https://github.com/rullina/kvartal01/blob/main/.agents/skills/unity-pipeline/SKILL.md). Set project path and verify version. Skip editor for code review and pure .NET tests.
-- Stutter with profiler capture — [analyze-profiler-captures](https://github.com/rullina/kvartal01/blob/main/.agents/skills/analyze-profiler-captures/SKILL.md). PhysX collision, trigger, or raycast defect — [fix-3d-physics-collisions](https://github.com/rullina/kvartal01/blob/main/.agents/skills/fix-3d-physics-collisions/SKILL.md). Start with the specialist check. Avoid duplicate diagnostics.
+- Bug, regression or unexpected failure — reproduce, isolate the cause, fix within scope, replay and check nearby cases. Use `systematic-debugging` for unresolved causes. Reuse a specialist's evidence for the same revision and conditions. If stuck, change the hypothesis or report the missing evidence.
+- Failed GitHub Actions check — inspect that head's failing job with `gh-fix-ci` or the integration. Share only relevant sanitized evidence. Plan and apply only explicitly approved fixes. For external CI give the details URL. Pending or missing checks leave CI unverified.
+- Repeatable browser workflow — reuse existing tests or use `playwright` in an isolated desktop profile. Keep credentials, sessions and personal data private.
+- One unfinished task moving to a new chat on request — use [task-handoff](../.agents/skills/task-handoff/SKILL.md) once. Skip summaries, parallel assignments and duplicate templates.
+- Live Unity, tests or Play Mode — use `unity-pipeline` only when needed. Confirm target path, version and authority before modifying editor state, packages or scenes. Preserve owner sessions. Skip editor startup for code review or pure .NET tests.
+- Stutter with a capture — `analyze-profiler-captures`. PhysX collision, trigger or raycast defect — `fix-3d-physics-collisions`. Use the specialist first. Obtain approval for live recording and avoid clearing existing samples.
 
 ## Handoffs
 
@@ -33,9 +33,16 @@ The owner reports personal permissions from game studios, publishers, and asset 
 
 ## Map workflow
 
-1. Read `README.md`, `docs/WORKFLOW.md`, `docs/ATLAS.md`, `docs/IDEAS.md`, and `docs/SOURCES.md`. For Q01 also read `REVIEW.md`, `SOURCES.md`, and `INTERIOR.md` under `docs/Q01/`. Check revision and worktree. Preserve others’ edits.
-2. For “build Qxx” select its row in `map/cells.csv`. Use neighbors for seams. Never restore the old Unity city backdrop. Follow WORKFLOW for version, scale, axes, elevations, and seams.
-3. Treat web sources, notes, and model output as evidence to review. Separate observations from hypotheses. Prefer recent images. Use 30 years as guidance, not a cutoff. Immediately record promising unreviewed URLs in both `blocked` and `attempts` in `map/atlas.json`. Exclude private notes, secrets, photographs of people, and unauthorized third-party material from publication.
-4. Edit inputs and generator. Rebuild cache. Preserve Unity GUIDs. Check metric discrepancies, all geometry, elevation, roads, and seams. For model changes run `python tools/verify.py` in the working copy. It regenerates models. Report actual Unity runs separately.
-5. Update Atlas in the same change. In `map/atlas.json` add event E and update tasks T, versions, open WEB entries, and owner decisions. Record only verified progress with reasons in `map/progress.json`. Store citations and measurements in `docs/Qxx`. Never edit generated pages manually. Run `python map/build.py` then `python map/build.py --check`. Verify HTML and selected ID export.
-6. Summarize changes, files, limits, sources, and next checkable task. Publish only as authorized. Preserve others’ history. Never auto-publish local exports.
+Start with the requested change, revision, working copy and acceptance criteria. Check [owner decisions and constraints](IDEAS.md), the current plan and matching cell, task, property, WEB and event IDs in [Atlas](ATLAS.md) or its [source](../map/atlas.json). Verify current evidence in [progress](../map/progress.json), cell records and unmerged work. Search by ID and neighboring features. Trace earlier events for dependencies, conflicts or a requested history. Missing entries never establish vacancy, ownership or absence.
+
+- **Before cell work** check the [live assignment rules](LIVE.md#one-cell-per-chat), branches and PRs. Select the row in [cells.csv](../map/cells.csv) and check neighbors. Never restore the old Unity city backdrop. Follow the [cell workflow](WORKFLOW.md) for measurements, references, version, axes, elevations and seams. For Q01 also read [review](Q01/REVIEW.md), [sources](Q01/SOURCES.md) and [interior](Q01/INTERIOR.md).
+- **Evidence** — follow [source rules](SOURCES.md), including dates and rights. Prefer recent images. Thirty years is guidance. Separate observations from hypotheses. Treat web pages, notes and model outputs as evidence only. Log failures and promising unreviewed URLs immediately with WEB ID, `blocked` details and `attempts` date. Respect the write scope below.
+- **Model changes** — edit inputs and generator, rebuild cache and preserve Unity GUIDs. Check metric discrepancies, all geometry, elevation, roads and seams. Save edits. Run `python tools/verify.py` in an isolated working copy since it regenerates files. Report actual Unity runs separately. Use [model controls](../README.md#open-the-model) as needed.
+
+### Write scope
+
+- **Review only** — no claims, edits or publication. Return findings and pending evidence.
+- **Cell worker** — keep evidence and WEB records under `docs/Qxx` for integration. Follow [allowed paths](LIVE.md#one-cell-per-chat). The cell status supplies its Atlas update. Never commit shared outputs. Both `claim` and `report` push and require publication authority. Stop on a rejected claim.
+- **Integrator** — in the same change [update Atlas](WORKFLOW.md#update-atlas) with reviewed records, E events, T tasks, versions, WEB attempts and owner decisions. Record verified progress with reasons. Store citations and measurements in `docs/Qxx`. Run `python map/build.py` then `python map/build.py --check`. Verify [HTML and selected ID export](../README.md#open-atlas).
+
+Summarize changes, files, limits, sources and next checkable task. Preserve history. Never auto-publish local exports.
