@@ -97,7 +97,8 @@ namespace Tavda3D
                         if ((tick & 127) == 0) yield return null;
                     }
                     Debug.Log(FormattableString.Invariant(
-                        $"[Drive] route={trial} z={Local.z:F3} v={car.Speed:F3} load={car.FrontLoad:F0} maxDrop={maxDrop:F4} contact={touched} at={contactZ:F3} stuck={car.Stuck}"));
+                        $"[Drive] route={trial} z={Local.z:F3} v={car.Speed:F3} load={car.FrontLoad:F0} maxDrop={maxDrop:F4} peakRise={car.PeakRise:F4} contact={touched} at={contactZ:F3} stuck={car.Stuck}"));
+                    if (car.PeakRise > .09f) failures.Add("Wheel clearance " + trial);
                     if (trial == 2)
                     {
                         if (!touched || !car.Stuck || car.TravelWhileHeld > .08f || Math.Abs(Local.z + 1.275f) > .85f)
@@ -142,7 +143,7 @@ namespace Tavda3D
             Leave();
             if (!flight.enabled || !world.enabled || !rooms.enabled || view.transform.position != oldEye ||
                 view.transform.rotation != oldLook || view.fieldOfView != oldFov ||
-                world.Studies.Enabled != wasStudy || car.gameObject.activeSelf || surface.Floor.enabled &&
+                world.Studies.Enabled != wasStudy || car.gameObject.activeSelf ||
                 surface.Floor.gameObject.activeSelf) failures.Add("Restore");
             if (failures.Count > 0) throw new InvalidOperationException(string.Join(" / ",failures));
         }

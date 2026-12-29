@@ -28,11 +28,28 @@ namespace Tavda3D
         float oldFov;
         double accumulator;
         int route, pose, entered, study;
-        bool verifying, wasStudy;
+        bool verifying, wasStudy, waitForRelease, returning;
+        static bool otherReview;
         Vector3 Local => Quaternion.Inverse(Heading) * (car.Body.position - Centre);
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        static void CheckModes()
+        {
+            var args = Environment.GetCommandLineArgs();
+            bool Has(string flag) => Array.IndexOf(args, flag) >= 0;
+            otherReview = Has("-verifyTavda") || Has("-perfTavda") || Has("-checkEast") || Has("-checkKirova");
+            // The comparison branches skip Open entirely.
+            if (otherReview && Has("-verifyTraction")) Application.Quit(23);
+        }
 
         internal static void Open(TavdaWorldBootstrap city, bool check)
         {
+            if (otherReview) return;
+            // Let the room and camera handle their own transitions in either Update order.
+            if (!check && Input.GetKeyDown(KeyCode.F7) && (!Application.isFocused ||
+                Input.GetKeyDown(KeyCode.F) || Input.GetKeyDown(KeyCode.F6) || Input.GetKeyDown(KeyCode.Escape) ||
+                Input.GetKeyDown(KeyCode.M) || Input.GetKeyDown(KeyCode.Tab) || Input.GetKeyDown(KeyCode.P) ||
+                Input.GetKeyDown(KeyCode.I) || Input.GetKeyDown(KeyCode.G))) return;
             var camera = Camera.main;
             var controller = camera ? camera.GetComponent<TavdaFreeCameraController>() : null;
             var interiors = city.GetComponent<TavdaInteriors>();
@@ -79,6 +96,7 @@ namespace Tavda3D
             if (world.Detailed && !wasStudy) world.SetStudy(true, study);
             world.enabled = rooms.enabled = flight.enabled = false;
             entered = Time.frameCount;
+            waitForRelease = !Application.isFocused;
             pose = 0;
             enabled = true;
             Restart(2);
@@ -93,8 +111,31 @@ namespace Tavda3D
             if (wasStudy != world.Studies.Enabled) world.SetStudy(wasStudy,study);
             view.transform.SetPositionAndRotation(oldEye,oldLook);
             view.fieldOfView = oldFov;
+            returning = true;
+            if (verifying) ResumeCity();
+        }
+
+        static bool Moving() => Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S) ||
+            Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D);
+
+        void LateUpdate()
+        {
+            // The city must not inherit the exit edge or a held driving key.
+            if (returning && Application.isFocused && !Moving()) ResumeCity();
+        }
+
+        void ResumeCity()
+        {
+            returning = false;
             enabled = false;
             world.enabled = rooms.enabled = flight.enabled = true;
+        }
+
+        void OnApplicationFocus(bool focused)
+        {
+            if (focused) return;
+            accumulator = 0;
+            waitForRelease = true;
         }
 
         void OnDestroy()
@@ -107,7 +148,7 @@ namespace Tavda3D
         {
             route = trial;
             surface.Set(Math.Min(route, 2));
-            float side = route == 3 ? 1.68f : TavdaDriveSurface.Track;
+            float side = route == 3 ? 1.85f : TavdaDriveSurface.Track;
             car.Place(Centre + Heading * new Vector3(side,.025f,-7),Heading);
             Physics.SyncTransforms();
             for (int j = 0; j < 80; ++j) car.Advance(physics,0,0,true);
@@ -116,9 +157,14 @@ namespace Tavda3D
 
         void Update()
         {
-            if (verifying || Time.frameCount == entered) return;
+            if (verifying || returning || Time.frameCount == entered) return;
+            if (!Application.isFocused) { OnApplicationFocus(false); return; }
             if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.F7)) { Leave(); return; }
-            if (!Application.isFocused) { accumulator = 0; return; }
+            if (waitForRelease)
+            {
+                waitForRelease = Moving() || Input.GetKey(KeyCode.Space);
+                return;
+            }
             if (Input.GetKeyDown(KeyCode.C)) pose = (pose + 1) % 4;
             if (Input.GetKeyDown(KeyCode.R)) Restart(route);
             for (int i = 0; i < Names.Length; i++)
@@ -173,7 +219,7 @@ namespace Tavda3D
         GUIStyle label;
         void OnGUI()
         {
-            if (Event.current.type != EventType.Repaint) return;
+            if (returning || Event.current.type != EventType.Repaint) return;
             label ??= new GUIStyle(GUI.skin.label) { padding = new RectOffset(0,0,0,0) };
             float scale = Mathf.Clamp(Screen.width / 1500f,.68f,1.5f);
             var previous = GUI.matrix;

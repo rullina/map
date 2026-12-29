@@ -16,6 +16,7 @@ namespace Tavda3D
         internal float FrontLoad { get; private set; }
         internal float SpinSlip { get; private set; }
         internal float AxleDrop { get; private set; }
+        internal float PeakRise { get; private set; }
         internal float Speed => Body.linearVelocity.magnitude;
         internal bool Supported { get; private set; }
         internal bool Stuck => held >= 300;
@@ -32,11 +33,13 @@ namespace Tavda3D
         {
             // The finite tyre bridges a narrow crack. A single point at the
             // hub would send the wheel through the near face of a sharp lip.
-            var arc = new Vector2[25];
-            for (int i = 0; i < arc.Length; ++i)
+            var arc = new Vector2[29];
+            int i = 0;
+            for (int deg = -72; deg <= 72; deg += 3)
             {
-                float angle = (i - 12) * (Mathf.PI / 30);
-                arc[i] = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle)) * Radius;
+                if (Mathf.Abs(deg) > 9 && deg % 6 != 0) continue;
+                float angle = deg * Mathf.Deg2Rad;
+                arc[i++] = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle)) * Radius;
             }
             return arc;
         }
@@ -68,7 +71,7 @@ namespace Tavda3D
             Body.linearVelocity = Body.angularVelocity = Vector3.zero;
             held = 0;
             contactStart = position;
-            steering = SpinSlip = FrontLoad = AxleDrop = 0;
+            steering = SpinSlip = FrontLoad = AxleDrop = PeakRise = 0;
             Supported = false;
             for (int i = 0; i < wheels.Length; ++i)
             {
@@ -110,6 +113,7 @@ namespace Tavda3D
                 contact = hit.point;
                 normal = (up * p.y - facing * p.x) / Radius;
             }
+            PeakRise = Mathf.Max(PeakRise, -drop);
             float drive = 0, rolling = 0;
             if (driven && !brake)
             {

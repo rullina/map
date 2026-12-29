@@ -1,6 +1,8 @@
 """Illustrative old cuts on the ГПКиО frontage. Local metres, Y up, Z south."""
 import numpy as np
 
+from cut_tint import cut_rgb
+
 
 # Authored variations, not surveyed scars. Head bearing (+X towards +Z), tilt,
 # then (drop in tip radii, preferred bearing, elevation, reach, cut radius).
@@ -61,10 +63,7 @@ def _cut(axis, across, center, width, depth, tilt, phase, bark, layout, n, bias=
     v['pos'][:-2] = rings.reshape(-1, 3)
     v['pos'][-2] = center + depth[0]*axis
     v['pos'][-1] = center + (depth[4] - .05*width[2])*axis + bias*width[2]*across
-    light = 1 + .085*ridge - .035*y
-    rgb = np.array([.85*bark, bark, 1.12*bark, .83*bark, [139, 119, 96]])
-    v['color'][:-2, :3] = np.clip(rgb[:, None] * light[:, None], 0, 255).reshape(-1, 3)
-    v['color'][-2:, :3] = [bark, [86, 71, 57]]
+    v['color'][:, :3] = cut_rgb(bark, t, ridge, phase)
     v['color'][:, 3] = 255
     i = np.arange(4*n)
     j = i - i % n + (i + 1) % n

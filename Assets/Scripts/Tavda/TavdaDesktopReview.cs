@@ -454,7 +454,7 @@ namespace Tavda3D
             Check(!f.FollowingGround && c.transform.position.y == 223f, "Park overview");
             Photo("ParkOverview");
             var park = w.ActiveGroup.Find("Q16/Park vegetation/Park-trees");
-            Check(park && !park.GetComponent<Collider>() && park.GetComponent<MeshRenderer>().sharedMaterials.Length==3,
+            Check(park && !park.GetComponent<Collider>() && park.GetComponent<MeshRenderer>().sharedMaterials.Length==4,
                   "Park render-only tree study");
             var hardware = w.ActiveGroup.Find("Q16/Park-entrance");
             Check(hardware && !hardware.GetComponent<Collider>() &&

@@ -12,7 +12,7 @@
   14.328103065490723,
   43.948814392089844
  ],
- "sha256": "c74860f8f833642049b0cb9bcac0d57ad44ae27307cc0e8b7bcdd2b9caa65841",
+ "sha256": "37cfd163f944d7de1cb12f4989d063c31ae2f86e3881433bd52544823c05b222",
  "opposed": 0,
  "origin": [
   -620.0,
@@ -29,7 +29,7 @@
    "cutoff": 0,
    "name": "Park bark",
    "rough": 0.9,
-   "indices": 32904
+   "indices": 15672
   },
   {
    "normal": "",
@@ -52,6 +52,17 @@
    "name": "Park sprays",
    "rough": 0.76,
    "indices": 558144
+  },
+  {
+   "normal": "012e92e343d33d9205a95b30.bytes",
+   "albedo": "63958ecbd7ba31f2900a0ac3.bytes",
+   "metallic": 0,
+   "both": false,
+   "leaf": false,
+   "cutoff": 0,
+   "name": "Park frontage",
+   "rough": 0.9,
+   "indices": 17232
   }
  ]
 }

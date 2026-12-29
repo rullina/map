@@ -10,6 +10,7 @@ import shapely as geo
 import ground as g
 from District15.probe import load_part
 from park_tufts import SINK
+from root_grass import ROOT_TINT, soften
 
 
 def _turf(tile):
@@ -68,6 +69,7 @@ def _patch(lobe, origin):
     h = rng.uniform(.036, .083, (n, 1)) * rng.uniform(.58, 1., (n, 4))
     direction = ray*rng.uniform(.14, .49, (n, 4, 1)) + .12*np.array([np.cos(wind), np.sin(wind)])
     tips = base + direction*h[..., None]
+    width, h = soften(width, h)
     blades = np.stack((base-width, base+width, tips), axis=2)
     floor = np.array([g.height(x, z, tile) for x, z in blades.reshape(-1, 2)]).reshape(n, 4, 3)
     floor[:, :, :2] -= SINK
@@ -128,7 +130,7 @@ def root_fringe(roots, origin, layout):
     a, b, c = np.moveaxis(v['pos'].astype(float), 2, 0)
     normal = np.cross(b-a, c-a)
     v['normal'] = (normal/np.linalg.norm(normal, axis=-1, keepdims=True))[:, :, None]
-    v['color'][..., :3] = np.concatenate(colours)[:, :, None]*np.array([.51, .51, 1])[:, None]
+    v['color'][..., :3] = np.concatenate(colours)[:, :, None]*ROOT_TINT
     v['color'][..., 3] = 255
     back = v[:, :, ::-1].copy()
     back['normal'] *= -1

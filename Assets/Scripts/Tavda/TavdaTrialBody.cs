@@ -6,6 +6,8 @@ namespace Tavda3D
     // Visual only. Metres, ground datum at mid-wheelbase, nose along local +Z.
     internal static class TavdaTrialBody
     {
+        // Each call appends a child. The caller owns its mesh, material, base map
+        // and one mask (bound twice). Release those when retiring the trial.
         internal static void Build(Transform parent, Shader shader)
         {
             if (!parent || !shader) throw new System.ArgumentNullException(!parent ? nameof(parent) : nameof(shader));
@@ -13,7 +15,17 @@ namespace Tavda3D
             body.Shell();
             body.Doors();
             body.Fascias();
-            body.Fit(parent, shader);
+            var created = new List<Object>(5);
+            try
+            {
+                body.Fit(parent, shader, created);
+            }
+            catch
+            {
+                // Only release allocations made by this failed runtime build.
+                for (int i = created.Count - 1; i >= 0; --i) Object.Destroy(created[i]);
+                throw;
+            }
         }
 
         // Columns of a private, opaque Lit palette. Height within a column grades
@@ -24,7 +36,7 @@ namespace Tavda3D
             Lamp, Amber, Ruby, Red, Mirror, Dust, Chip
         }
 
-        static Material Livery(Shader shader)
+        static Material Livery(Shader shader, List<Object> created)
         {
             const int rows = 16;
             int count = (int)Finish.Chip + 1;
@@ -38,7 +50,8 @@ namespace Tavda3D
                     int pixel = y * count + (int)id;
                     float t = y / (rows - 1f);
                     albedo[pixel] = Color32.Lerp(Rgb(bottom), Rgb(top), t);
-                    mask[pixel] = new Color32(metal, 255, 0, gloss);
+                    byte ao = id == Finish.Well ? (byte)92 : id == Finish.Seal ? (byte)182 : (byte)255;
+                    mask[pixel] = new Color32(metal, ao, 0, gloss);
                 }
             }
             Band(Finish.Paint,  0x556161, 0x397481,  86, 177);
@@ -66,14 +79,23 @@ namespace Tavda3D
                     wrapMode = TextureWrapMode.Clamp,
                     filterMode = FilterMode.Bilinear
                 };
+                created.Add(map);
                 map.SetPixels32(pixels);
                 map.Apply(false, true);
                 return map;
             }
             var mat = new Material(shader) { name = "Saloon enamel" };
+            created.Add(mat);
             mat.SetTexture("_BaseMap", Map(albedo, false));
-            mat.SetTexture("_MetallicGlossMap", Map(mask, true));
-            mat.SetFloat("_Metallic", .18f);
+            // Match the Lit variant retained by Map's KirovaLit. Use the shader's
+            // flat default normal and pack ambient occlusion in the green channel.
+            var finish = Map(mask, true);
+            mat.SetTexture("_MetallicGlossMap", finish);
+            mat.SetTexture("_OcclusionMap", finish);
+            mat.SetFloat("_Surface", 0);
+            mat.SetFloat("_BumpScale", 0);
+            mat.EnableKeyword("_NORMALMAP");
+            mat.EnableKeyword("_OCCLUSIONMAP");
             mat.SetFloat("_Smoothness", .93f);
             mat.EnableKeyword("_METALLICSPECGLOSSMAP");
             return mat;
@@ -84,6 +106,7 @@ namespace Tavda3D
             const float Axle = 1.275f, End = 1.92f;
             const float Front = .972f, Rear = -1.489f;
             readonly List<Vector3> points = new List<Vector3>();
+            readonly List<Vector3> normals = new List<Vector3>();
             readonly List<Vector2> uv = new List<Vector2>();
             readonly List<int> indices = new List<int>();
             // Share normals along each surface, split at creases and changes of finish.
@@ -97,6 +120,7 @@ namespace Tavda3D
                 index = points.Count;
                 lookup.Add(key, index);
                 points.Add(p);
+                normals.Add(Vector3.zero);
                 float h = Mathf.InverseLerp(.20f, .56f, p.y);
                 if (finish == Finish.Side || finish == Finish.Smoke || finish == Finish.Screen)
                     h = Mathf.InverseLerp(.91f, 1.37f, p.y);
@@ -125,6 +149,14 @@ namespace Tavda3D
                 {
                     int i = Vertex(p, f, crease), j = Vertex(q, f, crease);
                     int k = Vertex(r, f, crease), l = Vertex(s, f, crease);
+                    // A narrow pillar must not change the highlight on the wing below it.
+                    // Give each incident panel one vote, independent of area and diagonal.
+                    Vector3 n = Vector3.Cross(r - p, s - q);
+                    n *= 1f / Mathf.Sqrt(n.sqrMagnitude);
+                    normals[i] += n;
+                    if (j != i) normals[j] += n;
+                    if (k != j) normals[k] += n;
+                    if (l != k && l != i) normals[l] += n;
                     Tri(i, j, k);
                     Tri(i, k, l);
                 }
@@ -132,18 +164,31 @@ namespace Tavda3D
                 Add(Reflect(a), Reflect(d), Reflect(c), Reflect(b));
             }
 
-            internal void Fit(Transform parent, Shader shader)
+            internal void Fit(Transform parent, Shader shader, List<Object> created)
             {
                 var mesh = new Mesh { name = "Saloon shell" };
+                created.Add(mesh);
                 mesh.SetVertices(points);
                 mesh.SetUVs(0, uv);
                 mesh.SetTriangles(indices, 0);
-                mesh.RecalculateNormals();
+                // Palette UVs are constant across some faces. Supply a basis there too.
+                var tangents = new Vector4[normals.Count];
+                for (int i = 0; i < normals.Count; ++i)
+                {
+                    var n = normals[i].normalized;
+                    normals[i] = n;
+                    var axis = Mathf.Abs(n.y) < .95f ? Vector3.up : Vector3.forward;
+                    var t = Vector3.Cross(axis, n).normalized;
+                    tangents[i] = new Vector4(t.x, t.y, t.z, 1);
+                }
+                mesh.SetNormals(normals);
+                mesh.tangents = tangents;
                 mesh.RecalculateBounds();
                 var node = new GameObject("Trial saloon") { layer = parent.gameObject.layer };
+                created.Add(node);
                 node.transform.SetParent(parent, false);
                 node.AddComponent<MeshFilter>().sharedMesh = mesh;
-                node.AddComponent<MeshRenderer>().sharedMaterial = Livery(shader);
+                node.AddComponent<MeshRenderer>().sharedMaterial = Livery(shader, created);
             }
 
             static float Sqr(float x) => x * x;
@@ -225,7 +270,7 @@ namespace Tavda3D
                         float t = i * Mathf.PI / 12;
                         float dz = Mathf.Sin(t), dy = Mathf.Cos(t);
                         float z = Mathf.Round((centre + .428f * dz) * 1000) / 1000f;
-                        rings.Add(Ring(centre + .391f * dz, .323f + .391f * dy, z, .323f + .428f * dy, 1));
+                        rings.Add(Ring(centre + .391f * dz, .323f + .421f * dy, z, .323f + .428f * dy, 1));
                     }
                     for (int i = -6; i <= 6; ++i)
                     {
@@ -267,7 +312,7 @@ namespace Tavda3D
             }
 
             // The same transverse samples close the boot, bonnet, roof and windscreens.
-            static readonly float[] Span = { 0, .24f, .47f, .66f, .78f, .86f, .91f, .94f, .978f, 1 };
+            static readonly float[] Span = { 0, .24f, .47f, .650f, .662f, .78f, .86f, .91f, .923f, .978f, 1 };
             static readonly float[] Rise = { 0, .023f, .052f, .086f, .28f, .55f, .76f, .856f, .907f, .96f, 1 };
 
             static Vector3 Rail(float z)
@@ -281,21 +326,29 @@ namespace Tavda3D
             static Vector3 Top(float z, float u, bool roof)
             {
                 var p = roof ? Rail(z) : Belt(z);
-                return new Vector3(p.x * u, p.y + (roof ? .042f : .034f) * (1 - u * u), p.z);
+                float crown = (roof ? .042f : .034f) * (1 - u * u);
+                if (!roof && z > 0) crown += .009f * Mathf.Clamp01((z - Front) * 4) *
+                    Mathf.Clamp01(1 - 7 * Mathf.Abs(u - .78f));
+                return new Vector3(p.x * u, p.y + crown, p.z);
             }
+
+            // Narrow shut lines meet the boot seam and outer edge of the bonnet.
+            static Finish DeckFinish(float z, int i) =>
+                i == (z < 0 ? 4 : 8) ? Finish.Seal : Finish.Paint;
 
             void Deck(float a, float b, bool roof)
             {
                 for (int i = 1; i < Span.Length; ++i)
                 {
                     float u = Span[i - 1], v = Span[i];
-                    var f = !roof && i == 8 ? Finish.Skirt : Finish.Paint;
+                    var f = roof ? Finish.Paint : DeckFinish(a, i);
                     Quad(f, Top(a, u, roof), Top(b, u, roof), Top(b, v, roof), Top(a, v, roof), 8);
                 }
             }
 
             static Vector3 Cabin(float z, float t)
             {
+                if (t == 1) return Rail(z); // Share the exact roof edge, including float rounding.
                 var p = Vector3.Lerp(Belt(z), Rail(z), t);
                 p.x += .078f * t * (1 - t);
                 return p;
@@ -338,6 +391,8 @@ namespace Tavda3D
             static Vector3 Pane(int e, float u, float v)
             {
                 float z = e > 0 ? Front : Rear;
+                if (u == 1) return Cabin(z, v);
+                if (v == 1) return Top(z, u, true);
                 var p = Vector3.Lerp(Top(z, u, false), Top(z, u, true), v);
                 float bulge = (1 - v) * v;
                 p.x += .078f * bulge * u;
@@ -353,8 +408,8 @@ namespace Tavda3D
                     float a = Span[i - 1], b = Span[i], v = Rise[j - 1], w = Rise[j];
                     Finish f = e > 0 ? Finish.Screen : Finish.Side;
                     if (j == 9 && e > 0) f = Finish.Side;
-                    if (i == 8 || j <= 2 || j == 10) f = Finish.Seal;
-                    if (i > 8) f = Finish.Paint;
+                    if (i == 9 || j <= 2 || j == 10) f = Finish.Seal;
+                    if (i > 9) f = Finish.Paint;
                     Quad(f, Pane(e, a, v), Pane(e, b, v), Pane(e, b, w), Pane(e, a, w), 10, e < 0);
                 }
             }
@@ -388,7 +443,7 @@ namespace Tavda3D
                         int crease = j < 4 ? j + 1 : j < 7 ? 11 : j < 10 ? 12 : 13;
                         Quad(f, P(b, j), P(b, j + 1), P(a, j + 1), P(a, j), crease, e < 0);
                     }
-                    Quad(Finish.Paint, Top(e * End, a, false), P(a, 14), P(b, 14),
+                    Quad(DeckFinish(e, i), Top(e * End, a, false), P(a, 14), P(b, 14),
                          Top(e * End, b, false), 8, e < 0);
                 }
             }
@@ -471,8 +526,14 @@ namespace Tavda3D
                 }
                 Quad(Finish.Seal, Panel(-.755f, .284f, .003f), Panel(-.755f, .292f, .003f),
                      Panel(.756f, .292f, .003f), Panel(.756f, .284f, .003f));
-                Quad(Finish.Seal, Cabin(-.167f, .04f), Cabin(-.167f, .95f) + new Vector3(.003f, 0, 0),
-                     Cabin(-.157f, .95f) + new Vector3(.003f, 0, 0), Cabin(-.157f, .04f));
+                Vector3 Post(float z, float v) => Cabin(z, v) + new Vector3(.003f, 0, 0);
+                for (int i = 1; i < Rise.Length - 1; ++i)
+                {
+                    float v = Rise[i - 1], w = Rise[i];
+                    Quad(Finish.Seal, Post(-.167f, v), Post(-.167f, w), Post(-.157f, w), Post(-.157f, v));
+                }
+                Quad(Finish.Trim, Post(.545f, .062f), Post(.672f, .386f),
+                     Post(.837f, .155f), Post(.843f, .062f));
                 Moulding(-.813f, -.170f);
                 Moulding(-.154f, .782f);
                 Handle(-.940f);
@@ -512,73 +573,106 @@ namespace Tavda3D
             void Fascia(int e)
             {
                 var ring = EndRing(e);
-                Vector3 P(float u, float h, float depth)
+                // Clip in the (width, row) plane against each triangular facet.
+                // This keeps a lens flush even across the curved bumper corners.
+                var input = new Vector2[10];
+                var output = new Vector2[10];
+                int Clip(int n, float x, float y, float bias)
                 {
-                    int j = Mathf.FloorToInt(h);
-                    var a = Cap(e, ring, u, j);
-                    var b = Cap(e, ring, u, j + 1);
-                    var p = Vector3.Lerp(a, b, h - j);
-                    p.z += e * depth;
-                    return p;
+                    if (n == 0) return 0;
+                    int count = 0;
+                    var a = input[n - 1];
+                    float da = a.x * x + a.y * y + bias;
+                    for (int i = 0; i < n; ++i)
+                    {
+                        var b = input[i];
+                        float db = b.x * x + b.y * y + bias;
+                        if (da * db < 0)
+                            output[count++] = Vector2.Lerp(a, b, da / (da - db));
+                        if (db >= 0) output[count++] = b;
+                        a = b;
+                        da = db;
+                    }
+                    (input, output) = (output, input);
+                    return count;
                 }
 
                 void Band(Finish f, float left, float right, float bottom, float top,
                           float depth, float drift = 0, float rake = 0)
                 {
-                    // Split wide accents at the corner samples so they never cut across the nose.
-                    Vector3 At(float t, bool high)
-                    {
-                        float u = Mathf.Lerp(left, right, t) + (high ? drift : 0);
-                        return P(u, (high ? top : bottom) + t * rake, depth);
-                    }
-                    float last = 0;
+                    float l = left == 0 ? 0 : left + drift, r = right + drift;
                     for (int i = 1; i < Span.Length; ++i)
                     {
-                        float edge = Span[i];
-                        if (edge <= left) continue;
-                        float t = Mathf.InverseLerp(left, right, edge);
-                        Quad(f, At(last, false), At(t, false), At(t, true), At(last, true), 16, e < 0);
-                        if (t >= 1) break;
-                        last = t;
+                        float a = Span[i - 1], b = Span[i];
+                        if (b <= Mathf.Min(left, l) || a >= Mathf.Max(right, r)) continue;
+                        for (int j = Mathf.FloorToInt(bottom); j < top + rake; ++j)
+                        for (int half = 0; half <= 1; ++half)
+                        {
+                            Vector2 Local(float u, float h) => new Vector2((u - a) / (b - a), h - j);
+                            input[0] = Local(left, bottom);
+                            input[1] = Local(right, bottom + rake);
+                            input[2] = Local(r, top + rake);
+                            input[3] = Local(l, top);
+                            int sign = 1 - 2 * half;
+                            int n = Clip(4, sign, 0, half);
+                            n = Clip(n, 0, sign, half);
+                            n = Clip(n, -sign, -sign, sign);
+                            if (n < 3) continue;
+                            var p = Cap(e, ring, half == 0 ? a : b, j + half);
+                            var du = Cap(e, ring, half == 0 ? b : a, j + half) - p;
+                            var dv = Cap(e, ring, half == 0 ? a : b, j + 1 - half) - p;
+                            p.z += e * depth;
+                            Vector3 At(Vector2 t) => p + du * ((t.x - half) * sign) + dv * ((t.y - half) * sign);
+                            var origin = At(input[0]);
+                            for (int k = 2; k < n; ++k)
+                            {
+                                var q = At(input[k - 1]);
+                                var s = At(input[k]);
+                                if (Vector3.Cross(q - origin, s - origin).sqrMagnitude < 1e-15f) continue;
+                                Quad(f, origin, q, s, origin, 16, e < 0);
+                            }
+                        }
                     }
                 }
 
                 if (e > 0)
                 {
                     // Tapered reflectors, clear main beam, amber corner and a narrow lower brow.
-                    Band(Finish.Seal,   .383f, .919f, 10.84f, 12.16f, .004f, .051f, .52f);
-                    Band(Finish.Silver, .404f, .887f, 10.98f, 12.02f, .009f, .055f, .50f);
-                    Band(Finish.Lamp,   .419f, .580f, 11.08f, 12.01f, .013f, .044f, .145f);
-                    Band(Finish.Lamp,   .601f, .795f, 11.22f, 12.18f, .014f, .038f, .185f);
-                    Band(Finish.Amber,  .817f, .899f, 11.38f, 12.33f, .014f, .044f, .144f);
-                    Band(Finish.Lamp,   .444f, .833f, 12.03f, 12.14f, .016f, .004f, .377f);
+                    Band(Finish.Seal,   .383f, .919f, 10.84f, 12.16f, .0014f, .051f, .52f);
+                    Band(Finish.Silver, .404f, .887f, 10.98f, 12.02f, .0031f, .055f, .50f);
+                    Band(Finish.Lamp,   .419f, .580f, 11.08f, 12.01f, .0045f, .044f, .145f);
+                    Band(Finish.Lamp,   .601f, .795f, 11.22f, 12.18f, .0049f, .038f, .185f);
+                    Band(Finish.Amber,  .817f, .899f, 11.38f, 12.33f, .0049f, .044f, .144f);
+                    Band(Finish.Lamp,   .444f, .833f, 12.03f, 12.14f, .0056f, .004f, .377f);
+                    Band(Finish.Silver, .463f, .524f, 11.42f, 11.71f, .0057f, .012f, .045f);
+                    Band(Finish.Silver, .657f, .724f, 11.59f, 11.89f, .0060f, .014f, .057f);
 
-                    Band(Finish.Silver, 0, .306f, 10.86f, 12.15f, .004f, .077f);
-                    Band(Finish.Seal,   0, .287f, 11.02f, 12.00f, .009f, .071f);
+                    Band(Finish.Silver, 0, .306f, 10.86f, 12.15f, .0014f, .077f);
+                    Band(Finish.Seal,   0, .287f, 11.02f, 12.00f, .0031f, .071f);
                     for (int i = 0; i < 3; ++i)
-                        Band(Finish.Trim, 0, .292f + i * .017f, 11.21f + i * .24f, 11.28f + i * .24f, .014f);
-                    Band(Finish.Silver, 0, .323f, 11.466f, 11.509f, .016f);
+                        Band(Finish.Trim, 0, .292f + i * .017f, 11.21f + i * .24f, 11.28f + i * .24f, .0049f);
+                    Band(Finish.Silver, 0, .323f, 11.466f, 11.509f, .0056f);
 
-                    Band(Finish.Seal, 0, .525f, 5.22f, 6.82f, .005f, -.047f);
-                    Band(Finish.Trim, 0, .494f, 6.03f, 6.18f, .009f);
-                    Band(Finish.Trim, .607f, .871f, 5.33f, 6.79f, .006f, .045f);
-                    Band(Finish.Seal, .664f, .821f, 5.47f, 6.63f, .011f, .016f);
-                    Band(Finish.Lamp, .690f, .796f, 5.68f, 6.44f, .014f, .014f);
+                    Band(Finish.Seal, 0, .525f, 5.22f, 6.82f, .0017f, -.047f);
+                    Band(Finish.Trim, 0, .494f, 6.03f, 6.18f, .0031f);
+                    Band(Finish.Trim, .607f, .871f, 5.33f, 6.79f, .0021f, .045f);
+                    Band(Finish.Seal, .664f, .821f, 5.47f, 6.63f, .0039f, .016f);
+                    Band(Finish.Lamp, .690f, .796f, 5.68f, 6.44f, .0049f, .014f);
                 }
                 else
                 {
                     // Two-piece tail lamps flank the boot shut line and unlettered recess.
-                    Band(Finish.Ruby, .398f, .944f, 10.90f, 12.51f, .004f, .031f, .161f);
-                    Band(Finish.Red,  .418f, .925f, 11.01f, 11.48f, .009f, .014f, .151f);
-                    Band(Finish.Lamp, .441f, .621f, 11.54f, 11.85f, .009f, .011f, .055f);
-                    Band(Finish.Amber,.645f, .936f, 11.61f, 11.91f, .010f, .008f, .092f);
-                    Band(Finish.Red,  .436f, .941f, 11.98f, 12.39f, .008f, .011f, .143f);
-                    Band(Finish.Seal, .624f, .637f, 10.47f, 13.78f, .012f, .028f);
-                    Band(Finish.Seal, 0, .635f, 10.44f, 10.52f, .006f);
-                    Band(Finish.Skirt,0, .351f, 10.91f, 11.85f, .005f, .036f);
-                    Band(Finish.Trim, 0, .319f, 11.03f, 11.72f, .009f);
-                    Band(Finish.Silver,0,.186f, 11.80f, 11.92f, .012f);
-                    Band(Finish.Ruby, .672f, .875f, 6.09f, 6.52f, .006f, -.007f);
+                    Band(Finish.Ruby, .398f, .944f, 10.90f, 12.51f, .0014f, .031f, .161f);
+                    Band(Finish.Red,  .418f, .925f, 11.01f, 11.48f, .0031f, .014f, .151f);
+                    Band(Finish.Lamp, .441f, .621f, 11.54f, 11.85f, .0031f, .011f, .055f);
+                    Band(Finish.Amber,.645f, .936f, 11.61f, 11.91f, .0035f, .008f, .092f);
+                    Band(Finish.Red,  .436f, .941f, 11.98f, 12.39f, .0028f, .011f, .143f);
+                    Band(Finish.Seal, .624f, .637f, 10.47f, 13.78f, .0042f, .028f);
+                    Band(Finish.Seal, 0, .635f, 10.44f, 10.52f, .0021f);
+                    Band(Finish.Skirt,0, .351f, 10.91f, 11.85f, .0017f, .036f);
+                    Band(Finish.Trim, 0, .319f, 11.03f, 11.72f, .0031f);
+                    Band(Finish.Silver,0,.186f, 11.80f, 11.92f, .0042f);
+                    Band(Finish.Ruby, .672f, .875f, 6.09f, 6.52f, .0021f, -.007f);
                 }
             }
 
@@ -587,7 +681,7 @@ namespace Tavda3D
                 Fascia(1);
                 Fascia(-1);
                 // Scuttle wipers and the high rear stop lamp follow the camber of the glass.
-                for (int i = 1; i <= 5; ++i)
+                for (int i = 1; i <= 6; ++i)
                 {
                     float a = Mathf.Max(.065f, Span[i - 1]), b = Span[i];
                     Vector3 Blade(float u, float d)
@@ -598,6 +692,9 @@ namespace Tavda3D
                     }
                     Quad(Finish.Trim, Blade(a, 0), Blade(b, 0), Blade(b, .024f), Blade(a, .024f));
                 }
+                Vector3 Arm(float u, float v) => Pane(1, u, v) + new Vector3(0, 0, .009f);
+                Quad(Finish.Trim, Arm(.163f, .017f), Arm(.237f, .017f),
+                     Arm(.478f, .119f), Arm(.433f, .119f));
                 var rear = new Vector3(0, 0, -.005f);
                 Quad(Finish.Ruby, Pane(-1, 0, .064f) + rear, Pane(-1, 0, .139f) + rear,
                      Pane(-1, .184f, .139f) + rear, Pane(-1, .184f, .064f) + rear);

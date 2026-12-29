@@ -286,9 +286,12 @@ def audit(root):
         require(park.is_file() and '"Park-trees.json"' in source and
                 "Attach(layer.transform,trees,false)" in source, "park canopy route")
         shape = read(park)
-        bark, wood, sprays = shape["materials"]
+        bark, wood, sprays, frontage = shape["materials"]
         require(shape["origin"] == [-620,19,-780] and shape["opposed"] == 0 and
                 bark["albedo"] == "N2-bark.bytes" and bark["normal"] == "N2-normal.bytes"
+                and frontage["albedo"] == "63958ecbd7ba31f2900a0ac3.bytes" and
+                frontage["normal"] == "012e92e343d33d9205a95b30.bytes" and not frontage["leaf"]
+                and frontage["rough"] == .90 and frontage["indices"] == 17232
                 and not bark["leaf"] and not wood["leaf"] and sprays["leaf"] and sprays["both"]
                 and sprays["albedo"] == "N2-sprays.bytes" and sprays["cutoff"] > .001, "park tree bindings")
         shapes.append(("Park-trees","plant",shape))
@@ -386,7 +389,7 @@ def audit(root):
     # Re-baked terminal stair posts, unchanged iron and collision bindings.
     required["Q16-128848227.bytes"] = "50c067cbdf1f158d5a6905a192c083512aea3be34ede255c676b2d5886adc4ec"
     if park.is_file():
-        required["Park-trees.bytes"] = "790cc212f3e3e42bec7ea561f16718c28db3a120a7990651536c0b77e3a197a2"
+        required["Park-trees.bytes"] = "4ea199aaee7bcdfab1b85ba09cc4bc46ee80481b72d66bebddb790a7ab465068"
     if entrance.is_file():
         required["Park-entrance.bytes"] = "87deff46a39dde6caca6ec0ce83c396c05390ffcf9f3b75b9d740b515cc863b4"
     additions = read(Path(__file__).with_name("bindings_district20.json"))
