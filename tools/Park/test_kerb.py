@@ -1,5 +1,6 @@
 """Read-only Q16 regression checks, including a bridged crossing and a raised slab."""
 from collections import Counter
+import json
 
 import numpy as np
 import shapely as geo
@@ -111,6 +112,15 @@ def test():
     clearance(visual, f)
     top_gap = gap(xyz[faces], visual[f])
     reject('support gap', gap, xyz[faces], visual[f]+np.array([0, .011, 0]))
+    # Unity reads local float32 values from JSON, while the visible mesh uses TVD1.
+    doc = json.loads((park.DATA/(park.NAME+'.json')).read_bytes())
+    raw = [[p[k] for k in 'xyz'] for p in doc['kerbVertices']]
+    loaded = np.asarray(raw, dtype='<f4').astype(float)+doc['origin']
+    assert np.array_equal(faces.ravel(), doc['kerbFaces'])
+    assert np.allclose(xyz, loaded, rtol=0, atol=3e-6), 'kerb serialization changed'
+    check_closed(loaded, faces)
+    clearance(loaded, faces)
+    top_gap = max(top_gap, gap(loaded[faces], visual[f]))
     print(f'PASS collider {len(xyz)}v/{len(faces)}t, STONE {len(f)}t, gap {opening:.6f}m, '
           f'path {axis:.6f}m, grade embed {low*1000:.4f}mm, asphalt edge delta {deviation*1000:.5f}mm, '
           f'max roof error {top_gap*1000:.5f}mm, 3 negatives rejected')
