@@ -1,0 +1,57 @@
+{
+ "file": "Park-trees.bytes",
+ "vertices": 326298,
+ "triangles": 247760,
+ "low": [
+  -38.417625427246094,
+  -1.2935209274291992,
+  -52.24427032470703
+ ],
+ "high": [
+  33.96392822265625,
+  14.282432556152344,
+  43.903934478759766
+ ],
+ "sha256": "0dd64b816ad256478d48a5baf7166af5364d4bf2db08dee7ce1e889f68c7845f",
+ "opposed": 0,
+ "origin": [
+  -620.0,
+  19.0,
+  -780.0
+ ],
+ "materials": [
+  {
+   "normal": "N2-normal.bytes",
+   "albedo": "N2-bark.bytes",
+   "metallic": 0,
+   "both": false,
+   "leaf": false,
+   "cutoff": 0,
+   "name": "Park bark",
+   "rough": 0.9,
+   "indices": 19008
+  },
+  {
+   "normal": "",
+   "albedo": "",
+   "metallic": 0,
+   "both": false,
+   "leaf": false,
+   "cutoff": 0,
+   "name": "Park shoots",
+   "rough": 0.87,
+   "indices": 178224
+  },
+  {
+   "normal": "",
+   "albedo": "N2-sprays.bytes",
+   "metallic": 0,
+   "both": true,
+   "leaf": true,
+   "cutoff": 0.29,
+   "name": "Park sprays",
+   "rough": 0.76,
+   "indices": 546048
+  }
+ ]
+}

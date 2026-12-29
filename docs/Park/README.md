@@ -1,6 +1,6 @@
 # ГПКиО со стороны улицы Ленина
 
-[Схема парка и профиль пути](index.html) · [Q16](../Q16/park.md) · [Q17](../Q17/park.md) · [Переходы между кварталами](../District20/Walkthrough.html)
+[Схема парка и профиль пути](index.html) · [Деревья и улица Ленина](Trees.md) · [Q16](../Q16/park.md) · [Q17](../Q17/park.md) · [Переходы между кварталами](../District20/Walkthrough.html)
 
 В модели уточнены 3 737 м² покрытия. На границе кварталов появилась единая зелёная спортплощадка. Севернее видны две узкие параллельные колеи с полосой травы между ними, короткое ответвление, диагональная полоса и три светлых участка открытого грунта. Оттенок передаёт различия на снимке. Состав грунта на месте не проверен.
 
@@ -26,6 +26,7 @@ Use the Q01 Python environment and the repository root. The frozen [plan](../../
 
 ```text
 python -B tools/Park/ground.py --write
+python -B tools/Park/trees.py --write
 python -B tools/District16/verges.py
 python -B tools/District20/coverage.py --write
 python -B tools/District20/WALKDOC/build_walkthrough.py

@@ -154,7 +154,8 @@ def payload(raw, shape, collision=False):
                 f"batch {i} invalid index range")
         try:
             if not collision:
-                material(m, shape.get("file") in ("N2-birch.bytes", "School-canopy.bytes"), shape.get("file") == "K57-verge.bytes")
+                material(m, shape.get("file") in ("N2-birch.bytes", "School-canopy.bytes", "Park-trees.bytes"),
+                         shape.get("file") == "K57-verge.bytes")
             faces = ids[start:start+count].reshape(-1, 3)
             rows.append(triangles(vertices, faces, not collision and (m["albedo"] or m["normal"])))
         except ValueError as exc:
@@ -279,13 +280,25 @@ def audit(root):
                 leaves["albedo"] == "N2-sprays.bytes" and leaves["cutoff"] > .001,
                 "September foliage mask")
         shapes.append(("School-canopy", "plant", shape))
+    park = details/"Park-trees.json"
+    if park.exists() or "Park-trees.json" in files["TavdaStudies.cs"]:
+        source = "".join(files["TavdaStudies.cs"].split())
+        require(park.is_file() and '"Park-trees.json"' in source and
+                "Attach(layer.transform,trees,false)" in source, "park canopy route")
+        shape = read(park)
+        bark, wood, sprays = shape["materials"]
+        require(shape["origin"] == [-620,19,-780] and shape["opposed"] == 0 and
+                bark["albedo"] == "N2-bark.bytes" and bark["normal"] == "N2-normal.bytes"
+                and not bark["leaf"] and not wood["leaf"] and sprays["leaf"] and sprays["both"]
+                and sprays["albedo"] == "N2-sprays.bytes" and sprays["cutoff"] > .001, "park tree bindings")
+        shapes.append(("Park-trees","plant",shape))
     strip = details/"K57-verge.json"
     if strip.is_file() or "TavdaVerge57.cs" in files:
         require(strip.is_file() and "TavdaVerge57.cs" in files, "incomplete 57 verge route")
         shapes.append(("K57-verge", "verge", verge(read(strip))))
     counts["expected_shapes"] = len(index["objects"]) + sum(
         bool(s["mesh"].get("lower")) for s in index["objects"]) + 2*(len(pins)+1) + int(tree.is_file()) + int(strip.is_file())
-    counts["expected_shapes"] += sum("collision" in x for x in index["objects"]) + int(canopy.is_file())
+    counts["expected_shapes"] += sum("collision" in x for x in index["objects"]) + int(canopy.is_file()) + int(park.is_file())
     report["selected"] = {}
     baseline = read(Path(__file__).with_name("bindings_308c627.json"))
     current = {}
@@ -353,11 +366,13 @@ def audit(root):
     report["inventory"] = verify_inventory(details, set(current), index, report["pushkina_q01m"])
     report["inventory"]["unlisted_json"] = sorted(
         p.name for p in details.glob("*.json")
-        if p.name not in ("index.json", "parcels.json", "N2-birch.json", "School-canopy.json", "K57-verge.json", "fire59.json"))
+        if p.name not in ("index.json", "parcels.json", "N2-birch.json", "School-canopy.json", "Park-trees.json", "K57-verge.json", "fire59.json"))
     report["added_bindings"] = {name: current[name] for name in sorted(current.keys()-baseline.keys())}
     optional = read(Path(__file__).with_name("bindings_district19.json"))
     # District 19 inspections are optional. Compare measured additions only when selected.
     required = baseline | {k: v for k, v in optional.items() if k in current}
+    if park.is_file():
+        required["Park-trees.bytes"] = "3ab233bf515a83a510fbb02f5f52c152c86c8d965ebdfc5f743024a73504f2db"
     additions = read(Path(__file__).with_name("bindings_district20.json"))
     if "School-canopy.bytes" in current or any(
             name.endswith("-visual.bytes") and name.startswith("V01-") for name in current):

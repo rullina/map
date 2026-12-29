@@ -1,0 +1,41 @@
+# ГПКиО и улица Ленина · деревья и вид с тротуара
+
+[Открыть план и профиль](index.html) · [Участки покрытия](README.md) · [Q16](../Q16/park.md) · [Q17](../Q17/park.md)
+
+В модели **14 деревьев по сторонам входа и 4 кроны внутри парка**. На схеме тёмно-зелёным отмечены посадки вдоль улицы, охрой — кроны у аллеи. Круги обозначают размер в модели. Штриховка «Контуры зелени» показывает прежнюю независимую разметку снимка.
+
+## Как посмотреть
+
+В режиме района откройте **Tab**. Выберите **Survey · улица Ленина · западнее ворот** для вида на ряд тёмных стволов или **Survey · улица Ленина · к светлым стволам** для вида с другой стороны входа. Для сравнения с видом из парка выберите **Survey · ГПКиО · аллея**. Клавиша **V** скрывает зелень, **T** переключает вариант застройки. Оба переключателя влияют на новые деревья.
+
+В **Inspect properties** выберите **48 Lenina  /  unknown**. Ещё раз нажмите **Tab**. Появятся кнопки **48, улица Ленина · от дороги** и **48, улица Ленина · площадка**. Видны табличка «48», вывеска «585», лестница, ограждение и дверь. Дата фотографии магазина неизвестна. Камера переносится прямо на площадку. Подъём пешком требует отдельной проверки.
+
+На схеме выберите **Ленина** и передвигайте ползунок мышью или стрелками. Ось улицы проходит в Q16 с запада на восток на протяжении 313,53 м. Пунктир на профиле показывает пешеходный переход у входа, в 142,05 м от западной границы. На востоке поверхность ниже на 1,94 м. Наибольший уклон по оси в модели — 4,72%. Ширина дороги 7,5 м принята приближённо. Две ветви парковой аллеи начинаются у тротуара.
+
+## Что видно на фотографиях
+
+| Когда и откуда | Что учтено |
+| --- | --- |
+| Июнь 2019 · Google Street View [у входа](https://www.google.com/maps/@?api=1&map_action=pano&pano=nWb73V9aqzkXjrYPNc48Ow&heading=15&pitch=6&fov=86) и [западнее](https://www.google.com/maps/@?api=1&map_action=pano&pano=u_Lvf5ftNW19HAXdVQPbRQ&heading=35.22&pitch=-1.27&fov=75) | У ряда со стороны парка видны толстые обрезанные стволы и молодые побеги. Место сопоставлено по переходу, оформлению входа, развилке и светлому зданию справа. |
+| 20.09.2024 · [снимок сверху и проверка по архиву 15.04.2021](README.md) | Четыре различимых пятна у аллеи. Центры и радиусы оценены по листве на сентябрьском снимке. Весенний снимок помогает отличить тени. |
+| 22.07.2026 · Яндекс Карты [западнее входа](https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.262900%2C58.049960&mrc%5Bid%5D=3026252584&mrc%5BsegmentIndex%5D=92&z=18), [переход](https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.262900%2C58.049960&mrc%5Bid%5D=3026252550&mrc%5BsegmentIndex%5D=89&z=18), [восточнее входа](https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.262900%2C58.049960&mrc%5Bid%5D=3026252455&mrc%5BsegmentIndex%5D=85&z=18) и [продолжение улицы](https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.262900%2C58.049960&mrc%5Bid%5D=3026252635&mrc%5BsegmentIndex%5D=100&z=18) | Кроны местами смыкаются. У перехода заметен изогнутый тёмный ствол, восточнее — группа высоких светлых стволов. Часть обзора закрыта. |
+
+Снимки разных лет показывают, как менялась форма деревьев. Летний вид собран по нескольким датам. Точные породы, число и высоты деревьев, расположение корней и доступность ворот неизвестны. Фото использовались для визуальной сверки. Текстуры и геометрия созданы в проекте.
+
+| Участок | Основание и ограничение |
+| --- | --- |
+| Западный ряд W7–W1 | Семь видимых пятен занимают около 21,8 м между крайними центрами. В модели между стволами 21,3 м. |
+| Разрыв W1–E1 | В модели 14,0 м. При одном из сопоставлений центров крон на снимке получается 17,2 м. Нужно измерить основания стволов с земли. |
+| Восточный ряд E1–E4 и B1–B3 | E2 не отделяется уверенно сверху. У светлой группы смыкаются кроны. Видимые центры зелени ряда смещены в сторону дороги. Медиана расхождений 2,67 м при заявленной точности снимка 5 м. |
+| Q16, запад и восток аллеи | Радиусы видимой зелени 3,14 и 3,66 м. Погрешность чтения порядка 1,2–1,3 м помимо привязки снимка. Восточное пятно может включать несколько крон. |
+| Q17, запад и восток аллеи | Видимые полуоси около 2,84 × 3,63 и 3,00 × 3,95 м. На северо-западе у площадки видна ещё одна зона зелени. Основания отдельных деревьев там не различимы. |
+
+## Engineering checks
+
+Use [crowns.json](../../tools/Park/crowns.json) for model values in metres, +X east, +Z south. The roadside estimates follow the tangent at the junction of ways 219023124 and 275868778. The model bases lie about 5 m towards the road from the footway. The park layer spans Q16 and Q17 in one reversible study. Each tree is rooted on the welded walk surface within 1 mm. Estimated stems have no collision bodies. The ground, walk collider and parcel meshes are unchanged.
+
+Run `python -B tools/Park/trees.py` for a byte check against the TVD1 mesh and its material table. Use `--write` only when rebuilding. Verify root caps, winding, textured UV area, ground fit and path separation before reviewing the material fingerprints. Road profiles sample the original ground triangles along ways 129297456, 172869995 and 172869996. The shared crossing node is 2805319492. [Attribution and source dates](README.md).
+
+Unity 6000.3.30f1, D3D11, Windows x64, revision `3937cbc`. Play Mode and a separate Player passed the park visibility toggle, two street views, two shop views, both directions across the park seam and district restoration. All seven park and street PNG pairs matched byte for byte at 1600 × 900. Across all 42 pairs, 31 matched byte for byte. The Player HUD was checked separately. The Editor replay covered 342 legs and 82,080 steps. Manual input remains open in [#46](https://github.com/rullina/map/issues/46).
+
+At 48, улица Ленина the fourth tread is about 0.606 m above the district support plane. The current walk guard allows 0.55 m. This is a static warning about the existing entrance. The new camera buttons do not exercise stair traversal. Check ascent and descent with the selected parcel before claiming pedestrian access.

@@ -86,76 +86,81 @@ def hits(spans, t, eps=1e-10):
 def height(span,t):
     return span[2]+t*span[3]
 
-survey=json.loads(read(ROOT/"tools/Park/survey.json"))
-plan=json.loads(read(ROOT/"tools/Park/plan.json"))
-ways={w["id"]:w["xz"] for w in plan["Q16"]}
-assert ways[142907021] == next(w["xz"] for w in plan["Q17"] if w["id"]==142907021)
-walk = walk_mesh()
-south,north = render_mesh("Q16"),render_mesh("Q17")
-for path,gate in zip(survey["approaches"],("1583891180","1585601520"),strict=True):
-    coords=[]
-    for way,first,last in path:
-        step=1 if last>first else -1
-        leg=[ways[way][i] for i in range(first,last+step,step)]
-        assert not coords or coords[-1] == leg[0]
-        coords.extend(leg[1:] if coords else leg)
-    assert coords[1] == survey["gates"][gate]
-    print(f"Gate {gate}: {len(coords)} vertices, endpoint {coords[-1]}")
-    length=0
-    comparisons=0
-    gaps=[]
-    deltas=[]
-    slopes=[]
-    slope_planes=[]
-    seams=[]
-    altitudes=[]
-    overlaps=[]
-    for p,q in zip(coords,coords[1:]):
-        dist=math.dist(p,q)
-        if dist == 0:
-            continue
-        walk_spans = intervals(walk,p,q)
-        s_spans,n_spans = intervals(south,p,q),intervals(north,p,q)
-        render = s_spans+n_spans
-        knots=sorted({0,1,*(min(1,max(0,t)) for s in walk_spans+render for t in s[:2])})
-        for a,b in zip(knots,knots[1:]):
-            if (b-a)*dist < 1e-8:
+def main():
+    survey=json.loads(read(ROOT/"tools/Park/survey.json"))
+    plan=json.loads(read(ROOT/"tools/Park/plan.json"))
+    ways={w["id"]:w["xz"] for w in plan["Q16"]}
+    assert ways[142907021] == next(w["xz"] for w in plan["Q17"] if w["id"]==142907021)
+    walk = walk_mesh()
+    south,north = render_mesh("Q16"),render_mesh("Q17")
+    for path,gate in zip(survey["approaches"],("1583891180","1585601520"),strict=True):
+        coords=[]
+        for way,first,last in path:
+            step=1 if last>first else -1
+            leg=[ways[way][i] for i in range(first,last+step,step)]
+            assert not coords or coords[-1] == leg[0]
+            coords.extend(leg[1:] if coords else leg)
+        assert coords[1] == survey["gates"][gate]
+        print(f"Gate {gate}: {len(coords)} vertices, endpoint {coords[-1]}")
+        length=0
+        comparisons=0
+        gaps=[]
+        deltas=[]
+        slopes=[]
+        slope_planes=[]
+        seams=[]
+        altitudes=[]
+        overlaps=[]
+        for p,q in zip(coords,coords[1:]):
+            dist=math.dist(p,q)
+            if dist == 0:
                 continue
-            mid=(a+b)/2
-            w,r = hits(walk_spans,mid,0),hits(render,mid,0)
-            if not w or not r:
-                gaps.append((length+a*dist,(b-a)*dist,not w,not r))
-                continue
-            comparisons+=1
-            if len(w)>1 or len(r)>1:
-                overlaps.append(((b-a)*dist,len(w),len(r)))
-            for floor in w:
-                slopes.append(abs(floor[3])/dist*100)
-                slope_planes.append(floor[4])
-                for t in (a,b):
-                    altitudes.append((length+dist*t,height(floor,t)))
-                    for surface in r:
-                        delta=height(surface,t)-height(floor,t)
-                        deltas.append((abs(delta),delta,length+t*dist,
-                                       tuple(a0+(b0-a0)*t for a0,b0 in zip(p,q))))
-        if (p[1]+806)*(q[1]+806)<0:
-            t=(-806-p[1])/(q[1]-p[1])
-            x=p[0]+t*(q[0]-p[0])
-            ys=[[height(s,t) for s in hits(mesh,t,1e-7)] for mesh in (walk_spans,s_spans,n_spans)]
-            assert all(ys)
-            seams.append((length+dist*t,x,ys))
-        length+=dist
-    print(f"  length={length:.6f} m; intervals={comparisons}; gaps={gaps}; overlap spans={overlaps}")
-    print(f"  start/end={altitudes[0][1]:.6f}/{altitudes[-1][1]:.6f} m; drop={altitudes[0][1]-altitudes[-1][1]:.6f} m")
-    print(f"  max along-route grade={max(slopes):.6f}%; max walk face angle={max(slope_planes):.6f} deg")
-    print(f"  render minus floor extrema={min(d[1] for d in deltas):+.9f}, {max(d[1] for d in deltas):+.9f} m")
-    print(f"  max abs delta (m), signed delta, route m, (X,Z)={max(deltas)}")
-    for d,x,(floor,ys,yn) in seams:
-        print(f"  seam at route {d:.6f} m, ({x:.9f},-806): floor={floor}, Q16={ys}, Q17={yn}; max visual jump={max(abs(a-b) for a in ys for b in yn):.9f} m")
-    if len(seams) != 1 or gaps or overlaps or not comparisons:
-        raise ValueError(f"Review the gate {gate} path")
-    if max(deltas)[0] > .001 or max(abs(a-b) for a in seams[0][2][1] for b in seams[0][2][2]) > .001:
-        raise ValueError("Route surface exceeds the 1 mm tolerance")
-print("SHA256:")
-for path,digest in SOURCES:
-    print(digest,path.as_posix())
+            walk_spans = intervals(walk,p,q)
+            s_spans,n_spans = intervals(south,p,q),intervals(north,p,q)
+            render = s_spans+n_spans
+            knots=sorted({0,1,*(min(1,max(0,t)) for s in walk_spans+render for t in s[:2])})
+            for a,b in zip(knots,knots[1:]):
+                if (b-a)*dist < 1e-8:
+                    continue
+                mid=(a+b)/2
+                w,r = hits(walk_spans,mid,0),hits(render,mid,0)
+                if not w or not r:
+                    gaps.append((length+a*dist,(b-a)*dist,not w,not r))
+                    continue
+                comparisons+=1
+                if len(w)>1 or len(r)>1:
+                    overlaps.append(((b-a)*dist,len(w),len(r)))
+                for floor in w:
+                    slopes.append(abs(floor[3])/dist*100)
+                    slope_planes.append(floor[4])
+                    for t in (a,b):
+                        altitudes.append((length+dist*t,height(floor,t)))
+                        for surface in r:
+                            delta=height(surface,t)-height(floor,t)
+                            deltas.append((abs(delta),delta,length+t*dist,
+                                           tuple(a0+(b0-a0)*t for a0,b0 in zip(p,q))))
+            if (p[1]+806)*(q[1]+806)<0:
+                t=(-806-p[1])/(q[1]-p[1])
+                x=p[0]+t*(q[0]-p[0])
+                ys=[[height(s,t) for s in hits(mesh,t,1e-7)] for mesh in (walk_spans,s_spans,n_spans)]
+                assert all(ys)
+                seams.append((length+dist*t,x,ys))
+            length+=dist
+        print(f"  length={length:.6f} m; intervals={comparisons}; gaps={gaps}; overlap spans={overlaps}")
+        print(f"  start/end={altitudes[0][1]:.6f}/{altitudes[-1][1]:.6f} m; drop={altitudes[0][1]-altitudes[-1][1]:.6f} m")
+        print(f"  max along-route grade={max(slopes):.6f}%; max walk face angle={max(slope_planes):.6f} deg")
+        print(f"  render minus floor extrema={min(d[1] for d in deltas):+.9f}, {max(d[1] for d in deltas):+.9f} m")
+        print(f"  max abs delta (m), signed delta, route m, (X,Z)={max(deltas)}")
+        for d,x,(floor,ys,yn) in seams:
+            print(f"  seam at route {d:.6f} m, ({x:.9f},-806): floor={floor}, Q16={ys}, Q17={yn}; max visual jump={max(abs(a-b) for a in ys for b in yn):.9f} m")
+        if len(seams) != 1 or gaps or overlaps or not comparisons:
+            raise ValueError(f"Review the gate {gate} path")
+        if max(deltas)[0] > .001 or max(abs(a-b) for a in seams[0][2][1] for b in seams[0][2][2]) > .001:
+            raise ValueError("Route surface exceeds the 1 mm tolerance")
+    print("SHA256:")
+    for path,digest in SOURCES:
+        print(digest,path.as_posix())
+
+
+if __name__ == '__main__':
+    main()

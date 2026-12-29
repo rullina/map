@@ -328,6 +328,15 @@ namespace Tavda3D
                     Photo("House57");
                 }
                 else Photo(probe.id);
+                if (s.AtLenina48)
+                {
+                    f.MoveTo(s.ShopView(false));
+                    Photo("Lenina48");
+                    f.MoveTo(s.ShopView(true));
+                    Photo("LeninaLanding");
+                    Check(s.SelectedLot==lot && !f.FollowingGround && solid.enabled,"48 inspection retained");
+                    f.MoveTo(point);
+                }
                 if (previous)
                 {
                     bool kirova=probe.id.StartsWith("K53-") || probe.id.StartsWith("K61-") || probe.id.StartsWith("Q02-");
@@ -443,6 +452,20 @@ namespace Tavda3D
             View("Survey · ГПКиО · вид сверху");
             Check(!f.FollowingGround && c.transform.position.y == 223f, "Park overview");
             Photo("ParkOverview");
+            var park = w.ActiveGroup.Find("Q16/Park vegetation/Park-trees");
+            Check(park && !park.GetComponent<Collider>() && park.GetComponent<MeshRenderer>().sharedMaterials.Length==3,
+                  "Park render-only tree study");
+            w.SetStudy(false,0);
+            Check(!park.gameObject.activeInHierarchy,"Park study hides");
+            w.SetStudy(true,0);
+            Check(park.gameObject.activeInHierarchy,"Park study restores");
+            View("Survey · улица Ленина · западнее ворот");
+            Check(f.FollowingGround && Mathf.Abs(c.transform.position.y-22.89893f)<.001f,"Park west level");
+            Photo("ParkWest");
+            View("Survey · улица Ленина · к светлым стволам");
+            Check(f.FollowingGround && Mathf.Abs(c.transform.position.y-22.20857f)<.001f,"Park east level");
+            Photo("ParkEast");
+            Debug.Log("[Desktop] Park vegetation toggle, street and shop views passed");
             Debug.Log("[Desktop] Park entrance, seam both ways and overview passed");
             View("Narodnaya · Downhill");
             var start = c.transform.position;

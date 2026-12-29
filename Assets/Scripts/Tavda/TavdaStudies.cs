@@ -36,6 +36,7 @@ namespace Tavda3D
             public float[] low,high;
             public NearMesh lower;
         }
+        [Serializable] class ParkShape : Shape { public float[] origin; }
         // Avoid recursive JsonUtility schemas.
         [Serializable] class NearMesh
         {
@@ -371,6 +372,23 @@ namespace Tavda3D
             }
             if (row)
             {
+                var park = group.Find("Q16");
+                if (park && group.Find("Q17"))
+                {
+                    var trees = JsonUtility.FromJson<ParkShape>(File.ReadAllText(Path.Combine(path,"Park-trees.json")));
+                    if (trees.file!="Park-trees.bytes" || trees.materials?.Length!=3 ||
+                        trees.materials[0].normal!="N2-normal.bytes" || !trees.materials[2].leaf ||
+                        !trees.materials[2].both || trees.materials[2].cutoff<=.001f ||
+                        trees.materials[2].albedo!="N2-sprays.bytes")
+                        throw new InvalidDataException("Park tree materials");
+                    // Keep V (vegetation) independent of T (study). Never acquire a collider.
+                    var layer = new GameObject("Park vegetation");
+                    layer.transform.SetParent(park,false);
+                    layer.transform.localPosition = Point(trees.origin);
+                    vegetation.Add(layer);
+                    var treesRenderer = Attach(layer.transform,trees,false);
+                    additions.Add((treesRenderer.gameObject,"district"));
+                }
                 parcelLit=lit; parcelTri=tri; parcelMaterials=cache; parcelMeshes=meshes;
                 ReplaceN2Visual(row);
                 verge57=CreateVerge57(row);

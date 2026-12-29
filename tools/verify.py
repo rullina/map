@@ -45,6 +45,7 @@ run('tools/District20/WALKDOC/build_walkthrough.py','--check')
 run('tools/District20/FIELDS/check_fields.py')
 run('tools/Park/ground.py','--check')
 run('tools/Park/check_routes.py')
+run('tools/Park/trees.py')
 run('tools/Park/review.py','--check')
 run('map/build.py','--check')
 if args.final:

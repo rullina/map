@@ -30,6 +30,18 @@ namespace Tavda3D
         internal GameObject SelectedLot => ActiveParcel<0 ? null : lots[ActiveParcel];
         internal GameObject HiddenLot => ActiveParcel<0 ? null : originals[ActiveParcel];
         internal string ParcelId(int index) => parcels[index].id;
+        // These poses require the optional shop and its solid stair, not the district proxy.
+        internal bool AtLenina48 => ActiveParcel>=0 && ParcelId(ActiveParcel)=="Q16-128848227";
+        internal TavdaTeleportPoint ShopView(bool landing)
+        {
+            if (!AtLenina48) throw new InvalidOperationException("Inspect Q16-128848227 first");
+            return new TavdaTeleportPoint {
+                Name=landing ? "48, улица Ленина · площадка" : "48, улица Ленина · от дороги",
+                Position=landing ? new Vector3(-619.61306f,25.66f,-676.66515f) : new Vector3(-614.24995f,23.82937f,-690.85684f),
+                LookTarget=landing ? new Vector3(-617.05458f,24.99f,-675.53193f) : new Vector3(-617.25638f,24.12f,-679.31181f),
+                VerticalFieldOfView=landing ? 64 : 52
+            };
+        }
         TavdaKirova street;
         GameObject[] lots;
         public int ActiveParcel { get; private set; } = -1;

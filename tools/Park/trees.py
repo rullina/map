@@ -1,0 +1,217 @@
+"""Bake the reversible ГПКиО and улица Ленина foliage study. No collision geometry."""
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+import struct
+import sys
+
+import numpy as np
+from shapely.geometry import LineString, Point, Polygon
+
+from ground import ROOT, PLAN, height
+from check_routes import walk_mesh
+
+sys.path.insert(0, str(ROOT / "tools/District20/TREE"))
+from canopy import ATLAS, LAYOUT, UP, TAU, encode, foliage, radial, require, tubes, unit
+
+HERE = Path(__file__).resolve().parent
+DATA = ROOT / "Assets/StreamingAssets/Details"
+ORIGIN = np.array([-620., 19., -780.])
+NAME = "Park-trees"
+
+
+def trunk(line, radii, color, rng):
+    """Flared collar and a closed, textured stem with a continuous seam."""
+    sides, levels = 16, len(line)
+    tube, _ = tubes(line[None], radii[None], sides, color[None])
+    grid = tube.reshape(levels+2, sides)
+    # Duplicate the meridian to avoid sampling back across the texture.
+    wall = grid[:levels, np.arange(sides+1) % sides].copy()
+    angles = TAU*np.arange(sides+1)/sides
+    groove = np.sin(angles*5+rng.uniform(0, TAU)) + .4*np.cos(3*angles)
+    fade = (.023 + .085*np.exp(-np.arange(levels)))[:, None]
+    wall["pos"] += wall["normal"]*(radii[:, None]*fade*groove)[..., None]
+    wall["color"][:, :, :3] = np.clip(
+        color*(1+.09*groove[:, None])*(1-1.8*fade[:, :, None]), 0, 255)
+    wall["uv"][:, :, 0] = np.arange(sides+1)/sides
+    wall["uv"][:, :, 1] = (line[:, 1]-line[0, 1])[:, None]/6.2
+    caps = grid[levels:].copy()
+    caps["pos"] = wall[[0, -1], :-1]["pos"]
+    caps["uv"][:] = .5+.18*np.stack((np.sin(angles[:-1]), np.cos(angles[:-1])), -1)
+    idx = []
+    for j in range(levels-1):
+        for k in range(sides):
+            i = j*(sides+1)+k
+            idx.extend(((i,i+1,i+sides+1), (i+1,i+sides+2,i+sides+1)))
+    a = wall.size
+    b = a+sides
+    # The ridged collar can be concave. Fan from the axis, not a perimeter vertex.
+    hubs = caps[:,0].copy()
+    hubs["pos"] = line[[0,-1]]
+    hubs["uv"] = .5
+    for i in range(sides):
+        j = (i+1)%sides
+        idx.extend(((b+sides,a+j,a+i), (b+sides+1,b+i,b+j)))
+    return np.concatenate((wall.ravel(), caps.ravel(), hubs)), np.array(idx)
+
+
+def specimen(row, base):
+    label, _, _, radius, h, fork, r, dx, dz, bark, palette = row
+    seed = int(hashlib.sha256(label.encode()).hexdigest()[:8], 16)
+    rng = np.random.default_rng(seed)
+    pale = bark == "pale"
+    clipped = label[0] in "WE"
+    lean = np.array([dx,0.,dz])
+    # A short heavy pollard head below regrowth, or a continuous tapered leader.
+    length = fork+.22 if clipped else h*.86
+    t = np.array([-.20/length,0,.042,.13,.26,.41,.55,.68,.80,.92,1.])
+    line = base + UP*(length*t[:,None]) + t[:, None]*lean*(.73 if clipped else .9)
+    line += radial(rng.uniform(0,TAU))*(.11*np.sin(t*4.8)*t)[:,None]
+    radii = r*np.array([1.61,1.48,1.24,1.063,1,.97,.91,.86,.82,.77,.74])
+    if not clipped:
+        radii[3:] *= np.linspace(1,.067,len(t)-3)
+    tint = np.array([239,236,229] if pale else [124,114,100])*rng.uniform(.92,1.04)
+    body, stem_faces = trunk(line, radii, tint, rng)
+    branches, shoots = [], []
+    start = rng.uniform(0,TAU)
+    count = 16 if clipped else 20
+    for k in range(count):
+        layer = (k+rng.uniform(.1,.9))/count
+        bearing = start+k*2.39996+rng.uniform(-.34,.34)
+        aim = radial(bearing)
+        side = radial(bearing+math.pi/2)
+        reach = radius*(.52+.36*math.sin(math.pi*(.05+layer)))*rng.uniform(.74,1.03)
+        if layer > .80:
+            reach *= 1-2.4*(layer-.80)
+        # Spawn on the stem centre line, never on a detached radial shell.
+        anchor = fork*(.59+.45*layer) if clipped else fork+(length-fork)*layer*.87
+        a = np.array([np.interp(anchor, length*t, col) for col in line.T])
+        tip_y = fork+(h-fork)*(.10+.83*layer) + rng.uniform(-.18,.18)
+        b = base+lean+aim*reach+UP*tip_y
+        f = np.linspace(0.,1.,6)[:,None]
+        arc = np.sin(f*math.pi)
+        curve = a+(b-a)*f + arc*(rng.uniform(-.15,.15)*radius*side +
+                (.14 if pale else -.12)*aim*reach + (.25 if pale else -.09)*UP)
+        branches.append(curve)
+        # Lateral twigs support both hanging and upward-facing groups of leaves.
+        for j in range(6):
+            start_index = 2+j//2
+            p = curve[start_index]+(curve[start_index+1]-curve[start_index])*rng.uniform(.02,.98)
+            slope = rng.uniform(-.40,.44) if pale else rng.uniform(-.12,.73)
+            transverse = (1 if j%2 else -1)*side*rng.uniform(.36,1.)
+            direction = unit(transverse+aim*rng.uniform(-.05,.68)+UP*slope)
+            extent = rng.uniform(.13,.29)*radius
+            droop = .27 if pale else .095
+            u = np.linspace(0,1,4)[:,None]
+            shoots.append(p+u*extent*direction+UP*extent*(.23*u-droop*1.9*u*u))
+
+    limbs = np.asarray(branches)
+    tips = np.asarray(shoots)
+    wood, wood_ix = [], []
+    for paths, scale, sides, rgb in (
+            (limbs, [.22,.17,.116,.082,.048,.020], 6, [109,89,64]),
+            (tips, [.034,.025,.016,.007], 3, [91,77,52])):
+        widths = r*np.array(scale)*rng.uniform(.86,1.16,(len(paths),1))
+        colors = rng.uniform(.84,1.12,(len(paths),1))*np.array(rgb)
+        v, faces = tubes(paths, widths, sides, colors)
+        wood_ix.append(faces+sum(map(len,wood)))
+        wood.append(v)
+    wood = np.concatenate(wood)
+    # Reuse the original four masked, folded leaf sprays and their UV roots.
+    row = (0, base, min(2.55,radius), h, "foliage_"+palette)
+    green, leaves = foliage(row,tips,rng)
+    pos = green["pos"]-base
+    sky = np.clip((pos[:,1]-fork)/(h-fork),0,1)
+    rim = np.clip(np.linalg.norm(pos[:,[0,2]],axis=1)/radius,0,1)
+    tint = np.array([.90,.99,.99] if pale else [.86,.97,1.0])
+    light = .81+.13*sky+.11*rim
+    green["color"][:,:3] = np.minimum(255,green["color"][:,:3]*tint*light[:,None])
+    return np.concatenate((body,wood,green)), (stem_faces, np.concatenate(wood_ix)+len(body),
+                                               leaves+len(body)+len(wood))
+
+
+def records():
+    rows = json.loads((HERE/"crowns.json").read_bytes())
+    plants = rows["frontage"]+rows["alley"]
+    assert len({row[0] for row in plants}) == len(plants)
+    park = Polygon(json.loads((HERE/"observations.json").read_bytes())["park_xz"])
+    paths = [LineString(f["xz"]).buffer(f["width"]/2) for k in ("Q16","Q17")
+             for f in PLAN[k] if "width" in f]
+    buildings = [Polygon(f["xz"]) for k in ("Q16","Q17") for f in PLAN[k] if f["kind"]=="building"]
+    floor = np.asarray(walk_mesh())
+    for row in plants:
+        label,x,z,radius,h,fork,r = row[:7]
+        point = Point(x,z)
+        require(park.contains(point)==(row in rows["alley"]), label+" park side")
+        require(min(a.distance(point) for a in paths)>r*1.9, label+" on path")
+        require(min(a.distance(point) for a in buildings)>radius+1., label+" at building")
+        require(0 < r < radius < h and 0 < fork < h*.8, label+" dimensions")
+        y = height(x,z,"Q16" if z>=-806 else "Q17")
+        # Compare to the actual Unity welded floor, including its diagonal choice.
+        mask = np.all(floor.min(1)[:,[0,2]] <= [x,z], axis=1) & np.all(floor.max(1)[:,[0,2]] >= [x,z], axis=1)
+        hits = []
+        for tri in floor[mask]:
+            m = np.vstack((tri[:,0]-x,tri[:,2]-z,np.ones(3)))
+            if abs(np.linalg.det(m)) < 1e-10:
+                continue
+            weights = np.linalg.solve(m, [0.,0.,1.])
+            if min(weights) >= -1e-7:
+                hits.append(weights @ tri[:,1])
+        require(hits and max(abs(q-y) for q in hits)<.001, label+" ground")
+        yield row, np.array([x,y,z])-ORIGIN
+
+
+def check_faces(vertices, batches):
+    for name, indices in zip(("bark", "shoots", "sprays"), batches, strict=True):
+        abc = indices.reshape(-1,3)
+        require(abc.max() < len(vertices), name+" index")
+        a,b,c = vertices["pos"][abc].astype(float).transpose(1,0,2)
+        front = np.cross(b-a,c-a)
+        normal = vertices["normal"][abc].sum(axis=1)
+        require(np.all(np.einsum("ij,ij->i",front,normal)>0), name+" winding")
+        if name != "shoots":  # No texture on twig tubes.
+            a,b,c = vertices["uv"][abc].astype(float).transpose(1,0,2)
+            u,v = (b-a).T
+            s,t = (c-a).T
+            require(np.all(np.abs(u*t-v*s)>1e-12), name+" UV area")
+
+
+def bake():
+    require(hashlib.sha256((DATA/"Textures/N2-sprays.bytes").read_bytes()).hexdigest()==ATLAS,"leaf atlas")
+    vertices, groups = [], [[],[],[]]
+    for row, base in records():
+        v, parts = specimen(row,base)
+        require(v["pos"][:,1].min() < base[1]-.12, row[0]+" collar")
+        for group,faces in zip(groups,parts,strict=True):
+            group.append(faces+sum(map(len,vertices)))
+        vertices.append(v)
+    v = np.concatenate(vertices)
+    indices = [np.concatenate(g).astype("<u4") for g in groups]
+    check_faces(v, indices)
+    raw = struct.pack("<4sIII",b"TVD1",len(v),sum(ix.size for ix in indices),3)
+    raw += v.tobytes()+b"".join(ix.tobytes() for ix in indices)
+    materials = [dict(name="Park bark",albedo="N2-bark.bytes",normal="N2-normal.bytes",rough=.90),
+                 dict(name="Park shoots",rough=.87),
+                 dict(name="Park sprays",leaf=True,both=True,cutoff=.29,albedo="N2-sprays.bytes",rough=.76)]
+    defaults = dict(normal="",albedo="",metallic=0,both=False,leaf=False,cutoff=0)
+    info = dict(file=NAME+".bytes",vertices=len(v),triangles=sum(map(len,indices)),
+                low=v["pos"].min(0).tolist(),high=v["pos"].max(0).tolist(),
+                sha256=hashlib.sha256(raw).hexdigest(),opposed=0,origin=ORIGIN.tolist(),
+                materials=[defaults | m | dict(indices=ix.size) for m,ix in zip(materials,indices,strict=True)])
+    return raw,info
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--write",action="store_true")
+    params = cli.parse_args()
+    raw,shape = bake()
+    for suffix,data in ((".bytes",raw),(".json",encode(shape))):
+        filename = DATA/(NAME+suffix)
+        if params.write:
+            filename.write_bytes(data)
+        else:
+            require(filename.read_bytes()==data,"stale "+filename.name)
+    print(NAME,shape["vertices"],shape["triangles"],len(raw),shape["sha256"])
