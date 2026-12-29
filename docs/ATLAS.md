@@ -531,9 +531,9 @@ Main gained selective progress import without replacing existing records. A tria
 
 The owner selected desktop exclusively. Test progress import and recovery in desktop Chromium. [Materials](../docs/WORKFLOW.md)
 
-### E-13 · Q01 · 2026-12-19 · Game Atlas and asset links
+### E-13 · Q01 · 2026-12-19 · Game and asset links
 
-The “Источники” menu links to the game Atlas, Design, asset selection and test rigs. [Materials](../README.md)
+The “Источники” menu links to game planning, design, asset selection and test rigs. [Materials](../README.md)
 
 ### E-12 · Q01 · 2026-12-19 · Ready-made Kvartal 01 assets
 

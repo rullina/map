@@ -140,8 +140,8 @@ P1 · Keep · [Source](../docs/SOURCES.md)
 
 OSM for geometry, World Imagery for comparison, Copernicus DSM for checks. Yards and roads need more sources.
 
-### R-03 · Companion Atlas principles
+### R-03 · Working with the offline map
 
-P1 · Keep · [Source](https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md)
+P1 · Keep · [Source](https://github.com/rullina/map/blob/main/docs/WORKFLOW.md#update-atlas)
 
 Separate owner decisions, priorities and work log. Open the interactive map locally.
