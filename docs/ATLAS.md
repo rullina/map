@@ -1,4 +1,4 @@
-# Tavda Atlas · Q01.25
+# Tavda Atlas · Q01.26
 
 2026-12-29 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -406,6 +406,14 @@ Unity **6000.3.30f1** · URP 17.3.0
 **Isolate the first cell**. M switches to school-only mode. Play Mode verifies neighboring geometry is absent. [Source](../docs/Q01/DISTRICT.md)
 
 ## Journal
+
+### E-67 · Q17 · 2026-12-29 · Профиль колеи и сток
+
+На пробной сетке проверены опора по всей ширине колеса и сток по краям полосы. Отдельно собраны условные модели выбоины и канавы. Привязки выемок к городу нет. [Materials](../docs/Park/Profiles.md)
+
+### E-66 · Q16 · 2026-12-29 · Корни и развилки у входа
+
+У E2, B2 и B3 исправлены пересечения ветвей с соседними стволами. На 18 деревьях смягчены концы корней. Проверена форма опоры на бордюре и перепады высот вдоль улицы Ленина. [Materials](../docs/Park/Profiles.md)
 
 ### E-65 · Q17 · 2026-12-29 · Две полосы в парке и опора колеса
 

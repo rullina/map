@@ -1,4 +1,4 @@
-# Design · Q01.25
+# Design · Q01.26
 
 2026-12-29 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
