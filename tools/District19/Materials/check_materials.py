@@ -386,7 +386,7 @@ def audit(root):
     # Re-baked terminal stair posts, unchanged iron and collision bindings.
     required["Q16-128848227.bytes"] = "50c067cbdf1f158d5a6905a192c083512aea3be34ede255c676b2d5886adc4ec"
     if park.is_file():
-        required["Park-trees.bytes"] = "6be571f9947891ca90361638dae3835520bab55a7e02bddbbed9e8dcdd6d6c29"
+        required["Park-trees.bytes"] = "4316d409780065c077a754a53e770278fb50344ab48323f9cd037958863d4cc6"
     if entrance.is_file():
         required["Park-entrance.bytes"] = "87deff46a39dde6caca6ec0ce83c396c05390ffcf9f3b75b9d740b515cc863b4"
     additions = read(Path(__file__).with_name("bindings_district20.json"))

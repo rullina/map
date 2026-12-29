@@ -15,6 +15,7 @@ from check_routes import walk_mesh
 from growth import HABIT, branch_habit, leaders, on_axis
 from pollards import pollard
 from park_tufts import grass_tufts
+from fringe import root_fringe
 from root_collars import collars, tail
 
 sys.path.insert(0, str(ROOT / "tools/District20/TREE"))
@@ -236,6 +237,9 @@ def bake():
     turf, turf_ix = grass_tufts(ORIGIN,LAYOUT,model_preview=True)
     groups[1].append(turf_ix+sum(map(len,vertices)))
     vertices.append(turf)
+    blades, blade_ix = root_fringe(roots, ORIGIN, LAYOUT)
+    groups[1].append(blade_ix + sum(map(len, vertices)))
+    vertices.append(blades)
     v = np.concatenate(vertices)
     indices = [np.concatenate(g).astype("<u4") for g in groups]
     check_faces(v, indices)

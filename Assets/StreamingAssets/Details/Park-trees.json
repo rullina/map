@@ -1,7 +1,7 @@
 {
  "file": "Park-trees.bytes",
- "vertices": 344069,
- "triangles": 262174,
+ "vertices": 355709,
+ "triangles": 266054,
  "low": [
   -38.4579963684082,
   -1.2935209274291992,
@@ -12,7 +12,7 @@
   14.328103065490723,
   43.948814392089844
  ],
- "sha256": "662ac6988b5ed06f6506075b16cf660f246e359282b32dd7bf3d55bf9d261e14",
+ "sha256": "cd755df51cbd7d85b845a6626efef219ec6c8d9b3bb1744518827f07beb55c60",
  "opposed": 0,
  "origin": [
   -620.0,
@@ -40,7 +40,7 @@
    "cutoff": 0,
    "name": "Park shoots",
    "rough": 0.87,
-   "indices": 195474
+   "indices": 207114
   },
   {
    "normal": "",

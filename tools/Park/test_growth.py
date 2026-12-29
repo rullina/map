@@ -48,12 +48,14 @@ def test_park():
     cursor += len(r)
     assert len(grass_tufts(ORIGIN,LAYOUT)[0]) == 0
     blades, ix = grass_tufts(ORIGIN,LAYOUT,model_preview=True)
-    assert np.array_equal(blades,packed[cursor:])
+    assert np.array_equal(blades,packed[cursor:cursor+len(blades)])
+    fringe = packed[cursor+len(blades):]
+    assert len(fringe) == 485*24
     facing = blades[ix].reshape(-1,2,3)
     assert np.array_equal(facing["pos"][:,0],facing["pos"][:,1,::-1])
     assert np.array_equal(facing["normal"][:,0],-facing["normal"][:,1,::-1])
     assert (stems,roots,len(blades)//24) == (24,70,218)
-    print("PASS 18 distinct habits, 24 bark seams, 70 graded roots, 218 grass tufts")
+    print("PASS 18 distinct habits, 24 bark seams, 70 graded roots, 218 path tufts, 485 by roots")
 
 
 if __name__ == "__main__":
