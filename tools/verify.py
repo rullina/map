@@ -50,6 +50,7 @@ if args.final:
     run('tools/District20/QSEAM/check.py','--root','.','--candidate','.')
     run('tools/District20/SIGN/check_sign.py')
     run('-I','tools/District20/SQA/check_entrance.py','--root','.')
+    run('-I','tools/District20/SQA/test_controls.py','--root','.')
     run('tools/District20/CAR/check.py')
     run('tools/District20/WHEEL/check_wheels.py','.','--joined')
     run('tools/District20/TREE/check.py','.','--scratch','.')

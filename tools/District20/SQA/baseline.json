@@ -12,11 +12,14 @@
     "Assets/Scripts/Tavda/TavdaWorldBootstrap.cs": "d55478ae1a59cf124b2e0898f42cef9ccaa3dd4bcca3d8d58eb80aea44b97162",
     "Assets/Scripts/Tavda/TavdaStudies.cs": "6ac03bea1ce9b9aed262dbb88078c99acc68605e14779c3393abfce451f0c461"
   },
+  "part_placement_sha256": {
+    "legacy_uint32": "f5d70266d0153e00dad7e598545018268ec6be0be57e7d6b7966b43f4967218f",
+    "bounded_uint16": "ea43e2a5fe42b2ea12f49052b5366ad38a3ca5dee90b3ad449e4e05fb73ca79c"
+  },
   "physics_sha256": {
     "floor_reader": "6c099bc5e5151ed30e03c0c6b24399b54be3d0f6520b433eaa080b79f07cf682",
     "solid_filter": "2bca99ff73ca19863979a2765f432d5b7fa4893dfb03f4bd539491d2b1066c01",
     "collision_indices": "ac9dfbc2e8dc6684a4682d3c8124e3cb90a9d5a60ff276f8b81c7ffff9f54c07",
-    "part_placement": "d1bb8fd8b3a3481384a972dee0d7d0f0324a898a2c38d8611273751b8483cc82",
     "collision_indices_source": "aa310b5dcdba92e668605303fa8cf2c9c54c67772d15c63864e4af64a3f199cd",
     "collider_assignment": "b6666e836d9d70c0dc9cff7d289044036484f098737ee5499c33fe95bb458c9c",
     "bootstrap_origin": "370e7a4fb00bc794f108f67381f894c4c066754931a9866e73ee4de53514c533",

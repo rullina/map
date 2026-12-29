@@ -138,6 +138,24 @@ def run(root):
         else:
             raise ValueError(f"Wrongly accepted case expected to fail with {message}")
 
+    def changed_placement(path, *args, **kwargs):
+        source = read_text(path, *args, **kwargs)
+        if path != loader:
+            return source
+        return source.replace("go.transform.position = origin;", "go.transform.position = origin + Vector3.up;")
+
+    def changed_format(path, *args, **kwargs):
+        source = read_text(path, *args, **kwargs)
+        if path != loader:
+            return source
+        return source.replace("indexFormat = format", "indexFormat = IndexFormat.UInt16").replace(
+            "indexFormat = IndexFormat.UInt32", "indexFormat = IndexFormat.UInt16")
+
+    for change in (changed_placement, changed_format):
+        with patch.object(Path, "read_text", change):
+            rejects(lambda: verify(root, baseline), "Runtime collider source changed")
+        print("PASS control:", change.__name__, "rejected")
+
     def changed_helper(path, *args, **kwargs):
         if path != helper:
             return read_text(path, *args, **kwargs)

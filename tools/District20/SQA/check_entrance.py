@@ -41,7 +41,7 @@ def physics_contract(root):
         "floor_reader": source_span(loader, "internal static void ReadFloor", "static bool Solid"),
         "solid_filter": source_span(loader, "static bool Solid", "// Only the private collider"),
         "collision_indices": source_span(loader, "static void SetCollision", "internal static GameObject InstantiatePart"),
-        "part_placement": source_span(loader, "var go = new GameObject(name)", "var mesh = new Mesh"),
+        "part_placement": source_span(loader, "var go = new GameObject(name)", "owned.Add(mesh);"),
         "collision_indices_source": source_span(loader, "mesh.SetTriangles(data.indices[i]", "bool ground = name.EndsWith"),
         "collider_assignment": source_span(loader, "if (physical.Count > 0)", "return go;"),
         "bootstrap_origin": source_span(bootstrap, "static Vector3 Origin(Row item)", "foreach (string id in ids)"),
@@ -187,7 +187,12 @@ def check_vehicle_layout(objects, split_vehicle_collision):
 
 def verify(root, baseline):
     helper, route, split_vehicle_collision = load_helper(root, baseline)
-    require(physics_contract(root) == baseline["physics_sha256"], "Runtime collider source changed. Review SQA assumptions.")
+    runtime = physics_contract(root)
+    # The render index width changed in #50. Pin the allocation and transform
+    # together. The private collision mesh must still match the original contract.
+    placement = runtime.pop("part_placement")
+    require(placement in baseline["part_placement_sha256"].values()
+            and runtime == baseline["physics_sha256"], "Runtime collider source changed. Review SQA assumptions.")
     require(all(helper.solid(key) for key in SOLID) and not any(helper.solid(key) for key in VISUAL),
             "Material and collision roles changed")
 

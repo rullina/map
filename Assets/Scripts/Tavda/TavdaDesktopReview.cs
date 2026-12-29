@@ -84,6 +84,7 @@ namespace Tavda3D
                 Graphics.Blit(rt,resolved);
                 RenderTexture.active = resolved;
                 tex.ReadPixels(new Rect(0,0,1600,900),0,0);
+                if (path == null) return;
                 tex.Apply();
                 File.WriteAllBytes(path,tex.EncodeToPNG());
             }
@@ -124,6 +125,11 @@ namespace Tavda3D
             bool SamePose() => Vector3.Distance(eye,c.transform.position)<.001f && Quaternion.Angle(rotation,c.transform.rotation)<.04f;
             Check(s.Current == 1 && hist.gameObject.activeInHierarchy && !later.activeInHierarchy &&
                   hist.GetComponentsInChildren<MeshCollider>().Single().sharedMesh.triangles.Length==3672,"Historical lot");
+#if UNITY_EDITOR
+            // A cold first offscreen draw differs even on an unchanged camera.
+            // Complete one readback at the capture aspect before measuring either date.
+            Frame(c, null);
+#endif
             Photo("Opening");
             if (!Application.isEditor)
             {
