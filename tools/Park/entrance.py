@@ -184,6 +184,8 @@ def grille(mesh, a, b):
         mid = p+UP*1.735
         mesh.loop(mid,side,.333,.343,.025,BLACK,24)
         mesh.loop(mid,side,.232,.232,.018,CREAM,24)
+        # Tie each rosette to its surrounding ring, including both returns.
+        mesh.bar(mid+.243*side,mid+.317*side,.012,face=face)
         for axis in (side,UP):
             for sign in (-1,1):
                 at = mid+sign*axis*.119
@@ -239,6 +241,7 @@ def verge(mesh):
         p = unit(ROAD[2+sign]-ROAD[2])
         inward = np.array([p[1],-p[0]])*sign
         stations = np.linspace(2.4, 17.4 if sign==1 else 31.4,16 if sign==1 else 30)
+        stations[0] = 2.95  # Keep both rectangular end posts off the flared apron.
         def curb(s, d):
             return base(CURB+p*s+inward*d)
         rail = [curb(s,.72) for s in stations[::2]]
@@ -325,19 +328,22 @@ def bench(mesh, t, color):
     # Both seats face the footway and stand off its edge on the grass.
     xz = MID+t*ALONG-6.23*IN
     mid = base(xz)
+    upright = unit(UP-.196*BACK)
+    front = unit(BACK+.196*UP)
     for d in (-.713,.713):
         a = mid+d*ARM
         mesh.bar(a-.291*BACK+.413*UP,a+.289*BACK+.413*UP,.055,face=ARM)
         for offset in (-.211,.211):
             b = a+offset*BACK
             mesh.bar(base(b[[0,2]])-.075*UP,b+.415*UP,.052)
-        mesh.bar(a-.23*BACK+.40*UP,a-.341*BACK+.966*UP,.046)
+        start = a-.274*BACK+.40*UP
+        mesh.bar(start,start+.576*upright,.046)
     for i in range(4):
         q = mid+BACK*(i-1.5)*.125+UP*.459
         mesh.bar(q-.926*ARM,q+.926*ARM,.115,TRIM,color,.04,UP)
     for i in range(3):
-        q = mid-BACK*(.22+i*.026)+UP*(.594+.128*i)
-        mesh.bar(q-.926*ARM,q+.926*ARM,.115,TRIM,color,.036)
+        q = mid-.274*BACK+.40*UP+(.186+.128*i)*upright+.040*front
+        mesh.bar(q-.926*ARM,q+.926*ARM,.115,TRIM,color,.036,front)
 
 
 def check_clearance(mesh):

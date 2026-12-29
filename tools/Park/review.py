@@ -137,6 +137,10 @@ def detail(park, ground, study):
     floor = geo.coverage_union_all(geo.polygons(xyz[:, ::2].reshape(-1, 3, 2)))
     require(floor.is_valid and FRAME.contains(floor), 'Check entrance plaza bounds')
     area('plaza', floor)
+    # Draw the contact strips from the same knots as the static physics mesh.
+    for sign, count in e.kerb.RUNS:
+        _, strip = e.kerb._profile(e, sign, count, False)
+        line('kerb', strip[:,1,::2])
     for _, x, z, radius, *_ in study['frontage']:
         if FRAME.intersects(Point(x, z).buffer(radius)):
             dot('crown', (x, z), radius)
@@ -191,7 +195,11 @@ def detail(park, ground, study):
     dot('sign', pole, .46)
     line('leader', [pole, (-626.7, -742.8), (-626, -742.8)])
     fence.bars.extend(sign.bars)
+    first_rail = len(fence.bars)
     e.verge(fence)
+    for p, q, width, _, _, _, mat, _ in fence.bars[first_rail:]:
+        if mat == e.LIGHT and q[1]-p[1] > .8:
+            require(floor.distance(Point(p[::2])) > width, 'Rail over the apron')
     e.check_clearance(fence)
     return ''.join(out)
 

@@ -1,7 +1,7 @@
 {
  "file": "Park-entrance.bytes",
- "vertices": 145993,
- "triangles": 134567,
+ "vertices": 147985,
+ "triangles": 135563,
  "low": [
   -33.8367805480957,
   -0.6631477475166321,
@@ -12,7 +12,7 @@
   4.802548408508301,
   16.224903106689453
  ],
- "sha256": "4a8c2b1d2e8d85746da6e2002dd9f22c8d23a890244f135b2afde9916c91472d",
+ "sha256": "2f1f08b64413c29e7b23d22d1e87f087c62949dcf566400ecdb1c2314f2e11d2",
  "opposed": 0,
  "origin": [
   -628.0,
@@ -29,7 +29,7 @@
    "cutoff": 0.0,
    "name": "Park enamel",
    "rough": 0.42,
-   "indices": 62604
+   "indices": 65592
   },
   {
    "leaf": false,
