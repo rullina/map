@@ -121,7 +121,7 @@ namespace Tavda3D
         void LateUpdate()
         {
             // The city must not inherit the exit edge or a held driving key.
-            if (returning && Application.isFocused && !Moving()) ResumeCity();
+            if (returning && Application.isFocused && !Moving() && !Input.GetKey(KeyCode.Space)) ResumeCity();
         }
 
         void ResumeCity()
@@ -164,8 +164,8 @@ namespace Tavda3D
             if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.F7)) { Leave(); return; }
             if (waitForRelease)
             {
-                waitForRelease = Moving() || Input.GetKey(KeyCode.Space);
-                return;
+                if (Moving() || Input.GetKey(KeyCode.Space)) return;
+                waitForRelease = false;
             }
             if (Input.GetKeyDown(KeyCode.C)) pose = (pose + 1) % 4;
             if (Input.GetKeyDown(KeyCode.R)) Restart(route);
@@ -221,8 +221,9 @@ namespace Tavda3D
         GUIStyle label;
         void OnGUI()
         {
-            if (returning || Event.current.type != EventType.Repaint) return;
-            label ??= new GUIStyle(GUI.skin.label) { padding = new RectOffset(0,0,0,0) };
+            if (Event.current.type != EventType.Repaint) return;
+            label ??= new GUIStyle(GUI.skin.label)
+                { padding = new RectOffset(0,0,0,0), wordWrap = false };
             float scale = Mathf.Clamp(Screen.width / 1500f,.68f,1.5f);
             var previous = GUI.matrix;
             var tint = GUI.color;
@@ -240,7 +241,17 @@ namespace Tavda3D
             {
                 label.normal.textColor = colour;
                 label.fontSize = size;
-                GUI.Label(new Rect(x,y,920,size + 9),text,label);
+                GUI.Label(new Rect(x,y,width-x,size + 9),text,label);
+            }
+            if (returning || (waitForRelease && !verifying))
+            {
+                Pad(22,height-66,width-44,46);
+                Text(42,height-55,17,gold,returning
+                    ? "Возврат в город    /    Отпустите W, A, S, D и пробел"
+                    : "Пауза    /    Вернитесь в окно и отпустите W, A, S, D и пробел");
+                GUI.matrix = previous;
+                GUI.color = tint;
+                return;
             }
             Pad(22,22,405,101);
             Text(41,34,15,cyan,"ТАВДА     /     ИСПЫТАТЕЛЬНЫЙ УЧАСТОК");
@@ -254,8 +265,23 @@ namespace Tavda3D
             Text(left+18,91,16,Color.white,$"Пробуксовка          {car.SpinSlip:F1} м/с");
             Text(left+18,118,16,Color.white,$"Ход вниз                 {car.AxleDrop * 1000:F0} мм");
             Pad(22,height-66,width-44,46);
-            Text(42,height-55,17,Color.white,
-                "W / S   Газ и назад       A / D   Руль       Пробел   Тормоз       1–4   Участок       C   Камера       R   Сначала       F7   Вернуться в город");
+            // Reserve each key group its own column. The old fixed label
+            // wrapped the exit hint below the footer on a 1600 px capture.
+            float unit = (width-84) / 100;
+            void Hint(float column, string key, string action)
+            {
+                float x = 42 + unit * column;
+                Text(x,height-55,17,cyan,key);
+                float advance = label.CalcSize(new GUIContent(key)).x + 9;
+                Text(x+advance,height-55,17,Color.white,action);
+            }
+            Hint(0, "W / S", "Вперёд и назад");
+            Hint(20, "A / D", "Руль");
+            Hint(32, "Пробел", "Тормоз");
+            Hint(48, "1–4", "Участок");
+            Hint(61, "C", "Камера");
+            Hint(72, "R", "Сначала");
+            Hint(84, "F7 / Esc", "В город");
             GUI.matrix = previous;
             GUI.color = tint;
         }

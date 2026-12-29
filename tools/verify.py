@@ -54,6 +54,7 @@ run('tools/Park/test_entrance_supports.py')
 run('tools/Park/review.py','--check')
 run('map/build.py','--check')
 if args.final:
+    run('tools/Park/Drive/test_validate_drive.py')
     run('tools/District16/check_parcels.py')
     run('tools/District19/Walkthrough/check_parcels.py')
     run('tools/District19/Walkthrough/check_evidence.py')
