@@ -1,10 +1,160 @@
-# Pages to check locally · Q01.24
+# Pages to check locally · Q01.25
 
 2026-12-29 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 [Agent task](LOCAL_AGENT.md) · [Source log](Q01/SOURCES.md)
 
 No entry below proves an image exists. Keep each ID until closure.
+
+### WEB-367 · Q16 · P1 · [Google Street View · улица Ленина](https://www.google.com/maps/@?api=1&map_action=pano&pano=nWb73V9aqzkXjrYPNc48Ow&heading=44&pitch=-6&fov=90)
+
+2026-12-29 · 200, generic redirect in text view. The browser confirmed June 2019 imagery. Water and damage are historical.
+
+Recheck pavement condition and profile with current measurements.
+
+### WEB-366 · Q16 · P2 · [Наш Урал · Тавда](https://nashural.ru/mesta/sverdlovskaya-oblast/tavda/)
+
+2026-12-29 · 200, unstable read. The separate index led to the square.
+
+Do not equate the square with the park.
+
+### WEB-365 · Q16 · P2 · [Благоустройство · Тавда](https://proekty.er.ru/news/er-news-3642872)
+
+2026-12-29 · 200, clipped sections. The square and park are separate locations.
+
+Find an unobstructed east-side view.
+
+### WEB-364 · Q16 · P2 · [Территория спортивных побед](https://fondshipulina.ru/program/territoriya-sportivnyh-pobed/closed)
+
+2026-12-29 · Frame unavailable. HTTP and final address unknown.
+
+Identify the viewpoint before matching the pale stems.
+
+### WEB-363 · Q16 · P2 · [Фототерра · Тавда](https://fototerra.ru/Russia/Tavda/Fdw-891.html)
+
+2026-12-29 · Observation failed. HTTP and final address unknown.
+
+Verify eastern group from a ground view.
+
+### WEB-362 · Q16 · P2 · [PastVu · архив 1182696](https://pastvu.com/p/1182696)
+
+2026-12-29 · 200, empty observation. No image or verified time interval.
+
+Compare historical stem positions.
+
+### WEB-361 · Q16 · P2 · [tavda.info · история](https://tavda.info/legends/lenin)
+
+2026-12-29 · 200, clipped document. No reliable correspondence to the modern alley.
+
+Check paths separately by date.
+
+### WEB-360 · Q16 · P2 · [PastVu · архив 1182693](https://pastvu.com/p/1182693)
+
+2026-12-29 · 200, empty observation. Photo not verified.
+
+Check park and path anchors.
+
+### WEB-359 · Q16 · P1 · [ЕИС · переходы](https://zakupki.gov.ru/epz/order/notice/ea20/view/documents.html?regNumber=0162300033225000153)
+
+2026-12-29 · 200, unstable snapshot. Attachment list not verified.
+
+Locate the exact crossing and verify dimensions.
+
+### WEB-358 · Q16 · P1 · [Свердловская область · работы на дороге](https://svereg.ru/news/munnews/7991)
+
+2026-12-29 · 200, clipped document. No section or completion evidence in the readable part.
+
+Check drainage near the entrance against completion records.
+
+### WEB-357 · Q16 · P1 · [СИНАПС · ремонт дороги](https://synapsenet.ru/zakupki/fz44/0162300033219000175%231--sverdlovskaya-obl-kapitalnij-remont-avtomobilnoj-dorogi)
+
+2026-12-29 · 403 denied. No retry. Reason unknown.
+
+Find the drawings and as-built limits from an independent source.
+
+### WEB-356 · Q16 · P2 · [ФотоПланета · улица Ленина](https://foto-planeta.com/photo/127688.html)
+
+2026-12-29 · 200, generated gaps. No confirmed view toward the entrance.
+
+Check road orientation and capture date.
+
+### WEB-355 · Q16 · P2 · [Год постройки · Тавда](https://jkhdom.com/dom/sverdlovskaya-oblast/tavda/god/1953)
+
+2026-12-29 · Observation failed after queue admission. HTTP and cause unknown.
+
+Check street-side imagery against № 39.
+
+### WEB-354 · Q16 · P2 · [Циан · улица Ленина, 40](https://ekb.cian.ru/dom/sverdlovskaya-oblast-tavda-ulica-lenina-dom-40-2706443/)
+
+2026-12-29 · 200 at changed URL. Address-specific document missing.
+
+Identify a facade frame and the turn toward ГПКиО.
+
+### WEB-353 · Q16 · P2 · [Пятерочка · проезд](https://urbanplaces.su/ru_sverdlovskaya-oblast/tavda/card-70000001053828383-piaterochka)
+
+2026-12-29 · 200, generated gaps. Separate address fragments cannot establish the shop entrance.
+
+Verify a sight line at № 46.
+
+### WEB-352 · Q16 · P2 · [585 Золотой · западный вход](https://static2.585.cloud/media/outlets/f88a3bb7-7e22-4d9a-87b9-76800cd0a283.jpg)
+
+2026-12-29 · Image inaccessible via the viewer. No HTTP observed.
+
+Do not infer ground height from the prior record.
+
+### WEB-351 · Q16 · P1 · [585 Золотой · улица Ленина, 48](https://www.585zolotoy.ru/contacts/shops/tavda/177bec10-c02d-49b1-9fd1-4067aeacb533/)
+
+2026-12-29 · 200, partial, canvas and clipping. No verified street surface in the text.
+
+Check the driveway and apron.
+
+### WEB-350 · Q16 · P2 · [Пятерочка · улица Ленина, 46](https://5ka.ru/)
+
+2026-12-29 · Image index excluded the domain by robots rules. No site HTTP observed.
+
+Find an independent public image of the forecourt.
+
+### WEB-349 · Q16 · P1 · [2ГИС · улица Ленина, 48](https://2gis.ru/tavda/search/%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B0%2C%2048)
+
+2026-12-29 · 200 redirected to CAPTCHA. No further requests.
+
+Check the west entrance apron from a public view.
+
+### WEB-348 · Q16 · P1 · [Тавда Культура Молодёжь Спорт · ГПКиО](https://ok.ru/crkmps/topic/158279138963561)
+
+2026-12-29 · 200, partial text. Browser showed the path, bench and bin in frame 4. Camera pose unknown.
+
+Register the scene against independently georeferenced points.
+
+### WEB-347 · Q17 · P2 · [Культура.РФ · парки](https://www.culture.ru/visit/parks/location-sverdlovskaya-oblast)
+
+2026-12-29 · No HTTP confirmed, clipped page. The index also lists Нижняя Тавда.
+
+Disambiguate the settlement before using imagery.
+
+### WEB-346 · Q17 · P2 · [Тавда Культура Молодёжь Спорт · тропа](https://ok.ru/crkmps/topic/158235547299945)
+
+2026-12-29 · 200, partial text. Browser showed frames 3–7. Exact year and location of the northern endpoint remain unclear.
+
+Match the edge and gravel with surveyed path turns.
+
+### WEB-345 · Q16 · P2 · [Тавда Сегодня. Новости · вход](https://ok.ru/group/50792429584535/topic/62808199523223)
+
+2026-12-29 · 200 after redirect. Cropped page, original frame not established.
+
+Verify a view through the arch toward the crossing.
+
+### WEB-344 · Q16 · P2 · [Тавдинская правда · «Рубеж»](https://xn--80aafiumu9a.xn--p1ai/novosti/sport/desyatyy-rubezh-vzyat-v-gorparke-tavdy-proshli-voenno-patriot/)
+
+2026-12-29 · No HTTP confirmed after admission. Observation failed. Another source documents the event.
+
+Check sight lines around «Аллея труда».
+
+### WEB-343 · Q16 · P2 · [tavda.info · фотоальбом](https://tavda.info/photo/3)
+
+2026-12-29 · 200, partial. Unstable view. Park captions only.
+
+Check an interior view of the entrance with two anchors.
 
 ### WEB-342 · Q16 · P1 · [Яндекс Карты · улица Ленина у ГПКиО](https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.262900%2C58.049960&mrc%5Bid%5D=3026252584&mrc%5BsegmentIndex%5D=92&z=18)
 
