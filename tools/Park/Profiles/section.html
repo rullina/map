@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><title>Тавда · Как колесо проходит неровность</title>
+<style>
+*{box-sizing:border-box}body{min-width:1040px;margin:0;background:#f4f3eb;color:#143832;font:16px/1.44 "Segoe UI",sans-serif}
+main{max-width:1500px;padding:28px 4%;margin:auto}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1,h2,p{margin:0}h1{font-size:clamp(30px,2.4vw,40px);letter-spacing:-1px}h2{font-size:21px}
+small{font-size:13px;font-weight:700;color:#347062;letter-spacing:.11em;text-transform:uppercase}
+button,input{font:inherit;cursor:pointer;accent-color:#216d5d}
+button{background:white;color:inherit;border:1px solid #c9d7d1;padding:9px 14px;border-radius:9px}
+button[aria-pressed=true],button:hover{background:#154c42;color:#fff}button:focus-visible,input:focus-visible{outline:3px solid #b86927}
+nav{justify-content:start;margin:20px 0 14px;gap:7px}nav span{margin-left:auto}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px}
+section,aside{background:white;border-radius:16px;padding:21px}
+svg{display:block;width:100%;user-select:none;touch-action:none;cursor:ew-resize}
+svg text{font:15px "Segoe UI",sans-serif;fill:#48645c}input{width:100%;margin:12px 0}
+#position{margin:8px 2px}aside{background:#17493f;color:white;display:flex;flex-direction:column;gap:13px}
+aside p{color:#e5eee8;font-size:15px}aside b{font-size:22px;font-weight:600}
+#drop{font-size:44px;letter-spacing:-1.5px;font-weight:650;color:#ffd083;line-height:1.15}
+output,b{font-variant-numeric:tabular-nums}
+hr{width:100%;border:none;border-top:1px solid #4a7168;margin:0}
+footer{margin-top:14px;align-items:start}footer p{max-width:85ch;color:#456458}#hint{font-size:14px;color:#d2e4de}
+.badge{font-size:14px;background:#e6ebdb;color:#476041;border-radius:8px;padding:7px 12px}
+</style>
+<main>
+<header><div><small>Тавда &nbsp; / &nbsp; Проверка рельефа</small><h1>Как колесо проходит неровность</h1></div><div class="badge">Два условных примера без привязки к городу</div></header>
+<nav><button id="pit" aria-pressed="true">Выбоина</button><button id="ditch" aria-pressed="false">Канава</button>
+<span>Радиус колеса</span><button data-mm="200">200 мм</button><button data-mm="300" aria-pressed="true">300 мм</button><button data-mm="420">420 мм</button></nav>
+<div class="grid">
+<section>
+<div class="row"><h2>Сечение через дно</h2><span id="size"></span></div>
+<svg id="plot" viewBox="0 0 900 435" role="img" aria-label="Перемещайте колесо мышью по сечению или используйте ползунок"></svg>
+<div class="row"><label for="position">Положение оси</label><output id="at"></output></div>
+<input type="range" id="position" step="1" value="40" min="-1100" max="1100">
+<div class="row"><button id="left">Левый край</button><button id="middle">Над дном</button><button id="right">Правый край</button></div>
+</section>
+<aside><div>Насколько опустилась ось</div><output id="drop" aria-live="polite"></output>
+<p>Отсчёт от положения колеса на исходной поверхности в той же точке.</p><hr>
+<div class="row"><span>Под осью</span><b id="below"></b></div>
+<div class="row"><span>Зазор снизу</span><b id="air"></b></div>
+<hr><h2 id="what"></h2><p id="why"></p>
+<p id="hint">Оранжевая точка показывает опору. Если их несколько, отмечена одна. Пунктирная линия показывает поверхность до выемки.</p></aside>
+</div>
+<footer><p>У профиля одинаковый масштаб по горизонтали и вертикали. Колесо представлено тонким жёстким диском. Расчёт статический, без подвески, инерции, сцепления и деформации шины. По нему нельзя установить, застрянет ли машина.</p><button id="reset">Начальное положение</button></footer>
+</main>
+<script>
+const examples=@@PROFILES@@;
+const el=k=>document.getElementById(k),control=el("position"),g=el("plot");
+const fmt=(x,n=1)=>x.toLocaleString("ru-RU",{minimumFractionDigits:n,maximumFractionDigits:n});
+const mm=v=>fmt(Math.abs(v)<.00005?0:v*1000)+" мм";
+let mode=0,r=.3,scale;
+function support(points,t,r){
+ // The upper envelope for a disk is concave on each segment.
+ let height=-Infinity,hit,under;
+ for(let j=1;j<points.length;j++){
+  const [a,h]=points[j-1],[b,z]=points[j],m=(z-h)/(b-a);
+  if(a<=t&&t<=b)under=h+(t-a)*m;
+  if(a>t+r||b<t-r)continue;
+  const x=Math.min(b,Math.max(a,t+m*r/Math.hypot(1,m))),y=h+(x-a)*m;
+  const value=y+Math.sqrt(Math.max(0,r*r-(x-t)**2));
+  if(value>height){height=value;hit=[x,y]}
+ }
+ return {height,hit,under}
+}
+function draw(){
+ const q=examples[mode],t=Number(control.value)/1000;
+ const {height,hit,under}=support(q.points,t,r);
+ const base=q.grade*t+r*Math.hypot(1,q.grade);
+ const clearance=height-r-under;
+ el("drop").textContent=mm(base-height);
+ el("below").textContent=mm(t*q.grade-under);
+ el("air").textContent=mm(clearance);
+ el("size").textContent="Ширина "+fmt(q.width,2)+" м · глубина "+fmt(q.depth*1000,0)+" мм";
+ el("at").textContent=fmt(t,3)+" м";
+ const onGrade=Math.abs(base-height)<1e-6;
+ el("what").textContent=onGrade?"Ось на исходной высоте":clearance>.0005?"Опора смещена в сторону":"Опора почти под осью";
+ el("why").textContent=onGrade?"Колесо опирается на неповреждённую часть профиля. Сдвиньте его к центру.":clearance>.0005?"Край удерживает колесо выше грунта под осью. Измените радиус и сравните зазор.":"Здесь протектор почти повторяет высоту профиля. Сравните с положением над краем.";
+ scale=mode?211:273;
+ const X=x=>450+x*scale,Y=y=>(mode?284:306)-y*scale;
+ const stroke=(a,b,c,d,col,w=1,dash='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+col+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+ const circle=(a,b,c,fill,edge,w)=>'<circle cx="'+a+'" cy="'+b+'" r="'+c+'" fill="'+fill+'" stroke="'+edge+'" stroke-width="'+w+'"/>';
+ const path=q.points.map(([x,y])=>[X(x),Y(y)].join(',')).join(' ');
+ let out='';
+ for(let k=-3;k<=3;k++){
+  const x=X(.5*k);
+  out+=stroke(x,30,x,389,'#e0e8e3')+'<text x="'+x+'" y="417" text-anchor="middle">'+fmt(k*.5)+' м</text>';
+ }
+ out+='<polygon points="'+X(q.points[0][0])+',385 '+path+' '+X(q.points.at(-1)[0])+',385" fill="'+(mode?'#e1e8d6':'#dfdfda')+'"/>';
+ out+='<polyline points="'+path+'" fill="none" stroke="'+(mode?'#527055':'#525c60')+'" stroke-width="5"/>';
+ out+=stroke(0,Y(-450*q.grade/scale),900,Y(450*q.grade/scale),'#a25622',1.7,'6 5');
+ const a=X(t),b=Y(height),rad=r*scale;
+ out+=circle(a,b,rad-1,'#253833','#13231e',2);
+ out+=circle(a,b,rad*.76,'#374742','#72837a',1);
+ out+=circle(a,b,rad*.56,'#dee4df','#9ca7a2',3);
+ for(let j=0;j<6;j++){
+  let u=j*Math.PI/3;
+  out+=circle(a+rad*.388*Math.cos(u),b+rad*.388*Math.sin(u),rad*.081,'#485952','none',0);
+ }
+ out+=circle(a,b,rad*.16,'#647670','#fff',2)+stroke(a,b,X(hit[0]),Y(hit[1]),'#e5a24f',2,'4 3');
+ out+=circle(X(hit[0]),Y(hit[1]),6.5,'#de792b','#fff',2);
+ g.innerHTML=out;
+}
+function move(x){control.value=Math.round(x*1000);draw()}
+function choose(m){
+ mode=m;el('pit').setAttribute('aria-pressed',m===0);el('ditch').setAttribute('aria-pressed',m===1);
+ const q=examples[m];control.min=-1000*q.span;control.max=1000*q.span;move(q.centre)
+}
+function radius(b){
+ r=Number(b.dataset.mm)/1000;
+ document.querySelectorAll('[data-mm]').forEach(item=>item.setAttribute('aria-pressed',b===item));draw()
+}
+document.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>radius(b));
+el("pit").onclick=()=>choose(0);el("ditch").onclick=()=>choose(1);
+el("left").onclick=()=>move(-examples[mode].width/2);el("middle").onclick=()=>move(examples[mode].centre);el("right").onclick=()=>move(examples[mode].width/2);
+el('reset').onclick=()=>{choose(0);radius(document.querySelector('[data-mm="300"]'))};
+control.oninput=draw;
+function drag(e){move((new DOMPoint(e.clientX,e.clientY).matrixTransform(g.getScreenCTM().inverse()).x-450)/scale)}
+g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);drag(e)};
+g.onpointermove=e=>{if(g.hasPointerCapture(e.pointerId))drag(e)};
+choose(0);
+</script></html>

@@ -1,0 +1,25 @@
+{
+  "width_m": 1.2,
+  "length_m": 0.8,
+  "grade_xz": [0.02, -0.015],
+  "bottom_xz_m": [0.04, 0.0],
+  "outline": [
+    {"uv": [-1.00,  0.00], "lip_inset_m": 0.080, "lip_fraction": 0.20, "floor_radius_m": 0.200, "floor_fraction": 0.80},
+    {"uv": [-0.72,  0.47], "lip_inset_m": 0.055, "lip_fraction": 0.22, "floor_radius_m": 0.145, "floor_fraction": 0.92},
+    {"uv": [-0.44,  0.95], "lip_inset_m": 0.072, "lip_fraction": 0.10, "floor_radius_m": 0.173, "floor_fraction": 0.86},
+    {"uv": [-0.10,  0.76], "lip_inset_m": 0.036, "lip_fraction": 0.36, "floor_radius_m": 0.085, "floor_fraction": 0.90},
+    {"uv": [ 0.30,  1.00], "lip_inset_m": 0.046, "lip_fraction": 0.18, "floor_radius_m": 0.124, "floor_fraction": 0.94},
+    {"uv": [ 0.83,  0.56], "lip_inset_m": 0.064, "lip_fraction": 0.25, "floor_radius_m": 0.166, "floor_fraction": 0.87},
+    {"uv": [ 1.00,  0.00], "lip_inset_m": 0.030, "lip_fraction": 0.35, "floor_radius_m": 0.140, "floor_fraction": 0.95},
+    {"uv": [ 0.74, -0.30], "lip_inset_m": 0.042, "lip_fraction": 0.24, "floor_radius_m": 0.105, "floor_fraction": 0.91},
+    {"uv": [ 0.80, -0.70], "lip_inset_m": 0.057, "lip_fraction": 0.16, "floor_radius_m": 0.156, "floor_fraction": 0.88},
+    {"uv": [ 0.15, -1.00], "lip_inset_m": 0.077, "lip_fraction": 0.15, "floor_radius_m": 0.171, "floor_fraction": 0.82},
+    {"uv": [-0.28, -0.82], "lip_inset_m": 0.067, "lip_fraction": 0.27, "floor_radius_m": 0.143, "floor_fraction": 0.90},
+    {"uv": [-0.79, -0.66], "lip_inset_m": 0.051, "lip_fraction": 0.21, "floor_radius_m": 0.195, "floor_fraction": 0.96}
+  ],
+  "stations_xz_m": [
+    [-0.60, 0], [-0.56, 0], [-0.52, 0], [-0.34, 0], [-0.16, 0], [-0.06, 0],
+    [0.04, 0], [0.11, 0], [0.18, 0], [0.375, 0], [0.57, 0], [0.585, 0], [0.60, 0],
+    [0.04, -0.31], [0.04, -0.13], [0.04, 0.10], [0.04, 0.29]
+  ]
+}

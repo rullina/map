@@ -1,10 +1,76 @@
-# Pages to check locally · Q01.25
+# Pages to check locally · Q01.26
 
 2026-12-29 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 [Agent task](LOCAL_AGENT.md) · [Source log](Q01/SOURCES.md)
 
 No entry below proves an image exists. Keep each ID until closure.
+
+### WEB-378 · Q16 · P2 · [ГПКиО · архив мероприятий](https://xn--80aaagk1bh4blgjc9i.xn--p1ai/item/2587876)
+
+2026-12-29 · Direct read had no confirmed route. Alternate page text repeated the address, without usable frame coordinates.
+
+Check for independent dated images of the frames and furniture.
+
+### WEB-377 · Q05 · P2 · [«ДиОл» · улица Ленина, 40](https://tavda.jsprav.ru/magazinyi-obuvi/diol/)
+
+2026-12-29 · 200, partial output with frame gaps. No verified exterior or drainage profile.
+
+Measure both edges of the drive against the pavement.
+
+### WEB-376 · Q05 · P2 · [Тавда · справочник магазинов](https://tavda.jsprav.ru/magazinyi-muzhskoj-odezhdyi/)
+
+2026-12-29 · 200, unstable text. Store link confirmed, no verified street-facing picture.
+
+Find the driveway in a dated reverse angle.
+
+### WEB-375 · Q16 · P2 · [Тавдинская правда · детская площадка](https://xn--80aafiumu9a.xn--p1ai/novosti/oficialno/obnovim-detskuyu-ploschadku-v-parke-tavdy-vmeste/)
+
+2026-12-29 · Local admission cancelled before HTTP. Alternate reader could not access the page. Cause unknown.
+
+Verify original photographs before inferring a pavement change.
+
+### WEB-374 · Q16 · P2 · [Тавдинский муниципальный округ · переход](https://ok.ru/gorodtavda/topic/158317674180650)
+
+2026-12-29 · 200, partial image access. Text confirmed a prevention campaign without this location.
+
+Confirm the specific crossing and capture date.
+
+### WEB-373 · Q16 · P2 · [МК Екатеринбург · ремонт дорог](https://eburg.mk.ru/social/2021/11/25/vlasti-tavdinskogo-gorodskogo-okruga-nametili-proekty-na-tri-goda-vperedi-u-nas-mnogo-raboty.html)
+
+2026-12-29 · 200, unstable text. A road discussion does not identify the crossing in a photo.
+
+Find a dated view of the completed pavement at the entrance.
+
+### WEB-372 · Q16 · P2 · [ЦБС · архив мероприятий](https://bibltavda.ru/item/1837826)
+
+2026-12-29 · 200, partial render. Search and retained text did not establish the park location.
+
+Verify the image date and orientation.
+
+### WEB-371 · Q16 · P2 · [ЦБС · раздел мероприятий](https://bibltavda.ru/item/472117)
+
+2026-12-29 · 200, partial render. The directory links to events without camera locations.
+
+Match the path entrance and facade in one view.
+
+### WEB-370 · Q16 · P2 · [ЦБС · Тавда](https://bibltavda.ru/)
+
+2026-12-29 · 200, partial render with clipping. No verified image of the east path.
+
+Check an event album with an identifiable turn in the fence.
+
+### WEB-369 · Q16 · P2 · [МАУ «ЦРКМПС» · ГПКиО](https://xn--80aaagk1bh4blgjc9i.xn--p1ai/item/2341136)
+
+2026-12-29 · Local admission cancelled before HTTP. Alternate page text confirmed the park address only.
+
+Register the exercise lane independently of the address.
+
+### WEB-368 · Q16 · P2 · [МАУ «ЦРКМПС» · карта сайта](https://xn--80aaagk1bh4blgjc9i.xn--p1ai/map)
+
+2026-12-29 · Local admission cancelled before HTTP. Alternate text opened the directory without a useful path view.
+
+Locate an image showing both the park rails and a street landmark.
 
 ### WEB-367 · Q16 · P1 · [Google Street View · улица Ленина](https://www.google.com/maps/@?api=1&map_action=pano&pano=nWb73V9aqzkXjrYPNc48Ow&heading=44&pitch=-6&fov=90)
 
