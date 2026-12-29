@@ -22,7 +22,7 @@ ORIGIN = np.array([-620., 19., -780.])
 NAME = "Park-trees"
 
 
-def trunk(line, radii, color, rng):
+def trunk(line, radii, color, rng, frontage=False):
     """Flared collar and a closed, textured stem with a continuous seam."""
     sides, levels = 16, len(line)
     tube, _ = tubes(line[None], radii[None], sides, color[None])
@@ -45,6 +45,23 @@ def trunk(line, radii, color, rng):
         for k in range(sides):
             i = j*(sides+1)+k
             idx.extend(((i,i+1,i+sides+1), (i+1,i+sides+2,i+sides+1)))
+    if frontage:
+        # The flare changes the surface after tubes() supplies the normals.
+        # Join both copies of the UV seam, excluding the two hard cap rims.
+        faces = np.asarray(idx)
+        a, b, c = wall["pos"].reshape(-1, 3)[faces].astype(float).transpose(1, 0, 2)
+        sums = np.zeros((wall.size, 3))
+        np.add.at(sums, faces, np.cross(b-a, c-a)[:, None, :])
+        sums = sums.reshape(*wall.shape, 3)
+        sums[:, 0] += sums[:, -1]
+        sums[:, -1] = sums[:, 0]
+        wall["normal"] = unit(sums)
+        require(np.array_equal(wall["normal"][:, 0], wall["normal"][:, -1]), "bark seam")
+        # This bark contains a dark basal band. Never repeat it up the stem.
+        # Preserve its authored scale unless a tall stem needs more coverage.
+        v = line[:, 1]-line[0, 1]
+        wall["uv"][:, :, 1] = (.004 + v / max(10.7, v[-1]/.992))[:, None]
+        require(wall["uv"][:, :, 1].max() < 1, "bark wraps into base")
     a = wall.size
     b = a+sides
     # The ridged collar can be concave. Fan from the axis, not a perimeter vertex.
@@ -73,7 +90,7 @@ def specimen(row, base):
     if not clipped:
         radii[3:] *= np.linspace(1,.067,len(t)-3)
     tint = np.array([239,236,229] if pale else [124,114,100])*rng.uniform(.92,1.04)
-    body, stem_faces = trunk(line, radii, tint, rng)
+    body, stem_faces = trunk(line, radii, tint, rng, label[0] in "WEB")
     branches, shoots = [], []
     start = rng.uniform(0,TAU)
     count = 16 if clipped else 20

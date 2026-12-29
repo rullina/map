@@ -36,7 +36,42 @@ namespace Tavda3D
             public float[] low,high;
             public NearMesh lower;
         }
-        [Serializable] class ParkShape : Shape { public float[] origin; }
+        [Serializable] class ParkShape : Shape
+        {
+            public float[] origin;
+            public Vector3[] kerbVertices;
+            public int[] kerbFaces;
+        }
+        internal MeshCollider ParkKerb { get; private set; }
+
+        void AttachKerb(Transform parent, ParkShape entrance)
+        {
+            // Two closed strips only. Keep the opening, paint and rail out of the walk mesh.
+            var points = entrance.kerbVertices;
+            var faces = entrance.kerbFaces;
+            if (points == null || points.Length != 240 || faces == null || faces.Length != 472*3)
+                throw new InvalidDataException("Park kerb topology");
+            foreach (var point in points)
+                if (!(Mathf.Abs(point.x) < 40 && Mathf.Abs(point.z) < 25 && Mathf.Abs(point.y) < 3))
+                    throw new InvalidDataException("Park kerb bounds");
+            foreach (var index in faces)
+                if ((uint)index >= (uint)points.Length) throw new InvalidDataException("Park kerb index");
+            var mesh = Own(new Mesh {name="Q16 kerb", vertices=points, triangles=faces});
+            var part = new GameObject("Kerb");
+            part.transform.SetParent(parent,false);
+            ParkKerb = part.AddComponent<MeshCollider>();
+            ParkKerb.sharedMesh = mesh;
+        }
+
+        internal float SupportedHeight(Vector3 at, float floor)
+        {
+            if (!ParkKerb || !ParkKerb.enabled || !ParkKerb.gameObject.activeInHierarchy)
+                return floor;
+            at.y = floor+.25f;
+            if (ParkKerb.Raycast(new Ray(at,Vector3.down),out var hit,.25f) && hit.normal.y > .9f)
+                return Mathf.Max(floor,hit.point.y);
+            return floor;
+        }
         // Avoid recursive JsonUtility schemas.
         [Serializable] class NearMesh
         {
@@ -388,6 +423,15 @@ namespace Tavda3D
                     vegetation.Add(layer);
                     var treesRenderer = Attach(layer.transform,trees,false);
                     additions.Add((treesRenderer.gameObject,"district"));
+                    var entrance = JsonUtility.FromJson<ParkShape>(File.ReadAllText(Path.Combine(path,"Park-entrance.json")));
+                    if (entrance.file!="Park-entrance.bytes" || entrance.materials?.Length!=5 ||
+                        entrance.materials[3].name!="Street paint")
+                        throw new InvalidDataException("Park entrance materials");
+                    // The hardware is a dated visual study. V must leave it visible.
+                    var hardware = Attach(park,entrance,false);
+                    hardware.transform.localPosition = Point(entrance.origin);
+                    AttachKerb(hardware.transform,entrance);
+                    additions.Add((hardware.gameObject,"district"));
                 }
                 parcelLit=lit; parcelTri=tri; parcelMaterials=cache; parcelMeshes=meshes;
                 ReplaceN2Visual(row);

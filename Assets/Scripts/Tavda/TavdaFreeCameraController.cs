@@ -53,7 +53,8 @@ namespace Tavda3D
             position.y = 120f;
             if (Ground && Ground.Raycast(new Ray(position, Vector3.down), out var hit, 150f))
             {
-                y = hit.point.y;
+                y = Source && Source.Studies != null
+                    ? Source.Studies.SupportedHeight(hit.point, hit.point.y) : hit.point.y;
                 return true;
             }
             y = 0;

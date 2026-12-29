@@ -130,6 +130,21 @@ def road_clearance(visual, surfaces):
     return float((visual[a[hit],:,1].min(axis=1)-road[b[hit],:,1].max(axis=1)).min())
 
 
+def check_q16_posts(visual):
+    """Require the full pentagonal feet and both side seams to enter the slab."""
+    deck = visual[109266:109268]
+    surface = project(deck)
+    level = deck[0, 0, 1]
+    assert np.all(deck[:, :, 1] == level)
+    for start in (105616, 107956):
+        base = visual[start:start+3]
+        wall = visual[start+6:start+16].reshape(-1, 3)
+        ring = np.unique(base.reshape(-1, 3), axis=0)
+        assert len(ring) == 5 and surface.contains(project(base)), 'Q16 post outside landing'
+        assert np.allclose(level-ring[:, 1], .013, rtol=0, atol=1e-5), 'Q16 terminal post depth'
+        assert np.array_equal(ring, np.unique(wall[wall[:, 1] < level], axis=0)), 'Q16 open post foot'
+
+
 def check_editions(objects):
     """The Kirova 63–67 replacement must stay a single dated, contiguous selection."""
     expected={'K63-274846219','K65-274846224','K67-274846228'}
@@ -180,6 +195,8 @@ def check():
                 assert gap>=.09,(name,obj['id'],gap)
                 print(json.dumps({'pair':[name,obj['id']],'gap_m':round(gap,6)}))
             paired[obj['id']]=solid
+        if pack=='Q16':
+            check_q16_posts(visual)
         if pack=='Q22':
             mats={m['name']:m for m in obj['glb']['materials']}
             assert 'Clay' not in mats and mats['G01 provisional turf']['indices']==18

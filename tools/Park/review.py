@@ -8,9 +8,11 @@ import shapely as geo
 from shapely import LineString, Point, Polygon, box
 
 import ground as g
+import entrance as e
 
 OUT = g.ROOT/'docs/Park/index.html'
 CLIP = box(-769, -970, -469, -678)
+FRAME = box(-650, -766, -608, -731)
 SURVEY = json.loads((g.HERE/'survey.json').read_bytes())
 OBS = json.loads((g.HERE/'observations.json').read_bytes())
 
@@ -24,9 +26,9 @@ def points(seq):
     return ' '.join(f'{x:.3f},{z:.3f}' for x, z in seq)
 
 
-def path(shape):
+def path(shape, clip=CLIP):
     commands = []
-    for part in geo.get_parts(shape & CLIP):
+    for part in geo.get_parts(shape & clip):
         if part.geom_type != 'Polygon':
             continue
         for ring in [part.exterior, *part.interiors]:
@@ -113,6 +115,95 @@ def check_cameras(routes):
         require(tx > x and tz < z and abs(ty-y) < .001 and fov == '58', 'Camera aim')
 
 
+def detail(park, ground, study):
+    """North-up plan of the visual model, in the same world XZ metres."""
+    out = []
+
+    def area(css, shape):
+        out.append(f'<path class="{css}" d="{path(shape, FRAME)}"/>')
+
+    def line(css, coords):
+        out.append(f'<polyline class="{css}" points="{points(coords)}"/>')
+
+    def dot(css, p, r):
+        out.append(f'<circle class="{css}" cx="{p[0]:.3f}" cy="{p[1]:.3f}" r="{r}"/>')
+
+    area('garden', park)
+    area('road', ground['paving_asphalt'])
+    area('foot', ground['sidewalk_grey'])
+    plaza = e.Mesh()
+    e.apron(plaza)
+    xyz = plaza.parts[0]['pos'].astype(float) + e.ORIGIN
+    floor = geo.coverage_union_all(geo.polygons(xyz[:, ::2].reshape(-1, 3, 2)))
+    require(floor.is_valid and FRAME.contains(floor), 'Check entrance plaza bounds')
+    area('plaza', floor)
+    # Draw the contact strips from the same knots as the static physics mesh.
+    for sign, count in e.kerb.RUNS:
+        _, strip = e.kerb._profile(e, sign, count, False)
+        line('kerb', strip[:,1,::2])
+    for _, x, z, radius, *_ in study['frontage']:
+        if FRAME.intersects(Point(x, z).buffer(radius)):
+            dot('crown', (x, z), radius)
+            dot('stem', (x, z), .13)
+
+    # Merge only the triangles of each paint colour. Simplify within 2 cm on the plan.
+    vertices, rgb, indices = e.paint()
+    yellow = rgb[:, 0].astype(int) - rgb[:, 2] > 30
+    require((yellow[indices] == yellow[indices[:, :1]]).all(), 'Mixed paint triangle')
+    bars = []
+    for k in (0, 1):
+        faces = indices[yellow[indices[:, 0]] == k]
+        paint = geo.coverage_union_all(geo.polygons(vertices[faces][:, :, ::2]))
+        bars.extend((p.centroid.y, k, p) for p in paint.geoms)
+    bars.sort()
+    require([k for _, k, _ in bars] == [0, 1]*7+[0], 'Check zebra colours')
+    require(bars[7][2].contains(Point(e.WALK[1])), 'Crossing centre moved')
+    for _, k, stripe in bars:
+        area('yellow' if k else 'white', geo.normalize(stripe.simplify(.02)))
+
+    # Follow the standing posts on each side, including both returns.
+    fence = e.Mesh()
+    e.entrance(fence)
+    posts = [a[::2] for a, b, *_ in fence.bars if b[1]-a[1] > 2]
+    for sign, corner in ((-1, 14), (1, 19)):
+        side = sorted((p for p in posts if sign*((p-e.MID) @ e.ALONG) > 0),
+                      key=lambda p: sign*((p-e.MID) @ e.ALONG))
+        require(len(side) >= 3 and math.dist(side[2], e.RING[corner]) < .001, 'Check fence return')
+        line('fence', side)
+        for j, p in enumerate(side):
+            if FRAME.contains(Point(p)):
+                dot('post', p, .29 if j == 0 else .15)
+    for t, color in e.BENCHES:
+        bench = e.Mesh()
+        e.bench(bench, t, color)
+        seat = geo.MultiPoint([p[::2] for a, b, *_ in bench.bars for p in (a, b)]).convex_hull
+        require(FRAME.contains(seat), 'Check bench position')
+        area('seat', seat)
+        fence.bars.extend(bench.bars)
+    ways = {w['id']: w['xz'] for w in g.PLAN['Q16']}
+    for legs in SURVEY['approaches']:
+        key, start, end = legs[0]
+        branch = [e.WALK[0], *ways[key][start:end+1]]
+        require(ground['sidewalk_grey'].covers(LineString(branch)), 'Check entrance branch')
+        line('branch', branch)
+    line('approach', [e.CURB, e.WALK[0]])
+    # Read the sign's supporting pole before its panel and trim.
+    sign = e.Mesh()
+    e.crossing_sign(sign)
+    pole = sign.bars[0][0][::2]
+    require(FRAME.contains(Point(pole)), 'Check crossing sign')
+    dot('sign', pole, .46)
+    line('leader', [pole, (-626.7, -742.8), (-626, -742.8)])
+    fence.bars.extend(sign.bars)
+    first_rail = len(fence.bars)
+    e.verge(fence)
+    for p, q, width, _, _, _, mat, _ in fence.bars[first_rail:]:
+        if mat == e.LIGHT and q[1]-p[1] > .8:
+            require(floor.distance(Point(p[::2])) > width, 'Rail over the apron')
+    e.check_clearance(fence)
+    return ''.join(out)
+
+
 def build():
     base, changes, buildings = [], [], []
     sidewalks, sport = [], []
@@ -121,6 +212,8 @@ def build():
     for tile, generator in [('Q16',g.south), ('Q17',g.north)]:
         old = generator()
         updated = g.add_park(old.copy(), tile)
+        if tile == 'Q16':
+            closeup = updated
         sidewalks.append(updated['sidewalk_grey'])
         for key, shape in old.items():
             if key != 'terrain_grass':
@@ -156,10 +249,12 @@ def build():
             crowns.append(f'<circle class="{zone}" cx="{x}" cy="{z}" r="{radius}">'
                           f'<title>{group} · {tag} · радиус модели {str(radius).replace(".",",")} м</title></circle>')
     require((len(study["frontage"]),len(study["alley"])) == (14,4), 'Update the tree legend')
+    x, z, x2, z2 = FRAME.bounds
     html = (g.HERE/'template.html').read_text(encoding='utf-8')
     for key, value in dict(BASE=''.join(base), PARK=surface('park', park), CHANGES=''.join(changes),
                            BUILDINGS=surface('buildings',geo.union_all(buildings)),
-                           TREES=''.join(crowns),
+                           TREES=''.join(crowns), DETAIL=detail(park, closeup, study),
+                           FRAME=f'{x:g} {z:g} {x2-x:g} {z2-z:g}', BOUNDS=path(FRAME),
                            GREEN=''.join(vegetation), ROUTES=json.dumps(paths,separators=(',',':'))).items():
         require(html.count('@@'+key+'@@') == 1, 'Missing template slot '+key)
         html = html.replace('@@'+key+'@@', value)

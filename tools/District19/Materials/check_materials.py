@@ -292,6 +292,17 @@ def audit(root):
                 and not bark["leaf"] and not wood["leaf"] and sprays["leaf"] and sprays["both"]
                 and sprays["albedo"] == "N2-sprays.bytes" and sprays["cutoff"] > .001, "park tree bindings")
         shapes.append(("Park-trees","plant",shape))
+    entrance = details/"Park-entrance.json"
+    if entrance.is_file() or "Park-entrance.json" in files["TavdaStudies.cs"]:
+        source = "".join(files["TavdaStudies.cs"].split())
+        require(entrance.is_file() and '"Park-entrance.json"' in source and
+                "Attach(park,entrance,false)" in source, "park entrance route")
+        shape = read(entrance)
+        require(shape["origin"] == [-628,20,-750] and shape["opposed"] == 0 and
+                [m["name"] for m in shape["materials"]] ==
+                ["Park enamel","Galvanized rail","Entrance concrete","Street paint","Park trim"],
+                "park entrance bindings")
+        shapes.append(("Park-entrance","visible",shape))
     strip = details/"K57-verge.json"
     if strip.is_file() or "TavdaVerge57.cs" in files:
         require(strip.is_file() and "TavdaVerge57.cs" in files, "incomplete 57 verge route")
@@ -299,6 +310,7 @@ def audit(root):
     counts["expected_shapes"] = len(index["objects"]) + sum(
         bool(s["mesh"].get("lower")) for s in index["objects"]) + 2*(len(pins)+1) + int(tree.is_file()) + int(strip.is_file())
     counts["expected_shapes"] += sum("collision" in x for x in index["objects"]) + int(canopy.is_file()) + int(park.is_file())
+    counts["expected_shapes"] += int(entrance.is_file())
     report["selected"] = {}
     baseline = read(Path(__file__).with_name("bindings_308c627.json"))
     current = {}
@@ -366,13 +378,17 @@ def audit(root):
     report["inventory"] = verify_inventory(details, set(current), index, report["pushkina_q01m"])
     report["inventory"]["unlisted_json"] = sorted(
         p.name for p in details.glob("*.json")
-        if p.name not in ("index.json", "parcels.json", "N2-birch.json", "School-canopy.json", "Park-trees.json", "K57-verge.json", "fire59.json"))
+        if p.name not in ("index.json", "parcels.json", "N2-birch.json", "School-canopy.json", "Park-trees.json", "Park-entrance.json", "K57-verge.json", "fire59.json"))
     report["added_bindings"] = {name: current[name] for name in sorted(current.keys()-baseline.keys())}
     optional = read(Path(__file__).with_name("bindings_district19.json"))
     # District 19 inspections are optional. Compare measured additions only when selected.
     required = baseline | {k: v for k, v in optional.items() if k in current}
+    # Re-baked terminal stair posts, unchanged iron and collision bindings.
+    required["Q16-128848227.bytes"] = "50c067cbdf1f158d5a6905a192c083512aea3be34ede255c676b2d5886adc4ec"
     if park.is_file():
-        required["Park-trees.bytes"] = "3ab233bf515a83a510fbb02f5f52c152c86c8d965ebdfc5f743024a73504f2db"
+        required["Park-trees.bytes"] = "ad7648646633affa5a1a8367c88ff5d3fd435583a6749ad2f9dda435745c38d3"
+    if entrance.is_file():
+        required["Park-entrance.bytes"] = "b3b1de8c7317c7da701797c8b01a2696fa408045881db841976250f636ac6309"
     additions = read(Path(__file__).with_name("bindings_district20.json"))
     if "School-canopy.bytes" in current or any(
             name.endswith("-visual.bytes") and name.startswith("V01-") for name in current):

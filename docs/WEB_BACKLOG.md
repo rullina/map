@@ -1,10 +1,16 @@
-# Pages to check locally · Q01.23
+# Pages to check locally · Q01.24
 
 2026-12-29 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 [Agent task](LOCAL_AGENT.md) · [Source log](Q01/SOURCES.md)
 
 No entry below proves an image exists. Keep each ID until closure.
+
+### WEB-342 · Q16 · P1 · [Яндекс Карты · улица Ленина у ГПКиО](https://yandex.com/maps/20685/tavda/?l=mrc&ll=65.262900%2C58.049960&mrc%5Bid%5D=3026252584&mrc%5BsegmentIndex%5D=92&z=18)
+
+2026-12-29 · Background reader returned HTTP 429. No retry on that route. The browser showed the 22 July 2026 street image. No scale for a measured cross-section.
+
+T-22. Check carriageway width, gutter and kerb heights against independent field sections. A second page load cannot establish depth.
 
 ### WEB-324 · Q01 · P2 · [Sverdlovsk regional metadata portal](https://rgis.egov66.ru/rfpd/catalog/services)
 

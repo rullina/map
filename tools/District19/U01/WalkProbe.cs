@@ -114,7 +114,7 @@ namespace UnityEngine
         public float height,radius,skinWidth,stepOffset,slopeLimit,minMoveDistance;
         public Vector3 center;
         public static bool miss,wall,slide;
-        public static float resolvedY;
+        public static float resolvedY, contactY;
         public void Move(Vector3 delta)
         {
             if (!enabled) throw new Exception("Disabled controller moved");
@@ -122,8 +122,8 @@ namespace UnityEngine
             if (wall) p.z=transform.position.z;
             if (slide) p.x=9.9f;
             if (resolvedY!=0) p.y=resolvedY;
-            isGrounded=!miss && p.y<=0;
-            if (isGrounded) p.y=0;
+            isGrounded=!miss && p.y<=contactY;
+            if (isGrounded) p.y=contactY;
             transform.position=p;
         }
     }
@@ -141,6 +141,8 @@ namespace Tavda3D
         public int ActiveParcel=-1,Current;
         public bool Enabled,AtLenina48;
         public GameObject SelectedLot;
+        public float kerb;
+        public float SupportedHeight(Vector3 at,float floor) => floor+kerb;
     }
     public class TavdaWorldBootstrap : UnityEngine.Object
     {
@@ -244,6 +246,11 @@ static class WalkProbe
         Reset(); Physics.solid=true; Refused("solid"); Physics.solid=false;
         Reset(); CharacterController.miss=true; Refused("unsettled"); CharacterController.miss=false;
         Check(!CharacterController.last.enabled,"no leak on failure");
+        Reset(); cam.Source.Studies.kerb=.14f;
+        Refused("kerb support without physical contact");
+        Reset(); cam.Source.Studies.kerb=CharacterController.contactY=.14f;
+        Check(Frame(P) && walk.Active && MathF.Abs(Eye.y-1.86f)<1e-5f,"spawn on kerb");
+        CharacterController.contactY=0;
         Start();
         var cc=CharacterController.last;
         Check(cc.height==1.8f && cc.radius==.32f && cc.center.y==.9f && cc.skinWidth==.03f &&

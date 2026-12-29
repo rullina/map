@@ -18,7 +18,7 @@
   "glb": "73dc40a0c15995ed8793fab3a1d950c219eacd407f9e8679ae330ea5973524d1",
   "collision": "11690d8210615a7a3f4e05d6d70696569bce54994166de903da12debf8515b8e",
   "placement": "0e8264fcb868ca9b7bedee3289bcb17d504a750a52e1cc23f1d069eb1620947b",
-  "terrain": "a21ededeed595f9ee43cecde992a74f658b3fb630784f01a1e81878c9326acf6",
+  "terrain": "1d31c9c5cb49949ae676b4e48674948b98ca761232d72e81a71f8504b657bdbf",
   "leaf_masks": [],
   "geometry_only": true,
   "verticalFov": 51
@@ -88,7 +88,7 @@
   "glb": "767cb839f572a1959d2c484bdf79c7af5de3140fdd4551adf393c8c92400e460",
   "collision": "c6415bb6166c6155f94acd0d4493ba4faf8b1bf28140578e858629090af403fb",
   "placement": "8fd372e04b4a6e47689e51ceea34a930e0fc77ca619d0e1ed4fbea71c681daec",
-  "terrain": "5043a91473f23959e18a6462fcde3395c0d222b1789bb09f8b4bf6a243aac284",
+  "terrain": "42228f64e0007465cc8c0faaa718775d8f297b1f6e4de700af79bfa4309635b8",
   "leaf_masks": [],
   "geometry_only": true,
   "verticalFov": 60.44038501164302
