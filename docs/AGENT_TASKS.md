@@ -6,26 +6,21 @@
 
 Only at final checklist review, open the [regression journal](REGRESSIONS.md). Replay existing cases first, fix returns and retest, then append new defects and outcomes, including fixes made during review. Keep prior entries. Run `python tools/verify.py --final` for Q01. No routine or startup journal reads.
 
-Bundle each delivery in one ZIP, even a single file. Include reports, measurements, and patches. Upload to GitHub Releases in `rullina/assets`, verify download, and share one link with its SHA-256. For teams record both in the agreed journal, issue, or release notes accessible to the lead. If upload is unavailable, attach the ZIP in chat with hash and reason for manual transfer.
+For requested file transfers bundle the files, including any requested reports, measurements or patches, in one ZIP. Upload to GitHub Releases in `rullina/assets`, verify the download and share the link and SHA-256. If upload fails, give the ZIP, hash and reason in chat. An answer, PR or continuation alone needs no archive.
 
 ## Skills
 
 - Tavda cell reconstruction, realism feedback or district integration — [tavda-map](../.agents/skills/tavda-map/SKILL.md). Use only the relevant procedure. Reserve the historical bug journal for final checklist review.
 - Bug, regression or unexpected failure — reproduce, isolate the cause, fix within scope, replay and check nearby cases. Use `systematic-debugging` for unresolved causes. Reuse a specialist's evidence for the same revision and conditions. If stuck, change the hypothesis or report the missing evidence.
-- Failed GitHub Actions check — inspect that head's failing job with `gh-fix-ci` or the integration. Share only relevant sanitized evidence. Plan and apply only explicitly approved fixes. For external CI give the details URL. Pending or missing checks leave CI unverified.
+- Failed GitHub Actions check — inspect that head's failing job with `gh-fix-ci` or the integration. Share only relevant sanitized evidence. Fix within the authorized scope. Ask for any missing authority. For external CI give the details URL. Pending or missing checks leave CI unverified.
 - Repeatable browser workflow — reuse existing tests or use `playwright` in an isolated desktop profile. Keep credentials, sessions and personal data private.
-- One unfinished task moving to a new chat on request — use [task-handoff](../.agents/skills/task-handoff/SKILL.md) once. Skip summaries, parallel assignments and duplicate templates.
+- Use [task-handoff](../.agents/skills/task-handoff/SKILL.md) for a continuation. Avoid duplicate briefs.
 - Live Unity, tests or Play Mode — use `unity-pipeline` only when needed. Confirm target path, version and authority before modifying editor state, packages or scenes. Preserve owner sessions. Skip editor startup for code review or pure .NET tests.
 - Stutter with a capture — `analyze-profiler-captures`. PhysX collision, trigger or raycast defect — `fix-3d-physics-collisions`. Use the specialist first. Obtain approval for live recording and avoid clearing existing samples.
 
 ## Handoffs
 
-Specify recommended model and effort in every assignment and handoff, including the continuation prompt. Reassess by remaining work, including older handoffs without recommendations.
-
-- Sol Medium — clear local task and check.
-- Sol High — substantial execution, clear plan, several checks.
-- Astra High — hard design choices or coordinated changes across repositories.
-- Other families — comparable capability and supported effort or review depth.
+If routing matters, name the capability needed and explain why. Prefer Sol for routine work and Astra for complex decisions or consequential checks. A recommendation does not assign work or change the active model.
 
 ## Kvartal 01 assets
 
