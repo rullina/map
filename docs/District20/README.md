@@ -1,6 +1,6 @@
 # District 20 · School approach and Q32
 
-**Review candidate.** [Walkthrough](Walkthrough.html) · [39 borders](borders.csv) · [Ground sources and measurements](../Q32/README.md) · [Previous Windows evidence](../District19/Desktop.md)
+**[District 20 merged](https://github.com/rullina/map/pull/48).** [Walkthrough](Walkthrough.html) · [39 borders](borders.csv) · [Ground sources and measurements](../Q32/README.md) · [Previous Windows evidence](../District19/Desktop.md)
 
 ## What changed
 
@@ -39,8 +39,12 @@ The desktop browser opened all 25 cells, selected the seven crossings, restored 
 
 The school entrance retained 4.300 m gate clearance and passed 1,374 sampled approaches per floor. The 24 tire contacts matched rendered gravel and the joined ground within 1 mm. The canopy geometry passed twice with identical vertices and indices. All 116 TVD1 shapes passed the material audit. The walking fixture passed 1,803 assertions on the projected district, including both directions of the ground camera and grade segments at Q13. The Editor and Windows C# sources compiled using Unity 6000.3.30f1 references.
 
-## Native review still required
+## Automated desktop results · 29 December 2026
 
-Run Play Mode and Windows on the same candidate. Check 342 crossing legs, Q32 retreat, Q13 diagonal rejection and the school gate. Compare matched views at 1600 × 900, including the full survey and date changes. Test physical movement, focus recovery and performance independently. The offline report does not establish photorealism, access rights or owner acceptance.
+At `f902f12` Unity 6000.3.30f1 Play Mode checked 208 cameras, 342 directions and 82,080 ground steps. No traversal failed. Both exterior school probes passed. The Windows x64 build and visible Player passed. Each runtime tested the four rim approaches, Q13 rejection, district framing, 26 parcel switches, 105 interior visits and 6 solar samples. Each restored the opening image byte for byte. Among 35 paired 1600 × 900 renders, 25 matched across runtimes. Maximum channel mean absolute difference was 0.000222 on a 0–255 scale. The Player also saved its HUD.
+
+A separate 32-view run on an RTX 3060, D3D11 and vSync 1 recorded 9,600 steady intervals. Overall rate 74.70 FPS, slowest view 69.19 FPS, worst p95 22.12 ms. The first Q22 switch took 480.17 ms. Per-frame CPU/GPU counters were unavailable. This run does not measure uncapped throughput. [Physical input](https://github.com/rullina/map/issues/46), focus recovery and owner acceptance remain separate.
+
+These counts describe the merged revision. For the later Q16/Q17 surface revision, [rebuild the park](../Park/README.md) before checking borders. The later replay adds three named park views.
 
 Source credits include © OpenStreetMap contributors, ODbL 1.0, [terrain notices](../Q32/TERRAIN_ATTRIBUTION.md) and [Q01 sources](../Q01/SOURCES.md). Preserve the original terms and access to the derived source cache.

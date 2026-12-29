@@ -429,10 +429,10 @@ namespace Tavda3D
                 foreach (var block in blocks) block.Views(cam.teleportPoints);
                 if(cells.Contains("Q14"))
                 {
-                    void Survey(string label,Vector3 pos,Vector3 target,float fov)
+                    void Survey(string label,Vector3 pos,Vector3 target,float fov,bool followGround=false)
                     {
                         cam.teleportPoints.Add(new TavdaTeleportPoint {Name="Survey · "+label, FitDistrict=label=="Full district",
-                            Position=pos, LookTarget=target, VerticalFieldOfView=fov});
+                            Position=pos, LookTarget=target, VerticalFieldOfView=fov, FollowGround=followGround});
                     }
                     // Center the survey over the 1800 x 1500 m envelope. The near-vertical
                     // northward offset keeps orientation stable. FitDistrict protects narrower views.
@@ -457,6 +457,13 @@ namespace Tavda3D
                     Survey("Western plot",new Vector3(-1410,60,-300),new Vector3(-1379,35,-318),50);
                     Survey("Northwest corner",new Vector3(-1402,46,-676),new Vector3(-1425,28,-700),54);
                     Survey("Northwest grade",new Vector3(-1490,92,-594),new Vector3(-1413,24,-724),52);
+                    if (cells.Contains("Q16") && cells.Contains("Q17"))
+                    {
+                        // Two level views 1.72 m above the shared floor and a north-up plan.
+                        Survey("улица Ленина · вход в ГПКиО",new Vector3(-625.9944f,21.78076f,-752.6756f),new Vector3(-618.69f,21.78076f,-776f),58,true);
+                        Survey("ГПКиО · аллея",new Vector3(-611.55202f,20.15041f,-806f),new Vector3(-585.92374f,20.15041f,-891.85836f),58,true);
+                        Survey("ГПКиО · вид сверху",new Vector3(-645,223,-840),new Vector3(-645,18,-842),62);
+                    }
                 }
             }
             cam.MoveTo(cam.teleportPoints[0]);

@@ -59,6 +59,16 @@ def audit():
         district_edges.check(tiles)
     with (ROOT / "docs/District15/borders.csv").open(encoding="utf-8-sig", newline="") as src:
         header, *baseline = csv.reader(src)
+    # Only the two ends of the mapped sports surface split historical intervals.
+    # Check each side directly. Identical mistakes on both tiles pass a pair check.
+    park, = [row for row in baseline if row[:2] == ["Q16", "Q17"]]
+    require("34 knots," in park[3], "Unexpected historical Q16/Q17 profile")
+    for tile in ("Q16", "Q17"):
+        edges = district_edges.cut(tiles[tile], 2, -806)
+        turf = sorted((a, b) for a, b, _, _, mat in edges if mat == ("stadium_grass", "537648"))
+        require(turf and abs(turf[0][0] + 734.922448) < .001 and abs(turf[-1][1] + 692.129181) < .001
+                and all(b == c for (_, b), (c, _) in zip(turf, turf[1:])), f"{tile} sports surface")
+    park[3] = park[3].replace("34 knots,", "36 knots,")
     rows = []
     for line in report.getvalue().splitlines():
         a, b = line.split()[0].split("/")

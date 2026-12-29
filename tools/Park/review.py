@@ -1,0 +1,150 @@
+"""Generate the offline ГПКиО plan and profiles from the same inputs as the playable ground."""
+from argparse import ArgumentParser
+import json
+import math
+import re
+
+import shapely as geo
+from shapely import LineString, Point, Polygon, box
+
+import ground as g
+
+OUT = g.ROOT/'docs/Park/index.html'
+CLIP = box(-769, -970, -469, -698)
+SURVEY = json.loads((g.HERE/'survey.json').read_bytes())
+OBS = json.loads((g.HERE/'observations.json').read_bytes())
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def points(seq):
+    return ' '.join(f'{x:.3f},{z:.3f}' for x, z in seq)
+
+
+def path(shape):
+    commands = []
+    for part in geo.get_parts(shape & CLIP):
+        if part.geom_type != 'Polygon':
+            continue
+        for ring in [part.exterior, *part.interiors]:
+            commands.append('M' + points(list(ring.coords)[:-1]) + 'Z')
+    return ''.join(commands)
+
+
+def surface(css, shape):
+    return f'<path class="{css}" d="{path(shape)}"/>'
+
+
+def routes(sidewalk):
+    paths = {w['id']: w['xz'] for w in g.PLAN['Q16']}
+    northern = {w['id']: w['xz'] for w in g.PLAN['Q17']}
+    require(paths[142907021] == northern[142907021], 'Different axes along the main alley')
+    street = LineString(northern[129088224])
+    routes = []
+    require(len(SURVEY['approaches']) == len(SURVEY['gates']) == 2, 'Two gates required')
+    for legs, node in zip(SURVEY['approaches'], ['1583891180', '1585601520']):
+        coords = []
+        for key, start, end in legs:
+            step = 1 if end > start else -1
+            leg = [paths[key][i] for i in range(start, end+step, step)]
+            require(not coords or coords[-1] == leg[0], f'Broken join at {key}')
+            coords.extend(leg[1:] if coords else leg)
+        line = LineString(coords)
+        require(coords[0] in paths[219023124] and coords[1] == SURVEY['gates'][node], 'Entrance mismatch')
+        require(line.is_simple and sidewalk.covers(line), 'Lost mapped footway')
+        seam = line & g.BOUNDS['Q16'].boundary
+        require(seam.geom_type == 'Point', 'Unexpected crossing')
+        require(abs(seam.x+611.55202452) < .0001 and seam.y == -806, 'Shifted crossing')
+        gap = street.distance(Point(coords[-1]))
+        require(abs(gap-32.443691) < .001, 'Check the unverified north end')
+        length = line.length
+        distances = {line.project(Point(p)) for p in coords}
+        for triangle in g.native(line):
+            for x, z in geo.get_coordinates(triangle.boundary & line):
+                distances.add(line.project(Point(x, z)))
+        distances.update([line.project(seam), length, *range(math.ceil(length))])
+        samples = []
+        for s in sorted(distances):
+            if samples and round(s, 4) == samples[-1][0]:
+                continue
+            p = line.interpolate(s)
+            samples.append([round(s, 4), round(p.x, 4), round(p.y, 4), round(g.height(p.x, p.y), 4)])
+        routes.append(dict(points=points(coords), samples=samples, length=round(length, 4),
+                           seam=round(line.project(seam), 4)))
+    return routes
+
+
+def check_cameras(routes):
+    code = (g.ROOT/'Assets/Scripts/Tavda/TavdaWorldBootstrap.cs').read_text(encoding='utf-8-sig')
+    cameras = re.findall(r'Survey\("[^"]*ГПКиО[^"]*",new Vector3\(([^)]+)\),new Vector3\(([^)]+)\),(\d+)(,true)?\)', code)
+    require(len(cameras) == 3, 'Expected three park presets')
+    for i, (position, target, fov, follow) in enumerate(cameras):
+        require(bool(follow) == (i < 2), 'Park ground mode')
+        x, y, z = [float(v.rstrip('f')) for v in position.split(',')]
+        if i == 2:
+            require((x, y, z, fov) == (-645, 223, -840, '62'), 'Survey frame')
+            continue
+        sample = min(routes[0]['samples'], key=lambda s: abs(s[0]-(0 if i == 0 else routes[0]['seam'])))
+        require(math.dist((x, z), sample[1:3]) < .001 and abs(y-g.height(x,z)-1.72) < .001, 'Eye height')
+        tx, ty, tz = [float(v.rstrip('f')) for v in target.split(',')]
+        require(tx > x and tz < z and abs(ty-y) < .001 and fov == '58', 'Camera aim')
+
+
+def build():
+    base, changes, buildings = [], [], []
+    sidewalks, sport = [], []
+    areas = {k: 0. for k in ('stadium_grass', 'unpaved_estimate', 'sand_road')}
+    park = Polygon(OBS['park_xz'])
+    for tile, generator in [('Q16',g.south), ('Q17',g.north)]:
+        old = generator()
+        updated = g.add_park(old.copy(), tile)
+        sidewalks.append(updated['sidewalk_grey'])
+        for key, shape in old.items():
+            if key != 'terrain_grass':
+                base.append(surface(key, shape))
+                require((shape-updated[key]).area < 1e-6, f'Lost {tile} {key}')
+        for key in areas:
+            delta = updated.get(key, Polygon()) - old.get(key, Polygon())
+            require((delta - old['terrain_grass']).area < 1e-6, 'Existing surface overwritten')
+            if delta.area:
+                changes.append(surface('new-'+key, delta))
+                areas[key] += delta.area
+        sport.append(updated['stadium_grass'])
+        window = g.BOUNDS[tile]
+        buildings += [Polygon(w['xz']) & window for w in g.PLAN[tile] if w['kind']=='building']
+    require(len(OBS['surfaces']) == 7 and len(SURVEY['vegetation_2024']) == 7, 'Check inventory')
+    require(abs((sport[0] & sport[1]).length - 42.793267) < .001, 'Pitch border')
+    require(geo.union_all(sport).symmetric_difference(Polygon(g.PLAN['pitch']['xz'])).area < 1e-6, 'Pitch split')
+    require(abs(sum(areas.values()) - 3736.733) < .005, 'Review measured areas')
+    vegetation = []
+    for key, ring in SURVEY['vegetation_2024'].items():
+        shape = Polygon(ring)
+        require(shape.is_valid and ring[0] == ring[-1], f'Invalid canopy study {key}')
+        vegetation.append(surface('vegetation', shape))
+    paths = routes(geo.union_all(sidewalks))
+    check_cameras(paths)
+    html = (g.HERE/'template.html').read_text(encoding='utf-8')
+    for key, value in dict(BASE=''.join(base), PARK=surface('park', park), CHANGES=''.join(changes),
+                           BUILDINGS=surface('buildings',geo.union_all(buildings)),
+                           GREEN=''.join(vegetation), ROUTES=json.dumps(paths,separators=(',',':'))).items():
+        require(html.count('@@'+key+'@@') == 1, 'Missing template slot '+key)
+        html = html.replace('@@'+key+'@@', value)
+    print('Park', round(park.area,2), 'm²', {k: round(v,3) for k,v in areas.items()},
+          'routes', [a['length'] for a in paths])
+    return html.encode()
+
+
+if __name__ == '__main__':
+    cli = ArgumentParser(description=__doc__)
+    cli.add_argument('--check', action='store_true')
+    args = cli.parse_args()
+    data = build()
+    if args.check:
+        if OUT.read_bytes() != data:
+            raise SystemExit('Stale park review. Run python tools/Park/review.py')
+    else:
+        OUT.parent.mkdir(exist_ok=True)
+        OUT.write_bytes(data)

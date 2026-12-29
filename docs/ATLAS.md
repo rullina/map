@@ -1,4 +1,4 @@
-# Tavda Atlas · Q01.20.1
+# Tavda Atlas · Q01.21
 
 2026-12-29 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -311,7 +311,7 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ### T-19 · P0 · Q16 · In progress
 
-**От улицы Ленина к парку**. Проверить дорожки и покрытие по обе стороны границы Q16 и Q17. Отдельно отметить участки без подтверждённого прохода. [Source](../docs/District15/Sources/Q17/evidence.md)
+**От улицы Ленина к парку**. Две ветви аллеи и стык площадки проверены по рельефу. Уточнить входы, покрытие и расположение деревьев на месте. [Source](../docs/Park/index.html)
 
 ### T-17 · P2 · Q01 · Done
 
@@ -386,6 +386,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 **Isolate the first cell**. M switches to school-only mode. Play Mode verifies neighboring geometry is absent. [Source](../docs/Q01/DISTRICT.md)
 
 ## Journal
+
+### E-59 · Q17 · 2026-12-29 · Аллея и площадка в ГПКиО
+
+Уточнены 3 737 м² покрытия в Q16 и Q17. На схеме можно пройти по двум ветвям от улицы Ленина. До оси улицы Максима Горького остаётся 32 м без подтверждённого прохода. [Materials](../docs/Park/index.html)
 
 ### E-58 · Q16 · 2026-12-29 · Возвращаемся в центр Тавды
 

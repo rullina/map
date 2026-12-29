@@ -429,6 +429,21 @@ namespace Tavda3D
             Shot("RearSchool",new Vector3(-1210,43,-375),new Vector3(-1217,42,-354),38);
             Shot("SchoolCars",new Vector3(-1209,51,-283),new Vector3(-1223,36,-309),42);
             Shot("Gate",new Vector3(-1228.13f,38.49f,-329.11f),new Vector3(-1227.30f,37.97f,-331.01f),36);
+            View("Survey · улица Ленина · вход в ГПКиО");
+            Check(f.FollowingGround && Mathf.Abs(c.transform.position.y - 21.78076f) < .001f, "Park entrance");
+            Photo("ParkEntrance");
+            View("Survey · ГПКиО · аллея");
+            Check(f.FollowingGround && Mathf.Abs(c.transform.position.y - 20.15041f) < .001f, "Park seam");
+            Photo("ParkAlley");
+            // Both directions across the Q16/Q17 seam along way 142907021.
+            var south = new Vector3(-613.04406f, 0, -801.04392f);
+            var north = new Vector3(-609.95082f, 0, -811.31871f);
+            Check(f.StepAlongGround(south) && f.StepAlongGround(north) && f.StepAlongGround(south),
+                  "Park ground crossing");
+            View("Survey · ГПКиО · вид сверху");
+            Check(!f.FollowingGround && c.transform.position.y == 223f, "Park overview");
+            Photo("ParkOverview");
+            Debug.Log("[Desktop] Park entrance, seam both ways and overview passed");
             View("Narodnaya · Downhill");
             var start = c.transform.position;
             Check(f.FollowingGround && f.StepAlongGround(start+c.transform.forward*50) &&

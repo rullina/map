@@ -25,8 +25,8 @@
    ],
    "static": true,
    "cache": "q16_ground.bytes",
-   "triangles": 2820,
-   "vertices": 8460
+   "triangles": 2840,
+   "vertices": 8520
   },
   {
    "file": "q16_46.obj",
