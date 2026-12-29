@@ -30,7 +30,7 @@ The owner suggests roughly 30 years as a guide. Prefer recent dated panoramas fo
 1. Open a record in the cell register. Save the original URL without access parameters, object and sector IDs, check time, capture date or unknown, author, position, azimuth, scale or timecode. For video, identify the first and last frames showing the feature.
 2. Record visible and hidden details, calculations and hypotheses separately. Include accuracy in meters or confidence, rights, conflicting accounts, chosen interpretation and test. A light patch near an entrance alone establishes neither a pothole nor sand.
 3. Double-check address and original provider. Compare fence corners, roof geometry, junctions and neighboring walls. Keep both links when sources disagree. Mark unseen facades approximate.
-4. Create a WEB entry for each inaccessible page during the same pass. Log search parameters for a confirmed empty result. Queue an unloaded shell for another check.
+4. Create a WEB entry for each inaccessible page during the same pass, within your [write scope](AGENT_TASKS.md#write-scope). Log search parameters for a confirmed empty result. Queue an unloaded shell for another check.
 5. Link the ID to generator code, before and after measurements and a reference frame. Lack of observation cannot establish absence.
 
 ## Rights
