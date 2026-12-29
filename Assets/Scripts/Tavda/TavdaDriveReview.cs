@@ -75,7 +75,7 @@ namespace Tavda3D
                     bool repeat = trial == 2 && File.Exists(Path.Combine(dir,"Trench.png"));
                     Restart(trial);
                     bool touched = false, stuck = false;
-                    float maxDrop = 0, contactZ = 0;
+                    float maxDrop = 0, contactZ = 0, lipDrop = 0, lipRise = 0;
                     for (int tick = 1; tick <= (trial == 2 ? 920 : 620); ++tick)
                     {
                         car.Advance(physics,1);
@@ -83,6 +83,12 @@ namespace Tavda3D
                         touched |= car.Supported;
                         stuck |= car.Stuck;
                         maxDrop = Mathf.Max(maxDrop, car.AxleDrop);
+                        // Ignore initial acceleration and measure the front axle only at the bowl.
+                        if (Mathf.Abs(Local.z + 1.275f) <= .6f)
+                        {
+                            lipDrop = Mathf.Max(lipDrop, car.AxleDrop);
+                            lipRise = Mathf.Max(lipRise, -car.AxleDrop);
+                        }
                         if (tick % 5 == 0)
                             log.WriteLine(FormattableString.Invariant(
                                 $"{trial},{tick},{Local.x:F5},{Local.y:F5},{Local.z:F5},{car.Speed:F5},{car.FrontLoad:F2},{car.AxleDrop:F5},{car.SpinSlip:F3},{car.Supported},{car.Stuck}"));
@@ -97,7 +103,7 @@ namespace Tavda3D
                         if ((tick & 127) == 0) yield return null;
                     }
                     Debug.Log(FormattableString.Invariant(
-                        $"[Drive] route={trial} z={Local.z:F3} v={car.Speed:F3} load={car.FrontLoad:F0} maxDrop={maxDrop:F4} peakRise={car.PeakRise:F4} contact={touched} at={contactZ:F3} stuck={car.Stuck}"));
+                        $"[Drive] route={trial} z={Local.z:F3} v={car.Speed:F3} load={car.FrontLoad:F0} maxDrop={maxDrop:F4} lipDrop={lipDrop:F4} lipRise={lipRise:F4} peakRise={car.PeakRise:F4} contact={touched} at={contactZ:F3} stuck={car.Stuck}"));
                     if (car.PeakRise > .09f) failures.Add("Wheel clearance " + trial);
                     if (trial == 2)
                     {
@@ -120,7 +126,8 @@ namespace Tavda3D
                     else
                     {
                         if (stuck || touched || Local.z < 3 || Local.z > 8 || car.Speed < 1 ||
-                            (trial == 1 && maxDrop < .009f)) failures.Add("Travel " + trial);
+                            (trial == 1 && (lipDrop < .006f || lipRise < .006f)) ||
+                            (trial != 1 && (lipDrop > .001f || lipRise > .001f))) failures.Add("Travel " + trial);
                         if (trial == 3)
                         {
                             pose = 1;
@@ -132,11 +139,34 @@ namespace Tavda3D
                     }
                 }
             }
-            Restart(0);
-            for (int n = 0; n < 170; ++n) car.Advance(physics,-1);
-            if (Local.z >= -8 || car.Stuck) failures.Add("Reverse");
-            for (int n = 0; n < 110; ++n) car.Advance(physics,0,0,true);
-            if (car.Speed > .05f) failures.Add("Brake");
+            // Stop from low-gear cruise in both directions. From z=-7 a 1.7 s
+            // reverse run would cross the normal reset boundary and put the rear
+            // axle on the taper. Check every step, including the stopping distance.
+            foreach (int direction in new[] { -1, 1 })
+            {
+                Restart(0);
+                bool escaped = false;
+                int ticks = direction < 0 ? 100 : 170;
+                for (int n = 0; n < ticks; ++n)
+                {
+                    car.Advance(physics,direction);
+                    escaped |= OutsideLane;
+                }
+                float start = Local.z, speed = car.Speed;
+                if ((start + 7) * direction <= 1 || speed < 2 || car.Stuck)
+                    failures.Add("Brake approach " + direction);
+                float peakTravel = 0;
+                for (int n = 0; n < 110; ++n)
+                {
+                    car.Advance(physics,0,0,true);
+                    escaped |= OutsideLane;
+                    peakTravel = Mathf.Max(peakTravel, Mathf.Abs(Local.z - start));
+                }
+                Debug.Log(FormattableString.Invariant(
+                    $"[Drive] brake={direction} z0={start:F3} z1={Local.z:F3} v0={speed:F4} v1={car.Speed:F4} distance={peakTravel:F4} outside={escaped}"));
+                if (escaped || car.Speed > .05f || peakTravel > .55f)
+                    failures.Add("Brake " + direction);
+            }
             Restart(0);
             for (int n = 0; n < 140; ++n) car.Advance(physics,1,.4f);
             if (Local.x < TavdaDriveSurface.Track + .045f) failures.Add("Steering");

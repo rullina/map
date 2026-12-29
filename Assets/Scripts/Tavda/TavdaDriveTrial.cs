@@ -155,6 +155,8 @@ namespace Tavda3D
             accumulator = 0;
         }
 
+        bool OutsideLane => Mathf.Abs(Local.x) > 2.34f || Mathf.Abs(Local.z) > 9;
+
         void Update()
         {
             if (verifying || returning || Time.frameCount == entered) return;
@@ -178,7 +180,7 @@ namespace Tavda3D
             {
                 accumulator -= TavdaDriveCar.Step;
                 car.Advance(physics,drive,steer,brake);
-                if (Mathf.Abs(Local.x) > 2.34f || Mathf.Abs(Local.z) > 9)
+                if (OutsideLane)
                 {
                     Restart(route);
                     break;
