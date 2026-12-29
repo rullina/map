@@ -1,0 +1,79 @@
+{
+ "file": "Park-entrance.bytes",
+ "vertices": 117328,
+ "triangles": 125160,
+ "low": [
+  -33.832950592041016,
+  -0.6631477475166321,
+  -15.015789985656738
+ ],
+ "high": [
+  34.40130615234375,
+  4.802548408508301,
+  16.224903106689453
+ ],
+ "sha256": "63ed99af055609ad1b6798800235740424bba8e256132abfc00de93f068a76f3",
+ "opposed": 0,
+ "origin": [
+  -628.0,
+  20.0,
+  -750.0
+ ],
+ "materials": [
+  {
+   "leaf": false,
+   "both": false,
+   "metallic": 0.13,
+   "normal": "083dce7f34f9d1479b830a4e.bytes",
+   "albedo": "261d0d778b323a4fdd2c7424.bytes",
+   "cutoff": 0.0,
+   "name": "Park enamel",
+   "rough": 0.42,
+   "indices": 62388
+  },
+  {
+   "leaf": false,
+   "both": false,
+   "metallic": 0.55,
+   "normal": "",
+   "albedo": "",
+   "cutoff": 0.0,
+   "name": "Galvanized rail",
+   "rough": 0.52,
+   "indices": 11880
+  },
+  {
+   "leaf": false,
+   "both": false,
+   "metallic": 0.0,
+   "normal": "51cffeaf45c09af9cc9543ab.bytes",
+   "albedo": "233724ba0e8f00e1c75d1317.bytes",
+   "cutoff": 0.0,
+   "name": "Entrance concrete",
+   "rough": 0.83,
+   "indices": 1644
+  },
+  {
+   "leaf": false,
+   "both": false,
+   "metallic": 0.0,
+   "normal": "",
+   "albedo": "",
+   "cutoff": 0.0,
+   "name": "Street paint",
+   "rough": 0.81,
+   "indices": 19284
+  },
+  {
+   "leaf": false,
+   "both": false,
+   "metallic": 0.0,
+   "normal": "",
+   "albedo": "",
+   "cutoff": 0.0,
+   "name": "Park trim",
+   "rough": 0.46,
+   "indices": 280284
+  }
+ ]
+}

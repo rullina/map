@@ -388,6 +388,14 @@ namespace Tavda3D
                     vegetation.Add(layer);
                     var treesRenderer = Attach(layer.transform,trees,false);
                     additions.Add((treesRenderer.gameObject,"district"));
+                    var entrance = JsonUtility.FromJson<ParkShape>(File.ReadAllText(Path.Combine(path,"Park-entrance.json")));
+                    if (entrance.file!="Park-entrance.bytes" || entrance.materials?.Length!=5 ||
+                        entrance.materials[3].name!="Street paint")
+                        throw new InvalidDataException("Park entrance materials");
+                    // The hardware is a dated visual study. V must leave it visible.
+                    var hardware = Attach(park,entrance,false);
+                    hardware.transform.localPosition = Point(entrance.origin);
+                    additions.Add((hardware.gameObject,"district"));
                 }
                 parcelLit=lit; parcelTri=tri; parcelMaterials=cache; parcelMeshes=meshes;
                 ReplaceN2Visual(row);

@@ -456,10 +456,30 @@ namespace Tavda3D
             var park = w.ActiveGroup.Find("Q16/Park vegetation/Park-trees");
             Check(park && !park.GetComponent<Collider>() && park.GetComponent<MeshRenderer>().sharedMaterials.Length==3,
                   "Park render-only tree study");
+            var hardware = w.ActiveGroup.Find("Q16/Park-entrance");
+            Check(hardware && !hardware.GetComponent<Collider>() &&
+                  hardware.GetComponent<MeshRenderer>().sharedMaterials.Length==5,
+                  "Park render-only entrance");
+            w.showVegetation = false;
+            yield return null;
+            Check(!park.gameObject.activeInHierarchy && hardware.gameObject.activeInHierarchy,
+                  "Park entrance persists without vegetation");
+            w.showVegetation = true;
+            yield return null;
             w.SetStudy(false,0);
-            Check(!park.gameObject.activeInHierarchy,"Park study hides");
+            Check(!park.gameObject.activeInHierarchy && !hardware.gameObject.activeInHierarchy,"Park study hides");
             w.SetStudy(true,0);
-            Check(park.gameObject.activeInHierarchy,"Park study restores");
+            Check(park.gameObject.activeInHierarchy && hardware.gameObject.activeInHierarchy,"Park study restores");
+            var entranceDir = Directory.CreateDirectory(Path.Combine(Path.GetDirectoryName(dir),"Entrance"));
+            void EntranceShot(string name, Vector3 position, Vector3 target, float angle)
+            {
+                f.MoveTo(new TavdaTeleportPoint {Name=name,Position=position,LookTarget=target,VerticalFieldOfView=angle});
+                Frame(c,Path.Combine(entranceDir.FullName,name+".png"));
+            }
+            EntranceShot("Gate",new Vector3(-633.84f,22.66f,-734.60f),new Vector3(-626.62f,21.14f,-757.64f),31);
+            EntranceShot("Crossing",new Vector3(-620.54f,22.69f,-735.82f),new Vector3(-634.85f,21.99f,-744.1f),49);
+            EntranceShot("Iron",new Vector3(-628.16f,21.75f,-753.34f),new Vector3(-630.48f,21.66f,-759.02f),57);
+            Debug.Log("[Desktop] Park entrance visibility and three detail views passed");
             View("Survey · улица Ленина · западнее ворот");
             Check(f.FollowingGround && Mathf.Abs(c.transform.position.y-22.89893f)<.001f,"Park west level");
             Photo("ParkWest");
