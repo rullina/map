@@ -1,7 +1,7 @@
 {
  "file": "Park-entrance.bytes",
- "vertices": 121432,
- "triangles": 126352,
+ "vertices": 145993,
+ "triangles": 134567,
  "low": [
   -33.8367805480957,
   -0.6631477475166321,
@@ -12,7 +12,7 @@
   4.802548408508301,
   16.224903106689453
  ],
- "sha256": "1afaa88026ddd5b8aa61c3a4ebadd5a8ad4606e2239f8e1742de056717123de2",
+ "sha256": "4a8c2b1d2e8d85746da6e2002dd9f22c8d23a890244f135b2afde9916c91472d",
  "opposed": 0,
  "origin": [
   -628.0,
@@ -29,7 +29,7 @@
    "cutoff": 0.0,
    "name": "Park enamel",
    "rough": 0.42,
-   "indices": 62388
+   "indices": 62604
   },
   {
    "leaf": false,
@@ -40,7 +40,7 @@
    "cutoff": 0.0,
    "name": "Galvanized rail",
    "rough": 0.52,
-   "indices": 11880
+   "indices": 15612
   },
   {
    "leaf": false,
@@ -62,7 +62,7 @@
    "cutoff": 0.0,
    "name": "Street paint",
    "rough": 0.81,
-   "indices": 19284
+   "indices": 39981
   },
   {
    "leaf": false,

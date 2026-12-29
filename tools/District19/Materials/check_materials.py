@@ -386,7 +386,7 @@ def audit(root):
     if park.is_file():
         required["Park-trees.bytes"] = "ad7648646633affa5a1a8367c88ff5d3fd435583a6749ad2f9dda435745c38d3"
     if entrance.is_file():
-        required["Park-entrance.bytes"] = "4886cb8a0334559811a131b33c9c67ecb91330172e41557bc58d8380683bce83"
+        required["Park-entrance.bytes"] = "187676a97034051d402a97c315de32258cf1f3d2f6dfee2fef2dc0d6b7acfe29"
     additions = read(Path(__file__).with_name("bindings_district20.json"))
     if "School-canopy.bytes" in current or any(
             name.endswith("-visual.bytes") and name.startswith("V01-") for name in current):

@@ -14,6 +14,8 @@ from ground import HERE, PLAN, height, native
 from trees import DATA, LAYOUT, UP, encode, require, unit
 from crossing import paint
 import kerb
+from grit import grit
+from bench_bolts import add_bolts
 
 NAME = "Park-entrance"
 ORIGIN = np.array([-628., 20., -750.])
@@ -154,6 +156,7 @@ def lantern(mesh, p):
     for h,r in ((.05,.21),(.22,.156),(2.43,.156),(3.40,.16),(3.52,.205)):
         mesh.bar(p+UP*(h-.036),p+UP*(h+.036),r)
     top = p+UP*3.56
+    mesh.bar(top-UP*.012,top+UP*.016,.20,taper=1.19)
     mesh.bar(top,top+UP*.41,.185,TRIM,(229,207,159),taper=1.65)
     for s in (-1,1):
         for t in (-1,1):
@@ -252,7 +255,14 @@ def verge(mesh):
 def crossing_sign(mesh):
     # Seen from the east in the 2026 approach. All sizes below are estimates.
     pole = base(CURB+3.14*ALONG+1.07*IN)
-    mesh.bar(pole-UP*.16,pole+UP*3.99,.082,LIGHT,GREY)
+    # Seat the panel on a short bracket behind the rim.
+    at = pole+UP*3.99
+    axis = unit(.84*UP-.54*ARM)
+    front = unit(.54*UP+.84*ARM)
+    top = at-UP*((.041*front.dot(ARM)+.023+.006)/front.dot(UP))
+    mesh.bar(pole-UP*.16,top,.082,LIGHT,GREY)
+    a = top-.023*ARM-.0115*UP
+    mesh.bar(a,a+((at-a)@front-.022)*front,.046,LIGHT,GREY,.023,axis)
     def panel(center, w, h, depth, rgb, mat=TRIM):
         mesh.bar(center-h/2*UP,center+h/2*UP,w,mat,rgb,depth,ARM)
     for y in (2.52,3.02,3.47):
@@ -280,9 +290,6 @@ def crossing_sign(mesh):
     panel(pole+ARM*.106+UP*3.48,.286,.29,.119,(42,45,41))
     panel(pole+ARM*.173+UP*3.48,.202,.20,.026,(57,54,39))
     # Tilted solar panel, rim and horizontal cell divisions.
-    at = pole+UP*3.99
-    axis = unit(.84*UP-.54*ARM)
-    front = unit(.54*UP+.84*ARM)
     mesh.bar(at-axis*.22,at+axis*.22,.63,LIGHT,GREY,.046,front)
     q = at+.031*front
     mesh.bar(q-axis*.20,q+axis*.20,.594,TRIM,(39,54,72),.018,front)
@@ -352,10 +359,13 @@ def bake():
     verge(mesh)
     crossing_sign(mesh)
     for t,color in BENCHES:
+        first = len(mesh.bars)
         bench(mesh,t,color)
+        add_bolts(mesh,mesh.bars[first:],LIGHT,preview=True)
     check_clearance(mesh)
     apron(mesh)
     mesh.sheet(PAINT,*paint())
+    mesh.sheet(PAINT,*grit())
     raw, shape = mesh.finish()
     positions, faces = kerb.collider(sys.modules[__name__])
     shape["kerbVertices"] = [dict(zip("xyz",row)) for row in (positions-ORIGIN).round(6).tolist()]
