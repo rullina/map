@@ -8,7 +8,7 @@
 
 В режиме района откройте **Tab**. Выберите **Survey · улица Ленина · западнее ворот** для вида на ряд тёмных стволов или **Survey · улица Ленина · к светлым стволам** для вида с другой стороны входа. Для сравнения с видом из парка выберите **Survey · ГПКиО · аллея**. Клавиша **V** скрывает зелень, **T** переключает вариант застройки. Оба переключателя влияют на новые деревья.
 
-В **Inspect properties** выберите **48 Lenina  /  unknown**. Ещё раз нажмите **Tab**. Появятся кнопки **48, улица Ленина · от дороги** и **48, улица Ленина · площадка**. Видны табличка «48», вывеска «585», лестница, ограждение и дверь. Дата фотографии магазина неизвестна. Камера переносится прямо на площадку. Подъём пешком требует отдельной проверки.
+В **Inspect properties** выберите **48 Lenina  /  unknown**. Ещё раз нажмите **Tab**. Появятся кнопки **48, улица Ленина · от дороги** и **48, улица Ленина · площадка**. Видны табличка «48», вывеска «585», лестница, ограждение и дверь. Дата фотографии магазина неизвестна. Чтобы подняться пешком, выберите вид **от дороги**, нажмите **P** и двигайтесь по центру лестницы. С верхней площадки можно подойти к закрытой двери и спуститься. Кнопка **площадка** переносит камеру прямо к двери. Пешеходный маршрут проверен от дороги.
 
 На схеме выберите **Ленина** и передвигайте ползунок мышью или стрелками. Ось улицы проходит в Q16 с запада на восток на протяжении 313,53 м. Пунктир на профиле показывает пешеходный переход у входа, в 142,05 м от западной границы. На востоке поверхность ниже на 1,94 м. Наибольший уклон по оси в модели — 4,72%. Ширина дороги 7,5 м принята приближённо. Две ветви парковой аллеи начинаются у тротуара.
 
@@ -38,4 +38,8 @@ Run `python -B tools/Park/trees.py` for a byte check against the TVD1 mesh and i
 
 Unity 6000.3.30f1, D3D11, Windows x64, revision `3937cbc`. Play Mode and a separate Player passed the park visibility toggle, two street views, two shop views, both directions across the park seam and district restoration. All seven park and street PNG pairs matched byte for byte at 1600 × 900. Across all 42 pairs, 31 matched byte for byte. The Player HUD was checked separately. The Editor replay covered 342 legs and 82,080 steps. Manual input remains open in [#46](https://github.com/rullina/map/issues/46).
 
-At 48, улица Ленина the fourth tread is about 0.606 m above the district support plane. The current walk guard allows 0.55 m. This is a static warning about the existing entrance. The new camera buttons do not exercise stair traversal. Check ascent and descent with the selected parcel before claiming pedestrian access.
+### 48, улица Ленина · pedestrian replay
+
+On the original controller, tread four stands about 0.606 m above the district ground while the walk guard allows 0.55 m. At `8e3925f` a 60 Hz run stalled near XZ (−617.734, −679.460). The same route cleared with the optional parcel disabled. The guard now accepts the top of a tread or the landing on the selected shop collider. The ray originates 0.12 m above the resolved foot. The height window, upward normal and parcel-local footprint exclude the canopy, walls and nearby entrances. Ground coverage, the four-corner check and the 0.25 m step offset are unchanged.
+
+The desktop replay at `2d7e541` uses the actual controller from the street camera. It climbs eight steps, verifies the landing and side contact at the closed door, retraces the landing and descends. At 60 Hz the scripted centre route exercises a single inspection. It does not certify lateral approaches, arbitrary spawn positions or the real entrance. [Manual checks](https://github.com/rullina/map/issues/46) remain open.

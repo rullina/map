@@ -1,4 +1,4 @@
-# Tavda Atlas · Q01.22
+# Tavda Atlas · Q01.23
 
 2026-12-29 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -311,7 +311,7 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ### T-20 · P0 · Q16 · In progress
 
-**Деревья у входа в ГПКиО**. Сверить интервалы в рядах и высоты крон с земли. Для дома № 48 проверить подъём на площадку в режиме ходьбы. [Source](../docs/Park/Trees.md)
+**Деревья у входа в ГПКиО**. Сверить интервалы в рядах и высоты крон с земли. У дома № 48 вручную проверить подъём с обеих сторон лестницы. [Source](../docs/Park/Trees.md)
 
 ### T-19 · P0 · Q16 · In progress
 
@@ -390,6 +390,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 **Isolate the first cell**. M switches to school-only mode. Play Mode verifies neighboring geometry is absent. [Source](../docs/Q01/DISTRICT.md)
 
 ## Journal
+
+### E-61 · Q16 · 2026-12-29 · По ступеням дома № 48
+
+Уточнена опора на крыльце со стороны улицы Ленина. При осмотре дома можно подняться до закрытой двери и спуститься обратно. [Materials](../docs/Park/Trees.md)
 
 ### E-60 · Q16 · 2026-12-29 · Деревья в ГПКиО и вдоль улицы Ленина
 
