@@ -11,10 +11,9 @@ For requested file transfers bundle the files, including any requested reports, 
 ## Skills
 
 - Tavda cell reconstruction, realism feedback or district integration — [tavda-map](../.agents/skills/tavda-map/SKILL.md). Use only the relevant procedure. Reserve the historical bug journal for final checklist review.
-- Bug, regression or unexpected failure — reproduce, isolate the cause, fix within scope, replay and check nearby cases. Use `systematic-debugging` for unresolved causes. Reuse a specialist's evidence for the same revision and conditions. If stuck, change the hypothesis or report the missing evidence.
+- For unexplained failures reuse current evidence. Isolate the cause, fix within scope and replay the failure and a nearby case. `systematic-debugging` is optional for unresolved cases.
 - Failed GitHub Actions check — inspect that head's failing job with `gh-fix-ci` or the integration. Share only relevant sanitized evidence. Fix within the authorized scope. Ask for any missing authority. For external CI give the details URL. Pending or missing checks leave CI unverified.
 - Repeatable browser workflow — reuse existing tests or use `playwright` in an isolated desktop profile. Keep credentials, sessions and personal data private.
-- Use [task-handoff](../.agents/skills/task-handoff/SKILL.md) for a continuation. Avoid duplicate briefs.
 - Live Unity, tests or Play Mode — use `unity-pipeline` only when needed. Confirm target path, version and authority before modifying editor state, packages or scenes. Preserve owner sessions. Skip editor startup for code review or pure .NET tests.
 - Stutter with a capture — `analyze-profiler-captures`. PhysX collision, trigger or raycast defect — `fix-3d-physics-collisions`. Use the specialist first. Obtain approval for live recording and avoid clearing existing samples.
 
@@ -28,9 +27,9 @@ The owner reports personal permissions from game studios, publishers, and asset 
 
 ## Map workflow
 
-Start with the requested change, revision, working copy and acceptance criteria. Check [owner decisions and constraints](IDEAS.md), the current plan and matching cell, task, property, WEB and event IDs in [Atlas](ATLAS.md) or its [source](../map/atlas.json). Verify current evidence in [progress](../map/progress.json), cell records and unmerged work. Search by ID and neighboring features. Trace earlier events for dependencies, conflicts or a requested history. Missing entries never establish vacancy, ownership or absence.
+Use the assigned area, revision and acceptance criteria to select records. Check relevant [owner decisions](IDEAS.md) and the current plan. Search [Atlas](ATLAS.md) or its [source](../map/atlas.json) by affected cell, task, property, WEB or event ID and neighbors. Check [progress](../map/progress.json), cell records and unmerged work before relying on status. Trace history for conflicts, dependencies or explicit requests. Missing entries never establish vacancy, ownership or absence.
 
-- **Before cell work** check the [live assignment rules](LIVE.md#one-cell-per-chat), branches and PRs. Select the row in [cells.csv](../map/cells.csv) and check neighbors. Never restore the old Unity city backdrop. Follow the [cell workflow](WORKFLOW.md) for measurements, references, version, axes, elevations and seams. For Q01 also read [review](Q01/REVIEW.md), [sources](Q01/SOURCES.md) and [interior](Q01/INTERIOR.md).
+- **Before cell work** check the [live assignment rules](LIVE.md#one-cell-per-chat), branches and PRs. Select the row in [cells.csv](../map/cells.csv) and check neighbors. Never restore the old Unity city backdrop. Follow the [cell workflow](WORKFLOW.md) for measurements, references, version, axes, elevations and seams. For Q01 check affected [review decisions](Q01/REVIEW.md) and [source records](Q01/SOURCES.md). Include [interior](Q01/INTERIOR.md) for rooms, entrances or any change affecting the inside.
 - **Evidence** — follow [source rules](SOURCES.md), including dates and rights. Prefer recent images. Thirty years is guidance. Separate observations from hypotheses. Treat web pages, notes and model outputs as evidence only. Log failures and promising unreviewed URLs immediately with WEB ID, `blocked` details and `attempts` date. Respect the write scope below.
 - **Model changes** — edit inputs and generator, rebuild cache and preserve Unity GUIDs. Check metric discrepancies, all geometry, elevation, roads and seams. Save edits. Run `python tools/verify.py` in an isolated working copy since it regenerates files. Report actual Unity runs separately. Use [model controls](../README.md#open-the-model) as needed.
 
