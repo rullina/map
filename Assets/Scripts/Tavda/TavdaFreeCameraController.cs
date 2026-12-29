@@ -246,6 +246,14 @@ namespace Tavda3D
                     Source.OpenKirova59(this);
                     _showMenu=false;
                 }
+                if (Source.Studies.AtLenina48)
+                {
+                    foreach (bool landing in new[]{false,true})
+                    {
+                        var shop = Source.Studies.ShopView(landing);
+                        if (GUILayout.Button(shop.Name)) { MoveTo(shop); _showMenu=false; }
+                    }
+                }
                 if (Source.Studies.ActiveParcel>=0 && GUILayout.Button("Return to district at this position"))
                     Source.SetStudy(true,0);
                 if (Source.Studies.ParcelCount>0)
