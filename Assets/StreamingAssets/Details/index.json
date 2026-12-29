@@ -743,6 +743,104 @@
    "owner": "V01",
    "epoch": "2024-09-20",
    "mesh": {
+    "file": "V01-06-visual.bytes",
+    "vertices": 19820,
+    "triangles": 27120,
+    "materials": [
+     {
+      "name": "V01_pale",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.23,
+      "rough": 0.3,
+      "both": false,
+      "leaf": false,
+      "indices": 26832
+     },
+     {
+      "name": "V01_glazing",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.23,
+      "rough": 0.145,
+      "both": false,
+      "leaf": false,
+      "indices": 3600
+     },
+     {
+      "name": "V01_seal",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.025,
+      "rough": 0.54,
+      "both": false,
+      "leaf": false,
+      "indices": 10632
+     },
+     {
+      "name": "V01_satin",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.61,
+      "rough": 0.34,
+      "both": false,
+      "leaf": false,
+      "indices": 984
+     },
+     {
+      "name": "V01_lens",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.29,
+      "rough": 0.2,
+      "both": false,
+      "leaf": false,
+      "indices": 3072
+     },
+     {
+      "name": "V01_rubber",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "both": false,
+      "metallic": 0.0,
+      "rough": 0.72,
+      "leaf": false,
+      "indices": 20400
+     },
+     {
+      "name": "V01_unresolved_disc",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "both": false,
+      "metallic": 0.52,
+      "rough": 0.47,
+      "leaf": false,
+      "indices": 15840
+     }
+    ],
+    "low": [
+     -0.9164549112319946,
+     0.0,
+     -2.322138786315918
+    ],
+    "high": [
+     0.9164549112319946,
+     1.4800000190734863,
+     2.322138786315918
+    ],
+    "source": "adec64da16e65eaf22e31a2c69e6ebac81b0dd188d5b84c294d34fac9657ba8c",
+    "sha256": "31e0754c38e126d3670b21271a47aab95854ce95bdc36776210595ce826265d2",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
     "file": "V01-06.bytes",
     "vertices": 12900,
     "triangles": 4300,
@@ -834,6 +932,104 @@
    "owner": "V01",
    "epoch": "2024-09-20",
    "mesh": {
+    "file": "V01-01-visual.bytes",
+    "vertices": 19774,
+    "triangles": 27120,
+    "materials": [
+     {
+      "name": "V01_pale",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.23,
+      "rough": 0.3,
+      "both": false,
+      "leaf": false,
+      "indices": 26748
+     },
+     {
+      "name": "V01_glazing",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.23,
+      "rough": 0.145,
+      "both": false,
+      "leaf": false,
+      "indices": 3684
+     },
+     {
+      "name": "V01_seal",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.025,
+      "rough": 0.54,
+      "both": false,
+      "leaf": false,
+      "indices": 10572
+     },
+     {
+      "name": "V01_satin",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.61,
+      "rough": 0.34,
+      "both": false,
+      "leaf": false,
+      "indices": 1044
+     },
+     {
+      "name": "V01_lens",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.29,
+      "rough": 0.2,
+      "both": false,
+      "leaf": false,
+      "indices": 3072
+     },
+     {
+      "name": "V01_rubber",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "both": false,
+      "metallic": 0.0,
+      "rough": 0.72,
+      "leaf": false,
+      "indices": 20400
+     },
+     {
+      "name": "V01_unresolved_disc",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "both": false,
+      "metallic": 0.52,
+      "rough": 0.47,
+      "leaf": false,
+      "indices": 15840
+     }
+    ],
+    "low": [
+     -0.8690520524978638,
+     0.0,
+     -2.0831713676452637
+    ],
+    "high": [
+     0.8690520524978638,
+     1.4600000381469727,
+     2.0831713676452637
+    ],
+    "source": "adec64da16e65eaf22e31a2c69e6ebac81b0dd188d5b84c294d34fac9657ba8c",
+    "sha256": "01c7e173a60de064fa7ae36c0b2c2773e8e95ea05137e51eeecf0027c3e53b9c",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
     "file": "V01-01.bytes",
     "vertices": 12900,
     "triangles": 4300,
@@ -925,6 +1121,104 @@
    "owner": "V01",
    "epoch": "2024-09-20",
    "mesh": {
+    "file": "V01-02-visual.bytes",
+    "vertices": 19952,
+    "triangles": 27228,
+    "materials": [
+     {
+      "name": "V01_deep",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.22,
+      "rough": 0.32,
+      "both": false,
+      "leaf": false,
+      "indices": 26592
+     },
+     {
+      "name": "V01_glazing",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.23,
+      "rough": 0.145,
+      "both": false,
+      "leaf": false,
+      "indices": 3900
+     },
+     {
+      "name": "V01_seal",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.025,
+      "rough": 0.54,
+      "both": false,
+      "leaf": false,
+      "indices": 10896
+     },
+     {
+      "name": "V01_satin",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.61,
+      "rough": 0.34,
+      "both": false,
+      "leaf": false,
+      "indices": 984
+     },
+     {
+      "name": "V01_lens",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.29,
+      "rough": 0.2,
+      "both": false,
+      "leaf": false,
+      "indices": 3072
+     },
+     {
+      "name": "V01_rubber",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "both": false,
+      "metallic": 0.0,
+      "rough": 0.72,
+      "leaf": false,
+      "indices": 20400
+     },
+     {
+      "name": "V01_unresolved_disc",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "both": false,
+      "metallic": 0.52,
+      "rough": 0.47,
+      "leaf": false,
+      "indices": 15840
+     }
+    ],
+    "low": [
+     -0.9006539583206177,
+     0.0,
+     -2.116989850997925
+    ],
+    "high": [
+     0.9006539583206177,
+     1.4700000286102295,
+     2.116989850997925
+    ],
+    "source": "adec64da16e65eaf22e31a2c69e6ebac81b0dd188d5b84c294d34fac9657ba8c",
+    "sha256": "42777e5c7e240ff866ef513c5501caeb581dfbdda872e771e21772a08a2aa91b",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
     "file": "V01-02.bytes",
     "vertices": 12900,
     "triangles": 4300,
@@ -1016,6 +1310,104 @@
    "owner": "V01",
    "epoch": "2024-09-20",
    "mesh": {
+    "file": "V01-03-visual.bytes",
+    "vertices": 19883,
+    "triangles": 27228,
+    "materials": [
+     {
+      "name": "V01_deep",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.22,
+      "rough": 0.32,
+      "both": false,
+      "leaf": false,
+      "indices": 26736
+     },
+     {
+      "name": "V01_glazing",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.23,
+      "rough": 0.145,
+      "both": false,
+      "leaf": false,
+      "indices": 3900
+     },
+     {
+      "name": "V01_seal",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.025,
+      "rough": 0.54,
+      "both": false,
+      "leaf": false,
+      "indices": 10740
+     },
+     {
+      "name": "V01_satin",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.61,
+      "rough": 0.34,
+      "both": false,
+      "leaf": false,
+      "indices": 996
+     },
+     {
+      "name": "V01_lens",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.29,
+      "rough": 0.2,
+      "both": false,
+      "leaf": false,
+      "indices": 3072
+     },
+     {
+      "name": "V01_rubber",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "both": false,
+      "metallic": 0.0,
+      "rough": 0.72,
+      "leaf": false,
+      "indices": 20400
+     },
+     {
+      "name": "V01_unresolved_disc",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "both": false,
+      "metallic": 0.52,
+      "rough": 0.47,
+      "leaf": false,
+      "indices": 15840
+     }
+    ],
+    "low": [
+     -0.8453506231307983,
+     0.0,
+     -2.089041233062744
+    ],
+    "high": [
+     0.8453506231307983,
+     1.4500000476837158,
+     2.089041233062744
+    ],
+    "source": "adec64da16e65eaf22e31a2c69e6ebac81b0dd188d5b84c294d34fac9657ba8c",
+    "sha256": "b9519e16f03325d4ed1eabbbd12bfd93cf916d95bcc4a6bcf3a5922a3a6e9952",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
     "file": "V01-03.bytes",
     "vertices": 12900,
     "triangles": 4300,
@@ -1107,6 +1499,104 @@
    "owner": "V01",
    "epoch": "2024-09-20",
    "mesh": {
+    "file": "V01-04-visual.bytes",
+    "vertices": 19841,
+    "triangles": 27012,
+    "materials": [
+     {
+      "name": "V01_pale",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.23,
+      "rough": 0.3,
+      "both": false,
+      "leaf": false,
+      "indices": 27300
+     },
+     {
+      "name": "V01_glazing",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.23,
+      "rough": 0.145,
+      "both": false,
+      "leaf": false,
+      "indices": 3000
+     },
+     {
+      "name": "V01_seal",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.025,
+      "rough": 0.54,
+      "both": false,
+      "leaf": false,
+      "indices": 10464
+     },
+     {
+      "name": "V01_satin",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.61,
+      "rough": 0.34,
+      "both": false,
+      "leaf": false,
+      "indices": 960
+     },
+     {
+      "name": "V01_lens",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.29,
+      "rough": 0.2,
+      "both": false,
+      "leaf": false,
+      "indices": 3072
+     },
+     {
+      "name": "V01_rubber",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "both": false,
+      "metallic": 0.0,
+      "rough": 0.72,
+      "leaf": false,
+      "indices": 20400
+     },
+     {
+      "name": "V01_unresolved_disc",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "both": false,
+      "metallic": 0.52,
+      "rough": 0.47,
+      "leaf": false,
+      "indices": 15840
+     }
+    ],
+    "low": [
+     -0.9322558641433716,
+     0.0,
+     -2.357555627822876
+    ],
+    "high": [
+     0.9322558641433716,
+     1.4900000095367432,
+     2.357555627822876
+    ],
+    "source": "adec64da16e65eaf22e31a2c69e6ebac81b0dd188d5b84c294d34fac9657ba8c",
+    "sha256": "3d035f966d185e8edaf96326d109b696d34cb640d5d5907c8cdf1de857bd42be",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
     "file": "V01-04.bytes",
     "vertices": 12900,
     "triangles": 4300,
@@ -1198,6 +1688,104 @@
    "owner": "V01",
    "epoch": "2024-09-20",
    "mesh": {
+    "file": "V01-05-visual.bytes",
+    "vertices": 19896,
+    "triangles": 27228,
+    "materials": [
+     {
+      "name": "V01_deep",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.22,
+      "rough": 0.32,
+      "both": false,
+      "leaf": false,
+      "indices": 26832
+     },
+     {
+      "name": "V01_glazing",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.23,
+      "rough": 0.145,
+      "both": false,
+      "leaf": false,
+      "indices": 3852
+     },
+     {
+      "name": "V01_seal",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.025,
+      "rough": 0.54,
+      "both": false,
+      "leaf": false,
+      "indices": 10704
+     },
+     {
+      "name": "V01_satin",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.61,
+      "rough": 0.34,
+      "both": false,
+      "leaf": false,
+      "indices": 984
+     },
+     {
+      "name": "V01_lens",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "metallic": 0.29,
+      "rough": 0.2,
+      "both": false,
+      "leaf": false,
+      "indices": 3072
+     },
+     {
+      "name": "V01_rubber",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "both": false,
+      "metallic": 0.0,
+      "rough": 0.72,
+      "leaf": false,
+      "indices": 20400
+     },
+     {
+      "name": "V01_unresolved_disc",
+      "albedo": "",
+      "normal": "",
+      "cutoff": 0,
+      "both": false,
+      "metallic": 0.52,
+      "rough": 0.47,
+      "leaf": false,
+      "indices": 15840
+     }
+    ],
+    "low": [
+     -0.8848530054092407,
+     0.0,
+     -2.127403736114502
+    ],
+    "high": [
+     0.8848530054092407,
+     1.4600000381469727,
+     2.127403736114502
+    ],
+    "source": "adec64da16e65eaf22e31a2c69e6ebac81b0dd188d5b84c294d34fac9657ba8c",
+    "sha256": "a3dd7cae81325500f39389e557535ad83d28e1379bb641b7b90a23d78d504d04",
+    "degenerate": 0,
+    "opposed": 0
+   },
+   "collision": {
     "file": "V01-05.bytes",
     "vertices": 12900,
     "triangles": 4300,
@@ -3976,8 +4564,8 @@
   },
   {
    "file": "parking-clear.bytes",
-   "vertices": 4636,
-   "triangles": 2582,
+   "vertices": 6726,
+   "triangles": 3160,
    "origin": [
     -1219.0,
     35.0,
@@ -4024,6 +4612,19 @@
    ],
    "target": "Q07/q07_yard",
    "mode": "northExtra",
+   "solid": true
+  },
+  {
+   "file": "plants-school.bytes",
+   "vertices": 96292,
+   "triangles": 35732,
+   "origin": [
+    -1219.0,
+    35.0,
+    -356.0
+   ],
+   "target": "Q01/q01_vegetation",
+   "mode": "school",
    "solid": true
   }
  ],

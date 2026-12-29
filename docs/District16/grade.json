@@ -1,26 +1,26 @@
 {
- "source": "c168d987059ead2cc535713d340ab5ae0eec3892b2b63180f1745b42a09eaca5",
- "cache": "82a078e33d7c348cae72c0af73519dd2795bf4640062d7dae56b5c8cc7973e22",
+ "source": "053f455f56633e875db79be2968176c9f232762c476f65a33e114475b4d38bcd",
+ "cache": "97788a82b4a8b33cd35928dc90a6ff3bc2a34ea626aa4308dbc1daddd7e0b919",
  "bounds": [
   -1969.0,
   -1106.0,
   -169.0,
-  94.0
+  394.0
  ],
  "samples": [
   901,
-  601
+  751
  ],
- "walk_vertices": 5847,
- "walk_faces": 11096,
- "shared_samples": 0,
+ "walk_vertices": 6134,
+ "walk_faces": 11608,
+ "shared_samples": 2,
  "max_shared_delta_m": 0.0,
  "filtered_normal_sigma_m": 5.0,
  "step_m": 2.0,
  "quantization_error": 3.8918619395018256e-05,
  "height_range": [
   10.999619,
-  39.820962
+  40.999161
  ],
  "max_filtered_grade": 0.11928067545329075,
  "max_border_angle_degrees": 1.71e-06,
@@ -214,6 +214,11 @@
   [
    "Q35",
    "Q36",
+   1.48e-06
+  ],
+  [
+   "Q32",
+   "Q33",
    1.48e-06
   ]
  ]

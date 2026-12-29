@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id), T=THREE, V=T.Vector3, canvas=$('scene'), world=$('world');
-const clamp=(n,a,b)=>Math.min(Math.max(n,a),b), center=new V(-1069,23,-506);
+const clamp=(n,a,b)=>Math.min(Math.max(n,a),b), center=new V(-1069,23,-356);
 let mode='map',selected='fire59',squares=false,focus='overview',day=0,minute=760;
 const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
@@ -109,7 +109,7 @@ function setSize(){
   w=world.clientWidth;h=world.clientHeight;
   renderer.setSize(w,h,false);camera.aspect=w/h;
   if($('sunChart'))drawTavdaSunPlot($('sunChart'),day,minute,sunPosition);
-  zoomRef=Math.max(2630,4130/camera.aspect);
+  zoomRef=Math.max(2950,4250/camera.aspect);
   if(mode!=='model'){cam.d*=zoomRef/old;goal.d*=zoomRef/old;}
   camera.updateProjectionMatrix();dirty=true;
 }

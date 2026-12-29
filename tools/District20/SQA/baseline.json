@@ -1,0 +1,53 @@
+{
+  "base_revision": "92171e2e7e972a722d7db0bbd7ddc585fe150211",
+  "source_sha256": {
+    "tools/District19/School/check_school.py": "a5a7c09fe911428e8e41679764d13b9bb2e0f06a842c5ae94e344b4a5c382b95",
+    "tools/District19/School/TavdaSchoolProbe.cs": "08d1be0c5215debd533ceae9027a732cd9f15ef04bbc15afadba654daf0aea53",
+    "tools/Q01/generate.py": "20d88fbf09283ecbdf9fae72d4d02e4644c02c3b4282a3175ebc545e2fbe048e",
+    "Assets/StreamingAssets/quarters/q01_g1_school1.bytes": "a356af2eba094cf1a60f97904d9d71dc6ea3c87c843e61457aa6f9551ba003a8",
+    "Assets/StreamingAssets/quarters/q01_override.json": "a14722b5acf443df0b8a00ebd534e3036b33cce5905e39e8a20c6bb858257043",
+    "Assets/StreamingAssets/quarters/district.json": "c168d987059ead2cc535713d340ab5ae0eec3892b2b63180f1745b42a09eaca5",
+    "Assets/StreamingAssets/Details/index.json": "186fd482a563fcadb98de7b7e348f19c81d3496e9967d3754ac1d1b068937cfb",
+    "Assets/Scripts/Tavda/TavdaQuarterMesh.cs": "860e92a475d33387a88fb1645ed6581b8610a71bc04c367bf4f18f8c5917f995",
+    "Assets/Scripts/Tavda/TavdaWorldBootstrap.cs": "d55478ae1a59cf124b2e0898f42cef9ccaa3dd4bcca3d8d58eb80aea44b97162",
+    "Assets/Scripts/Tavda/TavdaStudies.cs": "6ac03bea1ce9b9aed262dbb88078c99acc68605e14779c3393abfce451f0c461"
+  },
+  "part_placement_sha256": {
+    "legacy_uint32": "f5d70266d0153e00dad7e598545018268ec6be0be57e7d6b7966b43f4967218f",
+    "bounded_uint16": "ea43e2a5fe42b2ea12f49052b5366ad38a3ca5dee90b3ad449e4e05fb73ca79c"
+  },
+  "physics_sha256": {
+    "floor_reader": "6c099bc5e5151ed30e03c0c6b24399b54be3d0f6520b433eaa080b79f07cf682",
+    "solid_filter": "2bca99ff73ca19863979a2765f432d5b7fa4893dfb03f4bd539491d2b1066c01",
+    "collision_indices": "ac9dfbc2e8dc6684a4682d3c8124e3cb90a9d5a60ff276f8b81c7ffff9f54c07",
+    "collision_indices_source": "aa310b5dcdba92e668605303fa8cf2c9c54c67772d15c63864e4af64a3f199cd",
+    "collider_assignment": "b6666e836d9d70c0dc9cff7d289044036484f098737ee5499c33fe95bb458c9c",
+    "bootstrap_origin": "370e7a4fb00bc794f108f67381f894c4c066754931a9866e73ee4de53514c533",
+    "bootstrap_floor_and_shell": "b197add758a92b5c9abafc47312a7b243f8b65eb05b22330048a0d53022d8139"
+  },
+  "geometry_sha256": {
+    "gate_posts_and_edges": "ba90d519cbe4c041241f96707790b5b4ba28bfb4344a08b8e3bcc951ae8eb9bf",
+    "porch_rails_and_posts": "63078068c81470523fe1e7bb687423ec6b6d7e9843234a929ad9cdbe54128c15",
+    "door": "646db3a69785796e45d0ca3d857c890ab82fbdccd0d2dceff40417ebaac71a4b",
+    "porch_and_steps": "aaab7f9f75b07d823b6571ca1de15161f575546100ecbc3da62529c43fb46a92"
+  },
+  "district19_route_sha256": "40b9be9e6676b5f8995a3dd23b3d07da6ecf8f408737e9aa9e9069652714bb2b",
+  "input_profiles": {
+    "8fb207c453a680b3a95e9b9ae0a972e89b5358c93a860d098553e87f28034774": {
+      "split_vehicle_collision": false,
+      "study_sha256": {
+        "replacement_collider": "eafa39e1fbed1b538d880581b8416d052b366f371827835447243df2be42a992",
+        "vehicle_mesh_loader": "0b0cfc2c60c863013d9f5642cfe002d38f6de94df4bc9c356d84872c03007564",
+        "vehicle_collider_selection": "0f3c7e091a22a0e44023506d2e894fa2e4d9dc0e5ff8efe5cd5fb7605ab69db0"
+      }
+    },
+    "4d39b54f101f26f978b23024fa2d46b8876058298586583724440f7524745800": {
+      "split_vehicle_collision": true,
+      "study_sha256": {
+        "replacement_collider": "0123090782b6f09f326aa14655764918ab0a5e29172d396fd656f4e59babaf21",
+        "vehicle_mesh_loader": "0b0cfc2c60c863013d9f5642cfe002d38f6de94df4bc9c356d84872c03007564",
+        "vehicle_collider_selection": "435b7671839755893daa5b962aff124645ffb4a2cfcea2784b845c62fe99e141"
+      }
+    }
+  }
+}

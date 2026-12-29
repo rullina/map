@@ -1,0 +1,6 @@
+Q32 north reference: 331 samples, 381 union knots, 0.000404 mm peak, 7 reciprocal exits
+Q33 S: 17 resolved runs, 0.026298 mm material/RGB mismatch
+Q33 E: 17 resolved runs, 0.027852 mm material/RGB mismatch
+Q33/Q32 300 m, 52 knots, max height gap 0.0003 mm, differing material length 0.0000 mm
+Q32 independent cache, profiles and exits passed the shared edge only.
+Verified 20 open sides and 67 outgoing axes.

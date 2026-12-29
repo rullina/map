@@ -1,0 +1,60 @@
+{
+  "base": "92171e2e7e972a722d7db0bbd7ddc585fe150211",
+  "text": "LF",
+  "sha256": {
+    "tools/Q01/generate.py": "f615d423a8b5896ad941ba26185dd8ef9e8124aca0b5a138eac31b4bf345f528",
+    "tools/Q01/streetscape.py": "00d76a1f57ddc22294cb69e6ea49348f27034944ff9e07e241b8e51910807308",
+    "tools/Q01/validate.py": "39d26e8434546cb90896493cb3301e4ad6a639eb4c09a82666213cda507d44b6",
+    "tools/Q01/source.json": "85607879d3cbe5076e5e6f1eb9de1b1c9ccdd39a9611fb3a5825573057a75127",
+    "tools/Q01/palette.txt": "fd14412797d7c8bd41524056aab482493a2bc7acdcf67acc22c74f0f1b862b30",
+    "tools/Q01/grid.json": "5bb7bdd0229250b727bd20ce48052022bccfd988527d0aef80bb3d2eac79d281",
+    "tools/Q01/height_Q01.png": "4898743250db4d54e7cd313cd635129840c32f8b5ebb028d23d400d090ddc62a",
+    "Assets/StreamingAssets/quarters/q01_optional.bytes": "33ed737bb6f4ef269d7d4180be6e3179e9a4c0ed443843031d74d5c707a9066c",
+    "Assets/StreamingAssets/quarters/q01_g1_school1.bytes": "a356af2eba094cf1a60f97904d9d71dc6ea3c87c843e61457aa6f9551ba003a8",
+    "Assets/StreamingAssets/Details/parking-clear.bytes": "4ea98eac530658e98af4698d5f38a0e0ed419033af0555ba2af410c943af3ee4",
+    "Assets/Scripts/Tavda/TavdaDesktopReview.cs": "fed65bef3d3efab68a11c007450a74dbf110f21745e921e6bd4ac77c95d5bc30",
+    "Assets/Scripts/Tavda/TavdaMapView.cs": "765d82f82562b47c80a9741e558eda78ef3268d872f220b3cc2a21ad207471eb",
+    "Assets/Scripts/Tavda/TavdaStudies.cs": "6ac03bea1ce9b9aed262dbb88078c99acc68605e14779c3393abfce451f0c461"
+  },
+  "evidence": {
+    "District19/Gate.png": "a7c951f53c6522564d476f0cf71b7e46b61210f463db35a213ee2def9ac18ae1"
+  },
+  "old": {
+    "optional_hash": "33ed737bb6f4ef269d7d4180be6e3179e9a4c0ed443843031d74d5c707a9066c",
+    "parking_hash": "4ea98eac530658e98af4698d5f38a0e0ed419033af0555ba2af410c943af3ee4",
+    "front_triangles": 486,
+    "front_components": 15,
+    "overlap_mm2": 104.00069,
+    "gate_xy_bounds_px": [
+      [
+        571.1,
+        334.16
+      ],
+      [
+        1009.91,
+        564.36
+      ]
+    ]
+  },
+  "new": {
+    "optional_hash": "efb3a67fabe84fdbf876b5b9f0e99fc9ef01906197cc7ea00c82f1fc51db6aa9",
+    "parking_hash": "7bc7625cefc3039ecaa0e9b72665811228acaad01af51630fc5ba04389219ad1",
+    "front_triangles": 340,
+    "front_components": 15,
+    "overlap_mm2": 0.0,
+    "gate_xy_bounds_px": [
+      [
+        571.15,
+        334.11
+      ],
+      [
+        1009.2,
+        564.36
+      ]
+    ],
+    "generator_lf_sha256": {
+      "tools/Q01/streetscape.py": "619a674a49f003aed41e4676d01f99cf3b923e7c2346c6ab30e245a7ee4bcc59",
+      "tools/Q01/validate.py": "a6c2b9914a4dc42f703b325b448f9109fda020d142e2dbdf7c86a84b2ab3d80b"
+    }
+  }
+}

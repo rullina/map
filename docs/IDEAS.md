@@ -1,46 +1,18 @@
-# Design · Q01.19.1
+# Design · Q01.20.1
 
-2026-12-28 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
+2026-12-29 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 Owner decisions are separate from hypotheses and test results. P0 has the highest priority.
-
-<a id="хотелки"></a>
-
-## Wishes
-
-### W-05 · Reconstruct public interiors across Tavda
-
-P0 · Keep · Owner
-
-Use building-specific photography and measurements. Track partial evidence separately from verified 1:1 geometry.
-
-### W-01 · Eye-level details
-
-P1 · Keep · Owner
-
-Record signs, steps, yards, damage, flower beds and parked cars. Separate observations from hypotheses.
-
-### W-02 · School interior
-
-P1 · Keep · Owner
-
-Show two floor mock-ups and room views. Replace placeholders with verified details.
-
-### W-04 · Realistic district
-
-P1 · Keep · Owner
-
-Keep the map in Unity. After checking Q01 against real photos, connect several blocks with consistent terrain. Consider licensed landscape assets after verifying the seams.
-
-### W-03 · Select by address
-
-P1 · Keep · Owner
-
-Find a cell in Atlas and give the agent its short ID or a task listing open checks.
 
 <a id="идеи"></a>
 
 ## Ideas
+
+### D-18 · Центр Тавды, улица Ленина и парки
+
+P0 · Keep · [Source](https://github.com/rullina/map/issues/49)
+
+В первую очередь прорабатываем центр и соседние кварталы. Южнее улицы Кирова сохраняем рельеф Q32 и простые контуры. Детализацию этого района откладываем.
 
 ### D-17 · Show 59 Kirova after the fire
 
@@ -83,6 +55,40 @@ Fix viewpoint, azimuth and field of view across versions.
 P0 · Keep · Owner
 
 Stop new assignments and combine finished work. Keep terrain coverage, individual observations and acceptance distinct.
+
+<a id="хотелки"></a>
+
+## Wishes
+
+### W-05 · Reconstruct public interiors across Tavda
+
+P0 · Keep · Owner
+
+Use building-specific photography and measurements. Track partial evidence separately from verified 1:1 geometry.
+
+### W-01 · Eye-level details
+
+P1 · Keep · Owner
+
+Record signs, steps, yards, damage, flower beds and parked cars. Separate observations from hypotheses.
+
+### W-02 · School interior
+
+P1 · Keep · Owner
+
+Show two floor mock-ups and room views. Replace placeholders with verified details.
+
+### W-04 · Realistic district
+
+P1 · Keep · Owner
+
+Keep the map in Unity. After checking Q01 against real photos, connect several blocks with consistent terrain. Consider licensed landscape assets after verifying the seams.
+
+### W-03 · Select by address
+
+P1 · Keep · Owner
+
+Find a cell in Atlas and give the agent its short ID or a task listing open checks.
 
 <a id="ограничения"></a>
 

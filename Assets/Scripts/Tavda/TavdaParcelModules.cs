@@ -17,7 +17,7 @@ namespace Tavda3D
 
         sealed class ParcelPart
         {
-            public MeshRenderer visual;
+            public MeshRenderer visual,canopy;
             public MeshCollider solid;
             public GameObject remainder;
 
@@ -25,6 +25,7 @@ namespace Tavda3D
             {
                 if (!replacing) remainder.SetActive(false);
                 visual.enabled=!replacing;
+                if (canopy) canopy.enabled=!replacing;
                 solid.enabled=!replacing;
                 if (replacing) remainder.SetActive(true);
             }
@@ -62,7 +63,9 @@ namespace Tavda3D
                     var retained=TavdaQuarterMesh.InstantiatePart(data,source,Path.GetFileNameWithoutExtension(piece.file),
                         source.position,parcelLit,parcelTri,parcelMaterials,parcelMeshes,true);
                     retained.SetActive(false);
+                    var canopy=source.Find("School-canopy");
                     parts.Add(new ParcelPart { visual=source.GetComponent<MeshRenderer>(),
+                        canopy=canopy ? canopy.GetComponent<MeshRenderer>() : null,
                         solid=source.GetComponent<MeshCollider>(),remainder=retained });
                     if (retained.GetComponent<MeshCollider>().sharedMesh.triangles.Length!=3*piece.physical)
                         throw new InvalidDataException("Wrong collision mask for "+piece.file);
@@ -92,7 +95,8 @@ namespace Tavda3D
                 if (part.remainder.activeSelf!=current) return false;
                 // Several inactive inspections can share a source with the current one.
                 bool masked=ActiveParcel>=0 && parcels[ActiveParcel].cell==parcels[index].cell;
-                if (part.visual.enabled==masked || part.solid.enabled==masked) return false;
+                if (part.visual.enabled==masked || part.solid.enabled==masked ||
+                    (part.canopy && part.canopy.enabled==masked)) return false;
             }
             return true;
         }

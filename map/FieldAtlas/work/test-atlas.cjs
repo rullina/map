@@ -42,6 +42,10 @@ const root=process.argv[2]||'outputs/Tavda-Atlas', full=process.argv.includes('-
     await click('wire');await click('wire');await click('spin');await click('spin');
     await click('mode:map');await click('squares');await shot('Squares');
     console.log('Square pins',await page.locator('.square:visible').count());
+    assert.strictEqual(await page.locator('.square').count(),25);
+    await page.locator('[data-id=Q32]').click();
+    assert.strictEqual(await page.evaluate(()=>selected),'Q32');
+    assert.strictEqual(await page.evaluate(()=>DISTRICT.buildings.filter(b=>b.cell==='Q32').length),31);
     await page.locator('[data-id=Q02]').click();
     await page.locator('#lookup').click();await page.locator('#query').fill('59 Kirova');await page.locator('#query').press('Enter');
     await ready();assert.strictEqual(await page.evaluate(()=>selected),'fire59');

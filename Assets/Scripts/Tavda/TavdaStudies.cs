@@ -25,7 +25,7 @@ namespace Tavda3D
             public float[] origin;
             public float yaw;
             public bool solid;
-            public Shape mesh;
+            public Shape mesh,collision;
         }
         [Serializable] class Shape
         {
@@ -295,7 +295,21 @@ namespace Tavda3D
             studies.Add(s.key,model);
             model.transform.SetParent(parent,false);
             model.transform.SetPositionAndRotation(Point(s.origin),Quaternion.Euler(0,s.yaw,0));
-            var near=Attach(model.transform,s.mesh,s.solid);
+            MeshRenderer near;
+            if (s.collision!=null && !string.IsNullOrEmpty(s.collision.file))
+            {
+                if (s.owner!="V01" || s.mode!="parking" || !s.solid ||
+                    s.collision.file!=s.key+".bytes" || s.mesh.file!=s.key+"-visual.bytes")
+                    throw new InvalidDataException(s.key);
+                near=Attach(model.transform,s.mesh,false);
+                Attach(model.transform,s.collision,true,true);
+            }
+            else
+            {
+                if (s.owner=="V01" && s.mesh.file!=s.key+".bytes")
+                    throw new InvalidDataException("Missing original vehicle collider "+s.key);
+                near=Attach(model.transform,s.mesh,s.solid);
+            }
             SourceTriangles+=s.mesh.triangles;
             var groupLOD=model.AddComponent<LODGroup>();
             var levels=new List<LOD>();
@@ -317,6 +331,7 @@ namespace Tavda3D
             if (!surface || !surface.isSupported) throw new InvalidOperationException("Missing field surface shader");
             var index=JsonUtility.FromJson<Index>(File.ReadAllText(Path.Combine(path,"index.json")));
             if (index.version!=1 || index.objects.Length==0) throw new InvalidDataException("Empty observations");
+            bool school=Array.Exists(index.parts,p=>p.mode=="school");
             foreach (var p in index.parts)
             {
                 if (!row && !p.target.StartsWith("Q01/",StringComparison.Ordinal)) continue;
@@ -327,13 +342,32 @@ namespace Tavda3D
                     modes=new HashSet<string>();
                     replacements.Add(original,modes);
                 }
-                if (p.mode=="strip") p.mode="masked";
+                // September parcel swaps find the active strip by its original child name.
+                string partName=Path.GetFileNameWithoutExtension(p.file);
+                if (p.mode=="school") partName="plants-strip";
+                if (p.mode=="strip")
+                {
+                    p.mode=school ? "prior" : "masked";
+                    if (school) partName="plants-prior";
+                }
                 if (!modes.Add(p.mode)) throw new InvalidDataException("Duplicate replacement "+p.mode);
                 var data=TavdaQuarterMesh.Read(FilePath(p.file),p.triangles);
                 if (data.vertices.Length!=p.vertices) throw new InvalidDataException(p.file);
-                var child=TavdaQuarterMesh.InstantiatePart(data,original,Path.GetFileNameWithoutExtension(p.file),
+                var child=TavdaQuarterMesh.InstantiatePart(data,original,partName,
                     Point(p.origin),lit,tri,cache,meshes,p.solid);
                 additions.Add((child,p.mode));
+                // A separate render-only layer follows the September stems. The
+                // original strip remains intact for all other study dates.
+                if (p.mode=="school")
+                {
+                    var canopy=JsonUtility.FromJson<Shape>(File.ReadAllText(Path.Combine(path,"School-canopy.json")));
+                    if (p.file!="plants-school.bytes" || canopy.file!="School-canopy.bytes" ||
+                        canopy.materials?.Length!=2 || canopy.materials[0].leaf ||
+                        !canopy.materials[1].leaf || !canopy.materials[1].both ||
+                        canopy.materials[1].albedo!="N2-sprays.bytes" || canopy.materials[1].cutoff<=.001f)
+                        throw new InvalidDataException("School tree layers");
+                    Attach(child.transform,canopy,false);
+                }
             }
             if (row)
             {
@@ -372,6 +406,8 @@ namespace Tavda3D
             switch(mode)
             {
                 case "masked": return Current!=2;
+                case "school": return Current==0 || Current==5;
+                case "prior": return Current!=0 && Current!=2 && Current!=5;
                 case "strip": return Current==0 || Current==5 || Current==6;
                 case "outline": return Current==6;
                 case "district": return true;

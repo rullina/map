@@ -3,7 +3,10 @@ const assert = require('node:assert/strict');
 const {pathToFileURL} = require('node:url');
 const {resolve} = require('node:path');
 const {chromium} = require('playwright');
-const url = pathToFileURL(resolve(__dirname, '../../../docs/District19/Walkthrough.html')).href;
+const extended = process.argv.includes('--district20');
+const release = extended ? 20 : 19;
+const legs = extended ? 342 : 328;
+const url = pathToFileURL(resolve(__dirname, '../../../docs/District'+release+'/Walkthrough.html')).href;
 
 async function run() {
   const browser = await chromium.launch(process.env.CHROMIUM
@@ -39,7 +42,7 @@ async function run() {
       if(accept===undefined) await p.getByText(/Could not open/).waitFor();
     };
     await p.goto(url);
-    assert.equal(await p.locator('#map text').count(),24);
+    assert.equal(await p.locator('#map text').count(),extended ? 25 : 24);
     assert.equal(await p.locator('#list button').count(),7);
     assert.equal(await p.locator('.check select').count(),6);
     assert(await check('Collision').isDisabled());
@@ -87,11 +90,11 @@ async function run() {
     await check('Collision').selectOption('Blocked');
     await click('#browse');
     const parcelCount=JSON.parse(await p.textContent('#inspections')).objects.length;
-    assert.equal(await p.locator('#results button').count(),364+parcelCount);
+    assert.equal(await p.locator('#results button').count(),36+legs+parcelCount);
     await p.selectOption('#kind','Property');
     assert.equal(await p.locator('#results button').count(),parcelCount);
     await p.selectOption('#kind','Crossing');
-    assert.equal(await p.locator('#results button').count(),328);
+    assert.equal(await p.locator('#results button').count(),legs);
     await p.selectOption('#cell','Q06');
     await p.fill('#query','135152562');
     assert.equal(await p.locator('#results button').count(),6);
@@ -111,7 +114,7 @@ async function run() {
     assert.equal(saved.stops.at(-1).source.sign,-1);
     assert.equal(saved.rankedFindings[1].actual,'Edited motion');
     assert.match(saved.summary,/Untested/);
-    assert.match(saved.summary,/1 of 328/);
+    assert(saved.summary.includes('1 of '+legs));
     assert.match(saved.summary,/Synthetic owner/);
     await p.reload();
     assert.equal(await p.inputValue('#build'),'');
@@ -131,6 +134,20 @@ async function run() {
       await load(malformed);
       assert.equal(await p.inputValue('#build'),'Keep my edits');
     }
+    if (extended) {
+      for(const change of [d=>d.schema='tavda-walkthrough-v1', d=>d.routeEvidence.sha256='0'.repeat(64)]) {
+        const mismatch = structuredClone(saved);
+        change(mismatch);
+        await load(mismatch);
+        assert.equal(await p.inputValue('#build'),'Keep my edits');
+      }
+      await click('#q32');
+      assert.equal(await p.inputValue('#cell'),'Q32');
+      assert.equal(await p.locator('#results button').count(),14);
+      assert((await p.locator('#results button').allInnerTexts()).every(s=>s.includes('Q32')&&s.includes('Q33')));
+      await p.keyboard.press('Escape');
+      await p.locator('#library').waitFor({state:'hidden'});
+    }
     await click('#findings');
     p.once('dialog',d=>d.accept());
     await click('[data-delete="0"]');
@@ -146,7 +163,7 @@ async function run() {
     assert.deepEqual(await exportReview(),properties);
     assert.deepEqual(await p.evaluate(()=>[localStorage.length,sessionStorage.length]),[0,0]);
     assert.deepEqual(errors,[]);
-    console.log('PASS · Chrome '+browser.version()+' offline · 36 presets, dynamic property route, 328 legs, desktop input, findings, summary, JSON round trip, rejected imports and isolated storage');
+    console.log('PASS · Chrome '+browser.version()+' offline · 36 presets, dynamic property route, '+legs+' legs, desktop input, findings, summary, JSON round trip, rejected imports and isolated storage');
   } finally {
     await browser.close();
   }

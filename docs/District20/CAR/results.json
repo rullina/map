@@ -1,0 +1,56 @@
+{
+  "V01-01": {
+    "binding_sha256": "2994f8eda14a18119ea964ebe81251a33c7d7ba45cbd2a09b31294d54153e0de",
+    "body_faces": 15040,
+    "glass_faces": 1228,
+    "min_arch_edge_margin_m": 0.039933,
+    "visual_faces": 27120,
+    "visual_sha256": "01c7e173a60de064fa7ae36c0b2c2773e8e95ea05137e51eeecf0027c3e53b9c",
+    "volume_m3": 6.172725
+  },
+  "V01-02": {
+    "binding_sha256": "1e625510c3f3582a31a5b95499dd06e789aff945404727396df12b5f2cf38379",
+    "body_faces": 15148,
+    "glass_faces": 1300,
+    "min_arch_edge_margin_m": 0.0401,
+    "visual_faces": 27228,
+    "visual_sha256": "42777e5c7e240ff866ef513c5501caeb581dfbdda872e771e21772a08a2aa91b",
+    "volume_m3": 6.689864
+  },
+  "V01-03": {
+    "binding_sha256": "8e4eba4e33b02d4ec365a2c77efdc7ab17c4c8c80aa297fa232c68a2af769a12",
+    "body_faces": 15148,
+    "glass_faces": 1300,
+    "min_arch_edge_margin_m": 0.040277,
+    "visual_faces": 27228,
+    "visual_sha256": "b9519e16f03325d4ed1eabbbd12bfd93cf916d95bcc4a6bcf3a5922a3a6e9952",
+    "volume_m3": 6.029997
+  },
+  "V01-04": {
+    "binding_sha256": "360148553dff187832852031e0fc2b0379810e901bf5b1ba2fa11c425213ad30",
+    "body_faces": 14932,
+    "glass_faces": 1000,
+    "min_arch_edge_margin_m": 0.039933,
+    "visual_faces": 27012,
+    "visual_sha256": "3d035f966d185e8edaf96326d109b696d34cb640d5d5907c8cdf1de857bd42be",
+    "volume_m3": 7.489842
+  },
+  "V01-05": {
+    "binding_sha256": "fe2923c5aee78d054b43661c808116e5d1594f3d9e8d86a80ce104f8fa8080af",
+    "body_faces": 15148,
+    "glass_faces": 1284,
+    "min_arch_edge_margin_m": 0.039933,
+    "visual_faces": 27228,
+    "visual_sha256": "a3dd7cae81325500f39389e557535ad83d28e1379bb641b7b90a23d78d504d04",
+    "volume_m3": 6.558427
+  },
+  "V01-06": {
+    "binding_sha256": "d2ee90663f9e66233c257953574a4cdddfa323a5b3af0f4a75ef4ff54d5b553d",
+    "body_faces": 15040,
+    "glass_faces": 1200,
+    "min_arch_edge_margin_m": 0.039933,
+    "visual_faces": 27120,
+    "visual_sha256": "31e0754c38e126d3670b21271a47aab95854ce95bdc36776210595ce826265d2",
+    "volume_m3": 7.421553
+  }
+}

@@ -1,0 +1,10 @@
+Gate 4.300 m at Y 37.920 m. Door, steps, porch and local rails match.
+Path to porch: 1374 support samples per floor. Clear XZ radius 0.36 m.
+PASS offline school entrance
+
+PASS control: door tint and porch face reordering accepted
+PASS control: reversed second tread rejected
+PASS control: shifted gate rejected
+PASS control: solid obstruction rejected
+PASS control: solid door relabeled as visual-only rejected
+PASS control: runtime glass filter change rejected

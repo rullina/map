@@ -44,17 +44,21 @@ namespace Tavda3D
         readonly Dictionary<string, Material> finishes = new Dictionary<string, Material>();
         static readonly Vector3 Origin = new Vector3(0, -400, 0);
 
+        // District 20 uses half-open cell bounds. Q13 remains outside the walk mesh.
+        static bool InsideDistrict(float x, float z) =>
+            x >= -1969 && x < -169 && z >= -1106 && (z < 94 || (x >= -469 && z < 394));
+
         // Offer the local study near a registered address. A centroid is never a door position.
         public int NearAddress(Vector3 position)
         {
             if (!district || !district.loadDistrict || !flight || !flight.DistrictLoaded) return -1;
-            if (position.x < -1969 || position.x >= -169 || position.z < -1106 || position.z >= 94) return -1;
+            if (!InsideDistrict(position.x, position.z)) return -1;
             int nearest = -1;
             float limit = 45 * 45;
             for (int i=0; i<views.Length; i++)
             {
                 var v = views[i];
-                if (!v.pin || v.east < -1969 || v.east >= -169 || v.south < -1106 || v.south >= 94) continue;
+                if (!v.pin || !InsideDistrict(v.east, v.south)) continue;
                 float x = position.x-v.east, z = position.z-v.south;
                 float d = x*x + z*z;
                 if (d < limit) { limit = d; nearest = i; }

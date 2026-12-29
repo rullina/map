@@ -170,13 +170,14 @@ def car_obj(p):
         v['color'][:,3]=255
         yield dict(name=k,albedo='',normal='',cutoff=0,metallic=m['Pm'][0],rough=m['Pr'][0],both=False),v,np.arange(len(v)).reshape(-1,3)
 
-def bake(path,key,style='plant'):
+def bake(path,key,style='plant',*,items=None):
     assert re.fullmatch(r'[\w.-]+',key)
     batches={}
     vertices=[]
     base=0
     total=bad=flipped=0
-    items=car_obj(path) if path.suffix=='.obj' else GLB(path).meshes(collision_only=style=='collision')
+    if items is None:
+        items=car_obj(path) if path.suffix=='.obj' else GLB(path).meshes(collision_only=style=='collision')
     for mat,v,idx in items:
         if len(v)<3 or not np.isfinite(v['pos']).all() or not np.isfinite(v['uv']).all() or idx.min()<0 or idx.max()>=len(v):
             raise ValueError(path)

@@ -56,6 +56,8 @@ namespace Tavda3D
             if (!Application.isEditor) Application.Quit(fault == null ? 0 : 1);
         }
 
+        const float CaptureAspect = 16f / 9f;
+
         static void Frame(Camera camera, string path)
         {
             var previous = RenderTexture.active;
@@ -66,7 +68,7 @@ namespace Tavda3D
             try
             {
                 camera.targetTexture = rt;
-                camera.aspect = 16f/9;
+                camera.aspect = CaptureAspect;
 #if UNITY_EDITOR
                 // A cold Editor can draw a fallback variant before the first capture finishes.
                 bool asyncShaders = UnityEditor.ShaderUtil.allowAsyncCompilation;
@@ -82,6 +84,7 @@ namespace Tavda3D
                 Graphics.Blit(rt,resolved);
                 RenderTexture.active = resolved;
                 tex.ReadPixels(new Rect(0,0,1600,900),0,0);
+                if (path == null) return;
                 tex.Apply();
                 File.WriteAllBytes(path,tex.EncodeToPNG());
             }
@@ -104,7 +107,7 @@ namespace Tavda3D
             var f = c.GetComponent<TavdaFreeCameraController>();
             var rooms = w.GetComponent<TavdaInteriors>();
             var s = w.Studies;
-            Check(w.ActiveGroup.childCount == 24 && w.ActiveTile.childCount == 12 && f.DistrictLoaded,"District");
+            Check(w.ActiveGroup.childCount == 25 && w.ActiveGroup.Find("Q32") != null && w.ActiveTile.childCount == 12 && f.DistrictLoaded,"District");
             Check(rooms && rooms.Views.Count == 105 && rooms.Current == -1,"Room catalogue");
             Check(QualitySettings.activeColorSpace == ColorSpace.Linear,"Color space");
             Debug.Log($"[Desktop] {Application.unityVersion}, {Screen.width}x{Screen.height}, {f.teleportPoints.Count} cameras");
@@ -122,6 +125,11 @@ namespace Tavda3D
             bool SamePose() => Vector3.Distance(eye,c.transform.position)<.001f && Quaternion.Angle(rotation,c.transform.rotation)<.04f;
             Check(s.Current == 1 && hist.gameObject.activeInHierarchy && !later.activeInHierarchy &&
                   hist.GetComponentsInChildren<MeshCollider>().Single().sharedMesh.triangles.Length==3672,"Historical lot");
+#if UNITY_EDITOR
+            // A cold first offscreen draw differs even on an unchanged camera.
+            // Complete one readback at the capture aspect before measuring either date.
+            Frame(c, null);
+#endif
             Photo("Opening");
             if (!Application.isEditor)
             {
@@ -392,7 +400,7 @@ namespace Tavda3D
             Debug.Log("[Desktop] Opening and restored renders match byte for byte");
             Check(f.teleportPoints.Count(p=>p.Name.StartsWith("Kirova east · Pushkina "))==2 &&
                   f.teleportPoints.Count(p=>p.Name.StartsWith("Kirova east · Zavodskaya "))==1,"Q03 menu");
-            Debug.Log($"[Desktop] 24 cells, {s.ParcelCount} property inspections, both dates, 6 solar samples and Q03 labels passed");
+            Debug.Log($"[Desktop] {w.ActiveGroup.childCount} cells, {s.ParcelCount} property inspections, both dates, 6 solar samples and Q03 labels passed");
             for(int i=0;i<rooms.Views.Count;i++)
             {
                 rooms.Visit(i);
@@ -406,16 +414,60 @@ namespace Tavda3D
             yield return null;
             Check(rooms.Current<0 && c.enabled && f.enabled && w.enabled && SamePose(),"Return to district");
             Debug.Log("[Desktop] 105 interior visits, resets and district return passed");
-            w.SetStudy(true,0);
+            var grove = w.ActiveTile.Find("q01_vegetation/plants-strip");
+            var leaves = grove.Find("School-canopy");
+            Check(leaves && !leaves.GetComponent<Collider>() && leaves.localPosition == Vector3.zero &&
+                  leaves.GetComponent<MeshRenderer>().sharedMaterials.Length == 2, "School canopy layout");
+            foreach (int frame in new[] {0, 2, 5, 1, 3, 4, 6, -1, 0})
+            {
+                w.SetStudy(frame >= 0, Mathf.Max(frame, 0));
+                bool show = frame == 0 || frame == 5;
+                Check(leaves.gameObject.activeSelf && grove.gameObject.activeSelf == show &&
+                      leaves.GetComponent<MeshRenderer>().enabled &&
+                      grove.GetComponent<MeshCollider>().enabled, "School canopy switch " + frame);
+            }
             Shot("RearSchool",new Vector3(-1210,43,-375),new Vector3(-1217,42,-354),38);
             Shot("SchoolCars",new Vector3(-1209,51,-283),new Vector3(-1223,36,-309),42);
             Shot("Gate",new Vector3(-1228.13f,38.49f,-329.11f),new Vector3(-1227.30f,37.97f,-331.01f),36);
             View("Narodnaya · Downhill");
             var start = c.transform.position;
-            Check(f.FollowingGround && f.PlaceOnGround(start+c.transform.forward*50) &&
+            Check(f.FollowingGround && f.StepAlongGround(start+c.transform.forward*50) &&
                   Math.Abs(c.transform.position.y-start.y)>.1f,"Ground following");
-            View("Survey · Full district");
-            Photo("District");
+            // Both ends are supported, but the chord would cross unloaded Q13.
+            var notch = new Vector3(-469.1f, 0, 93.95f);
+            var diagonal = new Vector3(1, 0, 1).normalized;
+            var across = notch + diagonal * .2f;
+            Check(f.PlaceOnGround(across) && f.PlaceOnGround(notch), "Ground mode endpoints");
+            var stopped = c.transform.position;
+            Check(!f.StepAlongGround(across) && c.transform.position == stopped &&
+                  f.StepAlongGround(notch - diagonal * .2f), "Ground mode corner and retreat");
+            var grade = new Vector3(-490, 0, 90);
+            Check(f.PlaceOnGround(grade + diagonal * 50) && f.PlaceOnGround(grade) &&
+                  !f.GroundAlong(grade + diagonal * 50, out _), "Grade through Q13");
+            grade.x = -440;
+            Check(f.PlaceOnGround(grade) && f.GroundAlong(grade + diagonal * 50, out _) &&
+                  f.StepAlongGround(grade + diagonal * 50), "Grade across Q33 to Q32");
+            Debug.Log("[Desktop] G corner, retreat and 50 m grade passed");
+
+            // FitDistrict reads the current aspect when the view is selected.
+            // Fit and validate the same projection that Frame renders.
+            c.aspect = CaptureAspect;
+            try
+            {
+                View("Survey · Full district");
+                Check(Mathf.Abs(c.fieldOfView - 62f) < .001f, "Survey capture field of view");
+                var bounds = f.Ground.bounds;
+                foreach (float x in new[] {bounds.min.x, bounds.max.x})
+                    foreach (float z in new[] {bounds.min.z, bounds.max.z})
+                        foreach (float y in new[] {bounds.min.y, bounds.max.y})
+                        {
+                            var screen = c.WorldToViewportPoint(new Vector3(x, y, z));
+                            Check(screen.z > c.nearClipPlane && screen.z < c.farClipPlane &&
+                                screen.x > 0 && screen.x < 1 && screen.y > 0 && screen.y < 1, "Survey clips terrain");
+                        }
+                Photo("District");
+            }
+            finally { c.ResetAspect(); }
             w.OpenKirova59(f);
             Check(SamePose(),"Final pose");
             foreach (var step in TavdaWalk.Review(f)) yield return step;

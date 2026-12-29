@@ -1,8 +1,12 @@
 # Tavda 1:1 · District and School No. 1
 
-**District 19** · [Windows preview](docs/District19/captures/Screen.png) · [Open the model](#open-the-model) · [26 property inspections](docs/District19/README.md) · [Desktop checks](docs/District19/Desktop.md) · [Review sheet](docs/District19/Walkthrough.html)
+**District 20 candidate** · [Q32, trees, school and parked cars](docs/District20/README.md) · [25-cell walkthrough](docs/District20/Walkthrough.html)
 
-Explore 24 joined cells. Press **Tab → Inspect properties** to compare an address with the district. Use **P** on open ground for a collision-aware walk. [Issue 46](https://github.com/rullina/map/issues/46) tracks the manual review. Earlier [District 18 results](docs/District18/Desktop.md) cover the original six inspections.
+Q32 adds 300 m of ground south of 107 Kirova. Compare the seven crossings with the remaining boundary toward Q13. Verify the September school study, vegetation and six new vehicle shells in Unity before accepting this revision.
+
+**District 19 release** · [Windows preview](docs/District19/captures/Screen.png) · [Open the model](#open-the-model) · [26 property inspections](docs/District19/README.md) · [Desktop checks](docs/District19/Desktop.md) · [Review sheet](docs/District19/Walkthrough.html)
+
+The existing Windows release covers 24 joined cells. Press **Tab → Inspect properties** to compare an address with the district. Use **P** on open ground for a collision-aware walk. [Issue 46](https://github.com/rullina/map/issues/46) tracks the manual review. Earlier [District 18 results](docs/District18/Desktop.md) cover the original six inspections.
 
 [Q01.18 · June 2019 street, sun clock and Field Atlas](docs/District18/README.md) · [3D field guide](docs/District18/FieldAtlas.md) · [Environment decisions](docs/District18/Environment.md)
 

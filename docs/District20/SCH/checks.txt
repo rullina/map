@@ -1,0 +1,13 @@
+Blank closure 10.248 x 3.430 m, projected finish 35.152 m2
+Blank closure 9.424 x 3.430 m, projected finish 32.326 m2
+RearSchool 720,435 trim_window_sch_chalk 22.1154 m, solid wall 22.1339 m
+RearSchool 720,386 trim_window_sch_wash 22.1031 m, solid wall 22.1215 m
+RearSchool 1168,445 trim_window_sch_return 29.0432 m, solid wall 29.1297 m
+RearSchool 1186,405 trim_window_sch_sky 29.1736 m, solid wall 29.2308 m
+RearSchool 1186,445 glass_s1 29.1988 m, solid wall 29.2560 m
+SchoolCars 797,71 trim_window_sch_bead 58.4142 m, solid wall 58.5235 m
+SchoolCars 809,71 glass_s1 57.8960 m, solid wall 57.9715 m
+SchoolCars 817,52 trim_window_sch_sky 57.4157 m, solid wall 57.4905 m
+SchoolCars 1030,96 trim_window_sch_chalk 50.3027 m, solid wall 50.3242 m
+PASS 131 apertures, 2 door panes, 31215 render triangles, 12375 solid triangles, 23776 collision vertices
+Collision SHA-256 fa86dc1868d7da74175a175219e2406e95c93eeae3b8a27831d4dcb9cab6d273

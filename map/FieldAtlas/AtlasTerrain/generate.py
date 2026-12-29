@@ -16,7 +16,9 @@ import mapbox_earcut as earcut
 import numpy as np
 
 OUT = Path(__file__).resolve().parent
-LIMITS = (-1969, -1106, -169, 94)
+MAIN = (-1969, -1106, -169, 94)
+Q32 = (-469, 94, -169, 394)
+LIMITS = (*MAIN[:3], Q32[3])
 PROVENANCE = {}
 
 
@@ -90,15 +92,34 @@ def clip(poly,a,b):
     return out
 
 
-def cropped(p):
-    l,t,r,b = LIMITS
+def cropped(p, bounds=LIMITS):
+    l,t,r,b = bounds
     for a,c in [((l,t),(r,t)),((r,t),(r,b)),((r,b),(l,b)),((l,b),(l,t))]:
         p = clip(p,a,c)
     return p
 
 
+def segment_ranges(x,z,dx,dz):
+    # Parameter intervals for the union. Merge the shared Q33/Q32 edge once.
+    spans = []
+    for l,t,r,b in (MAIN,Q32):
+        lo,hi = 0,1
+        for p,q in ((-dx,x-l),(dx,r-x),(-dz,z-t),(dz,b-z)):
+            if p < 0:
+                lo = max(lo,q/p)
+            elif p > 0:
+                hi = min(hi,q/p)
+            elif q < 0:
+                hi = -1
+        if lo < hi:
+            spans.append((lo,hi))
+    spans.sort()
+    if len(spans)==2 and spans[1][0]<=spans[0][1]:
+        return [(spans[0][0],max(spans[0][1],spans[1][1]))]
+    return spans
+
+
 def lines(data):
-    l,t,r,b = LIMITS
     for kind,pts,*_ in data:
         if kind == 'proposed':
             continue
@@ -107,23 +128,14 @@ def lines(data):
             dx,dz = xx-x,zz-z
             if not dx and not dz:
                 continue
-            lo,hi = 0,1
-            for p,q in ((-dx,x-l),(dx,r-x),(-dz,z-t),(dz,b-z)):
-                if p < 0:
-                    lo = max(lo,q/p)
-                elif p > 0:
-                    hi = min(hi,q/p)
-                elif q < 0:
-                    hi = -1
-            if lo >= hi:
-                continue
-            u,v = [[round(x+dx*k,4),round(z+dz*k,4)] for k in (lo,hi)]
-            if u == v:
-                continue
-            if not active or active[-1] != u:
-                active = [u]
-                yield dict(kind=kind,points=active)
-            active.append(v)
+            for lo,hi in segment_ranges(x,z,dx,dz):
+                u,v = [[round(x+dx*k,4),round(z+dz*k,4)] for k in (lo,hi)]
+                if u == v:
+                    continue
+                if not active or active[-1] != u:
+                    active = [u]
+                    yield dict(kind=kind,points=active)
+                active.append(v)
 
 
 def triangles(poly):
@@ -138,7 +150,7 @@ class Walk:
         self.surfaces = Aggregate()
         f = self.xyz[self.faces]
         n = np.cross(f[:,1]-f[:,0],f[:,2]-f[:,0])
-        assert n[:,1].min() > 0 and abs(n[:,1].sum() - 2*2160000) < 1e-6
+        assert n[:,1].min() > 0 and abs(n[:,1].sum() - 2*25*300**2) < 1e-6
         xz = f[:,:,[0,2]]
         heights = np.linalg.solve(np.concatenate([xz,np.ones((*xz.shape[:-1],1))],axis=2),f[:,:,1:2])[:,:,0]
         self.planes = heights.tolist()
@@ -219,9 +231,13 @@ def buildings(atlas,cells):
         x,z = np.mean(p,axis=0)
         if not (l<=x<r and t<=z<b):
             continue
-        cell = grid[(l+300*((x-l)//300),t+300*((z-t)//300))]
+        cell = grid.get((l+300*((x-l)//300),t+300*((z-t)//300)))
+        if cell is None:
+            continue
         way,levels,material = find(p,[x,z])
-        shape = cropped(p)
+        # A footprint may cross the shared seam, but never extend into Q13.
+        shape = cropped(p, MAIN if max(a for a,_ in p)<=Q32[0] else LIMITS)
+        assert min(a for a,_ in shape)>=Q32[0] or max(b for _,b in shape)<=MAIN[3], (cell,seq)
         area = sum(cross((0,0),a,b) for a,b in zip(shape,shape[1:]+shape[:1]))*.5
         if area < 0:
             shape.reverse()
@@ -269,7 +285,7 @@ def buildings(atlas,cells):
                 if b['cell']=='Q16' and len(b['points'])>len(s) and len(s.intersection(map(tuple,b['points'])))>12:
                     a['coveredBy'] = b['id']
     counts = Counter(b['cell'] for b in rows)
-    assert len(rows)==974 and len(set(r['id'] for r in rows))==974
+    assert len(rows)==len({r['id'] for r in rows})==1005 and counts['Q32']==31
     assert sum('coveredBy' in b for b in rows)==1
     assert sum(b['roof']=='school' for b in rows)==1
     for q,x,z,n,*rest in atlas['cells']:
@@ -374,9 +390,15 @@ def generate():
     for doc in maps:
         box = doc['bounds']
         cells.append(dict(id=doc['quarter_id'],xmin=box['min_x'],zmin=box['min_z'],xmax=box['max_x'],zmax=box['max_z']))
-    assert len(cells)==24
-    assert {(c['xmin'],c['zmin']) for c in cells}=={(x,z) for x in range(-1969,-169,300) for z in range(-1106,94,300)}
+    assert len(cells)==len(set(district['cells']))==25
+    assert [c['id'] for c in cells]==sorted(district['cells'])
+    assert {(c['xmin'],c['zmin']) for c in cells}=={(x,z) for x in range(-1969,-169,300) for z in range(-1106,94,300)} | {Q32[:2]}
+    assert all(c['xmax']==c['xmin']+300 and c['zmax']==c['zmin']+300 for c in cells)
+    assert next(c for c in cells if c['id']=='Q32')['zmin']==Q32[1]
     atlas = json.loads(raw(ROOT/'index.html').decode().split('<script id="data" type="application/json">',1)[1].split('</script>',1)[0])
+    centres = {q:(x,z) for q,x,z,*_ in atlas['cells']}
+    assert all(centres[c['id']]==(c['xmin']+150,c['zmin']+150) for c in cells)
+    assert sorted(triangles([(1,0),(0,1),(0,0)]).ravel())==[0,1,2], 'Check NumPy and mapbox-earcut compatibility'
     walk = Walk(district)
     lots = list(atlas['lots']) + [['forest',p] for k,p in atlas['forests']]
     for kind,points in lots:

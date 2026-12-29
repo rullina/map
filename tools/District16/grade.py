@@ -7,6 +7,7 @@ from pathlib import Path
 import argparse, json, math, struct, sys, hashlib
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "District15"))
+from field_grid import corner, strips
 from common import ROOT, QUARTERS, STREAM, save, sha
 
 DEST = STREAM / 'textures' / 'grade.bytes'
@@ -14,7 +15,7 @@ REPORT = ROOT / 'docs/District16/grade.json'
 STEP = 2.
 SIGMA = 5.
 
-def sample(xz, faces, height, lo, hi):
+def sample(xz, faces, height, lo, hi, cut=None):
     """Rasterize the authoritative piecewise linear surface at level spacings."""
     width, depth = np.rint((hi-lo)/STEP).astype(int) + 1
     surface = np.full((depth,width),np.nan)
@@ -43,19 +44,35 @@ def sample(xz, faces, height, lo, hi):
             mismatch=max(mismatch,float(np.max(np.abs(block[duplicate]-h[duplicate]))))
             hits+=int(duplicate.sum())
         block[ok]=h[ok]
-    if not np.isfinite(surface).all() or mismatch>.001:
+    expected = np.ones_like(surface, dtype=bool)
+    if cut:
+        row, col = cut
+        expected[row:, :col] = False
+    if not np.array_equal(~np.isnan(surface), expected):
+        raise ValueError('Walk coverage differs from the district footprint')
+    if not np.isfinite(surface[expected]).all() or mismatch>.001:
         raise ValueError((np.isnan(surface).sum(),mismatch))
     return surface,hits,mismatch
 
-def blur(m):
+def slopes(h, cut):
+    # Use the original one-sided derivative only on exposed edges.
+    result = np.zeros(h.shape + (2,))
+    for axis in (0, 1):
+        for region in strips(axis, cut):
+            result[region][..., 1-axis] = -np.gradient(h[region], STEP, axis=axis)
+    return blur(result, cut)
+
+def blur(m, cut=None):
     radius=math.ceil(3*SIGMA/STEP)
     k=np.exp(-.5*(np.arange(-radius,radius+1)*STEP/SIGMA)**2)
     k/=k.sum()
     for axis in (0,1):
         pad=[(0,0)]*m.ndim
         pad[axis]=(radius,radius)
-        p=np.pad(m,pad,mode='edge')
-        m=sum(weight*p.take(np.arange(m.shape[axis])+i,axis=axis) for i,weight in enumerate(k))
+        for region in strips(axis, cut):
+            view=m[region]
+            p=np.pad(view,pad,mode='edge')
+            view[:]=sum(weight*p.take(np.arange(view.shape[axis])+i,axis=axis) for i,weight in enumerate(k))
     return m
 
 def build():
@@ -66,10 +83,10 @@ def build():
     xz=xyz[:,[0,2]]
     lo,hi=xz.min(axis=0),xz.max(axis=0)
     if not np.allclose((hi-lo)%STEP,0): raise ValueError('Grid dimensions')
-    h,hits,gap=sample(xz,idx,xyz[:,1],lo,hi)
-    dz,dx=np.gradient(h,STEP)
+    cut=corner(doc['cells'],lo,hi,STEP,True)
+    h,hits,gap=sample(xz,idx,xyz[:,1],lo,hi,cut)
     # Positive x slope points the normal west, positive z slope points it north.
-    gradient=blur(-np.stack([dx,dz],axis=2))
+    gradient=slopes(h,cut)
     v=gradient.astype('<f2')
     if not np.isfinite(v).all(): raise ValueError('Lighting gradients must be finite')
     z,x=h.shape
@@ -104,7 +121,9 @@ def build():
             error=float(np.max(np.rad2deg(np.arccos(np.clip((f*g).sum(axis=1),-1,1)))))
             if error>.1: raise AssertionError((k,j,error))
             tests.append([k,j,round(error,8)])
-    assert len(tests)==38
+    assert len(tests)==38+int(cut is not None)
+    if cut:
+        assert any(t[:2]==['Q32','Q33'] for t in tests)
     # Analytic slopes validate sign, scale, both axes, and constant regions.
     for a,b in [(0.,0.),(-.12,.16),(.075,-.027)]:
         y=np.add.outer(np.arange(40)*b,np.arange(30)*a)*STEP
@@ -112,7 +131,7 @@ def build():
         assert np.max(abs(blur(-np.stack((x0,z0),axis=2))+[a,b]))<1e-12
     report=dict(source=sha(manifest),cache=hashlib.sha256(payload).hexdigest(),bounds=[*lo,*hi],samples=[x,z],
                 walk_vertices=len(xyz),walk_faces=len(idx),shared_samples=hits,max_shared_delta_m=gap,
-                filtered_normal_sigma_m=SIGMA,step_m=STEP,quantization_error=float(diff),height_range=[h.min(),h.max()],
+                filtered_normal_sigma_m=SIGMA,step_m=STEP,quantization_error=float(diff),height_range=[np.nanmin(h),np.nanmax(h)],
                 max_filtered_grade=float(np.linalg.norm(gradient,axis=2).max()),max_border_angle_degrees=max(t[2] for t in tests),
                 samples_per_border=1201,borders=tests)
     return payload,report

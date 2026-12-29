@@ -1,0 +1,31 @@
+{
+ "file": "School-canopy.bytes",
+ "vertices": 231456,
+ "triangles": 174976,
+ "low": [
+  -83.36766052246094,
+  -0.06044463813304901,
+  0.5556777119636536
+ ],
+ "high": [
+  17.69569969177246,
+  11.984640121459961,
+  43.246185302734375
+ ],
+ "materials": [
+  {
+   "name": "School twigs",
+   "rough": 0.88,
+   "indices": 137856
+  },
+  {
+   "name": "School sprays",
+   "indices": 387072,
+   "both": true,
+   "leaf": true,
+   "rough": 0.78,
+   "cutoff": 0.31,
+   "albedo": "N2-sprays.bytes"
+  }
+ ]
+}

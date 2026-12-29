@@ -5,28 +5,23 @@ from collections import defaultdict
 from shapely.geometry import Polygon, LineString, Point
 from shapely.ops import polygonize, unary_union
 from generate import S,O,Q,raw,D,H,roads,buildings,nodes,np,entrance,u,N
-from streetscape import ENTRANCE_LABELS, GLYPHS
+from streetscape import ENTRANCE_LABELS, plaque_shapes
 
 
 def check_entrance_labels(triangles, normals):
-    # From the street, the displayed Game/Player frame reads along +u after the URP pass.
-    along = triangles[:, :, ::2] @ u
-    depth = triangles[:, :, ::2] @ N
-    lettering = np.all(abs(depth - depth.min()) < .00004, axis=1)
-    assert lettering.any() and np.all(normals[lettering, ::2] @ N < 0), 'Entrance text must face the street'
-    center = (along.min() + along.max()) * .5
-    xy = np.stack((along[lettering] - center, triangles[lettering, :, 1] - H(entrance)), axis=-1)
-    ink = unary_union([Polygon(points) for points in xy])
-    for label, bottom, width, row_height in ENTRANCE_LABELS:
-        glyphs = [bytes.fromhex(GLYPHS[char]) for char in label]
-        columns = len(glyphs) * 6 - 1
-        for column in range(columns):
-            char, stroke = divmod(column, 6)
-            x = width * ((column + .5) / columns - .5)
-            for row, mask in enumerate(glyphs[char]):
-                y = bottom + (6.5 - row) * row_height
-                expected = stroke < 5 and bool(mask & (16 >> stroke))
-                assert ink.covers(Point(x, y)) == expected, (label, column, row)
+    # Pin the display order and metric layout independently of the generator.
+    assert ENTRANCE_LABELS == (('ШКОЛА 1', 1.997, .674, .021), ('ПУШКИНА 29', 1.80, .686, .015))
+    relative = triangles[:, :, ::2] - entrance
+    depth = relative @ (-N)
+    front = np.all(abs(depth-.208) < .00004, axis=1)
+    assert front.any() and np.all(normals[front, ::2] @ N < 0), 'Entrance text must face the street'
+    xy = np.stack((relative[front] @ u + 1.94, triangles[front, :, 1] - H(entrance)), axis=-1)
+    pieces = [Polygon(points) for points in xy]
+    ink = unary_union(pieces)
+    assert abs(sum(p.area for p in pieces)-ink.area) < 1e-10, 'Overlapping lettering'
+    expected = unary_union(list(plaque_shapes()))
+    assert len(ink.geoms) == 15 and sum(len(p.interiors) for p in ink.geoms) == 4
+    assert ink.boundary.hausdorff_distance(expected.boundary) < .00004, 'Wrong entrance outline or order'
 
 
 cfg=json.loads((S/'quarters/q01_override.json').read_text(encoding='utf-8'))

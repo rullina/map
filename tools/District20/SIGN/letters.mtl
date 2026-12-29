@@ -1,0 +1,5 @@
+# Q01 palette entry print_gold, f6d98b
+newmtl print_gold
+Kd 0.964706 0.850980 0.545098
+Ka 0.1 0.1 0.1
+illum 2

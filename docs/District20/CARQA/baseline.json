@@ -1,0 +1,145 @@
+{
+  "index_sha256": "186fd482a563fcadb98de7b7e348f19c81d3496e9967d3754ac1d1b068937cfb",
+  "objects": {
+    "V01-01": {
+      "mode": "parking",
+      "epoch": "2024-09-20",
+      "sha256": "2779a7343870e6f0c1c82221e7c97d7320e8e82c7e59118449f69e5434907afa",
+      "issues": [],
+      "body_triangles": 2396,
+      "glazing_triangles": 304,
+      "excluded_triangles": 1904,
+      "components": [
+        2396
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "opposed_faces": 0,
+      "glazing_opposed_faces": 0,
+      "signed_volumes_m3": [
+        6.2537162749969575
+      ]
+    },
+    "V01-02": {
+      "mode": "parking",
+      "epoch": "2024-09-20",
+      "sha256": "65bba62651907b6cca7ba3dc7a036213449f1664bccfa3ec1df87bba8704867c",
+      "issues": [],
+      "body_triangles": 2396,
+      "glazing_triangles": 314,
+      "excluded_triangles": 1904,
+      "components": [
+        2396
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "opposed_faces": 0,
+      "glazing_opposed_faces": 0,
+      "signed_volumes_m3": [
+        6.770103235521117
+      ]
+    },
+    "V01-03": {
+      "mode": "parking",
+      "epoch": "2024-09-20",
+      "sha256": "be67860f370407e288ff027c4a0fc60317054317b201cc651e75916b934e68cc",
+      "issues": [],
+      "body_triangles": 2396,
+      "glazing_triangles": 314,
+      "excluded_triangles": 1904,
+      "components": [
+        2396
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "opposed_faces": 0,
+      "glazing_opposed_faces": 0,
+      "signed_volumes_m3": [
+        6.085511685076733
+      ]
+    },
+    "V01-04": {
+      "mode": "parking",
+      "epoch": "2024-09-20",
+      "sha256": "4f536b0ba51bcb6cb902f6d41647cd7c4cf122311203c4fd8f9f4fd725e900dc",
+      "issues": [],
+      "body_triangles": 2396,
+      "glazing_triangles": 272,
+      "excluded_triangles": 1904,
+      "components": [
+        2396
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "opposed_faces": 0,
+      "glazing_opposed_faces": 0,
+      "signed_volumes_m3": [
+        7.5736003680532376
+      ]
+    },
+    "V01-05": {
+      "mode": "parking",
+      "epoch": "2024-09-20",
+      "sha256": "2a67b56f0ce5d39ed2107941c21763be9ddf8c373d2b432102b8be36b6792c64",
+      "issues": [],
+      "body_triangles": 2396,
+      "glazing_triangles": 314,
+      "excluded_triangles": 1904,
+      "components": [
+        2396
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "opposed_faces": 0,
+      "glazing_opposed_faces": 0,
+      "signed_volumes_m3": [
+        6.629345438360622
+      ]
+    },
+    "V01-06": {
+      "mode": "parking",
+      "epoch": "2024-09-20",
+      "sha256": "6a3304e842ad3411cd1d032889fc874bc8e760caf4de2ec0176ece04b8401a1c",
+      "issues": [],
+      "body_triangles": 2396,
+      "glazing_triangles": 314,
+      "excluded_triangles": 1904,
+      "components": [
+        2396
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "opposed_faces": 0,
+      "glazing_opposed_faces": 0,
+      "signed_volumes_m3": [
+        7.512123918441454
+      ]
+    },
+    "V01-07": {
+      "mode": "edge",
+      "epoch": "2024-09-20",
+      "sha256": "86e76133286f4c87ba87cae862eb6aec36978b769482fb0858fa013ae355f09c",
+      "issues": [],
+      "body_triangles": 2396,
+      "glazing_triangles": 384,
+      "excluded_triangles": 1904,
+      "components": [
+        2396
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "opposed_faces": 0,
+      "glazing_opposed_faces": 0,
+      "signed_volumes_m3": [
+        7.993324609454548
+      ]
+    }
+  }
+}

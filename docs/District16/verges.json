@@ -24,16 +24,17 @@
   "q33_ground.bytes": "08216f41c94abe66bc3b74048e0bbb33dee404612aba6a1f9dfbc9ed872d3425",
   "q34_ground.bytes": "c16fb167f692b07f54db3351f70b7e59fb9baf0463c6d5e788f51ca19579eb07",
   "q35_ground.bytes": "6a5bc707ef0fae2666de107012799b28474287fb550e9b203d2e1036e9cdeb9b",
-  "q36_ground.bytes": "e4a6d74b6ef534701a0e2fd17cf73a9caf09bec901f046862c2397c0ea6be835"
+  "q36_ground.bytes": "e4a6d74b6ef534701a0e2fd17cf73a9caf09bec901f046862c2397c0ea6be835",
+  "q32_ground.bytes": "07956bd24a3648824dd0ee2426b74a8e875e967c44c6eea618765d4186f07839"
  },
- "digest": "09d30d209feb15999d6f8c62fa9e64e508f0c963ff99de76e8a6c101b089c5c9",
+ "digest": "dfac3077413f110fe8fbac991b70789cac8d43c8488209742df95f4e2f114097",
  "raw_coverage_px": [
-  860596,
-  7538617
+  902462,
+  7848634
  ],
  "grid": [
   3600,
-  2400
+  3000
  ],
  "metres_per_pixel": 0.5,
  "materials": [
