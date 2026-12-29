@@ -10,7 +10,7 @@ Write local history, property descriptions, street and sign records and Atlas ca
 
 Keep local names, addresses and terms verbatim, including in searches, maps and GitHub. Never translate or transliterate them. Preserve quotes, commands, paths, identifiers, machine values and localization. Keep permissions, conditions, exceptions, exact values, evidence, uncertainty, checks and stop rules intact. Preserve dialogue, subtitles, UI, player-facing and third-party material unless explicitly targeted.
 
-Open [the writing skill](.agents/skills/ai-optimized-english/SKILL.md) only for writing or revising rules, skills, prompts or long docs, at most once per task.
+Open [the writing skill](.agents/skills/ai-optimized-english/SKILL.md) only for writing or revising rules, skills, prompts or long docs, reusing the current guidance.
 
 ## Website access
 
@@ -20,7 +20,7 @@ If blocked, promptly report the page, symptoms, attempts, known cause or uncerta
 
 ## Delivery
 
-Before delivering files follow [Delivery](docs/AGENT_TASKS.md#delivery). Bundle one ZIP, verify the download and share SHA-256. Use the chat fallback if upload fails.
+For requested file transfers use [one ZIP, verified download and SHA-256](docs/AGENT_TASKS.md#delivery).
 
 ## Desktop only
 
@@ -46,7 +46,7 @@ Use suitable integrations within granted access. If useful, suggest connecting a
 
 ## Handoffs
 
-For every assignment, handoff or continuation follow [Handoffs](docs/AGENT_TASKS.md#handoffs). Include recommended model and effort for remaining work.
+For unfinished work reuse a current brief. Give [model guidance](docs/AGENT_TASKS.md#handoffs) when the owner asks or the remaining work requires a specific capability.
 
 ## Kvartal 01 assets
 
@@ -58,4 +58,4 @@ Writers may merge PRs without reconfirmation after CI passes on the latest commi
 
 ## Code navigation and chat handoff
 
-Use direct search for simple lookups. When worthwhile, [run on demand](.agents/NAV.md) Serena for exact references or Graphify for module dependencies. At risk of context loss or a major transition, follow the same guide to draft a handoff and offer a switch. Moving requires explicit owner approval.
+Search text directly. Use [Serena for references or Graphify for dependencies](.agents/NAV.md) when useful. On request, at risk of losing unfinished work or at a major transition, offer [one continuation](.agents/skills/task-handoff/SKILL.md). Continue here until the owner explicitly approves a switch.
