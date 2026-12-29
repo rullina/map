@@ -6,6 +6,8 @@ dimensions and bearings are illustrative. Never feed this mesh to walking.
 from math import dist, hypot, isfinite, tau
 from typing import NamedTuple
 
+from ease_root import ease_root
+
 
 # Ridge sector on the 16-sided stem, extra reach and turn in stem radii.
 # Avoid the split UV meridian. Use conservative reach on the alley.
@@ -127,6 +129,7 @@ def _lobe(label, base, radius, wall, origin, grade, sector, reach, turn):
 
     if not all(0 < u < 1 and .004 <= v < .06 for u, v in uv):
         raise ValueError(f"{label} bark wrap")
+    ease_root(points, rise, reach, turn)
     vertices = tuple(zip(points, _normals(points, faces), colors, uv, strict=True))
     return Lobe(label, sector, vertices, tuple(faces))
 

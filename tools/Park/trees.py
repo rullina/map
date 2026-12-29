@@ -17,6 +17,8 @@ from pollards import pollard
 from park_tufts import grass_tufts
 from fringe import root_fringe
 from root_collars import collars, tail
+from leaf_roll import roll_leaf_fans
+from root_uv import ease_root_v
 
 sys.path.insert(0, str(ROOT / "tools/District20/TREE"))
 from canopy import ATLAS, LAYOUT, UP, TAU, encode, foliage, radial, require, tubes, unit
@@ -78,6 +80,25 @@ def trunk(line, radii, color, rng):
     return np.concatenate((wall.ravel(), caps.ravel(), hubs)), np.array(idx)
 
 
+# Yaw only the inner segments where regrowth would pass through a second
+# stem. Keep the attachment, terminal bud and random sequence unchanged.
+LEADER_CLEARANCE = {
+    ("B2", 7): (2, 4),
+    ("B3", 2): (-10, -10, -1),
+    ("E2", 0): (-125, -92, -49, -18),
+    ("E2", 1): (60, 36, 14, 3),
+}
+SHOOT_CLEARANCE = {("E2", 1, 0): 12, ("B3", 0, 2): -24, ("B3", 2, 1): -52}
+
+
+def steer(path, angles):
+    span = path[1:1+len(angles), ::2]
+    x, z = (span - path[0, ::2]).T
+    yaw = np.radians(angles)
+    c, s = np.cos(yaw), np.sin(yaw)
+    span[:] = path[0, ::2] + np.column_stack((x*c - z*s, x*s + z*c))
+
+
 def specimen(row, base):
     label, _, _, radius, h, fork, r, dx, dz, bark, palette = row
     seed = int(hashlib.sha256(label.encode()).hexdigest()[:8], 16)
@@ -95,6 +116,7 @@ def specimen(row, base):
         radii[3:] *= np.linspace(1,.067,len(t)-3)
     tint = np.array([239,236,229] if pale else [124,114,100])*rng.uniform(.92,1.04)
     body, stem_faces = trunk(line, radii, tint, rng)
+    ease_root_v(body)
     axes, leaders_radii = [line], [radii]
     for axis, sizes in leaders(label, line, base, length, r, clipped):
         axes.append(axis)
@@ -128,6 +150,8 @@ def specimen(row, base):
         arc = np.sin(f*math.pi)
         curve = a+(b-a)*f + arc*(rng.uniform(-.15,.15)*radius*side +
                 (.14 if pale else -.12)*aim*reach + (.25 if pale else -.09)*UP)
+        if turn := LEADER_CLEARANCE.get((label, k)):
+            steer(curve, turn)
         branches.append(curve)
         # Lateral twigs support both hanging and upward-facing groups of leaves.
         for j in range(6):
@@ -138,7 +162,10 @@ def specimen(row, base):
             direction = unit(transverse+aim*rng.uniform(-.05,.68)+UP*slope)
             extent = rng.uniform(.13,.29)*radius
             u = np.linspace(0,1,4)[:,None]
-            shoots.append(p+u*extent*direction+UP*extent*(.23*u-droop*1.9*u*u))
+            shoot = p+u*extent*direction+UP*extent*(.23*u-droop*1.9*u*u)
+            if turn := SHOOT_CLEARANCE.get((label, k, j)):
+                steer(shoot, (turn,)*3)
+            shoots.append(shoot)
 
     limbs = np.asarray(branches)
     tips = np.asarray(shoots)
@@ -168,6 +195,8 @@ def specimen(row, base):
     tint = np.array([.90,.99,.99] if pale else [.86,.97,1.0])
     light = .81+.13*sky+.11*rim
     green["color"][:,:3] = np.minimum(255,green["color"][:,:3]*tint*light[:,None])
+    if clipped:
+        roll_leaf_fans(green, limbs, habit[1])
     return np.concatenate((body,wood,green)), (stem_faces, np.concatenate(wood_ix)+len(body),
                                                leaves+len(body)+len(wood))
 
