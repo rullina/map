@@ -99,7 +99,14 @@ namespace Tavda3D
                     cam.MoveTo(opening);
                     StartCoroutine(ComparePlayer(cam));
                 }
-                else OpenKirova59(cam);
+                else
+                {
+                    OpenKirova59(cam);
+                    var args = Environment.GetCommandLineArgs();
+                    bool check = Array.IndexOf(args,"-verifyTraction") >= 0;
+                    if (check || Array.IndexOf(args,"-tavdaDrive") >= 0)
+                        TavdaDriveTrial.Open(this,check);
+                }
             }
         }
 
@@ -131,6 +138,11 @@ namespace Tavda3D
 
         void Update()
         {
+            if (Input.GetKeyDown(KeyCode.F7))
+            {
+                TavdaDriveTrial.Open(this,false);
+                return;
+            }
             if (Studies!=null && Input.GetKeyDown(KeyCode.T)) SetStudy(!Studies.Enabled,Studies.Current);
             if (Studies!=null && Input.GetKeyDown(KeyCode.Y)) SetStudy(true,(Studies.Current+1)%TavdaStudies.Labels.Length);
             if (Input.GetKeyDown(KeyCode.J)) ShowNeighborhoods(!NeighborhoodDetail);
