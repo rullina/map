@@ -49,6 +49,7 @@ run('tools/Park/trees.py')
 run('tools/Park/crossing.py')
 run('tools/Park/test_kerb.py')
 run('tools/Park/entrance.py')
+run('tools/Park/test_entrance_supports.py')
 run('tools/Park/review.py','--check')
 run('map/build.py','--check')
 if args.final:
