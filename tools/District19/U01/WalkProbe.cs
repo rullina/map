@@ -16,12 +16,18 @@ namespace UnityEngine
             root.activeInHierarchy = false;
         }
     }
-    public class Transform { public Vector3 position; }
+    public class Transform
+    {
+        public Vector3 position;
+        public Vector3 InverseTransformPoint(Vector3 p) => p-position;
+    }
     public class GameObject : Object
     {
         public bool activeInHierarchy = true;
         public Transform transform = new Transform();
         public CharacterController controller;
+        public MeshCollider solid;
+        public T GetComponentInChildren<T>() where T: class => solid as T;
         public GameObject(string name) {}
         public T AddComponent<T>() where T : CharacterController, new()
         {
@@ -78,13 +84,14 @@ namespace UnityEngine
     public class MeshCollider : Object
     {
         public GameObject gameObject = new GameObject("floor");
+        public Transform transform => gameObject.transform;
         public bool enabled=true;
-        public float slopeY=1;
+        public float slopeY=1, surface;
         public bool Raycast(Ray ray,out RaycastHit hit,float limit)
         {
             Vector3 p=ray.origin;
-            hit=new RaycastHit {point=new Vector3(p.x,0,p.z),normal=Vector3.up*slopeY};
-            return MathF.Abs(p.x)<=10 && MathF.Abs(p.z)<=10 && p.y>=0 && p.y<=limit;
+            hit=new RaycastHit {point=new Vector3(p.x,surface,p.z),normal=Vector3.up*slopeY};
+            return MathF.Abs(p.x)<=10 && MathF.Abs(p.z)<=10 && p.y>=surface && p.y-surface<=limit;
         }
     }
     public static class Physics
@@ -107,12 +114,14 @@ namespace UnityEngine
         public float height,radius,skinWidth,stepOffset,slopeLimit,minMoveDistance;
         public Vector3 center;
         public static bool miss,wall,slide;
+        public static float resolvedY;
         public void Move(Vector3 delta)
         {
             if (!enabled) throw new Exception("Disabled controller moved");
             var p=transform.position+delta;
             if (wall) p.z=transform.position.z;
             if (slide) p.x=9.9f;
+            if (resolvedY!=0) p.y=resolvedY;
             isGrounded=!miss && p.y<=0;
             if (isGrounded) p.y=0;
             transform.position=p;
@@ -127,7 +136,12 @@ namespace Tavda3D
         internal bool MenuOpen => menu;
         public void Menu(bool open) => menu=open;
     }
-    public class TavdaStudies { public int ActiveParcel=-1,Current; public bool Enabled; }
+    public class TavdaStudies
+    {
+        public int ActiveParcel=-1,Current;
+        public bool Enabled,AtLenina48;
+        public GameObject SelectedLot;
+    }
     public class TavdaWorldBootstrap : UnityEngine.Object
     {
         public bool isActiveAndEnabled=true,Detailed,EastDetailed,NeighborhoodDetail,showIllustrativeDetails,showVegetation;
@@ -188,6 +202,32 @@ static class WalkProbe
     {
         var before=Eye;
         Check(Frame(P) && !walk.Active && (Eye-before).sqrMagnitude==0,why);
+    }
+    static void CheckShop()
+    {
+        bool Accepted(bool active=true, bool visible=true, float normal=1, float x=-1.65f,
+                      float z=8.05f, float surface=1.94f, float foot=1.97f)
+        {
+            Reset();
+            var solid=new MeshCollider {surface=surface, slopeY=normal, enabled=visible};
+            solid.transform.position=Quaternion.Euler(0,-16.9982f,0)*new Vector3(-x,0,-z);
+            cam.Source.Studies.AtLenina48=active;
+            cam.Source.Studies.SelectedLot=new GameObject("lot") {solid=solid};
+            Check(Frame(P) && walk.Active,"start on street");
+            CharacterController.resolvedY=foot;
+            try { Frame(W); return Eye.y>2.27f; }
+            finally { CharacterController.resolvedY=0; }
+        }
+        Check(Accepted(),"landing support");
+        Check(Accepted(z:4.9f,surface:1.2888f,foot:1.32f),"fourth tread");
+        Check(!Accepted(active:false),"other parcel");
+        Check(!Accepted(visible:false),"hidden collider");
+        Check(!Accepted(normal:.7f),"riser");
+        Check(!Accepted(x:1) && !Accepted(z:11),"outside staircase");
+        Check(!Accepted(surface:4.426f,foot:4.46f),"canopy");
+        Check(!Accepted(foot:2.51f) && !Accepted(foot:1.79f),"unsupported height");
+        cam.Source.Studies.ActiveParcel++;
+        Check(Frame(W) && !walk.Active,"parcel change ends walk");
     }
     static void Main()
     {
@@ -255,6 +295,7 @@ static class WalkProbe
             Start();
             Check(Frame(key,W) && !walk.Active && Eye.z==0 && Frame(W) && !Frame(),"swap "+key);
         }
+        CheckShop();
         Console.WriteLine("PASS "+checks+" offline assertions with test doubles");
     }
 }

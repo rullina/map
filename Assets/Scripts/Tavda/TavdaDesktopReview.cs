@@ -332,6 +332,7 @@ namespace Tavda3D
                 {
                     f.MoveTo(s.ShopView(false));
                     Photo("Lenina48");
+                    TavdaWalk.ReviewShop(f, solid);
                     f.MoveTo(s.ShopView(true));
                     Photo("LeninaLanding");
                     Check(s.SelectedLot==lot && !f.FollowingGround && solid.enabled,"48 inspection retained");
