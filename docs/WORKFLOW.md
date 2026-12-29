@@ -4,6 +4,8 @@
 
 ## From request to patch
 
+Check [write scope](AGENT_TASKS.md#write-scope) first. On a worker branch, keep records in the assigned cell and run regenerating checks in a separate copy. The cell status is the worker's Atlas update. Shared builds and updates below belong to the integrator.
+
 1. Record the commit and the cell ID and bounds from [cells.csv](../map/cells.csv). Identify neighbors, the owner’s request and acceptance criteria. Distinguish scene observations, objects created on Play, files on disk and report claims. Save comparable views before editing.
 2. Create a cell record in `docs/Qxx`. For a new cell, reuse the [Q01](Q01/REVIEW.md) table structure with fresh observations. For each of nine 100 m sectors, record overhead and eye-level views, elevations and gaps. Check edges, private yards, vacant lots and shortcuts separately.
 3. Fix startup, scale and alignment first. Then address terrain and roads, major structures and entrances, fences and trees. Refine small objects and textures after validating the basics. For each edit record sector, ID, observation, link, date, accuracy, conclusion, code change and test result.
@@ -57,7 +59,7 @@ Geometry inputs in `tools/Q01` are `source.json`, `grid.json`, `height_Q01.png`,
 
 ## Update Atlas
 
-Design stores terrain decisions, the plan lists work and the journal records results. Open the files locally without keys or a server. Qualify asset task IDs by repository, for example `map/T-03`. [Game Atlas and Design](https://github.com/rullina/kvartal01/blob/main/docs/map/UPDATE.md) · [Assets](https://github.com/rullina/assets/blob/main/README.md)
+Design stores terrain decisions, the plan lists work and the journal records results. Open the files locally without keys or a server. Qualify asset task IDs by repository, for example `map/T-03`. [Game roadmap](https://github.com/rullina/kvartal01/blob/main/docs/ROADMAP.md) · [Design](https://github.com/rullina/kvartal01/blob/main/docs/DESIGN.md) · [Assets](https://github.com/rullina/assets/blob/main/README.md)
 
 - Update `version`, `date` and `active` in `map/atlas.json`. The `facts` apply to Q01. Prepend `[ID, ISO date, cell, title, change and verification, path]` to `events`. Keep previous events. Each `tasks` row is `[ID, cell, P0–P3, status, title, criterion, path]`. Keep IDs stable through `next`, `wip`, `after`, `done` and `future`.
 - Each `ideas` row is `[ID, group, priority, decision, title, text, source]`. Keep the original v1 keys in files and exports. Atlas displays the group keys as Ideas, Wishes, Constraints and References, and the decision keys as Consider, Keep, Defer and Remove. Group values are `Идеи`, `Хотелки`, `Ограничения`, `Референсы`. Decision values are `Рассмотреть`, `Оставить`, `Отложить`, `Убрать`. Keep agent proposals under consideration until the owner decides. Accepting an idea leaves its test open.

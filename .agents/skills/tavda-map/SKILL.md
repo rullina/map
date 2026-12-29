@@ -7,6 +7,8 @@ description: Reconstruct Tavda 1:1 in rullina/map, review street realism from ow
 
 Identify the assigned cells or street interval, role, base SHA and actual working copy. Follow the checkout's AGENTS.md and relevant map workflow. Respect existing ownership, including unmerged work. A request to draft instructions grants no authority to launch workers or publish. Prefer a separate D: copy on the owner's PC. Keep original and generated files distinct.
 
+Preserve local names, addresses, sign text and terms in the original script and spelling from search through Atlas labels and handoffs. Never translate or transliterate them.
+
 Use only the relevant procedure.
 
 - For modeling or a complaint about realism, use [Street evidence and corrections](references/realism.md).

@@ -1,6 +1,6 @@
-# Tavda Atlas · Q01.20
+# Tavda Atlas · Q01.20.1
 
-2026-12-27 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
+2026-12-29 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 Unity **6000.3.30f1** · URP 17.3.0
 
@@ -12,7 +12,7 @@ Unity **6000.3.30f1** · URP 17.3.0
 - [x] **Building footprints**. Verified 40 footprints. Two adjacent outlines inform seam checks. Their models are unloaded.
 - [x] **Roads and paths**. All 12 centerlines are covered. No plan-view gaps found along 1,841.45 m of source lines. Widths are estimates.
 - [x] **Terrain and collider**. Q01 has 22,918 samples. Grade and verge caches span the joined floor. Check the new rim, the school approach and the Q13 corner in Unity.
-- [x] **Rebuild and files**. Two Q01 bakes matched. The District 20 replay preserved 606 file hashes. Both C# profiles compiled. Play Mode and Windows review remain open.
+- [x] **Rebuild and files**. Two Q01 bakes matched. The District 20 replay preserved 608 file hashes. Both C# profiles compiled. Play Mode and Windows review remain open.
 - [ ] **Georeferencing**. At Pushkina and Narodnaya, separate captures gave offsets of 13.1 m in 2024 and 2.1 m in 2021. Both list 5 m accuracy. Obtain independent ground control or orthophoto alignment.
 - [ ] **Facades and rooms**. 131 modeled apertures and the two blank upper closures passed geometry checks. The rear finish, window layout and interiors still need dated views.
 - [ ] **Yards and street details**. Six September vehicles retain their original colliders. The 32 preview trees are illustrative. Keep the two July 2020 gate trees and dated parcel variants separate.
@@ -309,7 +309,15 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Plan
 
-### T-17 · P0 · Q32 · In progress
+### T-19 · P0 · Q16 · In progress
+
+**От улицы Ленина к парку**. Проверить дорожки и покрытие по обе стороны границы Q16 и Q17. Отдельно отметить участки без подтверждённого прохода. [Source](../docs/District15/Sources/Q17/evidence.md)
+
+### T-17 · P2 · Q01 · Done
+
+**Reduce render index memory**. Keep geometry and colliders unchanged. Compare all desktop captures and measure loaded mesh memory. [Source](../docs/Q01/REVIEW.md)
+
+### T-18 · P0 · Q32 · In progress
 
 **Walk all seven Q33 crossings**. Check both directions, the Q13 corner, retreat and Srednyaya width. The west and south road edges need more ground. [Source](../docs/District20/Walkthrough.html)
 
@@ -379,6 +387,14 @@ Unity **6000.3.30f1** · URP 17.3.0
 
 ## Journal
 
+### E-58 · Q16 · 2026-12-29 · Возвращаемся в центр Тавды
+
+Первый участок — подход к парку со стороны улицы Ленина. Проверку Q32 в Unity и Windows ведём отдельно. Участки южнее улицы Кирова остаются без детальной застройки. [Materials](https://github.com/rullina/map/issues/49)
+
+### E-54 · Q01 · 2026-12-28 · Reduce render mesh memory
+
+90 of 99 render meshes use 16-bit indices. Unity reported 1,794,836 fewer mesh bytes. All 36 views matched in each of two Windows comparisons. Geometry matched for all 99 render meshes and 68 collision meshes. [Materials](../docs/Q01/REVIEW.md)
+
 ### E-56 · Q01 · 2026-12-27 · Refine school details and Q32 ground following
 
 Recessed 131 panes, shaped 32 tree bases and separated headlamps from paint on six cars. Ground mode and the grade display check for missing cells. The survey capture fits 16:9 before rendering. Native review pending. [Materials](../docs/District20/README.md)
@@ -387,7 +403,7 @@ Recessed 131 panes, shaped 32 tree bases and separated headlamps from paint on s
 
 Added recessed glazing details, raised sign edges, 32 branching preview trees and six vehicle shells. The original six colliders remain. Compare the dated variants from matched cameras. [Materials](../docs/District20/README.md)
 
-### E-54 · Q32 · 2026-12-27 · Join the ground south of 107 Kirova
+### E-57 · Q32 · 2026-12-27 · Join the ground south of 107 Kirova
 
 The connected floor covers 2.25 km². All 164 earlier exits remain. Seven Q32 links bring the total to 171. The 6,600 m perimeter still excludes Q13. Runtime review pending. [Materials](../docs/Q32/README.md)
 
@@ -551,9 +567,9 @@ Main gained selective progress import without replacing existing records. A tria
 
 The owner selected desktop exclusively. Test progress import and recovery in desktop Chromium. [Materials](../docs/WORKFLOW.md)
 
-### E-13 · Q01 · 2026-12-19 · Game Atlas and asset links
+### E-13 · Q01 · 2026-12-19 · Game and asset links
 
-The “Источники” menu links to the game Atlas, Design, asset selection and test rigs. [Materials](../README.md)
+The “Источники” menu links to game planning, design, asset selection and test rigs. [Materials](../README.md)
 
 ### E-12 · Q01 · 2026-12-19 · Ready-made Kvartal 01 assets
 

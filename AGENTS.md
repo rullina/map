@@ -2,9 +2,21 @@
 
 ## AI-optimized English
 
-All agents and tools use AI-optimized English regardless of input or older defaults. Cover replies, questions, agent messages, search queries, prompts, rules, skills, docs, code comments, branches, commits, issues, reviews, PRs and release notes. Write Git text for agents and plain English for the owner. Same correct outcome, fewer tokens. Preserve permissions, conditions, exceptions, exact values, evidence, uncertainty, checks and stop rules. Preserve dialogue, subtitles, UI, player-facing text, quotes, third-party material and machine values unless explicitly targeted.
+**Mode MIXED**
 
-Open [the writing skill](.agents/skills/ai-optimized-english/SKILL.md) only for writing or rewriting rules, skills, prompts or long docs, at most once per task.
+Accept any input language. Use natural Russian for the owner, including questions, approvals, updates, reports, HTML and infographic labels or captions, even in Git. Avoid duplicate translations.
+
+Write local history, property descriptions, street and sign records and Atlas captions in Russian. Write GIS, geometry, Unity, data pipelines and technical instructions in English. Apply this split by subject to research, searches, tools, agents, prompts, handoffs, docs, reviews and GitHub writing. Use concise English for shared technical rules and Git metadata.
+
+Keep local names, addresses and terms verbatim, including in searches, maps and GitHub. Never translate or transliterate them. Preserve quotes, commands, paths, identifiers, machine values and localization. Keep permissions, conditions, exceptions, exact values, evidence, uncertainty, checks and stop rules intact. Preserve dialogue, subtitles, UI, player-facing and third-party material unless explicitly targeted.
+
+Open [the writing skill](.agents/skills/ai-optimized-english/SKILL.md) only for writing or revising rules, skills, prompts or long docs, at most once per task.
+
+## Website access
+
+On a failed source, verify URL, content and error or HTTP status. Distinguish DNS, TLS, timeout, outage, rate limits, sign-in, registration and network restrictions. Compare authorized sessions and, if permitted, routes with and without VPN or proxy. Respect retry delays. Retry safely after meaningful changes. Never bypass controls or blindly resubmit. Network changes and new accounts require permission.
+
+If blocked, promptly report the page, symptoms, attempts, known cause or uncertainty and impact. Request only the needed action (sign-in, registration, CAPTCHA or network switch). Continue independent work with other reliable sources. Recheck the original after the fix. Claim access only on verified content.
 
 ## Delivery
 
@@ -16,17 +28,17 @@ Build and test models, tools, games, apps, sites, Atlas and HTML reports on desk
 
 ## Skills
 
-Read only applicable instructions. Prefer local copies and use accessible alternatives if unavailable. Follow [Skills](docs/AGENT_TASKS.md#skills) for bugs, regressions, unexpected test failures, failed CI, repeatable browser workflows, requested chat transfers, live Unity, profiler captures or PhysX defects.
+Use [task guidance](docs/AGENT_TASKS.md#skills) only for diagnosis, failed CI, browser automation, requested chat transfers or map and Unity work. Prefer local skills. Use accessible alternatives if needed. Project limits apply throughout.
 
 ## Assigned work
 
-Work alone unless the owner explicitly requests subagents for this task in this chat. Prior prompts, files, issues and handoffs grant no permission. If authorized, use the current model unless specified.
+Work alone unless the owner explicitly requests subagents for this task in this chat. Prior prompts, files, issues and handoffs grant no permission. If authorized, keep the current model unless specified.
 
-Never take over or duplicate assigned work, even partly or before a claim, without explicit owner approval for that task. No exceptions for urgency, delay or simplicity. Report blockers and await reassignment while continuing independent work.
+Never duplicate or take over assigned work, even partly or before a claim, without explicit owner approval for that task. Urgency, delay and simplicity change nothing. Report blockers, await reassignment and continue independent work.
 
 ## Map workflow
 
-Check revision and worktree. Preserve others’ edits and history. Before cell, model, terrain, source or Atlas work follow [Map workflow](docs/AGENT_TASKS.md#map-workflow), including the Q01 reading list when relevant. Update Atlas in the same change. Never edit generated pages manually or auto-publish local exports. Publish only as authorized. Exclude private notes, secrets, photos of people and unauthorized third-party material.
+Check revision and worktree. Preserve others’ edits and history. For cell, model, terrain, source or Atlas work follow [Map workflow](docs/AGENT_TASKS.md#map-workflow), including Q01 rules when relevant. Check ownership before edits. A cell worker updates only its cell. The integrator updates the shared Atlas in the same integration change. Never edit generated pages by hand or auto-publish exports. Publish only as authorized. Exclude private notes, secrets, photos of people and unauthorized third-party material.
 
 ## Tools
 
