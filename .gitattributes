@@ -7,6 +7,7 @@ Assets/Q06Review/**/*.meta text eol=lf
 Assets/Q03Pairs/**/*.meta text eol=lf
 Assets/StreamingAssets/**/*.bytes binary
 Assets/StreamingAssets/**/*.json text eol=lf
+Assets/StreamingAssets/Details/School-canopy.*.meta text eol=lf
 *.blend binary
 *.glb binary
 *.fbx binary
