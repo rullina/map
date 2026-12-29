@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import struct
+import sys
 
 import numpy as np
 import shapely as geo
@@ -12,6 +13,7 @@ from shapely import LineString, Point, Polygon
 from ground import HERE, PLAN, height, native
 from trees import DATA, LAYOUT, UP, encode, require, unit
 from crossing import paint
+import kerb
 
 NAME = "Park-entrance"
 ORIGIN = np.array([-628., 20., -750.])
@@ -38,6 +40,7 @@ MATERIALS = [
 BLACK = (63, 65, 68)
 GREY = (155, 156, 149)
 CREAM = (224, 221, 204)
+BENCHES = ((-5.63,(115,90,66)), (5.64,(59,99,72)))
 
 
 def base(xz):
@@ -227,20 +230,14 @@ def entrance(mesh):
 
 
 def verge(mesh):
-    # The kerb is a visual estimate on the material boundary, never a step
-    # in the walk surface. The gap flares outside the two ends of the paint.
+    # Continuous contact strips under the detailed kerb, clear at the crossing.
+    kerb.visual(mesh, sys.modules[__name__])
     for sign in (-1,1):
         p = unit(ROAD[2+sign]-ROAD[2])
         inward = np.array([p[1],-p[0]])*sign
         stations = np.linspace(2.4, 17.4 if sign==1 else 31.4,16 if sign==1 else 30)
         def curb(s, d):
             return base(CURB+p*s+inward*d)
-        for i,(s,t) in enumerate(zip(stations,stations[1:])):
-            a,b = curb(s+.005,.081),curb(t-.005,.081)
-            # Separate joints and shallow colour variation between blocks.
-            col = np.full(3,201+(i*13)%29)
-            mesh.bar(a+UP*(.018 if i==0 else .072), b+UP*.072,
-                     .145,STONE,col,depth=.138,face=UP)
         rail = [curb(s,.72) for s in stations[::2]]
         for point in rail:
             mesh.bar(point-.09*UP,point+.855*UP,.052,LIGHT,GREY)
@@ -354,12 +351,16 @@ def bake():
     entrance(mesh)
     verge(mesh)
     crossing_sign(mesh)
-    bench(mesh,-5.63,(115,90,66))
-    bench(mesh,5.64,(59,99,72))
+    for t,color in BENCHES:
+        bench(mesh,t,color)
     check_clearance(mesh)
     apron(mesh)
     mesh.sheet(PAINT,*paint())
-    return mesh.finish()
+    raw, shape = mesh.finish()
+    positions, faces = kerb.collider(sys.modules[__name__])
+    shape["kerbVertices"] = [dict(zip("xyz",row)) for row in (positions-ORIGIN).round(6).tolist()]
+    shape["kerbFaces"] = faces.ravel().tolist()
+    return raw, shape
 
 
 if __name__ == "__main__":

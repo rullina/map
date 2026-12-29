@@ -42,6 +42,29 @@ footer{border-top:1px solid #c7d3c6;padding-top:12px;margin-top:16px;flex-wrap:w
 [hidden]{display:none!important}
 .map .frontage{fill:#174e41}.map .alley{fill:#92591a}
 #treeNote{line-height:1.5;margin-top:8px}
+.openPlan{display:inline-flex;align-items:center;gap:8px;background:#184d42;color:white;margin-top:14px;padding:10px 14px}
+.openPlan:hover{background:#09635a}
+dialog{padding:18px 22px 20px;width:min(790px,96vw,88vh);max-height:94vh;border:0;border-radius:14px;color:inherit;background:#f7f6f0;box-shadow:0 18px 65px #10342f36}
+dialog::backdrop{background:#0a2925a3}
+dialog .row{margin-bottom:14px}dialog h2{margin-top:4px}dialog button{background:#e5e9df}
+dialog a,dialog button{white-space:nowrap}dialog a{text-underline-offset:3px}
+.detail{display:block;width:100%;border:1px solid #bfcebe;border-radius:9px;background:#e5e9d9}
+.detail path{fill-rule:evenodd}.garden{fill:#bad6a7}.road{fill:#757e7d}
+.foot{fill:#fffdf2;stroke:#99ab90;stroke-width:.06}.plaza{fill:#e2ded1;stroke:#b3ad9a;stroke-width:.08}
+.crown{fill:#73996e;fill-opacity:.38;stroke:#668a60;stroke-width:.05}.stem{fill:#446448}
+.yellow{fill:#ffcc53}.white{fill:#fffdf5}
+.detail polyline{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.fence{stroke:#233f38;stroke-width:.16}.post{fill:#263d35;stroke:#eff2df;stroke-width:.055}
+.seat{fill:#ae6232;stroke:#734423;stroke-width:.11}
+.branch,.approach{stroke:#006a68;stroke-width:.19}
+.branch{marker-end:url(#way)}.approach{stroke-dasharray:.42 .28}
+.sign{fill:#215fa6;stroke:#fff171;stroke-width:.15}.leader{stroke:#204d5d;stroke-width:.075}
+.detail text{fill:#173e36;font:600 .94px "Segoe UI",Arial,sans-serif;paint-order:stroke;stroke:#f7f6f0;stroke-width:.20px;stroke-linejoin:round}
+.detail .parkName{font-size:1.28px;font-weight:750;letter-spacing:.13px;stroke:none}
+.detail .streetName{font-size:1.15px;letter-spacing:.065px;fill:white;stroke:none}
+dialog .legend{margin:10px 0}.legend .symbol{display:inline-block;height:5px;width:16px;margin-bottom:2px}
+@media(max-width:1120px){main{min-width:0}.layout{grid-template-columns:1.24fr 1fr;gap:20px}.row,.bar{flex-wrap:wrap}}
+@media(max-width:930px){.layout{grid-template-columns:1fr}header{flex-wrap:wrap}header .small{text-align:left}}
 </style>
 <main>
 <header><div><div class="tag">Тавда &nbsp; / &nbsp; Центр &nbsp; / &nbsp; Q16 + Q17</div>
@@ -66,6 +89,7 @@ footer{border-top:1px solid #c7d3c6;padding-top:12px;margin-top:16px;flex-wrap:w
 <text class="street" transform="translate(-679 -741.4) rotate(17)">улица Ленина</text>
 <text class="place" transform="translate(-654 -818) rotate(-73)">ГПКиО</text>
 <g id="pitch"><text class="number" text-anchor="middle" transform="translate(-713 -807) rotate(16)">Спорт</text></g>
+<path id="entryBounds" d="@@BOUNDS@@" fill="none" stroke="#124c42" stroke-width=".56" stroke-dasharray="2 1.3"/>
 <g class="line"><polyline id="glow"/><polyline id="track"/></g>
 <g transform="translate(-627 -755)"><circle class="pin" r="4.7"/><text class="number" y="1.7" text-anchor="middle">1</text><text class="lbl" x="7" y="2">Вход</text></g>
 <g transform="translate(-611.55 -806)"><circle class="pin" r="4.7"/><text class="number" y="1.7" text-anchor="middle">2</text><text class="lbl" x="7" y="2">Стык</text></g>
@@ -84,7 +108,10 @@ footer{border-top:1px solid #c7d3c6;padding-top:12px;margin-top:16px;flex-wrap:w
 </div>
 <article>
 <h2 id="headline">Что изменилось в модели</h2>
-<p id="note">Добавлены деревья по сторонам входа, кроны вдоль аллеи и семь участков дорожек и грунта. Спортплощадка пересекает границу кварталов.</p>
+<p id="note">У входа в парк появились переход, арка, ограда и скамейки. Пунктирная рамка выделяет этот участок. На общем плане видны деревья, спортплощадка и дорожки.</p>
+<button class="openPlan" id="openEntry" type="button" aria-haspopup="dialog" aria-controls="entry">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="6.4" cy="6.4" r="5"/><path d="M10 10l5 5M3.8 6.4H9M6.4 3.8V9"/></svg>
+Рассмотреть вход в парк</button>
 <p class="small" id="treeNote"><b style="color:#174e41">● 14 деревьев вдоль улицы</b> &nbsp; <b style="color:#80581a">● 4 кроны в парке</b><br>Круги показывают модель. Число стволов и высоты на месте не измерены. <a href="Trees.md">Снимки и привязка</a></p>
 <p id="greenNote" class="small" hidden>Штриховка показывает три зоны зелени и четыре возможных контура крон. Положение отдельных стволов неизвестно.</p>
 <div class="numbers"><div><span class="metric">3 737 м²</span><span class="small">уточнено в модели</span></div><div><span class="metric">952 м²</span><span class="small">из них площадка</span></div></div>
@@ -107,6 +134,34 @@ footer{border-top:1px solid #c7d3c6;padding-top:12px;margin-top:16px;flex-wrap:w
 <li><b>3</b>До оси улицы Максима Горького ещё 32 м. Сквозной проход здесь не подтверждён.</li></ol>
 </article></section></div>
 <footer><span>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> · Рельеф по сетке модели</span><span>Границы покрытий приблизительны. <a href="README.md">Источники и точность</a></span></footer>
+<dialog id="entry" aria-labelledby="entryTitle" aria-describedby="precision">
+<div class="row">
+<div><div class="tag">ГПКиО &nbsp; / &nbsp; улица Ленина</div><h2 id="entryTitle">Две дорожки под одной аркой</h2></div>
+<form method="dialog"><button autofocus>Закрыть</button></form>
+</div>
+<figure>
+<svg class="detail" role="img" viewBox="@@FRAME@@" aria-labelledby="detailTitle detailDesc">
+<title id="detailTitle">От перехода на улице Ленина к арке ГПКиО</title>
+<desc id="detailDesc">Север наверху. На переходе чередуются белые и жёлтые полосы. Знак стоит справа по пути в парк. Дальше путь разделяется. Западная и восточная дорожки проходят между опорами арки. По бокам стоят скамейки, ограда поворачивает к арке с обеих сторон.</desc>
+<defs><marker id="way" orient="auto" markerWidth="6" markerHeight="6" refX="4" refY="3"><path d="M0 0L6 3L0 6L1.5 3Z" fill="#006a68"/></marker></defs>
+@@DETAIL@@
+<text class="parkName" x="-647.9" y="-763.2">ГПКиО</text>
+<text text-anchor="end" x="-629.1" y="-761.5">Западная ветвь</text>
+<text x="-622" y="-761.1">Восточная ветвь</text>
+<text x="-625.7" y="-742.5">Знак перехода</text>
+<text class="streetName" transform="translate(-647 -741.5) rotate(17)">улица Ленина</text>
+<g transform="translate(-610.45 -762.7)"><text text-anchor="middle" y="-1.45">С</text><path d="M0 -1L-.56 .95L0 .6L.56 .95Z" fill="#183f36"/></g>
+<g transform="translate(-647.6 -733.2)"><path d="M0 -.42V0H5V-.42M2.5 -.26V0" stroke="#25473b" stroke-width=".13" fill="none"/><text y="-.66">5 м</text></g>
+</svg>
+<figcaption class="legend">
+<span><i class="symbol" style="background:#006a68"></i>Путь в парк</span>
+<span><i class="symbol" style="background:#233f38"></i>Ограда</span>
+<span><i class="symbol" style="background:#ae6232"></i>Скамейки</span>
+<span><i style="background:#215fa6"></i>Знак</span>
+</figcaption>
+</figure>
+<p class="small" id="precision">Обе дорожки в модели свободны. Размеры разметки и положение ограды, знака и скамеек приблизительны. <a href="Entrance.md">Источники и точность</a></p>
+</dialog>
 </main>
 <script>
 'use strict';
@@ -156,10 +211,11 @@ function select(n){
 }
 function update(on){
   pressed('before',!on);pressed('after',on);
-  for(const id of ['changes','pitch','trees','treeNote'])el(id).style.display=on?'':'none';
+  for(const id of ['changes','pitch','trees','treeNote','entryBounds','openEntry'])el(id).style.display=on?'':'none';
   el('headline').textContent=on?'Что изменилось в модели':'Прежнее покрытие';
   el('note').textContent=on?current:'На плане уже были основные аллеи. Место спортплощадки и участки открытого грунта в модели занимал газон.';
 }
+el('openEntry').onclick=()=>el('entry').showModal();
 const current=el('note').textContent;
 el('east').onclick=()=>select(0);el('west').onclick=()=>select(1);
 el('street').onclick=()=>select(2);

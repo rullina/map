@@ -1,4 +1,4 @@
-# Pages to check locally · Q01.23
+# Pages to check locally · Q01.24
 
 2026-12-29 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 

@@ -149,6 +149,8 @@ namespace Tavda3D
             Physics.SyncTransforms();
             if (!Supported(floor, camera.transform.position, out var hit)) return false;
             var foot = hit.point;
+            var studies = camera.Source.Studies;
+            if (studies != null) foot.y = studies.SupportedHeight(foot,foot.y);
             // An overlap alone misses a capsule entirely inside a hollow mesh.
             // Reject covered locations too. Never use a roof or canopy as the floor.
             if (Physics.Raycast(new Vector3(foot.x, 120, foot.z), Vector3.down, 120 - foot.y - .01f,
@@ -180,7 +182,6 @@ namespace Tavda3D
                 return false;
             }
             ground = floor;
-            var studies = camera.Source.Studies;
             shop = studies != null && studies.AtLenina48
                 ? studies.SelectedLot.GetComponentInChildren<MeshCollider>() : null;
             scene = Scene(camera.Source);

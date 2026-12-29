@@ -4,6 +4,8 @@ Start with the owner's view. Match world position, heading, vertical FOV, resolu
 
 For buildings and street details apply the [per-property requirements](properties.md) before modeling and on review.
 
+Prioritize street-level fidelity in the existing central cells, especially улица Ленина and parks. Compare matched pedestrian views against dated references before proposing more coverage. Keep the Q32 ground and basic context south of улица Кирова. Expand only when the owner changes that priority.
+
 ## Locate the place
 
 - Check each local name, address, abbreviation and sign against its source. Keep spelling, script, punctuation and house suffixes exact in queries, records and labels. Record conflicting forms separately with their sources. Keep existing IDs and aliases stable. Never infer an original spelling from a romanized ID.

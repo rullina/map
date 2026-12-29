@@ -1,4 +1,4 @@
-# Design · Q01.23
+# Design · Q01.24
 
 2026-12-29 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -7,6 +7,12 @@ Owner decisions are separate from hypotheses and test results. P0 has the highes
 <a id="идеи"></a>
 
 ## Ideas
+
+### D-19 · Детали в существующих кварталах
+
+P0 · Keep · [Source](../docs/Q16/park.md)
+
+Сначала доводим до узнаваемости виды с уровня глаз в центре Тавды, на улице Ленина и в парках. Сопоставляем с датированными фотографиями. Границы карты пока сохраняем.
 
 ### D-18 · Центр Тавды, улица Ленина и парки
 

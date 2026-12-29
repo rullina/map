@@ -459,7 +459,13 @@ namespace Tavda3D
             var hardware = w.ActiveGroup.Find("Q16/Park-entrance");
             Check(hardware && !hardware.GetComponent<Collider>() &&
                   hardware.GetComponent<MeshRenderer>().sharedMaterials.Length==5,
-                  "Park render-only entrance");
+                  "Park visual entrance");
+            Check(s.ParkKerb && s.ParkKerb.transform.parent==hardware &&
+                  hardware.GetComponentsInChildren<Collider>().Length==1, "Kerb only");
+            var crest = new Vector3(-638.38608f,0,-743.40876f);
+            var flush = new Vector3(-631.78757f,0,-741.39143f);
+            Check(f.PlaceOnGround(crest),"Ground over kerb");
+            float onKerb = c.transform.position.y;
             w.showVegetation = false;
             yield return null;
             Check(!park.gameObject.activeInHierarchy && hardware.gameObject.activeInHierarchy,
@@ -468,8 +474,15 @@ namespace Tavda3D
             yield return null;
             w.SetStudy(false,0);
             Check(!park.gameObject.activeInHierarchy && !hardware.gameObject.activeInHierarchy,"Park study hides");
+            Check(f.PlaceOnGround(crest) && onKerb-c.transform.position.y > .13f && onKerb-c.transform.position.y < .16f,
+                  "Kerb hides with surface");
+            Check(f.PlaceOnGround(flush), "Crossing base");
+            float onCrossing = c.transform.position.y;
             w.SetStudy(true,0);
             Check(park.gameObject.activeInHierarchy && hardware.gameObject.activeInHierarchy,"Park study restores");
+            Check(f.PlaceOnGround(flush) && Mathf.Abs(c.transform.position.y-onCrossing)<.0001f,
+                  "No invisible crossing step");
+            TavdaWalk.ReviewParkKerb(f);
             var entranceDir = Directory.CreateDirectory(Path.Combine(Path.GetDirectoryName(dir),"Entrance"));
             void EntranceShot(string name, Vector3 position, Vector3 target, float angle)
             {
