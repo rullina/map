@@ -2,9 +2,10 @@
 import numpy as np
 
 
-def cut_rgb(bark, t, ridge, phase):
+def cut_rgb(bark, t, ridge, phase, *, stub_id=None):
     """Return new RGB bytes in shell order. Angles in radians, bark in byte units.
 
+    Side cuts may pass (tree label, authored azimuth in degrees) as stub_id.
     The first ring and buried hub retain the original truncation. No positions,
     material data, alpha or tree RNG enter this illustrative colour model.
     """
@@ -38,4 +39,15 @@ def cut_rgb(bark, t, ridge, phase):
     rings[4] = wood * (1 + .035*wave + .02*ridge - .26*stain)[:, None]
     rgb[-2] = bark
     rgb[-1] = bark*[.95, .89, .82] - age*np.array([14, 10, 6]) - strength*np.array([5, 4, 3])
+
+    if n == 6 and stub_id == ("E1", 129):
+        # On the largest E1 stub, the three-lobe ridge alternates every vertex.
+        # Smooth each closed rim separately before tinting one broad sector.
+        face = rings[3:5]
+        face[:] = .5*face + .25*(np.roll(face, 1, axis=1) + np.roll(face, -1, axis=1))
+        sector = (.5 + .5*np.cos(t - phase))[:, None]
+        rings[3] -= sector * [5, 4, 2]
+        rings[4] += sector * [7, 3, 0] + [2, 1, -1]
+        rgb[-1] += [3, -1, -3]
+
     return np.clip(rgb, 0, 255).astype(np.uint8)

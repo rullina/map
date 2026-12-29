@@ -1,10 +1,508 @@
-# Pages to check locally · Q01.27
+# Pages to check locally · Q01.28
 
 2026-12-29 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 [Agent task](LOCAL_AGENT.md) · [Source log](Q01/SOURCES.md)
 
 No entry below proves an image exists. Keep each ID until closure.
+
+### WEB-542 · Q16 · P2 · [Западнее входа · сток · ok.ru](https://ok.ru/tavdanews/topic/7199757961623)
+
+2026-12-29 · HTTP 200. The 05.07.2012 text mentions ул. 9 мая. No tie to the western verge.
+
+Locate the kerb and verge together and verify the drainage profile after rain.
+
+### WEB-541 · Q16 · P2 · [Западнее входа · сток · ok.ru](https://ok.ru/newstavda/topic/157002781700958)
+
+2026-12-29 · HTTP 200. The 05.08.2025 post does not establish this exact site.
+
+Locate the kerb and verge together and verify the drainage profile after rain.
+
+### WEB-540 · Q16 · P2 · [Западнее входа · сток · ok.ru](https://ok.ru/newstavda/topic/155157663527774)
+
+2026-12-29 · HTTP 200. Caption refers to house 36. Video unreviewed.
+
+Locate the kerb and verge together and verify the drainage profile after rain.
+
+### WEB-539 · Q16 · P2 · [Западнее входа · сток · ok.ru](https://ok.ru/newstavda/topic/156195802133342)
+
+2026-12-29 · HTTP 200. Different site at Парк Победы.
+
+Locate the kerb and verge together and verify the drainage profile after rain.
+
+### WEB-538 · Q16 · P2 · [Западнее входа · сток · ok.ru](https://ok.ru/tavdanews/topic/65090354473879)
+
+2026-12-29 · HTTP 200. The 05.03.2016 text concerns lighting without a suitable image.
+
+Locate the kerb and verge together and verify the drainage profile after rain.
+
+### WEB-537 · Q16 · P2 · [Западнее входа · сток · ok.ru](https://ok.ru/search/content/Тавда%20Ленина%2046%20переход)
+
+2026-12-29 · HTTP 200, public search only. No dated and located cross-section.
+
+Locate the kerb and verge together and verify the drainage profile after rain.
+
+### WEB-536 · Q16 · P2 · [Западнее входа · сток · xn--80aafiumu9a.xn--p1ai](https://xn--80aafiumu9a.xn--p1ai/)
+
+2026-12-29 · Connection closed before HTTP response. Cause unknown.
+
+Locate the kerb and verge together and verify the drainage profile after rain.
+
+### WEB-535 · Q16 · P2 · [Западнее входа · сток · adm-tavda.ru](https://www.adm-tavda.ru/sitemap.xml)
+
+2026-12-29 · Sitemap with three entries. No relevant heading.
+
+Locate the kerb and verge together and verify the drainage profile after rain.
+
+### WEB-534 · Q16 · P2 · [Западнее входа · сток · foto-planeta.com](https://foto-planeta.com/np/7953/tavda.html)
+
+2026-12-29 · HTTP 200. Rain images reviewed. No confirmed section through the western verge.
+
+Locate the kerb and verge together and verify the drainage profile after rain.
+
+### WEB-533 · Q16 · P2 · [Западнее входа · сток · tavda.info](https://tavda.info/photo/)
+
+2026-12-29 · HTTP 200 for album pages. DNS failure for a linked image. Path date does not establish capture date.
+
+Locate the kerb and verge together and verify the drainage profile after rain.
+
+### WEB-532 · Q16 · P2 · [Западнее входа · сток · ok.ru](https://ok.ru/newstavda/topic/154217973756766)
+
+2026-12-29 · HTTP 200, partial. A street name in a works report does not establish a cross-section.
+
+Locate the kerb and verge together and verify the drainage profile after rain.
+
+### WEB-531 · Q16 · P2 · [Западнее входа · сток · ok.ru](https://ok.ru/gorodtavda/topic/151499869007914)
+
+2026-12-29 · HTTP 200, partial. A street name in a works report does not establish a cross-section.
+
+Locate the kerb and verge together and verify the drainage profile after rain.
+
+### WEB-530 · Q16 · P2 · [Западнее входа · сток · ok.ru](https://ok.ru/newstavda/topic/157308792419166)
+
+2026-12-29 · HTTP 200, partial. Photograph location unconfirmed.
+
+Locate the kerb and verge together and verify the drainage profile after rain.
+
+### WEB-529 · Q16 · P2 · [Западнее входа · сток · ok.ru](https://ok.ru/tavdagazeta/topic/65402068885594)
+
+2026-12-29 · HTTP 200, partial. The caption alone cannot identify drainage at the park.
+
+Locate the kerb and verge together and verify the drainage profile after rain.
+
+### WEB-528 · Q16 · P2 · [Западнее входа · сток · ok.ru](https://ok.ru/tavdagazeta/topic/68199523442778)
+
+2026-12-29 · HTTP 200, partial. Citywide pavement flooding without a verified section at the gate.
+
+Locate the kerb and verge together and verify the drainage profile after rain.
+
+### WEB-527 · Q16 · P2 · [Западнее входа · сток · foto-planeta.com](https://foto-planeta.com/photo/127708.html)
+
+2026-12-29 · HTTP 200. Rain images reviewed. No confirmed section through the western verge.
+
+Locate the kerb and verge together and verify the drainage profile after rain.
+
+### WEB-526 · Q16 · P2 · [Западнее входа · сток · google.com](https://www.google.com/search)
+
+2026-12-29 · HTTP 200, destination changed. No usable results.
+
+Locate the kerb and verge together and verify the drainage profile after rain.
+
+### WEB-525 · Q16 · P2 · [Западнее входа · сток · bing.com](https://www.bing.com/search)
+
+2026-12-29 · HTTP 200. Search results did not verify a drainage channel.
+
+Locate the kerb and verge together and verify the drainage profile after rain.
+
+### WEB-524 · Q16 · P2 · [Западнее входа · сток · html.duckduckgo.com](https://html.duckduckgo.com/html/)
+
+2026-12-29 · HTTP 202, image challenge. Search stopped.
+
+Locate the kerb and verge together and verify the drainage profile after rain.
+
+### WEB-523 · Q16 · P2 · [улица Ленина · переход · tur-ray.ru](https://tur-ray.ru/tavda-attractions.html)
+
+2026-12-29 · HTTP 200, heading only in partial reader. No verified lane defect.
+
+Identify the same lane and surface damage in two dated views.
+
+### WEB-522 · Q16 · P2 · [улица Ленина · переход · realty.yandex.ru](https://realty.yandex.ru/offer/7459653633839534452/)
+
+2026-12-29 · HTTP 200, partial listing. Address text cannot locate pavement damage.
+
+Identify the same lane and surface damage in two dated views.
+
+### WEB-521 · Q16 · P2 · [улица Ленина · переход · commons.wikimedia.org](https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gscoord=58.0499589%7C65.2637765&gsradius=90&gsnamespace=6&gslimit=20)
+
+2026-12-29 · HTTP 200. Empty geosearch array for this radius. Other imagery remains possible.
+
+Identify the same lane and surface damage in two dated views.
+
+### WEB-520 · Q16 · P2 · [улица Ленина · переход · api.panoramax.xyz](https://api.panoramax.xyz/api/search?bbox=65.2629,58.0496,65.2645,58.0503&limit=12)
+
+2026-12-29 · HTTP 200. Empty features array for this bounding box. Other dates and sources remain open.
+
+Identify the same lane and surface damage in two dated views.
+
+### WEB-519 · Q16 · P2 · [улица Ленина · переход · place.tube](https://place.tube/video/jgIvvC8o-QI)
+
+2026-12-29 · Read in the public search index. No view with confirmed crossing and date.
+
+Identify the same lane and surface damage in two dated views.
+
+### WEB-518 · Q16 · P2 · [улица Ленина · переход · youtube.com](https://www.youtube.com/watch?v=1bsdMR2zsPs)
+
+2026-12-29 · Network failure after connection. HTTP unknown. No video frame verified.
+
+Identify the same lane and surface damage in two dated views.
+
+### WEB-517 · Q16 · P2 · [улица Ленина · переход · place.tube](https://place.tube/video/1bsdMR2zsPs)
+
+2026-12-29 · Timeout after connection. HTTP unknown. Search text mentions the park.
+
+Identify the same lane and surface damage in two dated views.
+
+### WEB-516 · Q16 · P2 · [улица Ленина · переход · place.tube](https://place.tube/city/Russia/Tavda)
+
+2026-12-29 · Read in the public search index. No view with confirmed crossing and date.
+
+Identify the same lane and surface damage in two dated views.
+
+### WEB-515 · Q16 · P2 · [улица Ленина · переход · rutube.ru](https://rutube.ru/video/c8a50e2790b36c98264ab163e6f3179d/)
+
+2026-12-29 · HTTP 200, title only. Video playback unverified.
+
+Identify the same lane and surface damage in two dated views.
+
+### WEB-514 · Q16 · P2 · [улица Ленина · переход · rutube.ru](https://rutube.ru/video/24ebfcd9b2e624de3d1e9af9d7045f71/)
+
+2026-12-29 · HTTP 200, title only. Video playback unverified.
+
+Identify the same lane and surface damage in two dated views.
+
+### WEB-513 · Q16 · P2 · [улица Ленина · переход · google.com](https://www.google.com/maps/@58.0500124,65.2634563,3a,80y,105h,70t/data=!3m4!1e1!3m2!1su_Lvf5ftNW19HAXdVQPbRQ!2e0)
+
+2026-12-29 · HTTP 200. Generic viewer metadata for a different heading of the same panorama.
+
+Identify the same lane and surface damage in two dated views.
+
+### WEB-512 · Q16 · P2 · [улица Ленина · переход · google.com](https://www.google.com/maps/@58.0500124,65.2634563,3a,80y,105h,70t/data=!3m1!1e1)
+
+2026-12-29 · HTTP 200, changed destination. Panorama identity and road detail not verified.
+
+Identify the same lane and surface damage in two dated views.
+
+### WEB-511 · Q16 · P2 · [улица Ленина · переход · google.com](https://www.google.com/maps/@58.0499589,65.2637765,3a,80y,286h,66t/data=!3m1!1e1)
+
+2026-12-29 · HTTP 200, changed destination. Panorama identity and road detail not verified.
+
+Identify the same lane and surface damage in two dated views.
+
+### WEB-510 · Q16 · P2 · [улица Ленина · переход · google.com](https://www.google.com/maps/@?api=1&map_action=pano&pano=K0hGRojflO5s77gEQA-wZw&heading=318.76&pitch=-19.04&fov=75)
+
+2026-12-29 · Insufficient page text. HTTP and final address unknown.
+
+Identify the same lane and surface damage in two dated views.
+
+### WEB-509 · Q16 · P2 · [улица Ленина · переход · google.com](https://www.google.com/maps/@?api=1&map_action=pano&pano=vUCuZWtpJKtYEd_Q9dRSRA&heading=318.76&pitch=-19.04&fov=75)
+
+2026-12-29 · HTTP 200, changed destination. Panorama identity and road detail not verified.
+
+Identify the same lane and surface damage in two dated views.
+
+### WEB-508 · Q16 · P2 · [улица Ленина · переход · mirkvartir.ru](https://www.mirkvartir.ru/372259476/)
+
+2026-12-29 · HTTP 200, partial listing. Address text cannot locate pavement damage.
+
+Identify the same lane and surface damage in two dated views.
+
+### WEB-507 · Q16 · P2 · [улица Ленина, 46 · тротуар · moi-goroda.ru](https://moi-goroda.ru/region/70/list)
+
+2026-12-29 · Index only. No verified local controls and pavement edge in one frame.
+
+Match the fence opening, facade and pavement edge in one dated street view.
+
+### WEB-506 · Q16 · P2 · [улица Ленина, 46 · тротуар · mebstroy.com](https://mebstroy.com/interesnye-mesta/kuda-shodit-v-tavde-sverdlovskoy-oblasti.html)
+
+2026-12-29 · Reader returned an internal error. HTTP status unknown.
+
+Match the fence opening, facade and pavement edge in one dated street view.
+
+### WEB-505 · Q16 · P2 · [улица Ленина, 46 · тротуар · mirkvartir.ru](https://www.mirkvartir.ru/373831977/)
+
+2026-12-29 · Index only. No verified local controls and pavement edge in one frame.
+
+Match the fence opening, facade and pavement edge in one dated street view.
+
+### WEB-504 · Q16 · P2 · [улица Ленина, 46 · тротуар · realty.yandex.ru](https://realty.yandex.ru/offer/7459653630167695587/)
+
+2026-12-29 · HTTP 200, partial listing. Address text cannot locate pavement damage.
+
+Match the fence opening, facade and pavement edge in one dated street view.
+
+### WEB-503 · Q16 · P2 · [улица Ленина, 46 · тротуар · tavda.info](https://tavda.info/photo/2)
+
+2026-12-29 · Directory visible via search. Direct check pending, HTTP unknown.
+
+Match the fence opening, facade and pavement edge in one dated street view.
+
+### WEB-502 · Q16 · P2 · [улица Ленина, 46 · тротуар · zakonrf.info](https://www.zakonrf.info/gorsud/doc-0be06269-34e4-5a1b-a69d-a52793a2671c/)
+
+2026-12-29 · HTTP 200, partial text. Ленина, 46 and a crossing are mentioned together. No metric image.
+
+Match the fence opening, facade and pavement edge in one dated street view.
+
+### WEB-501 · Q16 · P2 · [улица Ленина, 46 · тротуар · mirkvartir.ru](https://www.mirkvartir.ru/374918411/)
+
+2026-12-29 · HTTP 200, partial text. The same two exterior views as in the October listing. No independent angle.
+
+Match the fence opening, facade and pavement edge in one dated street view.
+
+### WEB-500 · Q16 · P2 · [улица Ленина, 46 · тротуар · mirkvartir.ru](https://www.mirkvartir.ru/374154988/)
+
+2026-12-29 · HTTP 200, partial listing. Address text cannot locate pavement damage.
+
+Match the fence opening, facade and pavement edge in one dated street view.
+
+### WEB-499 · Q16 · P2 · [улица Ленина, 46 · тротуар · mirkvartir.ru](https://www.mirkvartir.ru/372084437/)
+
+2026-12-29 · Reader HTTP status unknown. The two exterior views also appear in the December listing. Count them once.
+
+Match the fence opening, facade and pavement edge in one dated street view.
+
+### WEB-498 · Q16 · P2 · [улица Ленина, 46 · тротуар · tmaks.ru](https://tmaks.ru/en/c/vk/ozontavda)
+
+2026-12-29 · HTTP 200. Address match inconclusive.
+
+Match the fence opening, facade and pavement edge in one dated street view.
+
+### WEB-497 · Q16 · P2 · [улица Ленина, 46 · тротуар · ekb.cian.ru](https://ekb.cian.ru/sale/flat/336570868/)
+
+2026-12-29 · HTTP 200, changed destination. Only the external index suggested an address.
+
+Match the fence opening, facade and pavement edge in one dated street view.
+
+### WEB-496 · Q16 · P2 · [улица Ленина, 46 · тротуар · mirkvartir.ru](https://www.mirkvartir.ru/362076889/)
+
+2026-12-29 · HTTP 200, partial listing. Address text cannot locate pavement damage.
+
+Match the fence opening, facade and pavement edge in one dated street view.
+
+### WEB-495 · Q16 · P2 · [ГПКиО · западная скамья · infotimes.ru](https://www.infotimes.ru/culture/objects/parks/9513019/)
+
+2026-12-29 · HTTP 200, partial text. No verified location of the bin.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-494 · Q16 · P2 · [ГПКиО · западная скамья · mebstroy.com](https://mebstroy.com/interesnye-mesta/kuda-shodit-v-tavde-sverdlovskoj-oblasti.html)
+
+2026-12-29 · Reader returned an internal error. HTTP status unknown.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-493 · Q16 · P2 · [ГПКиО · западная скамья · kartaview.org](https://kartaview.org/map/@58.04998,65.26362,18z)
+
+2026-12-29 · HTTP 200, partial canvas. Viewer readiness timed out.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-492 · Q16 · P2 · [ГПКиО · западная скамья · mapillary.com](https://www.mapillary.com/app/?lat=58.04998&lng=65.26362&z=19)
+
+2026-12-29 · HTTP 200. Controls visible but no rendered coverage layer. Cause unknown.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-491 · Q16 · P2 · [ГПКиО · западная скамья · mapillary.com](https://www.mapillary.com/app/?lat=58.04998&lng=65.26362&z=18)
+
+2026-12-29 · HTTP 200. Controls visible but no rendered coverage layer. Cause unknown.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-490 · Q16 · P2 · [ГПКиО · западная скамья · api.panoramax.xyz](https://api.panoramax.xyz/api/search?bbox=65.26290,58.04975,65.26424,58.05033&limit=10)
+
+2026-12-29 · HTTP 200. Empty features array for this bounding box. Other dates and sources remain open.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-489 · Q16 · P2 · [ГПКиО · западная скамья · tavda.info](https://tavda.info/article/2191)
+
+2026-12-29 · HTTP 200. Event programme does not identify a camera location on улица Ленина.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-488 · Q16 · P2 · [ГПКиО · западная скамья · ok.ru](https://ok.ru/newstavda/album/968837004894)
+
+2026-12-29 · HTTP 200, partial album. No dated, georeferenced view of the bench and bin together.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-487 · Q16 · P2 · [ГПКиО · западная скамья · ok.ru](https://ok.ru/newstavda/album/968810782814)
+
+2026-12-29 · HTTP 200, partial album. No dated, georeferenced view of the bench and bin together.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-486 · Q16 · P2 · [ГПКиО · западная скамья · ok.ru](https://ok.ru/newstavda/album/974184839518)
+
+2026-12-29 · HTTP 200, partial album. No dated, georeferenced view of the bench and bin together.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-485 · Q16 · P2 · [ГПКиО · западная скамья · ok.ru](https://ok.ru/crkmps/albums)
+
+2026-12-29 · HTTP 200. Album index only, partial text. The index does not establish the fixture.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-484 · Q16 · P2 · [ГПКиО · западная скамья · ok.ru](https://ok.ru/newstavda/album/974985998942)
+
+2026-12-29 · HTTP 200, partial album. Trees and path visible without both western bench and entrance.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-483 · Q16 · P2 · [ГПКиО · западная скамья · ok.ru](https://ok.ru/group/50792429584535/album/53680123150487/866507787671)
+
+2026-12-29 · Image reviewed. The date label reads 20.02.2018. Current condition and ground contact remain unknown.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-482 · Q16 · P2 · [ГПКиО · западная скамья · ok.ru](https://ok.ru/group/50792429584535/album/53680123150487/866507787927)
+
+2026-12-29 · Image reviewed. The date label reads 20.02.2018. Current condition and ground contact remain unknown.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-481 · Q16 · P2 · [ГПКиО · западная скамья · ok.ru](https://ok.ru/group/50792429584535/album/53680123150487/866507788183)
+
+2026-12-29 · Image reviewed. The date label reads 20.02.2018. Current condition and ground contact remain unknown.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-480 · Q16 · P2 · [ГПКиО · западная скамья · ok.ru](https://ok.ru/tavdanews/album/53680123150487)
+
+2026-12-29 · HTTP 200, partial album. No dated, georeferenced view of the bench and bin together.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-479 · Q16 · P2 · [ГПКиО · западная скамья · ok.ru](https://ok.ru/newstavda/album/973589628254)
+
+2026-12-29 · HTTP 200, partial album. No dated, georeferenced view of the bench and bin together.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-478 · Q16 · P2 · [ГПКиО · западная скамья · ok.ru](https://ok.ru/newstavda/album/974297325918)
+
+2026-12-29 · HTTP 200, partial album. No dated, georeferenced view of the bench and bin together.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-477 · Q16 · P2 · [ГПКиО · западная скамья · ok.ru](https://ok.ru/group/51977103671390/album/972184497246/5370231084894)
+
+2026-12-29 · HTTP 200. Upper fence visible above decorations. The lower part is occluded. 22.02.2026 is in the album title. Capture date unknown.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-476 · Q16 · P2 · [ГПКиО · западная скамья · ok.ru](https://ok.ru/newstavda/album/972184497246)
+
+2026-12-29 · HTTP 200. Upper fence visible above decorations. The lower part is occluded. 22.02.2026 is in the album title. Capture date unknown.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-475 · Q16 · P2 · [ГПКиО · западная скамья · ok.ru](https://ok.ru/newstavda/album/973843105374)
+
+2026-12-29 · HTTP 200, partial album. No dated, georeferenced view of the bench and bin together.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-474 · Q16 · P2 · [ГПКиО · западная скамья · ok.ru](https://ok.ru/tavdanews/albums)
+
+2026-12-29 · HTTP 200. Album index only, partial text. The index does not establish the fixture.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-473 · Q16 · P2 · [ГПКиО · западная скамья · ok.ru](https://ok.ru/newstavda/albums)
+
+2026-12-29 · HTTP 200. Album index only, partial text. The index does not establish the fixture.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-472 · Q16 · P2 · [ГПКиО · западная скамья · bing.com](https://www.bing.com/search?q=%22%D0%A2%D0%B0%D0%B2%D0%B4%D0%B0%22%20%22%D0%93%D0%9F%D0%9A%D0%B8%D0%9E%22%20%22%D0%BF%D0%B0%D1%80%D0%BA%22%20%22%D1%84%D0%BE%D1%82%D0%BE%22%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B0%20%D0%A2%D0%B0%D0%B2%D0%B4%D0%B0%20-%D0%9D%D0%B8%D0%B6%D0%BD%D1%8F%D1%8F)
+
+2026-12-29 · HTTP 200. Search results did not verify the western bench.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-471 · Q16 · P2 · [ГПКиО · западная скамья · ok.ru](https://ok.ru/tavdanews/topic/62808199523223)
+
+2026-12-29 · HTTP 200. Gate details visible in the set, bench area outside the frame.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-470 · Q16 · P2 · [ГПКиО · западная скамья · google.com](https://www.google.com/maps/@58.0499589,65.2637765,3a,62y,324h,83t/data=!3m4!1e1!3m2!1snWb73V9aqzkXjrYPNc48Ow!2e0)
+
+2026-12-29 · HTTP 200 for the viewer. Metadata 500, image 403. Same panorama as WEB-367. No further image requests.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-469 · Q16 · P2 · [ГПКиО · западная скамья · google.com](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.049986%2C65.263613&heading=5&pitch=-6&fov=72)
+
+2026-12-29 · HTTP 200, no visible image. Additional 400 and 500 responses. Cause unknown.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-468 · Q16 · P2 · [ГПКиО · западная скамья · google.com](https://www.google.com/maps/@?api=1&map_action=pano&pano=u_Lvf5ftNW19HAXdVQPbRQ&heading=35.22&pitch=-1.27&fov=75)
+
+2026-12-29 · HTTP 200, destination changed. The text did not confirm the panorama.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-467 · Q16 · P2 · [ГПКиО · западная скамья · ok.ru](https://ok.ru/group/50792429584535/topic/157848805233559)
+
+2026-12-29 · HTTP 200, destination changed. The advertised event date does not date the image.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-466 · Q16 · P2 · [ГПКиО · западная скамья · tavda.info](https://tavda.info/legends/sights)
+
+2026-12-29 · HTTP 200. The text places these entrances at парк Победы, a different park.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-465 · Q16 · P2 · [ГПКиО · западная скамья · base.garant.ru](https://base.garant.ru/415290519/53f89421bbdaf741eb2d1ecc4ddb4c33/)
+
+2026-12-29 · HTTP 403. No page text. Address in a search snippet only. Access attempt stopped.
+
+Locate the bin, its supports and the western bench in a dated view of the rail.
+
+### WEB-464 · Q16 · P2 · [Скейт-парк · поле · ok.ru](https://ok.ru/crkmps/topic/158242952015977)
+
+2026-12-29 · Two equipment close-ups in search lack a wide view.
+
+Connect the white wall to the field and a second fixed landmark in a dated view.
+
+### WEB-463 · Q16 · P2 · [Скейт-парк · поле · ekb.burocultura.ru](https://ekb.burocultura.ru/venues/tavdinskiy-gorodskoy-park-kultury-i-otdyha)
+
+2026-12-29 · HTTP 200, partial. Venue name and address visible. No surveyed tie to the playing field.
+
+Connect the white wall to the field and a second fixed landmark in a dated view.
+
+### WEB-462 · Q16 · P2 · [Скейт-парк · поле · tavda-tpu.ru](https://tavda-tpu.ru/v-gorodskom-parke-kultury-i-otdykha-proshli-sorevnovaniya-rubezh)
+
+2026-12-29 · Search index only. Full text and capture date unverified. HTTP unknown.
+
+Connect the white wall to the field and a second fixed landmark in a dated view.
+
+### WEB-461 · Q16 · P2 · [Скейт-парк · поле · ok.ru](https://ok.ru/crkmps/actualtopics)
+
+2026-12-29 · The public feed changes. Seven photo links refer to the same sequence.
+
+Connect the white wall to the field and a second fixed landmark in a dated view.
+
+### WEB-460 · Q16 · P2 · [Скейт-парк · поле · ok.ru](https://ok.ru/crkmps/topic/158258982449257)
+
+2026-12-29 · Search result shows seven views. Direct observation failed before HTTP was confirmed. The angle between the wall and the field is unresolved.
+
+Connect the white wall to the field and a second fixed landmark in a dated view.
 
 ### WEB-459 · Q16 · P2 · [Тавда · дорожные работы](https://xn--b1ag8a.xn--p1ai/news/33493)
 

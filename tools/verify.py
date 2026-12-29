@@ -54,7 +54,12 @@ run('tools/Park/test_entrance_supports.py')
 run('tools/Park/review.py','--check')
 run('map/build.py','--check')
 if args.final:
-    run('tools/Park/Drive/test_validate_drive.py')
+    # Several Park checks are standalone programs. Run each in its own process.
+    park = Path('tools/Park')
+    for test in sorted((root/park).glob('test_*.py')):
+        if test.name not in {'test_kerb.py', 'test_wheel.py', 'test_entrance_supports.py'}:
+            run((park/test.name).as_posix())
+    run('-m', 'unittest', 'discover', '-s', 'tools/Park/Drive', '-p', 'test_*.py')
     run('tools/District16/check_parcels.py')
     run('tools/District19/Walkthrough/check_parcels.py')
     run('tools/District19/Walkthrough/check_evidence.py')

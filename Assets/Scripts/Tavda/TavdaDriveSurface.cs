@@ -110,6 +110,19 @@ namespace Tavda3D
                 {
                     baseColor = Color.Lerp(new Color(.49f,.406f,.296f),
                         new Color(.216f,.169f,.137f), Mathf.Clamp01(d * 2 + .32f * dust));
+
+                    // Pick out worn chips in the existing grain, fading before either painted line.
+                    if (d > 0f && d < .2f && Mathf.Abs(x) < 2.79f)
+                    {
+                        float t = Mathf.Clamp01(d / (profile == 1 ? .025f : .2f));
+                        float rim = 4f * t * (1f - t);
+                        float verge = Blend((2.79f - Mathf.Abs(x)) * 10f);
+                        float divider = Blend((Mathf.Abs(x - .295f) - .06f) * 10f);
+                        float grain = gravel + .2f * (shade - 1f);
+                        float chips = Blend((grain - .54f) * 10f);
+                        float pits = Blend((.44f - grain) * 10f);
+                        shade *= 1f + rim * verge * divider * (.085f * chips - .06f * pits);
+                    }
                 }
                 else if (Mathf.Abs(shoulder - 2.862f) < .042f ||
                     (Mathf.Abs(x - .295f) < .041f && Mathf.Repeat(z + 1, 3) > 1 && d == 0))

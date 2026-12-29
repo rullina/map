@@ -16,10 +16,12 @@ def paint_rgb(xyz, rgb, faces, node, basis):
     toward = np.array([115, 115, 108])-pigment
     # Separate the seeded scalar in crossing._tint from its fixed edge and wheel-track terms.
     g = np.random.default_rng(275868778).random(len(xyz))
-    fleck = .14*g + .39*g**10
+    grain, chip = .14*g, .39*g**10
+    fleck = grain + chip
     track = abs(abs(v)-1.875)-.76
     edge = np.minimum(1.9-abs(u), .19-abs(v-bar*.48))
-    wear = .06+fleck+.17*np.exp(-(track/.25)**2)+.28*np.clip(1-edge/.03,0,1)
+    fade = .28*np.clip(1-edge/.03,0,1)
+    wear = .06+fleck+.17*np.exp(-(track/.25)**2)+fade
 
     def encode(x):
         return np.rint(pigment+np.minimum(x,.85)[:,None]*toward).astype('u1')
@@ -28,8 +30,9 @@ def paint_rgb(xyz, rgb, faces, node, basis):
         raise ValueError("Changed street frame or paint recipe")
     pairs = np.sort(faces[:, [[0,1],[1,2],[2,0]]].reshape(-1,2), axis=1)
     edges, counts = np.unique(pairs, axis=0, return_counts=True)
+    rim = edges[counts == 1]
     interior = np.ones(len(xyz),bool)
-    interior[edges[counts == 1]] = False
+    interior[rim] = False
     a,b,c = uv[faces].transpose(1,0,2)
     area = abs((b-a)[:,0]*(c-a)[:,1]-(b-a)[:,1]*(c-a)[:,0])/2
     mass = np.bincount(faces.ravel(), weights=np.repeat(area/3,3))
@@ -45,4 +48,16 @@ def paint_rgb(xyz, rgb, faces, node, basis):
         density = kernel @ mass[ix]
         transfer = kernel / np.maximum.outer(density,density) * mass[ix]
         delta[ix] = .43 * np.sum(transfer * (fleck[None,ix]-fleck[ix,None]),axis=1)
+
+    # Spread isolated chips along the actual contour. Favour recessed notches
+    # where the nominal fade is weaker, and sharpen the existing fine grain.
+    bias = .10*(grain-chip) - .20*fade
+    i, j = rim[(wear[rim] < .85).all(axis=1)].T
+    # Two neighbours per closed rim. Limit each exchange to half the available
+    # fleck and headroom, then balance by area even on short clipped segments.
+    shift = np.clip(bias[i]-bias[j], -.5*np.minimum(fleck[i], .85-wear[j]),
+                                     .5*np.minimum(fleck[j], .85-wear[i]))
+    flow = shift * np.minimum(mass[i], mass[j])
+    np.add.at(delta, i, flow/mass[i])
+    np.add.at(delta, j, -flow/mass[j])
     return encode(wear+delta)

@@ -1,7 +1,7 @@
 {
  "file": "Park-entrance.bytes",
- "vertices": 147985,
- "triangles": 135563,
+ "vertices": 148321,
+ "triangles": 135731,
  "low": [
   -33.8367805480957,
   -0.6631477475166321,
@@ -12,7 +12,7 @@
   4.802548408508301,
   16.224903106689453
  ],
- "sha256": "5cdb92e2f7bc34c3803041d6023609cbd1ef05b82febc152ec00a4bf833b6bc5",
+ "sha256": "e6b6d664a1e4767515033994eaa44cff313609509675bdd09da4034acc42be2c",
  "opposed": 0,
  "origin": [
   -628.0,
@@ -40,7 +40,7 @@
    "cutoff": 0.0,
    "name": "Galvanized rail",
    "rough": 0.52,
-   "indices": 15612
+   "indices": 16116
   },
   {
    "leaf": false,

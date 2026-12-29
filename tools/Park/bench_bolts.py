@@ -42,6 +42,20 @@ def fasteners(bars):
     return result
 
 
+def _finish(p):
+    """One sRGB tint per ring corner, shared across the cap fan and bevel."""
+    # Use fixed site millimetres so repainting a board cannot recolor its metal.
+    x, z = np.rint(p[::2] * 1000).astype(int)
+    turn, tone = divmod(x + z, 11)
+    # Slight finish variation around the hex, with a darker foot at the board.
+    offset = (tone - 5 + np.roll((2, 0, -2, -2, 0, 2), turn % 6))[:, None]
+    rgb = np.empty((4, 6, 3), dtype=int)
+    rgb[:2] = (137, 139, 134)  # Keep both shaft rings unchanged.
+    rgb[2] = (108, 110, 105) + offset
+    rgb[3] = (128, 130, 125) + offset
+    return rgb.reshape(-1, 3)
+
+
 def add_bolts(mesh, bars, metal, *, preview=False):
     """Append only opt-in, closed hex bolts to an untextured Mesh.add group."""
     if not preview:
@@ -60,6 +74,7 @@ def add_bolts(mesh, bars, metal, *, preview=False):
         tri = np.vstack(rings)[faces]
         normals = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
         normals /= np.linalg.norm(normals, axis=1)[:, None]
-        mesh.add(metal, tri, (137, 139, 134), (0, 0), np.arange(3*len(tri)),
+        rgb = _finish(p)[faces].reshape(-1, 3)
+        mesh.add(metal, tri, rgb, (0, 0), np.arange(3*len(tri)),
                  np.repeat(normals, 3, axis=0))
     return sites

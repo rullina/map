@@ -166,7 +166,13 @@ def grass_tufts(origin, layout, *, confirmed_turf=None, model_preview=False):
     v["normal"] = (normal / np.linalg.norm(normal, axis=2, keepdims=True))[:, :, None]
     rgb = [126, 145, 76] + rng.uniform(0, 1, (n, 1, 1)) * [30, 7, 4]
     rgb = rgb * rng.uniform(.84, 1.06, (n, 4, 1))
-    v["color"][..., :3] = rgb[:, :, None] * np.array([.56, .56, 1.])[:, None]
+    # Rotate the tint with blade direction and world tip XZ (3 and 5 rad/m).
+    # The red and green shifts largely cancel in brightness. Keep bases fixed.
+    phase = a + 3 * tip[..., 0] + 5 * tip[..., 1]
+    warm = np.sin(phase)
+    tint = np.stack([4 * warm, -warm, 2 * np.cos(phase)], axis=-1)
+    v["color"][:, :, :2, :3] = .56 * rgb[:, :, None]
+    v["color"][:, :, 2, :3] = rgb + tint
     v["color"][..., 3] = 255
     back = v[:, :, ::-1].copy()
     back["normal"] *= -1

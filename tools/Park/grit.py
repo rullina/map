@@ -93,6 +93,19 @@ def _tint(uv, edge):
     grain = rng.random(len(u))
     strength = (.34 + .66*fade) * (.48 + .64*grain + .33*grain**12)
     strength *= np.where(u > 0, 1., .58)
+
+    # Broad, irregular patches follow the baked kerb, independent of grain order.
+    # Fade at contact and leave 20 mm inside the nominal edge for interpolation.
+    def smooth(t):
+        t = np.clip(t, 0, 1)
+        return t*t*(3 - 2*t)
+
+    east = u > 0
+    s, d = u[east], depth[east]
+    mottle = (.6*np.sin(29*s + 51*d + 1.2*np.sin(11*s))
+              + .4*np.sin(67*s - 83*d))
+    weight = smooth(d/.016) * smooth((spread[east] - d - .020)/.032)
+    strength[east] += .06 * fade[east] * weight * mottle
     return np.rint([115, 115, 108] + strength[:, None]*[87, 70, 45]).astype('u1')
 
 

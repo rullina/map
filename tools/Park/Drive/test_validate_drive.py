@@ -2,6 +2,7 @@
 
 import contextlib
 import io
+import math
 from pathlib import Path
 import tempfile
 import unittest
@@ -138,6 +139,27 @@ class DriveTests(unittest.TestCase):
 
     def test_wrong_bypass_origin(self):
         self.change(4, 5, 2, "1.68", "fresh start")
+
+    def test_bypass_detour_returns_to_lane(self):
+        # Divert towards the washout and back at the same distance per sample.
+        x, z = 1.85, -7
+        for row in self.blocks[3][1:]:
+            previous_x = x
+            phase = (int(row[1]) - 5) / 615
+            x = 1.85 - 1.26 * math.sin(math.pi * phase) ** 2
+            z += math.sqrt((.05 * float(row[5])) ** 2 - (x - previous_x) ** 2)
+            row[2], row[4] = f"{x:.5f}", f"{z:.5f}"
+        self.reject("run 4 route 3 step 50 - bypass x")
+
+    def test_bypass_lateral_limits(self):
+        # The corridor stays centred on the nominal lane even with a valid start offset.
+        self.row(4, 5)[2] = "1.87000"
+        self.row(4, 310)[2] = "1.79500"
+        self.row(4, 490)[2] = "1.90500"
+        check(encode(self.blocks))
+        for step in (10, 310, 490, 620):
+            for x in ("1.79499", "1.90501"):
+                self.change(4, step, 2, x, f"run 4 route 3 step {step} - bypass x")
 
     def test_wrong_control_destination(self):
         for final in (3, 8, 2.99999, 8.00001):
