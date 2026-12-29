@@ -26,7 +26,19 @@
 
 У каждой из 83 розеток есть перемычка к ограде. Спинки скамеек опираются на стойки, за наклонной панелью знака добавлен кронштейн. Две крайние стойки ограждения вынесены за пределы площадки перехода. Форма крепежа восстановлена предположительно. На семи западных деревьях проверены 784 соединения ветвей и побегов. По снимкам пока нельзя установить форму каждой развилки.
 
+## Профиль для колеса
+
+Проверили, насколько поднимется центр жёсткого диска при пересечении бордюра. Высоту сравнивали с проездом по тому же уклону без борта. В расчёте использованы поверхности из сборки карты. Различие между номинальной высотой борта и подъёмом у его дальней кромки связано с уклоном улицы.
+
+| Расстояние вдоль борта от оси перехода | По центру | 2,5 м | 2,9 м | 3,3 м | 3,9 м |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Максимальный подъём в модели | 0 | 1,6 см | 7,9 см | 14,3 см | 14,7 см |
+
+Оба края проёма проверены для радиусов 27, 33 и 39 см. Это статическая оценка. Для вывода о проходимости нужен отдельный заезд машины с подвеской и шинами.
+
 ## Authoring and replay
+
+- Run `python -B tools/Park/test_wheel.py` to intersect the serialized district floor and kerb with a vertical plane at each station. Sample the support envelope at 1 mm intervals. The allowable peak deviation is 0.2 mm from the independent disk sweep. Run `python -B tools/Park/test_entrance_supports.py` for ornament joints, seat and back bearings and the street rail footprint.
 
 - Build `tools/Park/entrance.py --write` with the map Python environment. Run `tools/Park/crossing.py`, `tools/Park/entrance.py`, `tools/Park/test_kerb.py` and `tools/Park/trees.py` without flags to check geometry and reproducibility. The TVD1 mesh under `Q16/Park-entrance` uses origin (−628, 20, −750). Tree and entrance origins differ.
 - Only the kerb adds contact geometry. The manifest stores two closed runs in one static mesh, 240 vertices and 472 triangles. They follow the same grade as the visible joints and bevels. The underlying district weld stays intact. The gate, rail, sign, benches and grit remain visual. Compare both directions at W6.9 and through the opening at W0 with `TavdaWalk.ReviewParkKerb`. This tests a walking controller. Vehicle suspension and ditch recovery require separate game tests.

@@ -43,3 +43,9 @@ Unity 6000.3.30f1, D3D11, Windows x64, revision `3937cbc`. Play Mode and a separ
 On the original controller, tread four stands about 0.606 m above the district ground while the walk guard allows 0.55 m. At `8e3925f` a 60 Hz run stalled near XZ (−617.734, −679.460). The same route cleared with the optional parcel disabled. The guard now accepts the top of a tread or the landing on the selected shop collider. The ray originates 0.12 m above the resolved foot. The height window, upward normal and parcel-local footprint exclude the canopy, walls and nearby entrances. Ground coverage, the four-corner check and the 0.25 m step offset are unchanged.
 
 The desktop replay at `2d7e541` uses the actual controller from the street camera. It climbs eight steps, verifies the landing and side contact at the closed door, retraces the landing and descends. At 60 Hz the scripted centre route exercises a single inspection. It does not certify lateral approaches, arbitrary spawn positions or the real entrance. [Manual checks](https://github.com/rullina/map/issues/46) remain open.
+
+### 48, улица Ленина · стойки над площадкой
+
+Над верхней площадкой крыльца «585» две крайние стойки перил висели в 65 мм от плиты. Обе продлены до отметки соседних 28 стоек. Заглубление в плиту около 13 мм. Это исправление модели, способ крепления на месте не установлен. Геометрия ступеней и физическая поверхность крыльца сохранены.
+
+The Q16 post-bake adjustment in `tools/District16/parcels.py` checks the original TVD1 hash before moving 30 base vertices and updating 20 vertical UV coordinates. Keep the source GLB and the solid unchanged. `tools/District16/check_parcels.py` measures both feet against the slab. Parcel checks now use the park ground from `e8c30d8` in Q16 and Q17. The pre-park hashes remain in `tools/Park/ground.py` for source validation.
