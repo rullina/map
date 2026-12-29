@@ -126,7 +126,8 @@ def route_evidence(district, borders, grid, previous):
 def presets(raw, previous):
     source = raw.decode("utf-8-sig")
     street = re.findall(r'Street\("([^"]+)",([^;]+)\);', source)
-    survey = re.findall(r'Survey\("([^"]+)",\s*new Vector3\(([^)]+)\),\s*new Vector3\(([^)]+)\),([^;]+)\);', source)
+    survey = re.findall(r'Survey\("([^"]+)",\s*new Vector3\(([^)]+)\),\s*new Vector3\(([^)]+)\),([^;,]+)(?:,true)?\);', source)
+    require(len(survey) == len(re.findall(r'^\s*Survey\("', source, re.M)), "Unparsed survey preset")
     for name, calls in (("presets", street), ("survey", survey)):
         original_names = [row[0] for row in previous[name]]
         require([row[0] for row in calls[:len(original_names)]] == original_names,

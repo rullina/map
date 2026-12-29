@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Тавда • От улицы Ленина к парку</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#193e35;font:16px/1.44 "Segoe UI",Arial,sans-serif}
+main{width:min(1320px,96vw);min-width:1050px;margin:0 auto;padding:24px 20px 16px}
+header,.bar,.actions,.numbers,.ticks,.legend,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:20px}h1{font-size:clamp(30px,2.65vw,44px);line-height:1.2;margin:5px 0 0;letter-spacing:-.04em;font-weight:650}
+.tag{font-size:12px;letter-spacing:.15em;font-weight:700;text-transform:uppercase;color:#496958}
+.small,footer{font-size:13px;color:#466254}header .small{text-align:right}
+.layout{display:grid;grid-template-columns:1.45fr 1fr;gap:30px;align-items:start}
+figure{margin:0}.map{width:100%;display:block;overflow:hidden;background:#e6e8d6;border:1px solid #ced6c6;border-radius:12px}
+.map path{fill-rule:evenodd}.paving_asphalt{fill:#b2b8ad}.sidewalk_grey{fill:#fffef4;stroke:#92a388;stroke-width:.22}
+.gravel_road,.q04_compacted,.road_shoulder,.unpaved_estimate{fill:#cfc6b0}.paint_center_white{fill:#fffdf5}
+.park{fill:#b7d3a2;stroke:#74936a;stroke-width:.65;stroke-dasharray:2 1}
+.buildings{fill:#e8e5d9;stroke:#a9ad9c;stroke-width:.55;filter:drop-shadow(.7px 1px 0 #38543c32)}
+.new-unpaved_estimate{fill:#bc854f}.new-sand_road{fill:#f7d691;stroke:#d9a85d;stroke-width:.4}
+.new-stadium_grass{fill:#599863;stroke:#3c7f4c;stroke-width:.35}.vegetation{fill:url(#grove);stroke:#356c46;stroke-width:.45}
+.map text{font-family:"Segoe UI",Arial,sans-serif;font-size:5.3px;fill:#344f43;font-weight:600;letter-spacing:.05px}
+.map .street{font-size:5.2px;fill:#354938;letter-spacing:.27px}.map .place{font-weight:750;letter-spacing:.8px;font-size:7px;fill:#3b6b49}
+.map .lbl{font-size:5px;fill:#29443c;paint-order:stroke;stroke:#f4f3e8;stroke-width:1.9px;stroke-linejoin:round}
+.map .number{font-weight:700;font-size:5px;fill:#fff}.pin{fill:#143e37}.line{fill:none;stroke-linejoin:round;stroke-linecap:round}
+#track{stroke:#046e71;stroke-width:1.5}#glow{stroke:#fafaf1;stroke-width:2.5}#marker{fill:#f46739;stroke:#fff;stroke-width:1.2}
+.bar{gap:8px}.actions{gap:3px;background:#e5e9df;border-radius:9px;padding:4px}button{border:0;color:inherit;background:none;font:600 14px "Segoe UI",Arial;padding:8px 14px;cursor:pointer;border-radius:6px}
+button[aria-pressed=true]{background:#184d42;color:#fff}button:hover{box-shadow:inset 0 0 0 1px #548470}
+button:focus-visible,input:focus-visible{outline:3px solid #dd7547;outline-offset:2px}label{font-size:14px;cursor:pointer}
+input{accent-color:#14675b;vertical-align:middle}input[type=checkbox]{width:16px;height:16px;margin:0 6px 3px 0}
+.legend{flex-wrap:wrap;justify-content:start;column-gap:17px;margin-top:11px;color:#425c50;font-size:13px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px}
+h2{font-weight:650;letter-spacing:-.02em;font-size:23px;line-height:1.16;margin:0}
+p{margin:8px 0 0}article{padding:17px 0;border-bottom:1px solid #c7d3c6}
+article:last-child{border:0}.metric{font-variant-numeric:tabular-nums;font-weight:650;font-size:28px;letter-spacing:-.025em;line-height:1.35}
+.numbers{margin:18px 0 0;align-items:start}.numbers>div{flex:1}.numbers span{display:block}
+.row{gap:6px}.row .actions button{padding:6px 10px}
+.profile{display:block;width:100%;height:96px;margin:8px 0 0}input[type=range]{margin:0;width:100%;display:block}
+.ticks{font-size:13px;color:#527064}.read{font-weight:650;color:#0e675b;font-variant-numeric:tabular-nums}
+#note{min-height:41px;margin:10px 0 0}#greenNote{padding:9px 11px;border-left:3px solid #638461;background:#e7eede}
+.stops{margin:14px 0 0;padding:0;list-style:none}.stops li{display:flex;align-items:baseline;gap:9px;font-size:15px;line-height:1.35;margin:8px 0}
+.stops b{flex:none;text-align:center;display:inline-block;background:#184d42;color:#fff;width:21px;line-height:21px;font-size:12px;border-radius:50%}
+footer{border-top:1px solid #c7d3c6;padding-top:12px;margin-top:16px;flex-wrap:wrap}a{color:inherit}
+[hidden]{display:none!important}
+</style>
+<main>
+<header><div><div class="tag">Тавда &nbsp; / &nbsp; Центр &nbsp; / &nbsp; Q16 + Q17</div>
+<h1>От улицы Ленина к парку</h1></div>
+<div class="small">План местности и профиль аллеи<br>Наблюдения на 20 сентября 2024 года</div>
+</header>
+<div class="layout">
+<figure>
+<svg class="map" viewBox="-769 -970 300 272" role="img" aria-labelledby="title desc">
+<title id="title">ГПКиО между улицами Ленина и Максима Горького</title>
+<desc id="desc">Вход на юге, спортплощадка на западе. Две ветви сходятся у центральной аллеи. Север наверху.</desc>
+<defs>
+<pattern id="grove" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="3" height="3" fill="#a1c092"/><path d="M0 0V3" stroke="#507e4d" stroke-width="1"/></pattern>
+</defs>
+@@PARK@@@@BASE@@@@BUILDINGS@@
+<g id="changes">@@CHANGES@@</g>
+<g id="vegetation" style="display:none">@@GREEN@@</g>
+<path d="M-769 -806H-469" fill="none" stroke="#4d7164" stroke-dasharray="2 2" stroke-width=".52"/>
+<g><text x="-486" y="-809">Q17</text><text x="-486" y="-799">Q16</text></g>
+<text class="street" transform="translate(-687 -947.4) rotate(13.35)">улица Максима Горького</text>
+<text class="street" transform="translate(-660 -744.1) rotate(17)">улица Ленина</text>
+<text class="place" transform="translate(-654 -818) rotate(-73)">ГПКиО</text>
+<g id="pitch"><text class="number" text-anchor="middle" transform="translate(-713 -807) rotate(16)">Спорт</text></g>
+<g class="line"><polyline id="glow"/><polyline id="track"/></g>
+<g transform="translate(-627 -755)"><circle class="pin" r="4.7"/><text class="number" y="1.7" text-anchor="middle">1</text><text class="lbl" x="7" y="2">Вход</text></g>
+<g transform="translate(-611.55 -806)"><circle class="pin" r="4.7"/><text class="number" y="1.7" text-anchor="middle">2</text><text class="lbl" x="7" y="2">Стык</text></g>
+<g transform="translate(-585.92 -891.86)"><circle class="pin" r="4.7"/><text class="number" y="1.7" text-anchor="middle">3</text><text class="lbl" x="7" y="2">Конец аллеи</text></g>
+<g transform="translate(-483 -946)"><text text-anchor="middle" y="-10">С</text><path fill="#21493c" d="M0 -7L-3 4L0 2L3 4Z"/></g>
+<g transform="translate(-752 -710)"><path stroke="#244b3b" stroke-width=".9" fill="none" d="M0 -2V0H50V-2M25 -2V0"/><text y="-4">50 м</text></g>
+<circle id="marker" r="3.2"/>
+</svg>
+<figcaption class="legend"><span><i style="background:#046e71"></i>Маршрут</span><span><i style="background:#599863"></i>Площадка</span><span><i style="background:#bc854f"></i>Грунт</span><span><i style="background:#f7d691"></i>Светлые участки</span></figcaption>
+</figure>
+<section>
+<div class="bar">
+<div class="actions" role="group" aria-label="Сравнить покрытие">
+<button id="before" aria-pressed="false">Было</button><button id="after" aria-pressed="true">Стало</button></div>
+<label><input id="green" type="checkbox">Контуры зелени</label>
+</div>
+<article>
+<h2 id="headline">Что изменилось в модели</h2>
+<p id="note">На месте сплошного газона появились семь участков дорожек и открытого грунта. Спортплощадка пересекает границу двух кварталов.</p>
+<p id="greenNote" class="small" hidden>Штриховка показывает три зоны зелени и четыре возможных контура крон. Положение отдельных стволов неизвестно.</p>
+<div class="numbers"><div><span class="metric">3 737 м²</span><span class="small">уточнено в модели</span></div><div><span class="metric">952 м²</span><span class="small">из них площадка</span></div></div>
+</article>
+<article>
+<div class="row"><h2>Профиль пути</h2><div class="actions" role="group" aria-label="Выбрать ветвь входа"><button id="east" aria-pressed="true">Восток</button><button id="west" aria-pressed="false">Запад</button></div></div>
+<div class="numbers"><div><span id="length" class="metric"></span><span class="small">от тротуара</span></div><div><span id="drop" class="metric"></span><span class="small">снижение к северу</span></div></div>
+<svg class="profile" viewBox="0 0 400 82" preserveAspectRatio="none" role="img" aria-label="Снижение поверхности от входа к северному концу аллеи">
+<path stroke="#bbc9b8" stroke-dasharray="4 4" fill="none" d="M0 10H400M0 43H400M0 76H400"/>
+<path id="area" fill="#c3dac3"/><path id="line" fill="none" stroke="#126758" stroke-width="2.3"/>
+<path id="cross" fill="none" stroke="#557c62" stroke-dasharray="3 2"/><path id="pointer" stroke="#cf6231" stroke-width="1.6"/>
+<circle id="dot" r="4.5" fill="#eb6b34" stroke="white" stroke-width="1.6"/></svg>
+<input type="range" id="dist" aria-label="Положение на аллее в метрах" min="0" step="any" value="98">
+<div class="ticks"><span>Вход</span><output id="read" for="dist" class="read"></output><span>Север</span></div>
+</article>
+<article><h2>Где заканчивается маршрут</h2>
+<ol class="stops"><li><b>1</b>От тротуара две дорожки ведут через вход в парк.</li>
+<li><b>2</b>Обе ветви сходятся до перехода из Q16 в Q17.</li>
+<li><b>3</b>До оси улицы Максима Горького ещё 32 м. Сквозной проход здесь не подтверждён.</li></ol>
+</article></section></div>
+<footer><span>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> · Рельеф по сетке модели</span><span>Границы покрытий приблизительны. <a href="README.md">Источники и точность</a></span></footer>
+</main>
+<script>
+'use strict';
+const paths=@@ROUTES@@;
+const el=id=>document.getElementById(id);
+const fmt=x=>x.toFixed(1).replace('.',',')+' м';
+const pressed=(id,on)=>el(id).setAttribute('aria-pressed',String(on));
+let route;
+const X=d=>d*400/route.length;
+const Y=y=>10+(20.1-y)*20;
+function position(){
+  const d=Number(el('dist').value), s=route.samples;
+  const i=Math.max(1,s.findIndex(p=>p[0]>=d)), a=s[i-1], b=s[i];
+  const p=a.map((v,j)=>v+(b[j]-v)*(d-a[0])/(b[0]-a[0]));
+  for(const [id,x,y] of [['marker',p[1],p[2]],['dot',X(d),Y(p[3])]]){
+    el(id).setAttribute('cx',x);el(id).setAttribute('cy',y);
+  }
+  el('pointer').setAttribute('d','M'+X(d)+' 2V82');
+  el('read').textContent=fmt(d)+' · спуск '+fmt(route.samples[0][3]-p[3]);
+  el('dist').setAttribute('aria-valuetext',el('read').textContent);
+}
+function select(n){
+  route=paths[n];
+  pressed('east',n===0);pressed('west',n===1);
+  const s=route.samples;
+  for(const id of ['glow','track'])el(id).setAttribute('points',route.points);
+  el('length').textContent=fmt(route.length);
+  el('drop').textContent=fmt(s[0][3]-s[s.length-1][3]);
+  const line='M'+s.map(p=>X(p[0])+','+Y(p[3])).join(' ');
+  el('area').setAttribute('d',line+'L400 82H0Z');
+  el('line').setAttribute('d',line);
+  el('cross').setAttribute('d','M'+X(route.seam)+' 0V82');
+  el('dist').max=route.length;
+  position();
+}
+function update(on){
+  pressed('before',!on);pressed('after',on);
+  for(const id of ['changes','pitch'])el(id).style.display=on?'':'none';
+  el('headline').textContent=on?'Что изменилось в модели':'Прежнее покрытие';
+  el('note').textContent=on?current:'На плане уже были основные аллеи. Место спортплощадки и участки открытого грунта в модели занимал газон.';
+}
+const current=el('note').textContent;
+el('east').onclick=()=>select(0);el('west').onclick=()=>select(1);
+el('before').onclick=()=>update(false);el('after').onclick=()=>update(true);
+el('green').onchange=()=>{el('vegetation').style.display=el('green').checked?'':'none';el('greenNote').hidden=!el('green').checked};
+el('dist').oninput=position;
+select(0);
+</script>
+</html>

@@ -1,8 +1,10 @@
 # Tavda 1:1 · District and School No. 1
 
-**District 20 candidate** · [Q32, trees, school and parked cars](docs/District20/README.md) · [25-cell walkthrough](docs/District20/Walkthrough.html)
+**Центр Тавды** · [Парк со стороны улицы Ленина](docs/Park/index.html) · [Покрытия и источники](docs/Park/README.md)
 
-Q32 adds 300 m of ground south of 107 Kirova. Compare the seven crossings with the remaining boundary toward Q13. Verify the September school study, vegetation and six new vehicle shells in Unity before accepting this revision.
+**District 20** · [Q32, trees, school and parked cars](docs/District20/README.md) · [25-cell walkthrough](docs/District20/Walkthrough.html)
+
+Q32 adds 300 m of ground south of 107 Kirova. The [automated desktop review](docs/District20/README.md) covered all seven crossings, the school study, vegetation and six new vehicle shells. Q13 is still outside the loaded floor.
 
 **District 19 release** · [Windows preview](docs/District19/captures/Screen.png) · [Open the model](#open-the-model) · [26 property inspections](docs/District19/README.md) · [Desktop checks](docs/District19/Desktop.md) · [Review sheet](docs/District19/Walkthrough.html)
 
