@@ -47,7 +47,7 @@ def _clear_ray(origin, axis, bearing, reach, limbs):
     return rays[np.argmax(score)]
 
 
-def _cut(axis, across, center, width, depth, tilt, phase, bark, layout, n, bias=.17):
+def _cut(axis, across, center, width, depth, tilt, phase, bark, layout, n, bias=.17, *, stub_id=None):
     """Five rings and two fans. Roll the bark lip over an inset, eccentric scar."""
     t = np.arange(n) * (2 * np.pi / n)
     x, y = np.cos(t), np.sin(t)
@@ -63,7 +63,7 @@ def _cut(axis, across, center, width, depth, tilt, phase, bark, layout, n, bias=
     v['pos'][:-2] = rings.reshape(-1, 3)
     v['pos'][-2] = center + depth[0]*axis
     v['pos'][-1] = center + (depth[4] - .05*width[2])*axis + bias*width[2]*across
-    v['color'][:, :3] = cut_rgb(bark, t, ridge, phase)
+    v['color'][:, :3] = cut_rgb(bark, t, ridge, phase, stub_id=stub_id)
     v['color'][:, 3] = 255
     i = np.arange(4*n)
     j = i - i % n + (i + 1) % n
@@ -116,7 +116,8 @@ def pollard(label, line, radii, limbs, tint, layout):
         v, f = _cut(out, np.cross(axis, ray), p + length*out,
                     w*np.array([1.19, 1.38, 1, .83, .49]),
                     np.array([.28*radius-length, .83*radius-length, -.19*w, .02*w, -.05*w]),
-                    tilt*.63, phase + np.radians(azimuth), bark, layout, 6)
+                    tilt*.63, phase + np.radians(azimuth), bark, layout, 6,
+                    stub_id=(label, azimuth))
         faces.append(f + sum(map(len, parts)))
         parts.append(v)
     return np.concatenate(parts), np.concatenate(faces)

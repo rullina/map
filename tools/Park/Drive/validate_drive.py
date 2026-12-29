@@ -13,6 +13,9 @@ HEADER = "route,step,x,y,z,speed_mps,front_N,drop_m,slip_mps,support,stuck".spli
 ROUTES = (0, 1, 2, 3, 2)
 STRIDE = 5
 HOLD = 300 // STRIDE
+# For the unsteered bypass, use the 55 mm margin in docs/Park/Traction.md
+# around x=1.85 as a sampled path tolerance. The CSV has no yaw or tyre positions.
+BYPASS_MIN_X, BYPASS_MAX_X = 1.795, 1.905
 MAX_SINGLE = 3.4028234663852886e38
 DECIMAL = re.compile(r"-?[0-9]+(?:\.[0-9]+)?")
 BOOL = {"True": True, "False": False}
@@ -117,6 +120,9 @@ def validate(stream):
                 raise ValueError(f"{where} - position jump over 0.5 m in 0.05 s")
             if route != 2 and (s.support or s.stuck):
                 raise ValueError(f"{where} - false support or stuck on control")
+            if route == 3 and not BYPASS_MIN_X <= s.x <= BYPASS_MAX_X:
+                raise ValueError(f"{where} - bypass x={s.x} m outside "
+                                 f"[{BYPASS_MIN_X}, {BYPASS_MAX_X}] m")
             rows.append(s)
 
         total += len(rows)

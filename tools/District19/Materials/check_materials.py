@@ -389,9 +389,9 @@ def audit(root):
     # Re-baked terminal stair posts, unchanged iron and collision bindings.
     required["Q16-128848227.bytes"] = "50c067cbdf1f158d5a6905a192c083512aea3be34ede255c676b2d5886adc4ec"
     if park.is_file():
-        required["Park-trees.bytes"] = "4ea199aaee7bcdfab1b85ba09cc4bc46ee80481b72d66bebddb790a7ab465068"
+        required["Park-trees.bytes"] = "3497199b354f1214d917a5cb5dbe6473e944a4f33fed9efb252f5093678d0138"
     if entrance.is_file():
-        required["Park-entrance.bytes"] = "87deff46a39dde6caca6ec0ce83c396c05390ffcf9f3b75b9d740b515cc863b4"
+        required["Park-entrance.bytes"] = "51d63e7313fb11a6a2fd4c0ebe30657290241597bfe2a686d7e04a5b3c8d8491"
     additions = read(Path(__file__).with_name("bindings_district20.json"))
     if "School-canopy.bytes" in current or any(
             name.endswith("-visual.bytes") and name.startswith("V01-") for name in current):

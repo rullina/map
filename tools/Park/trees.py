@@ -20,7 +20,10 @@ from root_collars import collars, tail
 from leaf_roll import roll_leaf_fans
 from leaf_tint import tint_leaf_sprays
 from root_uv import ease_root_v
+from e2_seam import align_e2_seam
 from west_shoots import west_shoots
+from e3_fork import e3_fork
+import b3_tips
 import entrance_bark as bark_map
 
 sys.path.insert(0, str(ROOT / "tools/District20/TREE"))
@@ -93,6 +96,17 @@ LEADER_CLEARANCE = {
 }
 SHOOT_CLEARANCE = {("E2", 1, 0): 12, ("B3", 0, 2): -24, ("B3", 2, 1): -52}
 
+# E4 terminal twig bases (limb, shoot), mm. For each exposed cap, take
+# the first parent triangle along the three corner rays from its centre.
+# Leave 0.1 mm radially and round down to tenths. Model clearances only.
+E4_TWIG_BASE_MM = {
+    (0, 4): 4.5, (0, 5): 5.7, (1, 4): 5.1, (3, 4): 6.7, (4, 4): 4.8,
+    (4, 5): 7.4, (5, 4): 5.6, (5, 5): 6.6, (6, 4): 5.5, (6, 5): 7.7,
+    (7, 4): 4.5, (7, 5): 4.2, (8, 4): 6.8, (8, 5): 7.6, (9, 4): 8.0,
+    (11, 4): 5.6, (12, 5): 8.3, (13, 4): 6.6, (13, 5): 4.4,
+    (16, 4): 5.7, (16, 5): 6.1,
+}
+
 
 def steer(path, angles):
     span = path[1:1+len(angles), ::2]
@@ -120,6 +134,9 @@ def specimen(row, base):
     tint = np.array([239,236,229] if pale else [124,114,100])*rng.uniform(.92,1.04)
     body, stem_faces = trunk(line, radii, tint, rng)
     ease_root_v(body)
+    if label == "B1" and pale:
+        import b1_base
+        b1_base.apply(body)
     axes, leaders_radii = [line], [radii]
     for axis, sizes in leaders(label, line, base, length, r, clipped):
         axes.append(axis)
@@ -132,6 +149,8 @@ def specimen(row, base):
     # Each wall and its attached flares share the same constant offset.
     if label in bark_map.ORIGINS:
         walls = body.reshape(len(axes), 221)
+        if label == "E2":
+            align_e2_seam(walls, axes)
         for i, wall in enumerate(walls):
             wall["uv"][:187] += bark_map.origin(label, bark, i)
     branches, shoots = [], []
@@ -176,14 +195,27 @@ def specimen(row, base):
                 steer(shoot, (turn,)*3)
             shoots.append(shoot)
 
-    limbs = np.asarray(branches)
+    limbs = e3_fork(label, np.asarray(branches))
     tips = west_shoots(label, np.asarray(shoots))
+    if label == "B3":
+        tips = b3_tips.apply(tips)
+    if label == "W4":
+        from w4_clearance import apply as w4_clearance
+        tips = w4_clearance(tips, limbs)
     wood, wood_ix = [], []
     for paths, scale, sides, rgb in (
             (limbs, [.22,.17,.116,.082,.048,.020], 6, [109,89,64]),
             (tips, [.034,.025,.016,.007], 3, [91,77,52])):
         widths = r*np.array(scale)*rng.uniform(.86,1.16,(len(paths),1))
         colors = rng.uniform(.84,1.12,(len(paths),1))*np.array(rgb)
+        if label == "E4" and paths is tips:
+            # Keep every centre, the entire distal segment and the spray roots.
+            for (k, j), mm in E4_TWIG_BASE_MM.items():
+                profile = widths[6*k+j]
+                base_radius = mm*.001
+                require(profile[2] < base_radius < profile[0], f"E4 twig taper {k}/{j}")
+                profile[0] = base_radius
+                profile[1] = (base_radius+profile[2])*.5
         v, faces = tubes(paths, widths, sides, colors)
         wood_ix.append(faces+sum(map(len,wood)))
         wood.append(v)
@@ -207,6 +239,12 @@ def specimen(row, base):
     if clipped:
         roll_leaf_fans(green, limbs, habit[1])
     tint_leaf_sprays(green, base + lean + UP * (.5 * (fork + h)), radius, .5 * (h - fork))
+    if label == "B2":
+        import b2_fans
+        b2_fans.apply(green)
+    if label == "W2":
+        import w2_depth
+        w2_depth.apply(green, base)
     return np.concatenate((body,wood,green)), (stem_faces, np.concatenate(wood_ix)+len(body),
                                                leaves+len(body)+len(wood))
 

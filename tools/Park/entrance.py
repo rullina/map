@@ -57,6 +57,7 @@ class Mesh:
     """Collect oriented prisms, swept ornament and grade-clipped sheets."""
     def __init__(self):
         self.bars, self.parts = [], []
+        self.lower_rims = {}  # Optional tint at endpoint a, keyed by bar index.
         self.groups = [[] for _ in MATERIALS]
         self.n = 0
 
@@ -84,17 +85,23 @@ class Mesh:
         offset = (right[:, None, :]*w[:, None, None]*np.array([1,-1,-1,1])[:, None] +
                   outer[:, None, :]*d[:, None, None]*np.array([1,1,-1,-1])[:, None])*.5
         pts = np.concatenate([a[:, None]+offset, b[:, None]+offset*taper[:, None,None]], axis=1)
-        quads = pts[:, [[0,1,2,3],[7,6,5,4],[1,0,4,5],[2,1,5,6],[3,2,6,7],[0,3,7,4]]]
+        corners = np.array([[0,1,2,3],[7,6,5,4],[1,0,4,5],[2,1,5,6],[3,2,6,7],[0,3,7,4]])
+        quads = pts[:, corners]
+        lower = corners.ravel() < 4  # All face copies of the four corners at a.
         normal = unit(np.cross(quads[:,:,1]-quads[:,:,0], quads[:,:,2]-quads[:,:,0]))
         require(np.all((normal*(quads.mean(2)-(a+b)[:,None]/2)).sum(2)>0), "prism orientation")
         u = unit(quads[:,:,1]-quads[:,:,0])
         axes = np.stack([u, np.cross(normal,u)], axis=2)
         uv = np.einsum("nfij,nfkj->nfik", quads-quads[:,:,:1], axes)
         for k in np.unique(mat):
-            ids = mat == k
-            faces = np.arange(6*ids.sum())[:, None, None]*4+np.array([[0,1,2],[0,2,3]])
+            ids = np.flatnonzero(mat == k)
+            rgb = np.repeat(tint[ids, None], corners.size, axis=1)
+            for row, index in enumerate(ids):
+                if index in self.lower_rims:
+                    rgb[row, lower] = self.lower_rims[index]
+            faces = np.arange(6*len(ids))[:, None, None]*4+np.array([[0,1,2],[0,2,3]])
             scale = 1.6 if k == STONE else .89
-            self.add(k, quads[ids], np.repeat(tint[ids], 24, 0), uv[ids].reshape(-1,2)/scale,
+            self.add(k, quads[ids], rgb.reshape(-1,3), uv[ids].reshape(-1,2)/scale,
                      faces, np.repeat(normal[ids].reshape(-1,3), 4, 0))
 
     def loop(self, center, side, rx, ry, radius, color, count=20):
@@ -157,14 +164,15 @@ def lantern(mesh, p):
         mesh.bar(p+UP*(h-.036),p+UP*(h+.036),r)
     top = p+UP*3.56
     mesh.bar(top-UP*.012,top+UP*.016,.20,taper=1.19)
-    mesh.bar(top,top+UP*.41,.185,TRIM,(229,207,159),taper=1.65)
+    mesh.bar(top,top+UP*.41,.185,TRIM,(205,210,212),taper=1.65)
     for s in (-1,1):
         for t in (-1,1):
             d = ARM*s+BACK*t
-            mesh.bar(top+d*.10,top+d*.155+UP*.41,.026)
-    mesh.bar(top+UP*.41,top+UP*.447,.418)
-    mesh.bar(top+UP*.447,top+UP*.595,.37,taper=.13)
-    mesh.bar(top+UP*.59,top+UP*.68,.053,taper=.28)
+            mesh.bar(top+d*.10,top+d*.155+UP*.41,.026,color=(68,70,73))
+    # Estimated enamel tones. Keep the 418 mm eave and 5 mm cap overlap.
+    mesh.bar(top+UP*.41,top+UP*.447,.394,IRON,(55,57,60),taper=.418/.394)
+    mesh.bar(top+UP*.447,top+UP*.595,.37,IRON,(66,69,72),taper=.13)
+    mesh.bar(top+UP*.59,top+UP*.68,.053,IRON,(76,77,79),taper=.4)
 
 
 def grille(mesh, a, b):
@@ -186,11 +194,15 @@ def grille(mesh, a, b):
         mesh.loop(mid,side,.232,.232,.018,CREAM,24)
         # Tie each rosette to its surrounding ring, including both returns.
         mesh.bar(mid+.243*side,mid+.317*side,.012,face=face)
+        # Balance four slight enamel shifts per flower, keyed to XZ in millimetres.
+        seed = np.rint(mid[::2]*1000).astype(np.int32).view(np.uint32)
+        offsets = iter(np.random.default_rng(seed).permutation((-3,-1,1,3)))
         for axis in (side,UP):
             for sign in (-1,1):
                 at = mid+sign*axis*.119
                 rx,ry = (.096,.055) if axis is side else (.055,.096)
-                mesh.loop(at,side,rx,ry,.014,CREAM,12)
+                color = np.add(CREAM, next(offsets))
+                mesh.loop(at,side,rx,ry,.014,color,12)
         # Curves at knee height connect the folded pickets.
         mesh.loop(p+UP*.40,side,length/(2*n),.13,.014,(54,55,53),16)
     for i in range(1,n):
@@ -229,9 +241,15 @@ def entrance(mesh):
         mesh.bar(a,b,.031)
         if i:
             mesh.bar(lower[i-1],a,.057)
-            mesh.bar(upper[i-1],b,.05)
+            # Keep the exposed upper edge just above the black web.
+            width = .05
+            mesh.bar(upper[i-1],b,width,color=tuple(c+3 for c in BLACK))
             left, right = (lower[i-1],b) if i%2 else (upper[i-1],a)
-            mesh.bar(left,right,.029)
+            # One tint per bar. Average a half-strength contact shadow over
+            # the diagonal using the upper half-section projected along it.
+            rise = np.linalg.norm(np.cross(right-left, unit(b-upper[i-1])))
+            shade = round(.5*np.mean(BLACK)*(width/2)/rise)
+            mesh.bar(left,right,.029,color=tuple(c-shade for c in BLACK))
 
 
 def verge(mesh):
@@ -246,8 +264,11 @@ def verge(mesh):
             return base(CURB+p*s+inward*d)
         rail = [curb(s,.72) for s in stations[::2]]
         for point in rail:
+            # Estimated zinc tones. Let the warmer foot fade to the stock grey.
+            mesh.lower_rims[len(mesh.bars)] = (146,146,139)
             mesh.bar(point-.09*UP,point+.855*UP,.052,LIGHT,GREY)
-            mesh.bar(point+.85*UP,point+.89*UP,.067,LIGHT,GREY,taper=.7)
+            mesh.lower_rims[len(mesh.bars)] = (149,152,148)
+            mesh.bar(point+.85*UP,point+.89*UP,.067,LIGHT,(164,167,163),taper=.7)
         for a,b in zip(rail,rail[1:]):
             for h in (.18,.81):
                 mesh.bar(a+h*UP,b+h*UP,.037,LIGHT,GREY)
@@ -268,9 +289,33 @@ def crossing_sign(mesh):
     mesh.bar(a,a+((at-a)@front-.022)*front,.046,LIGHT,GREY,.023,axis)
     def panel(center, w, h, depth, rgb, mat=TRIM):
         mesh.bar(center-h/2*UP,center+h/2*UP,w,mat,rgb,depth,ARM)
+
+    # Estimated folded clamps. Measure both faces along ARM from the post axis.
+    def plate(center, rear, front, w, h, rgb):
+        panel(center+ARM*((rear+front)/2),w,h,front-rear,rgb,LIGHT)
+
+    strap, rail = (149,154,153), (138,144,143)
     for y in (2.52,3.02,3.47):
-        panel(pole+ARM*.028+UP*y,.48,.047,.096,GREY,LIGHT)
+        p = pole+UP*y
+        # Wrap the 82 mm square post with 4 mm stock, seated 0.5 mm per side.
+        plate(p,-.0445,-.0405,.091,.036,strap)
+        for side in (-1,1):
+            plate(p+BACK*(side*.0425),-.042,.042,.004,.034,strap)
+        if y < 3.47:
+            plate(p,.0405,.069,.48,.047,rail)
+        else:
+            # Recess the centre behind the beacon. Retain the full depth of each
+            # exposed end and fold it back behind the housing for oblique views.
+            plate(p,.0405,.047,.29,.045,rail)
+            edge = .143-.0005
+            for side in (-1,1):
+                along = side*BACK
+                plate(p+along*((.24+edge)/2),-.020,.076,.24-edge,.047,GREY)
+                plate(p+along*(edge-.047/2),-.020,.043,.047,.047,GREY)
+
     sign = pole+UP*2.78
+    # A 2 mm pressed relief stops 12 mm short of the unchanged rim.
+    plate(sign,.0685,.0715,.906,.906,(166,169,165))
     panel(sign+ARM*.096,.93,.93,.051,GREY,LIGHT)
     panel(sign+ARM*.129,.918,.918,.02,(224,236,48))
     panel(sign+ARM*.149,.716,.716,.024,(36,82,168))
@@ -290,15 +335,21 @@ def crossing_sign(mesh):
     pen(.014,.064,.109,-.049,.032)
     pen(.012,.072,-.084,.036,.033)
     pen(-.076,.042,-.115,-.038,.03)
-    panel(pole+ARM*.106+UP*3.48,.286,.29,.119,(42,45,41))
-    panel(pole+ARM*.173+UP*3.48,.202,.20,.026,(57,54,39))
-    # Tilted solar panel, rim and horizontal cell divisions.
-    mesh.bar(at-axis*.22,at+axis*.22,.63,LIGHT,GREY,.046,front)
-    q = at+.031*front
-    mesh.bar(q-axis*.20,q+axis*.20,.594,TRIM,(39,54,72),.018,front)
+    # Match the pictogram black and keep the unlit lens a dark amber.
+    panel(pole+ARM*.106+UP*3.48,.286,.29,.119,(34,38,41))
+    panel(pole+ARM*.173+UP*3.48,.202,.20,.026,(82,62,32))
+    # Tilted solar panel. Keep the bracket seat and inset the cells 1 mm into the rim.
+    rim_depth, cell_depth, strip_depth = .046, .005, .002
+    mesh.bar(at-axis*.22,at+axis*.22,.63,LIGHT,GREY,rim_depth,front)
+    cells = at+front*((rim_depth+cell_depth)/2-.001)
+    half_height, strip_width = .20, .003
+    mesh.bar(cells-axis*half_height,cells+axis*half_height,.594,TRIM,(30,46,65),cell_depth,front)
+    # Seat five dividers 0.5 mm into the face and leave six equal clear rows.
+    strips = cells+front*((cell_depth+strip_depth)/2-.0005)
+    pitch = (2*half_height+strip_width)/6
     for j in range(-2,3):
-        v = q+axis*(j*.071)+front*.011
-        mesh.bar(v-.295*BACK,v+.295*BACK,.006,LIGHT,GREY,.005,front)
+        v = strips+axis*(j*pitch)
+        mesh.bar(v-.295*BACK,v+.295*BACK,strip_width,LIGHT,(107,124,140),strip_depth,front)
 
 
 def apron(mesh):
@@ -319,8 +370,13 @@ def apron(mesh):
     require(abs(sum(p.area for p in polygons)-plot.area)<1e-5, "apron coverage")
     points = np.array([base(pt)+.004*UP for shape in polygons
                        for pt in geo.orient_polygons(shape,exterior_cw=True).exterior.coords[:-1]])
-    colors = np.array([[193,189,187] if plot.boundary.distance(Point(x,z)) < .005
-                       else [229,226,225] for x,_,z in points])
+    # Keep fine detail in the stone map. Vary the rim by at most four sRGB
+    # steps per channel, using the same XZ field on both sides of each cut.
+    edge = geo.distance(plot.boundary, geo.points(points[:, ::2])) < .005
+    x, z = (points[edge, ::2] - MID).T
+    shade = np.rint(2.5*np.sin(.5*x + .3*z) + 1.5*np.sin(.25*x - .6*z))
+    colors = np.tile([229,226,225], (len(points), 1))
+    colors[edge] = shade[:, None] + [193,189,187]
     mesh.sheet(STONE,points,colors,np.arange(len(points)).reshape(-1,3))
 
 
@@ -338,12 +394,17 @@ def bench(mesh, t, color):
             mesh.bar(base(b[[0,2]])-.075*UP,b+.415*UP,.052)
         start = a-.274*BACK+.40*UP
         mesh.bar(start,start+.576*upright,.046)
-    for i in range(4):
+    # Stagger the illustrative wood tones while keeping each seat's mean RGB.
+    shifts = (-3, 1, 3, -1) if t < 0 else (1, -3, -1, 3)
+    for i, shift in enumerate(shifts):
         q = mid+BACK*(i-1.5)*.125+UP*.459
-        mesh.bar(q-.926*ARM,q+.926*ARM,.115,TRIM,color,.04,UP)
-    for i in range(3):
+        tint = tuple(int(c) + shift for c in color)
+        mesh.bar(q-.926*ARM,q+.926*ARM,.115,TRIM,tint,.04,UP)
+    # Illustrative finish, bottom to top. The exposed plank is slightly lighter.
+    for i, lift in enumerate((1, -2, 6)):
         q = mid-.274*BACK+.40*UP+(.186+.128*i)*upright+.040*front
-        mesh.bar(q-.926*ARM,q+.926*ARM,.115,TRIM,color,.036,front)
+        tint = tuple(c+lift for c in color)
+        mesh.bar(q-.926*ARM,q+.926*ARM,.115,TRIM,tint,.036,front)
 
 
 def check_clearance(mesh):

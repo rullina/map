@@ -3,7 +3,8 @@
 import numpy as np
 
 # Byte sRGB multipliers, in vertex order. Keep the existing tip and dry fraction.
-ROOT_TINT = np.array([.80, .80, 1.])[:, None]
+# At .88 the base retains about 76% of tip luminance after FieldSurface decodes sRGB.
+ROOT_TINT = np.array([.88, .88, 1.])[:, None]
 
 
 def soften(half_width, height):
