@@ -383,6 +383,8 @@ def audit(root):
     optional = read(Path(__file__).with_name("bindings_district19.json"))
     # District 19 inspections are optional. Compare measured additions only when selected.
     required = baseline | {k: v for k, v in optional.items() if k in current}
+    # Re-baked terminal stair posts, unchanged iron and collision bindings.
+    required["Q16-128848227.bytes"] = "50c067cbdf1f158d5a6905a192c083512aea3be34ede255c676b2d5886adc4ec"
     if park.is_file():
         required["Park-trees.bytes"] = "ad7648646633affa5a1a8367c88ff5d3fd435583a6749ad2f9dda435745c38d3"
     if entrance.is_file():

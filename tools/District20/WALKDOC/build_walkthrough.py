@@ -25,7 +25,7 @@ PARCELS = "Assets/StreamingAssets/Details/parcels.json"
 PROJECT = "tools/District19/Walkthrough/parcels.py"
 SHEET = "docs/District20/Walkthrough.html"
 PINS = {
-    TEMPLATE: "f00048ed09e3277d27cc272b77a146ffd7d239a5c0283947635956a863e3a93c",
+    TEMPLATE: "b1c52bf2714d9524032cd149875531888cbc25bd5550fa6c268beb946096480b",
     PROJECT: "f3363767b920864c8fd35c39ea886e29fa8290e02435481db164e46ac002808d",
 }
 TILE_M = 300
@@ -159,7 +159,7 @@ def validate_links(root, html):
 def render(root, raw):
     raw = {path: data.replace(b"\r\n", b"\n") for path, data in raw.items()}
     for path, expected in PINS.items():
-        require(sha256(raw[path]) == expected, f"Unexpected source at {path}. Expected the {BASE[:7]} revision")
+        require(sha256(raw[path]) == expected, f"Unexpected source at {path}. Verify the template and inspection snapshot against the pinned inputs")
     html = raw[TEMPLATE].decode("utf-8")
     previous = json.loads(payload_slot(html, "evidence")[1])
     district = json.loads(raw[DISTRICT])

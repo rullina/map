@@ -490,7 +490,7 @@ namespace Tavda3D
                 Frame(c,Path.Combine(entranceDir.FullName,name+".png"));
             }
             EntranceShot("Gate",new Vector3(-633.84f,22.66f,-734.60f),new Vector3(-626.62f,21.14f,-757.64f),31);
-            EntranceShot("Crossing",new Vector3(-620.54f,22.69f,-735.82f),new Vector3(-634.85f,21.99f,-744.1f),49);
+            EntranceShot("Crossing",new Vector3(-620.54f,22.69f,-735.82f),new Vector3(-634.85f,21.99f,-744.1f),53);
             EntranceShot("Iron",new Vector3(-628.16f,21.75f,-753.34f),new Vector3(-630.48f,21.66f,-759.02f),57);
             Debug.Log("[Desktop] Park entrance visibility and three detail views passed");
             View("Survey · улица Ленина · западнее ворот");

@@ -9,6 +9,26 @@ from geometry import bake
 from pushkina import parts
 import proletarskaya
 
+def seat_q16_posts(mesh, folder):
+    """Extend the two terminal stair posts to the landing rail datum after baking."""
+    import hashlib
+    import numpy as np
+    from geometry import LAYOUT
+
+    expected = '527cbac0b190d48d03a35aa1b66a9eedd209343584e88356ee3c6e00cee6bbde'
+    target = folder/'Q16-128848227.bytes'
+    raw = bytearray(target.read_bytes())
+    if mesh['file'] != target.name or mesh['sha256'] != expected or hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError('Recheck Q16 terminal post vertex ranges')
+    vertices = np.frombuffer(raw, LAYOUT, mesh['vertices'], 16)
+    # Five corners, each split between the end cap and two side faces.
+    for start in (199687, 204265):
+        foot = vertices[start:start+15]
+        foot['pos'][:, 1] = 1.94  # same as the 28 landing bars, 13 mm into the slab
+        foot['uv'][foot['norm'][:, 1] == 0, 1] = 1.94 / .8  # vertical iron mapping, metres per repeat
+    mesh['sha256'] = hashlib.sha256(raw).hexdigest()
+    save(target, bytes(raw))
+
 def add_q20_braces(obj):
     """Reuse only the four low diagonal braces. Face ranges require these exact TVD1 builds."""
     import hashlib
@@ -92,6 +112,8 @@ def build(folder):
                     raise ValueError('Q22 garden mask changed')
                 mats['Clay'].update(mats['Turf'],name='G01 provisional turf',indices=18)
             obj[k] = mesh
+            if key=='Q16-128848227' and k=='glb':
+                seat_q16_posts(mesh, STREAM/'Details')
             if key=='Q20-129176850' and k=='collision':
                 add_q20_braces(obj)
             print(key,k,mesh['triangles'],mesh['low'],mesh['high'])
