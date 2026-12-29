@@ -69,6 +69,52 @@ namespace Tavda3D
             Debug.Log("[Walk] PASS joined terrain, school contacts, unsafe starts, cleanup and camera restoration");
         }
 
+        internal static void ReviewShop(TavdaFreeCameraController camera, MeshCollider solid)
+        {
+            const float yaw = -16.9982f;
+            var axis = Quaternion.Euler(0, yaw, 0);
+            var turn = new Vector3(-618.77403f, 23.94f, -676.05756f);
+            var view = camera.transform;
+            var start = view.position;
+            var walk = new TavdaWalk();
+            try
+            {
+                Require(walk.Start(camera) && walk.shop == solid, "48 street start");
+                var body = walk.body;
+                var sensor = body.gameObject.AddComponent<TavdaWalkProbe>();
+                sensor.target = solid;
+                var curb = body.transform.position;
+                void Approach(Vector3 goal, Vector3 direction)
+                {
+                    for (int i = 0; i < 720; i++)
+                    {
+                        if (Vector3.Dot(goal - body.transform.position, axis * direction) < .015f) return;
+                        walk.Advance(view, yaw, direction, Speed, 1f / 60);
+                    }
+                    throw new InvalidOperationException("[Walk] Blocked at 48 " + body.transform.position);
+                }
+
+                Approach(turn, Vector3.forward);
+                var landing = body.transform.position;
+                Require(sensor.touched && body.isGrounded && Vector3.Distance(landing, turn) < .12f &&
+                    walk.OnShopStairs(landing) && !walk.OnShopStairs(curb), "48 landing support");
+                sensor.touched = false;
+                for (int i = 0; i < 80; i++) walk.Advance(view, yaw, Vector3.right, Speed, 1f / 60);
+                float offset = Vector3.Dot(body.transform.position - landing, axis * Vector3.right);
+                Require(sensor.touched && (body.collisionFlags & CollisionFlags.Sides) != 0 &&
+                    offset > 1.1f && offset < 1.65f, "48 closed door");
+                Approach(landing, Vector3.left);
+                Approach(curb, Vector3.back);
+                Require(body.isGrounded && Vector3.Distance(body.transform.position, curb) < .12f, "48 descent");
+                Debug.Log("[Walk] 48 street, eight steps, landing, closed door and descent passed");
+            }
+            finally
+            {
+                walk.Stop();
+                view.position = start;
+            }
+        }
+
         void FinishLeg(List<CharacterController> retired)
         {
             var old = body;

@@ -9,6 +9,7 @@ namespace Tavda3D
         const float Speed = 1.65f;
         CharacterController body;
         MeshCollider ground;
+        MeshCollider shop;
         float vertical, warningUntil;
         bool waitForRelease, paused;
 
@@ -28,6 +29,7 @@ namespace Tavda3D
             Object.Destroy(body.gameObject);
             body = null;
             ground = null;
+            shop = null;
             vertical = 0;
             paused = false;
             waitForRelease = true;
@@ -178,6 +180,9 @@ namespace Tavda3D
                 return false;
             }
             ground = floor;
+            var studies = camera.Source.Studies;
+            shop = studies != null && studies.AtLenina48
+                ? studies.SelectedLot.GetComponentInChildren<MeshCollider>() : null;
             scene = Scene(camera.Source);
             camera.transform.position = settled + Vector3.up * TavdaFreeCameraController.EyeHeight;
             warningUntil = 0;
@@ -197,6 +202,21 @@ namespace Tavda3D
             Advance(camera, yaw, input, speed, Time.deltaTime);
         }
 
+        // Only the selected entry at 48, улица Ленина can raise the support
+        // reference. PhysX still resolves every riser and the closed door.
+        bool OnShopStairs(Vector3 foot)
+        {
+            if (!Usable(shop)) return false;
+            const float below = .55f;
+            var ray = new Ray(foot + Vector3.up * Lift, Vector3.down);
+            if (!shop.Raycast(ray, out var step, below + Lift) || step.normal.y < .999f) return false;
+
+            // Q16 layout axes. Restrict hits to the eight treads and landing.
+            var local = Quaternion.Euler(0, 16.9982f, 0) * shop.transform.InverseTransformPoint(step.point);
+            return local.x >= -3.20f && local.x <= 0 && local.z >= 3.52f && local.z <= 9.40f &&
+                local.y >= .79f && local.y <= 1.95f;
+        }
+
         void Advance(Transform camera, float yaw, Vector3 input, float speed, float deltaTime)
         {
             Vector3 velocity = Quaternion.Euler(0, yaw, 0) * input.normalized * speed;
@@ -210,7 +230,8 @@ namespace Tavda3D
                 vertical = Mathf.Max(-12, vertical + Physics.gravity.y * t);
                 body.Move((velocity + Vector3.up * vertical) * t);
                 var p = body.transform.position;
-                if (!Supported(ground, p, out var hit, before) || p.y < hit.point.y - Lift || p.y > hit.point.y + .55f)
+                if (!Supported(ground, p, out var hit, before) || p.y < hit.point.y - Lift ||
+                    (p.y > hit.point.y + .55f && !OnShopStairs(p)))
                 {
                     body.enabled = false;
                     body.transform.position = before;
