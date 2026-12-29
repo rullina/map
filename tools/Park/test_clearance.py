@@ -15,26 +15,34 @@ def packed():
     raw = (trees.DATA / "Park-trees.bytes").read_bytes()
     info = json.loads((trees.DATA / "Park-trees.json").read_bytes())
     assert hashlib.sha256(raw).hexdigest() == info["sha256"]
-    assert struct.unpack_from("<4sIII", raw) == (b"TVD1", 355709, 798162, 3)
+    assert struct.unpack_from("<4sIII", raw) == (b"TVD1", 355709, 798162, 4)
     v = np.frombuffer(raw, trees.LAYOUT, 355709, 16)
     ix = np.frombuffer(raw, "<u4", offset=16+v.nbytes).reshape(-1, 3)
     sizes = np.array([m["indices"] for m in info["materials"]]) // 3
     assert len(ix) == sizes.sum() == 266054
+    assert (sizes*3).tolist() == [15672,207114,558144,17232]
     return v, np.split(ix, sizes.cumsum()[:-1])
 
 
 def inventory(v, groups):
-    cursor, starts = 0, [0]*3
+    cursor, starts = 0, [0]*4
     for row, base in trees.records():
         name = row[0]
         src, batches = trees.specimen(row, base)
         assert src.tobytes() == v[cursor:cursor+len(src)].tobytes(), name
         actual = []
         for i, faces in enumerate(batches):
-            part = groups[i][starts[i]:starts[i]+len(faces)]
+            part = np.empty_like(faces)
+            # Independent reconstruction of each axis from the two render batches.
+            mask = np.zeros(len(faces), dtype=bool)
+            if i == 0 and name[0] in "WE":
+                mask.reshape(-1,352)[:, :320] = True
+            for slot, selected in ((i, ~mask), (3, mask)):
+                end = starts[slot] + int(selected.sum())
+                part[selected] = groups[slot][starts[slot]:end]
+                starts[slot] = end
             assert np.array_equal(part, faces+cursor), name
             actual.append(part)
-            starts[i] += len(faces)
         n = len(growth.FORKS.get(name, ()))+1
         m = growth.HABIT[name][0]
         stems = actual[0].reshape(n, 352, 3)

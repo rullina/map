@@ -1,6 +1,6 @@
 # Tavda 1:1 · District and School No. 1
 
-**Центр Тавды** · [Парк со стороны улицы Ленина](docs/Park/index.html) · [Покрытия и источники](docs/Park/README.md)
+**Центр Тавды** · [Парк со стороны улицы Ленина](docs/Park/index.html) · [Покрытия и источники](docs/Park/README.md) · [Испытание машины у парка · F7](docs/Park/Traction.md)
 
 **District 20** · [Q32, trees, school and parked cars](docs/District20/README.md) · [25-cell walkthrough](docs/District20/Walkthrough.html)
 

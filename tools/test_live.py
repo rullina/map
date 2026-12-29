@@ -24,7 +24,7 @@ class Live(unittest.TestCase):
     def test_ten_workers_and_duplicate(self):
         with tempfile.TemporaryDirectory() as parent:
             def git(root,*args):
-                subprocess.run(['git', *args],cwd=root,check=True,capture_output=True)
+                subprocess.run(['git', *args],cwd=root,check=True,stdout=subprocess.PIPE)
             base=Path(parent)
             origin=base/'origin.git'
             git(base,'init','--bare','-b','main',str(origin))
@@ -43,15 +43,20 @@ class Live(unittest.TestCase):
             git(main,'push','origin','main')
             def cli(root,*args):
                 return subprocess.run([sys.executable,'tools/cell.py',*args],cwd=root,capture_output=True,text=True)
-            def worker(i):
-                root=checkout('w'+str(i))
-                q='Q%02d'%(i if i<12 else 2)
+            def worker(root,q):
                 result=cli(root,'claim',q)
-                if result.returncode:return False
-                self.assertEqual(cli(root,'report',q,'model','Current '+q).returncode,0)
-                return True
+                if result.returncode:
+                    return None
+                report=cli(root,'report',q,'model','Current '+q)
+                self.assertEqual(report.returncode,0,report.stderr)
+                return q
+            unique=['Q%02d'%i for i in range(2,12)]
             with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
-                self.assertEqual(sum(pool.map(worker,range(2,13))),10)
+                # A local git clone copies the origin's objects directly. Finish
+                # every checkout before concurrent claims start writing there.
+                roots=list(pool.map(checkout,('w'+str(i) for i in range(2,13))))
+                claims=list(pool.map(worker,roots,unique+['Q02']))
+            self.assertCountEqual(claims,unique+[None])
             git(main,'fetch','origin')
             state=json.loads(cli(main,'snapshot').stdout)
             self.assertEqual(len(state['records']),10)

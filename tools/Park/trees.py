@@ -18,7 +18,10 @@ from park_tufts import grass_tufts
 from fringe import root_fringe
 from root_collars import collars, tail
 from leaf_roll import roll_leaf_fans
+from leaf_tint import tint_leaf_sprays
 from root_uv import ease_root_v
+from west_shoots import west_shoots
+import entrance_bark as bark_map
 
 sys.path.insert(0, str(ROOT / "tools/District20/TREE"))
 from canopy import ATLAS, LAYOUT, UP, TAU, encode, foliage, radial, require, tubes, unit
@@ -125,6 +128,12 @@ def specimen(row, base):
         v, faces = trunk(axis, sizes, tint*.97, rng)
         stem_faces = np.vstack((stem_faces, faces+len(body)))
         body = np.concatenate((body,v))
+    # Keep a continuous U across the meridian for the shader derivatives.
+    # Each wall and its attached flares share the same constant offset.
+    if label in bark_map.ORIGINS:
+        walls = body.reshape(len(axes), 221)
+        for i, wall in enumerate(walls):
+            wall["uv"][:187] += bark_map.origin(label, bark, i)
     branches, shoots = [], []
     start = rng.random()
     habit = HABIT[label]
@@ -168,7 +177,7 @@ def specimen(row, base):
             shoots.append(shoot)
 
     limbs = np.asarray(branches)
-    tips = np.asarray(shoots)
+    tips = west_shoots(label, np.asarray(shoots))
     wood, wood_ix = [], []
     for paths, scale, sides, rgb in (
             (limbs, [.22,.17,.116,.082,.048,.020], 6, [109,89,64]),
@@ -197,6 +206,7 @@ def specimen(row, base):
     green["color"][:,:3] = np.minimum(255,green["color"][:,:3]*tint*light[:,None])
     if clipped:
         roll_leaf_fans(green, limbs, habit[1])
+    tint_leaf_sprays(green, base + lean + UP * (.5 * (fork + h)), radius, .5 * (h - fork))
     return np.concatenate((body,wood,green)), (stem_faces, np.concatenate(wood_ix)+len(body),
                                                leaves+len(body)+len(wood))
 
@@ -249,11 +259,17 @@ def check_faces(vertices, batches):
 
 def bake():
     require(hashlib.sha256((DATA/"Textures/N2-sprays.bytes").read_bytes()).hexdigest()==ATLAS,"leaf atlas")
+    for name in bark_map.TEXTURES:
+        require(hashlib.sha256((DATA/"Textures"/name).read_bytes()).hexdigest()[:24] == name[:24],
+                "frontage bark texture")
     vertices, groups = [], [[],[],[]]
+    offsets = []
     roots = []
     for row, base in records():
         v, parts = specimen(row,base)
         roots.extend(collars(row,base,v,ORIGIN,height))
+        if row[0] in bark_map.ORIGINS:
+            offsets.extend(sum(map(len,vertices))+221*i for i in range(len(bark_map.ORIGINS[row[0]])))
         require(v["pos"][:,1].min() < base[1]-.12, row[0]+" collar")
         for group,faces in zip(groups,parts,strict=True):
             group.append(faces+sum(map(len,vertices)))
@@ -272,11 +288,28 @@ def bake():
     v = np.concatenate(vertices)
     indices = [np.concatenate(g).astype("<u4") for g in groups]
     check_faces(v, indices)
-    raw = struct.pack("<4sIII",b"TVD1",len(v),sum(ix.size for ix in indices),3)
+    # Split only the bark batch. Preserve all existing cap, wood, foliage and
+    # grass faces. Never route by tint, which also varies with illumination.
+    dark = np.zeros(len(v), dtype=bool)
+    for first in offsets:
+        dark[first:first+187] = True
+    first = len(v) - len(blades) - len(turf) - len(lobes)
+    for lobe in roots:
+        dark[first:first+len(lobe.vertices)] = lobe.label in bark_map.ORIGINS
+        first += len(lobe.vertices)
+    bark_faces = indices[0].reshape(-1,3)
+    mask = dark[bark_faces]
+    require(not np.any(mask != mask[:, :1]) and not dark[indices[1]].any() and
+            not dark[indices[2]].any(), "mixed bark routing")
+    require(len(offsets)==13 and dark.sum()==4103 and mask[:,0].sum()==5744, "frontage coverage")
+    indices[0] = bark_faces[~mask[:,0]]
+    indices.append(bark_faces[mask[:,0]])
+    raw = struct.pack("<4sIII",b"TVD1",len(v),sum(ix.size for ix in indices),len(indices))
     raw += v.tobytes()+b"".join(ix.tobytes() for ix in indices)
     materials = [dict(name="Park bark",albedo="N2-bark.bytes",normal="N2-normal.bytes",rough=.90),
                  dict(name="Park shoots",rough=.87),
-                 dict(name="Park sprays",leaf=True,both=True,cutoff=.29,albedo="N2-sprays.bytes",rough=.76)]
+                 dict(name="Park sprays",leaf=True,both=True,cutoff=.29,albedo="N2-sprays.bytes",rough=.76),
+                 dict(name="Park frontage",albedo=bark_map.TEXTURES[0],normal=bark_map.TEXTURES[1],rough=.90)]
     defaults = dict(normal="",albedo="",metallic=0,both=False,leaf=False,cutoff=0)
     info = dict(file=NAME+".bytes",vertices=len(v),triangles=sum(map(len,indices)),
                 low=v["pos"].min(0).tolist(),high=v["pos"].max(0).tolist(),

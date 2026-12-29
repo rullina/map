@@ -1,10 +1,496 @@
-# Pages to check locally · Q01.26
+# Pages to check locally · Q01.27
 
 2026-12-29 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 [Agent task](LOCAL_AGENT.md) · [Source log](Q01/SOURCES.md)
 
 No entry below proves an image exists. Keep each ID until closure.
+
+### WEB-459 · Q16 · P2 · [Тавда · дорожные работы](https://xn--b1ag8a.xn--p1ai/news/33493)
+
+2026-12-29 · Reference only. Source images and location remain unverified.
+
+Verify dated before and after views of the kerb and drainage channel.
+
+### WEB-458 · Q16 · P2 · [Тавда · ремонт улицы](https://xn--b1ag8a.xn--p1ai/news/31114)
+
+2026-12-29 · Reference only. Source images and location remain unverified.
+
+Verify dated before and after views of the kerb and drainage channel.
+
+### WEB-457 · Q16 · P2 · [Тавдинская правда · спортивный праздник](https://xn--80aafiumu9a.xn--p1ai/novosti/sport/tavda-prisoedinilas-ko-vserossiyskomu-sportivnomu-prazdniku-k/)
+
+2026-12-29 · Reference only. Source images and location remain unverified.
+
+Verify a dated view showing the gate and the row of trees along улица Ленина.
+
+### WEB-456 · Q16 · P2 · [Свердловская область · правовые акты](https://www.pravo.gov66.ru/51730/)
+
+2026-12-29 · Reference only. Source images and location remain unverified.
+
+Separate project, contract and opening dates. Establish a dated frame for the exact path.
+
+### WEB-455 · Q16 · P2 · [Рослесхоз · посадки](https://rosleshoz.gov.ru/news/ufo/na-srednem-urale-vysadili-bolee-187-tysyach-derevev/)
+
+2026-12-29 · Reference only. Source images and location remain unverified.
+
+Match the path edge to a tree base in a dated photograph after rain.
+
+### WEB-454 · Q16 · P2 · [Тавдинская неделя · фотосерии](https://ok.ru/tavdagazeta/topic/158193792606298)
+
+2026-12-29 · Reference only. Source images and location remain unverified.
+
+Verify a dated view showing the gate and the row of trees along улица Ленина.
+
+### WEB-453 · Q16 · P2 · [Тавдинская правда · фотосерии](https://ok.ru/newstavda/topics)
+
+2026-12-29 · Reference only. Source images and location remain unverified.
+
+Verify a dated view showing the gate and the row of trees along улица Ленина.
+
+### WEB-452 · Q16 · P2 · [Областная газета · ремонт](https://oblgazeta.ru/industry-and-economy/roads/2026/07/158090/)
+
+2026-12-29 · Reference only. Source images and location remain unverified.
+
+Verify dated before and after views of the kerb and drainage channel.
+
+### WEB-451 · Q16 · P2 · [Автостанция · фотохроника](https://fotobus.msk.ru/vehicle/1279838/)
+
+2026-12-29 · Reference only. Source images and location remain unverified.
+
+Verify the stop address before using its bay or kerb as a reference.
+
+### WEB-450 · Q16 · P2 · [Автостанция · вид с дороги](https://fotobus.msk.ru/photo/3617251)
+
+2026-12-29 · Reference only. Source images and location remain unverified.
+
+Verify the stop address before using its bay or kerb as a reference.
+
+### WEB-449 · Q16 · P2 · [66.ru · дожди](https://66.ru/news/society/282545/)
+
+2026-12-29 · Reference only. Source images and location remain unverified.
+
+Check whether the wet edge and crossing at the park are identifiable in one dated frame.
+
+### WEB-448 · Q16 · P2 · [Тавда Культура Молодёжь Спорт · тропа возле ДЮСШ](https://ok.ru/crkmps/topic/158293558915177)
+
+2026-12-29 · 200, partial. No demonstrated link to the frames in ГПКиО.
+
+Distinguish routes before placing any furniture.
+
+### WEB-447 · Q16 · P2 · [Ленина, 48 · вид с улицы](https://www.mirkvartir.ru/373639956/)
+
+2026-12-29 · 200, ambiguous. The address is present. A street view and its capture date remain unverified.
+
+Check the steps and vehicle access from the street with visible number and kerb.
+
+### WEB-446 · Q16 · P2 · [Ленина, 71 · ограда · ztr-garmonia.profiedu.ru](https://ztr-garmonia.profiedu.ru/sveden/common)
+
+2026-12-29 · 200, render/canvas. No new georeferenced photograph verified.
+
+Locate the west end of the building relative to the park frontage.
+
+### WEB-445 · Q16 · P2 · [улица Ленина · шествия · ztr-garmonia.profiedu.ru](https://ztr-garmonia.profiedu.ru/site/day-events)
+
+2026-12-29 · 200, render/clipping. 200, stability/pending. 200, partial. Consolidated 7 partial records for this address. No new georeferenced photograph verified.
+
+Match the backdrop and date before inferring the road edge from a parade photograph.
+
+### WEB-444 · Q16 · P2 · [Скандинавская тропа · zakupki.kontur.ru](https://zakupki.kontur.ru/category-region/stroitelstvo-i-remont-avtomobilnyx-i-zheleznodorozhnyx-dorog-mostov-tonnelej/tavda)
+
+2026-12-29 · 403, access/blocked. Access denied or limited. No repeat request.
+
+Separate project, contract and opening dates. Establish a dated frame for the exact path.
+
+### WEB-443 · Q16 · P2 · [Прогулки по парку · zabota083.msp.midural.ru](https://zabota083.msp.midural.ru/news/)
+
+2026-12-29 · 200, render/generated. HTTP unconfirmed, transport/network_before_headers. Consolidated 4 partial records for this address. No new georeferenced photograph verified.
+
+Match a path, a rail and a second fixed landmark in one frame.
+
+### WEB-442 · Q16 · P2 · [Прогулки по парку · zabota018.msp.midural.ru](https://zabota018.msp.midural.ru/news/sportivnyy-festival-paralimpiyskie-nadejdy-163250/)
+
+2026-12-29 · 200, render/generated. No new georeferenced photograph verified.
+
+Match a path, a rail and a second fixed landmark in one frame.
+
+### WEB-441 · Q16 · P2 · [Прогулки по парку · zabota018.msp.midural.ru](https://zabota018.msp.midural.ru/news/nedelya-sporta-v-tavdinskom-dome-socialnogo-obslujivaniya-186190/)
+
+2026-12-29 · 200, render/generated. No new georeferenced photograph verified.
+
+Match a path, a rail and a second fixed landmark in one frame.
+
+### WEB-440 · Q16 · P2 · [Прогулки по парку · zabota018.msp.midural.ru](https://zabota018.msp.midural.ru/news/den-fizkulturnika-185234/)
+
+2026-12-29 · 200, render/generated. No new georeferenced photograph verified.
+
+Match a path, a rail and a second fixed landmark in one frame.
+
+### WEB-439 · Q16 · P2 · [Прогулки по парку · zabota018.msp.midural.ru](https://zabota018.msp.midural.ru/news/)
+
+2026-12-29 · 200, render/generated. HTTP unconfirmed, render/generated. Consolidated 8 partial records for this address. No new georeferenced photograph verified.
+
+Match a path, a rail and a second fixed landmark in one frame.
+
+### WEB-438 · Q16 · P2 · [Ленина, 71 · ограда · yandex.com](https://yandex.com/maps/org/tsentr_razvitiya_tvorchestva_detey_i_yunoshestva_garmoniya/1003181447/gallery/)
+
+2026-12-29 · 429, access/limited. Access denied or limited. No repeat request.
+
+Locate the west end of the building relative to the park frontage.
+
+### WEB-437 · Q16 · P2 · [улица Ленина · ремонт · xn--b1ag8a.xn--p1ai](https://xn--b1ag8a.xn--p1ai/news/35008)
+
+2026-12-29 · HTTP unconfirmed, admission/cancelled. No verified view from this attempt.
+
+Verify dated before and after views of the kerb and drainage channel.
+
+### WEB-436 · Q16 · P2 · [Ворота · фотосерии · xn--80aafiumu9a.xn--p1ai](https://xn--80aafiumu9a.xn--p1ai/novosti/sport/novye-rekordy-postavleny/)
+
+2026-12-29 · HTTP unconfirmed, admission/cancelled. No verified view from this attempt.
+
+Verify a dated view showing the gate and the row of trees along улица Ленина.
+
+### WEB-435 · Q16 · P2 · [улица Ленина · ремонт · xn--b1ag8a.xn--p1ai](https://www.xn--b1ag8a.xn--p1ai/region/municipalities/tavda/)
+
+2026-12-29 · HTTP unconfirmed, admission/cancelled. No verified view from this attempt.
+
+Verify dated before and after views of the kerb and drainage channel.
+
+### WEB-434 · Q16 · P2 · [улица Ленина · виды из домов · mirkvartir.ru](https://www.mirkvartir.ru/%D0%A1%D0%B2%D0%B5%D1%80%D0%B4%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%2B%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C/%D0%A2%D0%B0%D0%B2%D0%B4%D0%B0/%D0%9E%D0%B4%D0%BD%D0%BE%D0%BA%D0%BE%D0%BC%D0%BD%D0%B0%D1%82%D0%BD%D1%8B%D0%B5%2B%D1%81%2B%D0%B1%D0%B0%D0%BB%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC/)
+
+2026-12-29 · HTTP unconfirmed, transport/network_before_headers. No verified view from this attempt.
+
+Verify a public exterior view with an identifiable facade opposite and the street edge.
+
+### WEB-433 · Q16 · P2 · [улица Ленина · осадки · justmedia.ru](https://www.justmedia.ru/topic/letniy-pavodok-v-sverdlovskoy-oblasti)
+
+2026-12-29 · HTTP unconfirmed, preview/text_only. No verified view from this attempt.
+
+Check whether the wet edge and crossing at the park are identifiable in one dated frame.
+
+### WEB-432 · Q16 · P2 · [улица Ленина · осадки · e1.ru](https://www.e1.ru/text/incidents/2026/07/10/76528653/)
+
+2026-12-29 · 200, render/frame. No new georeferenced photograph verified.
+
+Check whether the wet edge and crossing at the park are identifiable in one dated frame.
+
+### WEB-431 · Q16 · P2 · [улица Ленина · остановки · avtovokzaly.ru](https://www.avtovokzaly.ru/raspisanie/tavda/avtovokzal)
+
+2026-12-29 · HTTP unconfirmed, render/generated. No verified view from this attempt.
+
+Verify the stop address before using its bay or kerb as a reference.
+
+### WEB-430 · Q16 · P2 · [улица Ленина · ремонт · adm-tavda.ru](https://www.adm-tavda.ru/)
+
+2026-12-29 · HTTP unconfirmed, observation/failed. No verified view from this attempt.
+
+Verify dated before and after views of the kerb and drainage channel.
+
+### WEB-429 · Q16 · P2 · [улица Ленина · шествия · tskoshi.ucoz.ru](https://tskoshi.ucoz.ru/news/konkursy_meroprijatija/3-0-4)
+
+2026-12-29 · 200, render/clipping. No new georeferenced photograph verified.
+
+Match the backdrop and date before inferring the road edge from a parade photograph.
+
+### WEB-428 · Q16 · P2 · [улица Ленина · шествия · tskoshi.ucoz.ru](https://tskoshi.ucoz.ru/news/konkursy_meroprijatija/1-0-4)
+
+2026-12-29 · 200, render/clipping. No new georeferenced photograph verified.
+
+Match the backdrop and date before inferring the road edge from a parade photograph.
+
+### WEB-427 · Q16 · P2 · [улица Ленина · остановки · transphoto.ru](https://transphoto.ru/)
+
+2026-12-29 · HTTP unconfirmed, discovery/robots.txt. Search index only. No direct request.
+
+Verify the stop address before using its bay or kerb as a reference.
+
+### WEB-426 · Q16 · P2 · [улица Ленина · остановки · transphoto.org](https://transphoto.org/)
+
+2026-12-29 · HTTP unconfirmed, discovery/robots.txt. Search index only. No direct request.
+
+Verify the stop address before using its bay or kerb as a reference.
+
+### WEB-425 · Q16 · P2 · [Спортивная площадка · tavdasportshkola.uralschool.ru](https://tavdasportshkola.uralschool.ru/)
+
+2026-12-29 · 200, render/clipping. No new georeferenced photograph verified.
+
+Locate the east-side track against the playing field and confirm the capture date.
+
+### WEB-424 · Q16 · P2 · [Ленина, 46 и 48 · фасады · tavda.spravmer.ru](https://tavda.spravmer.ru/zolotoj-lombard-tavda/)
+
+2026-12-29 · 200, stability/pending. No new georeferenced photograph verified.
+
+Check the steps and vehicle access from the street with visible number and kerb.
+
+### WEB-423 · Q16 · P2 · [Ленина, 46 и 48 · фасады · tavda.spravmer.ru](https://tavda.spravmer.ru/svyaznoj-tavda/)
+
+2026-12-29 · 200, render/canvas. No new georeferenced photograph verified.
+
+Check the steps and vehicle access from the street with visible number and kerb.
+
+### WEB-422 · Q16 · P2 · [улица Ленина · шествия · tavda-tpu.ru](https://tavda-tpu.ru/taxonomy/term/1)
+
+2026-12-29 · 200, render/clipping. No new georeferenced photograph verified.
+
+Match the backdrop and date before inferring the road edge from a parade photograph.
+
+### WEB-421 · Q16 · P2 · [улица Ленина · шествия · tavda-9.uralschool.ru](https://tavda-9.uralschool.ru/news)
+
+2026-12-29 · 200, render/clipping. No new georeferenced photograph verified.
+
+Match the backdrop and date before inferring the road edge from a parade photograph.
+
+### WEB-420 · Q16 · P2 · [Спортивная площадка · tavda-14.uralschool.ru](https://tavda-14.uralschool.ru/)
+
+2026-12-29 · 200, render/clipping. No new georeferenced photograph verified.
+
+Locate the east-side track against the playing field and confirm the capture date.
+
+### WEB-419 · Q16 · P2 · [улица Ленина · виды из домов · sverdlovskaya-oblast.restate.ru](https://sverdlovskaya-oblast.restate.ru/tavdinskiy-gorodskoy-okrug/kupit-kvartiru-ot-sobstvennika/)
+
+2026-12-29 · HTTP unconfirmed, transport/network_before_headers. No verified view from this attempt.
+
+Verify a public exterior view with an identifiable facade opposite and the street edge.
+
+### WEB-418 · Q16 · P2 · [Прогулки по парку · soooveteran.ru](https://soooveteran.ru/news/vesti-iz-regionov)
+
+2026-12-29 · 200, render/generated. No new georeferenced photograph verified.
+
+Match a path, a rail and a second fixed landmark in one frame.
+
+### WEB-417 · Q16 · P2 · [Прогулки по парку · soooveteran.ru](https://soooveteran.ru/albums)
+
+2026-12-29 · 200, render/generated. No new georeferenced photograph verified.
+
+Match a path, a rail and a second fixed landmark in one frame.
+
+### WEB-416 · Q16 · P2 · [улица Ленина · остановки · routes.votpusk.ru](https://routes.votpusk.ru/rossiya/svo-tavda/svo-turinskaya-sloboda/bus)
+
+2026-12-29 · HTTP unconfirmed, admission/wait_timeout. No verified view from this attempt.
+
+Verify the stop address before using its bay or kerb as a reference.
+
+### WEB-415 · Q16 · P2 · [улица Ленина · остановки · railwayz.info](https://railwayz.info/photolines/station/12644)
+
+2026-12-29 · HTTP unconfirmed, transport/dns_timeout. No verified view from this attempt.
+
+Verify the stop address before using its bay or kerb as a reference.
+
+### WEB-414 · Q16 · P2 · [Скандинавская тропа · poisktenderov.ru](https://poisktenderov.ru/zakupki_223/Sverdlovskaya_obl/2026/05/27/)
+
+2026-12-29 · 200, render/clipping. No new georeferenced photograph verified.
+
+Separate project, contract and opening dates. Establish a dated frame for the exact path.
+
+### WEB-413 · Q16 · P2 · [Скандинавская тропа · poisktenderov.ru](https://poisktenderov.ru/item/223/32616052802/)
+
+2026-12-29 · 200, render/clipping. No new georeferenced photograph verified.
+
+Separate project, contract and opening dates. Establish a dated frame for the exact path.
+
+### WEB-412 · Q16 · P2 · [Ленина, 46 и 48 · фасады · ozon.by](https://ozon.by/geo/tavda/)
+
+2026-12-29 · 403, access/blocked. Access denied or limited. No repeat request.
+
+Check the steps and vehicle access from the street with visible number and kerb.
+
+### WEB-411 · Q16 · P2 · [улица Ленина · виды из домов · onrealt.ru](https://onrealt.ru/tavda/kypit-kvartiru-v-pjatietazhke)
+
+2026-12-29 · 200, stability/no_body. No new georeferenced photograph verified.
+
+Verify a public exterior view with an identifiable facade opposite and the street edge.
+
+### WEB-410 · Q16 · P2 · [Ворота · фотосерии · ok.ru](https://ok.ru/tavdagazeta/topic/158199596277850)
+
+2026-12-29 · 200, render/clipping. No new georeferenced photograph verified.
+
+Verify a dated view showing the gate and the row of trees along улица Ленина.
+
+### WEB-409 · Q16 · P2 · [Ворота · фотосерии · ok.ru](https://ok.ru/tavdagazeta)
+
+2026-12-29 · 200, transport/late_headers. No new georeferenced photograph verified.
+
+Verify a dated view showing the gate and the row of trees along улица Ленина.
+
+### WEB-408 · Q16 · P2 · [ГПКиО · деревянные рамы · ok.ru](https://ok.ru/newstavda/topic/157232110580574)
+
+2026-12-29 · HTTP unconfirmed, failed render/clipping. No verified view from this attempt.
+
+Check a reverse view of the frames, bench and bin with an identifiable fence.
+
+### WEB-407 · Q16 · P2 · [Ворота · фотосерии · ok.ru](https://ok.ru/newstavda/photos)
+
+2026-12-29 · 200, render/clipping. No new georeferenced photograph verified.
+
+Verify a dated view showing the gate and the row of trees along улица Ленина.
+
+### WEB-406 · Q16 · P2 · [Ворота · фотосерии · ok.ru](https://ok.ru/newstavda)
+
+2026-12-29 · 200, render/clipping. No new georeferenced photograph verified.
+
+Verify a dated view showing the gate and the row of trees along улица Ленина.
+
+### WEB-405 · Q16 · P2 · [ГПКиО · деревянные рамы · ok.ru](https://ok.ru/irontavda)
+
+2026-12-29 · 200, partial render/clipping. No new georeferenced photograph verified.
+
+Check a reverse view of the frames, bench and bin with an identifiable fence.
+
+### WEB-404 · Q16 · P2 · [ГПКиО · деревянные рамы · ok.ru](https://ok.ru/group/70000000879951/actualtopics)
+
+2026-12-29 · 200, partial render/clipping. No new georeferenced photograph verified.
+
+Check a reverse view of the frames, bench and bin with an identifiable fence.
+
+### WEB-403 · Q16 · P2 · [улица Ленина · осадки · oblgazeta.ru](https://oblgazeta.ru/news/2026/07/156818/)
+
+2026-12-29 · 200, render/frame. No new georeferenced photograph verified.
+
+Check whether the wet edge and crossing at the park are identifiable in one dated frame.
+
+### WEB-402 · Q16 · P2 · [улица Ленина · шествия · mou-tavda.uoedu.ru](https://mou-tavda.uoedu.ru/sitemap)
+
+2026-12-29 · HTTP unconfirmed, transport/dns_timeout. No verified view from this attempt.
+
+Match the backdrop and date before inferring the road edge from a parade photograph.
+
+### WEB-401 · Q16 · P2 · [улица Ленина · остановки · mintrans.gov.ru](https://mintrans.gov.ru/opendata/7705851331-stoppointsmzd/view)
+
+2026-12-29 · 200, observation/limit. No new georeferenced photograph verified.
+
+Verify the stop address before using its bay or kerb as a reference.
+
+### WEB-400 · Q16 · P2 · [улица Ленина · остановки · mapcarta.com](https://mapcarta.com/ru/N1176132030)
+
+2026-12-29 · HTTP unconfirmed, local/session_interrupted. No verified view from this attempt.
+
+Verify the stop address before using its bay or kerb as a reference.
+
+### WEB-399 · Q16 · P2 · [Парк · грунт у корней · lk.ecowiki.ru](https://lk.ecowiki.ru/map/iframe_map.php)
+
+2026-12-29 · HTTP unconfirmed, failed. No verified view from this attempt.
+
+Match the path edge to a tree base in a dated photograph after rain.
+
+### WEB-398 · Q16 · P2 · [Ленина, 71 · ограда · integral-zakaz.ru](https://integral-zakaz.ru/galereya/maou-do-ctr-i-go-garmoniya-g-tavda-sverdlovskaya-obl-polosa-p/)
+
+2026-12-29 · 200, render/clipping. No new georeferenced photograph verified.
+
+Locate the west end of the building relative to the park frontage.
+
+### WEB-397 · Q16 · P2 · [улица Ленина · остановки · fotobus.msk.ru](https://fotobus.msk.ru/vehicle/746024/)
+
+2026-12-29 · HTTP unconfirmed, transport/network_before_headers. No verified view from this attempt.
+
+Verify the stop address before using its bay or kerb as a reference.
+
+### WEB-396 · Q16 · P2 · [улица Ленина · остановки · evabilet.store](https://evabilet.store/avtovokzaly/tavda/)
+
+2026-12-29 · 200, render/frame. No new georeferenced photograph verified.
+
+Verify the stop address before using its bay or kerb as a reference.
+
+### WEB-395 · Q16 · P2 · [ГПКиО · летняя сцена · ekatlib.ru](https://ekatlib.ru/news/news/vse-sbyvayutsya-mechty-/)
+
+2026-12-29 · 200, render/generated. No new georeferenced photograph verified.
+
+Identify the stage and trees in the same dated photograph.
+
+### WEB-394 · Q05 · P2 · [улица Ленина · виды из домов · ekaterinburg.n1.ru](https://ekaterinburg.n1.ru/kupit/4-komnatnuyu-kvartiru/nedorogo-sverdlovskaya-oblast-tavda/)
+
+2026-12-29 · HTTP unconfirmed, access/tls. No verified view from this attempt.
+
+Verify a public exterior view with an identifiable facade opposite and the street edge.
+
+### WEB-393 · Q16 · P2 · [Скандинавская тропа · economy.midural.ru](https://economy.midural.ru/activity/8010/)
+
+2026-12-29 · 200, render/clipping. No new georeferenced photograph verified.
+
+Separate project, contract and opening dates. Establish a dated frame for the exact path.
+
+### WEB-392 · Q16 · P2 · [Скандинавская тропа · economy.midural.ru](https://economy.midural.ru/activity/8009/)
+
+2026-12-29 · 200, render/clipping. No new georeferenced photograph verified.
+
+Separate project, contract and opening dates. Establish a dated frame for the exact path.
+
+### WEB-391 · Q16 · P2 · [Скандинавская тропа · economy.midural.ru](https://economy.midural.ru/activity/6427/)
+
+2026-12-29 · HTTP unconfirmed, observation/failed. No verified view from this attempt.
+
+Separate project, contract and opening dates. Establish a dated frame for the exact path.
+
+### WEB-390 · Q16 · P2 · [Скандинавская тропа · economy.midural.ru](https://economy.midural.ru/activity/4577/)
+
+2026-12-29 · 200, render/clipping. No new georeferenced photograph verified.
+
+Separate project, contract and opening dates. Establish a dated frame for the exact path.
+
+### WEB-389 · Q16 · P2 · [Скандинавская тропа · economy.midural.ru](https://economy.midural.ru/activity/3898/)
+
+2026-12-29 · 200, render/generated. No new georeferenced photograph verified.
+
+Separate project, contract and opening dates. Establish a dated frame for the exact path.
+
+### WEB-388 · Q16 · P2 · [Скандинавская тропа · economy.midural.ru](https://economy.midural.ru/activity/2557/)
+
+2026-12-29 · 200, render/generated. No new georeferenced photograph verified.
+
+Separate project, contract and opening dates. Establish a dated frame for the exact path.
+
+### WEB-387 · Q16 · P2 · [Скандинавская тропа · economy.midural.ru](https://economy.midural.ru/activity/2548/)
+
+2026-12-29 · 200, render/clipping. No new georeferenced photograph verified.
+
+Separate project, contract and opening dates. Establish a dated frame for the exact path.
+
+### WEB-386 · Q16 · P2 · [улица Ленина · осадки · eanews.ru](https://eanews.ru/ekaterinburg/20250812073615/v-sverdlovskoy-oblasti-voznik-defitsit-osadkov)
+
+2026-12-29 · 200, render/generated. No new georeferenced photograph verified.
+
+Check whether the wet edge and crossing at the park are identifiable in one dated frame.
+
+### WEB-385 · Q16 · P2 · [улица Ленина · остановки · e-traffic.ru](https://e-traffic.ru/depot/tavda-tcavs)
+
+2026-12-29 · 200, render/generated. No new georeferenced photograph verified.
+
+Verify the stop address before using its bay or kerb as a reference.
+
+### WEB-384 · Q16 · P2 · [Скандинавская тропа · docs.cntd.ru](https://docs.cntd.ru/document/408556832)
+
+2026-12-29 · 200, render/clipping. The list names ул. Ленина, 69. The opening date is not established.
+
+Separate project, contract and opening dates. Establish a dated frame for the exact path.
+
+### WEB-383 · Q16 · P2 · [улица Ленина · остановки · bus.tutu.ru](https://bus.tutu.ru/avtovokzaly/Tavda_Avtostantsiya/)
+
+2026-12-29 · HTTP unconfirmed, stability/pending. No verified view from this attempt.
+
+Verify the stop address before using its bay or kerb as a reference.
+
+### WEB-382 · Q16 · P2 · [ГПКиО · летняя сцена · book.uraic.ru](https://book.uraic.ru/news_topic/2025/06/9400)
+
+2026-12-29 · HTTP unconfirmed, access/tls. No verified view from this attempt.
+
+Identify the stage and trees in the same dated photograph.
+
+### WEB-381 · Q16 · P2 · [ГПКиО · летняя сцена · bibltavda.ru](https://bibltavda.ru/item/472120)
+
+2026-12-29 · 200, observation/failed. No new georeferenced photograph verified.
+
+Identify the stage and trees in the same dated photograph.
+
+### WEB-380 · Q16 · P2 · [Скандинавская тропа · adm-tavda.ru](https://adm-tavda.ru/)
+
+2026-12-29 · HTTP unconfirmed, observation/failed. No verified view from this attempt.
+
+Separate project, contract and opening dates. Establish a dated frame for the exact path.
+
+### WEB-379 · Q16 · P2 · [улица Ленина · осадки · 66.ru](https://66.ru/news/incident/6179085-idet-vtoraya-vysokaya-volna-pavodka-voda-zatopila-sotni-domov-i-uchastkov/)
+
+2026-12-29 · 200, render/frame. No new georeferenced photograph verified.
+
+Check whether the wet edge and crossing at the park are identifiable in one dated frame.
 
 ### WEB-378 · Q16 · P2 · [ГПКиО · архив мероприятий](https://xn--80aaagk1bh4blgjc9i.xn--p1ai/item/2587876)
 

@@ -412,7 +412,9 @@ namespace Tavda3D
                 if (park && group.Find("Q17"))
                 {
                     var trees = JsonUtility.FromJson<ParkShape>(File.ReadAllText(Path.Combine(path,"Park-trees.json")));
-                    if (trees.file!="Park-trees.bytes" || trees.materials?.Length!=3 ||
+                    if (trees.file!="Park-trees.bytes" || trees.materials?.Length!=4 ||
+                        trees.materials[3].albedo!="63958ecbd7ba31f2900a0ac3.bytes" ||
+                        trees.materials[3].normal!="012e92e343d33d9205a95b30.bytes" || trees.materials[3].leaf ||
                         trees.materials[0].normal!="N2-normal.bytes" || !trees.materials[2].leaf ||
                         !trees.materials[2].both || trees.materials[2].cutoff<=.001f ||
                         trees.materials[2].albedo!="N2-sprays.bytes")

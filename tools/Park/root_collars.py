@@ -7,6 +7,8 @@ from math import dist, hypot, isfinite, tau
 from typing import NamedTuple
 
 from ease_root import ease_root
+from root_contact import shade_root
+from entrance_bark import ORIGINS, origin as bark_origin
 
 
 # Ridge sector on the 16-sided stem, extra reach and turn in stem radii.
@@ -70,6 +72,8 @@ def _lobe(label, base, radius, wall, origin, grade, sector, reach, turn):
     dx, dz = (rx-x)/span, (rz-z)/span
     u0, v0 = map(float, rim["uv"])
     scale = (v0 - float(wall[sector]["uv"][1])) / .20
+    du, dv = bark_origin(label, "grey") if label in ORIGINS else (0, 0)
+    u0, v0 = u0 - du, v0 - dv
     if abs(u0 - sector/16) > 1e-6 or not .08 < scale < .10:
         raise ValueError(f"{label} unexpected bark unwrap")
     rgb = tuple(map(int, rim["color"][:3]))
@@ -130,6 +134,8 @@ def _lobe(label, base, radius, wall, origin, grade, sector, reach, turn):
     if not all(0 < u < 1 and .004 <= v < .06 for u, v in uv):
         raise ValueError(f"{label} bark wrap")
     ease_root(points, rise, reach, turn)
+    colors = shade_root(points, colors, origin, grade)
+    uv = [(u + du, v + dv) for u, v in uv]
     vertices = tuple(zip(points, _normals(points, faces), colors, uv, strict=True))
     return Lobe(label, sector, vertices, tuple(faces))
 

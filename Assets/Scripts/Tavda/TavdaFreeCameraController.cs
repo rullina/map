@@ -44,6 +44,7 @@ namespace Tavda3D
         public bool DistrictLoaded { get; set; }
         public MeshCollider Ground { get; set; }
         private readonly TavdaWalk _walk = new TavdaWalk();
+        internal bool CanDrive => enabled && DistrictLoaded && !_showMenu && _section == 0 && !_walk.Active;
         private bool _followGround;
         public bool FollowingGround { get => _followGround && !_walk.Active; private set => _followGround = value; }
         internal const float EyeHeight = 1.72f;
@@ -234,7 +235,7 @@ namespace Tavda3D
             if (Source) Source.Daylight?.Draw();
             GUILayout.BeginArea(new Rect(14, 14, 434, Mathf.Min(540,Screen.height-24)), DistrictLoaded ? "Tavda · District preview   [Tab]" : RussianUI ? $"Тавда · Q01 · Школа № 1   [Tab]" : "Tavda · Q01 · School No. 1   [Tab]", GUI.skin.window);
             GUILayout.Label(RussianUI ? "ПКМ + WASD/QE · V зелень · B детали · I этаж" : "RMB + WASD/QE · V plants · B details · I floor");
-            GUILayout.Label("P  Walk / return     G  Follow terrain / fly");
+            GUILayout.Label("P  Walk / return     G  Follow terrain / fly     F7  Drive trial");
             GUILayout.Label("M  Switch school / district");
             if (hasKirova) GUILayout.Label("K  Compare Kirova    /    U  Compare east block");
             if (DistrictLoaded) GUILayout.Label("J  Compare Kirova east and north");
