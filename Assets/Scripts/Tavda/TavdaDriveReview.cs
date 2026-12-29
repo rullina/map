@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.IO;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Tavda3D
 {
@@ -11,6 +12,9 @@ namespace Tavda3D
         // exactly as in the desktop loop. The check never writes a pose during a run.
         IEnumerator Review()
         {
+            Application.runInBackground = true;
+            Application.wantsToQuit += AllowReviewExit;
+            Application.quitting += ReportReviewExit;
             string dir = Path.Combine(Path.GetDirectoryName(Application.consoleLogPath), "Traction");
             Directory.CreateDirectory(dir);
             var steps = Exercise(dir);
@@ -37,7 +41,19 @@ namespace Tavda3D
             }
             File.WriteAllText(Path.Combine(dir, "result.txt"), fault ?? "PASS");
             Debug.Log("[Drive] " + (fault ?? "PASS"));
+            Debug.Log("[Drive] Requesting process exit");
             Application.Quit(fault == null ? 0 : 25);
+        }
+
+        static bool AllowReviewExit()
+        {
+            Debug.Log("[Drive] wantsToQuit");
+            return true;
+        }
+
+        static void ReportReviewExit()
+        {
+            Debug.Log("[Drive] quitting");
         }
 
         static void Frame(string path)
@@ -175,6 +191,15 @@ namespace Tavda3D
                 view.transform.rotation != oldLook || view.fieldOfView != oldFov ||
                 world.Studies.Enabled != wasStudy || car.gameObject.activeSelf ||
                 surface.Floor.gameObject.activeSelf) failures.Add("Restore");
+            // Complete the independent physics world's lifetime while the
+            // main loop is still advancing. Normal F7 returns reuse the lane.
+            var release = SceneManager.UnloadSceneAsync(scene);
+            if (release == null) throw new InvalidOperationException("Cannot unload drive scene");
+            yield return release;
+            if (scene.IsValid() && scene.isLoaded)
+                throw new InvalidOperationException("Drive scene still loaded");
+            Debug.Log("[Drive] Test scene unloaded");
+            yield return null;
             if (failures.Count > 0) throw new InvalidOperationException(string.Join(" / ",failures));
         }
     }

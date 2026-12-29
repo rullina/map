@@ -28,7 +28,7 @@ namespace Tavda3D
         float oldFov;
         double accumulator;
         int route, pose, entered, study;
-        bool verifying, wasStudy, waitForRelease, returning;
+        bool verifying, wasStudy, waitForRelease, returning, quitting;
         static bool otherReview;
         Vector3 Local => Quaternion.Inverse(Heading) * (car.Body.position - Centre);
 
@@ -138,9 +138,16 @@ namespace Tavda3D
             waitForRelease = true;
         }
 
+        void OnApplicationQuit()
+        {
+            quitting = true;
+            if (verifying) Debug.Log("[Drive] OnApplicationQuit");
+        }
+
         void OnDestroy()
         {
-            if (scene.IsValid() && scene.isLoaded && gameObject.scene.isLoaded)
+            // Do not queue another scene operation during Player shutdown.
+            if (!quitting && scene.IsValid() && scene.isLoaded && gameObject.scene.isLoaded)
                 SceneManager.UnloadSceneAsync(scene);
         }
 
