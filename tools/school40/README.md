@@ -22,3 +22,9 @@ The private marker starts the tour on a normal desktop launch. The checks use on
 - `-verifyTraction` checks a separate physics scene. Expect `Traction/result.txt` to contain PASS.
 
 All checks must exit zero. Other than traction, each mode writes `passed.txt`. The owner report records the assumptions. Read `docs/Q01/SCHOOL40.md` and the dated material records before accepting or publishing any assets.
+
+## Doorway capture
+
+The F2/F3 tour has 37 stops. The standard capture uses 142 views. For the separate 225-room gallery, the private folder contains `00-HQ/doorways.json` and the corresponding `00-HQ/plans.json`. Use a disposable rebuild for this check. In that rebuild only, save the original `Tavda_Data/StreamingAssets/school40/views.json`, substitute the doorway list, and run `-school40Capture` once. The same walker follows each hallway to the selected doorway. Restore the original bytes before repeating other checks. The main executable, assemblies, mesh inputs and room catalogue stay identical. Verify the SHA-256 of the restored file against the source inventory. The archived frame log includes the actual position and field of view per room.
+
+The sibling `00-HQ/receipts.json` identifies this local commit and lists the logs, PNGs, exact comparisons, route and traction tables for this revision. Run `python -B tools/school40/verify_preview.py --evidence` after producing the report. This validates the actual checks and raw media along with the player, source and terrain. Session-specific file paths in 00-HQ are local to the workstation.

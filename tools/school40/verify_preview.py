@@ -27,6 +27,7 @@ def verify(path, wanted):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path, nargs='?', default=ROOT.parent)
+    parser.add_argument('--evidence', action='store_true', help='Check the independent receipt and recorded artifacts')
     args = parser.parse_args()
     folder = args.folder.resolve()
     for key, checksum in load(HERE / 'sources.json').items():
@@ -51,6 +52,31 @@ def main():
         other = folder / 'Unity' / file.relative_to(ROOT)
         if file.suffix in {'.bytes', '.json'}:
             verify(other, digest(file))
+
+    if args.evidence:
+        receipt = load(folder / '00-HQ' / 'receipts.json')
+        expected = {'build', 'play', 'walk', 'visit', 'physics', 'drive', 'rooms', 'delivery'}
+        if receipt['base'] != BASE or set(receipt['cases']) != expected:
+            raise ValueError('Wrong test set or base revision')
+        evidence = receipt['manifests'] + list(receipt['checks'].values()) + receipt['original_png']
+        for item in receipt['cases'].values():
+            if item['exit']['code'] != 0 or not item['exit']['closed']:
+                raise ValueError('A native test failed or remained open')
+            evidence.append(item['log'])
+            exit_path = (folder / item['folder'] / 'exit.json').resolve()
+            if not exit_path.is_relative_to(folder) or load(exit_path) != item['exit']:
+                raise ValueError('Process receipt mismatch')
+        for item in evidence:
+            path = (folder / item['path']).resolve()
+            if not path.is_relative_to(folder) or path.stat().st_size != item['bytes']:
+                raise ValueError('Invalid evidence path or size')
+            verify(path, item['sha256'])
+        for name, checksum in receipt['q32'].items():
+            if name not in ('q32_ground.bytes', 'q32_override.json'):
+                raise ValueError('Unexpected terrain record')
+            for location in ['Unity/Assets', 'Win64/Tavda_Data']:
+                verify(folder / location / 'StreamingAssets/quarters' / name, checksum)
+        print(f"Verified {len(expected)} native checks, {len(evidence)} evidence files")
 
 
 if __name__ == '__main__':

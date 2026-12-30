@@ -122,6 +122,7 @@ namespace Tavda3D
         {
             _camera = GetComponent<Camera>();
             _defaultFieldOfView = _camera.fieldOfView;
+            if (SchoolLook.Active && !GetComponent<SchoolAir>()) gameObject.AddComponent<SchoolAir>();
         }
 
         public void MoveTo(TavdaTeleportPoint tp)

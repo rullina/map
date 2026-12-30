@@ -216,6 +216,7 @@ namespace Tavda3D
                 if(name=="Retained q06_optional.bytes" || name=="q06_optional" || name=="q05_sites" || name=="q05_garden") CorridorGreen.Install(go,data.names,owned);
                 if(name=="q05_context") SchoolMidway.Install(go,data.names,owned);
                 if(name=="q06_ground" || name=="q06_details" || name=="Retained q06_details.bytes") SchoolSlope.Install(go,data.names,owned);
+                if(name=="Retained q06_details.bytes") SchoolCornerView.Install(go,data.names,owned);
                 if(name=="q16_ground") SchoolAvenue.Install(go,data.names,owned);
                 if(name=="q05_context") SchoolCorner44.Install(go,data.names,owned);
                 if(name=="q05_context") SchoolPanels.Install(go,data.names,owned);
@@ -223,10 +224,13 @@ namespace Tavda3D
                 if(name=="q05_ground" || name=="q16_ground") SchoolEdges.Install(go,data.names,owned);
                 if(name=="q05_ground" || name=="q16_ground") SchoolVerge.Install(go,data.names,owned);
                 if(name=="q01_roads_seams_nw") SchoolRail.Install(go,data.names,owned);
+                if(name=="q01_roads_seams_nw") SchoolFringe.Install(go,owned);
+                if(name=="q01_g2_nw_row") SchoolAcross.Install(go,data.names,owned);
                 if(name=="plants-gate") SchoolPollard.Install(go,data.names,owned);
                 if(name=="q01_g1_school1") SchoolPatina.Install(go,data.names,owned);
                 if(name=="q01_roads_seams_nw") SchoolUtility.Install(go,data.names,owned);
                 if(name=="q01_ground") SchoolTufts.Install(go,data.names,owned);
+                if(name=="q01_ground") SchoolRoadGreen.Install(go,data.names,owned);
                 if(name=="q01_g1_school1") SchoolLatch.Install(go,data.names,owned);
             }
             return go;

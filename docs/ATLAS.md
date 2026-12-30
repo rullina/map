@@ -1,4 +1,4 @@
-# Tavda Atlas · Q01.29
+# Tavda Atlas · Q01.30
 
 2026-12-30 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -418,6 +418,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 **Isolate the first cell**. M switches to school-only mode. Play Mode verifies neighboring geometry is absent. [Source](../docs/Q01/DISTRICT.md)
 
 ## Journal
+
+### E-75 · Q01 · 2026-12-30 · Машины у ворот и обочины на пути к улице Ленина
+
+Местный просмотр. На улице Пушкина доработаны шесть машин, основание ограды и дом напротив. На Народной улице появились сухие колоски у проезда, на улице Ленина, 46 у витрин появилась глубина. Мелкие детали условны. Q32 сохранён. [Materials](../docs/Q01/SCHOOL40.md)
 
 ### E-74 · Q16 · 2026-12-30 · Пешком от школы до входа в ГПКиО
 

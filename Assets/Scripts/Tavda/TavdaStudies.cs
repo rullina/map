@@ -340,6 +340,7 @@ namespace Tavda3D
                     throw new InvalidDataException(s.key);
                 near=Attach(model.transform,s.mesh,false);
                 Attach(model.transform,s.collision,true,true);
+                if (SchoolLook.Active) SchoolAutoFinish.Install(near);
             }
             else
             {
@@ -358,6 +359,7 @@ namespace Tavda3D
                 levels.Add(new LOD(.003f,new Renderer[]{far}));
             }
             groupLOD.SetLODs(levels.ToArray());
+            if (SchoolLook.Active && s.owner=="V01" && s.mode=="parking") SchoolCarTrim.Install(near,s.mesh.sha256,groupLOD,owned);
             groupLOD.RecalculateBounds();
             additions.Add((model,s.mode));
         }
@@ -492,6 +494,7 @@ namespace Tavda3D
             if ((uint)frame>=Labels.Length) throw new ArgumentOutOfRangeException(nameof(frame));
             HideParcel();
             Current=frame;
+            Shader.SetGlobalFloat("_SchoolCourt", SchoolLook.Active && enabled && (frame==0 || frame==5) ? 1 : 0);
             Enabled=enabled;
             SelectVerge(false);
             foreach (var pair in replacements)

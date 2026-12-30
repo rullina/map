@@ -174,8 +174,24 @@ namespace Tavda3D
             while(!UnityEngine.Rendering.SplashScreen.isFinished&&Time.realtimeSinceStartupAsDouble<deadline)yield return null;
             if(Flag("-school40Visit")){
                 var tour=SchoolVisit.Attach(world,data);
-                var targets=new[]{0,1,8,14,16,22,23,24,25,26,27,28,29,0};
+                var targets=Enumerable.Range(0,SchoolVisit.Stops.Length).Concat(new[]{0}).ToArray();
                 var school=world.ActiveTile;
+                Check(school.GetComponentInChildren<SchoolFringe>(true),"Missing grass at white rail");
+                var trims=UnityEngine.Object.FindObjectsByType<MeshRenderer>(FindObjectsInactive.Include,FindObjectsSortMode.None)
+                    .Where(m=>m.name=="School car trim").ToArray();
+                var carShader=Resources.Load<Shader>("SchoolAutoFinish");
+                Check(trims.Length==6 && carShader,"Expected six trim meshes");
+                foreach(var mesh in trims){
+                    var body=mesh.transform.parent.GetComponent<MeshRenderer>();
+                    Check(!mesh.GetComponent<Collider>() && body && body.sharedMaterials.Take(2).All(m=>m.shader==carShader),"Missing car finish");
+                    var lod=mesh.GetComponentInParent<LODGroup>(true);
+                    Check(lod && lod.GetLODs()[0].renderers.Contains(mesh),"Detached trim");
+                }
+                void Parking(bool on){
+                    Check(trims.All(m=>m.gameObject.activeInHierarchy==on) &&
+                        Mathf.Abs(Shader.GetGlobalFloat("_SchoolCourt")-(on?1f:0f))<.01f,"Car shade/visibility mismatch");
+                }
+                Parking(true);
                 var stem=school.GetComponentInChildren<SchoolPollard>(true);
                 Check(stem && !stem.gameObject.activeInHierarchy && !stem.GetComponent<Collider>(),"July tree leaked or missing");
                 Check(school.GetComponentInChildren<SchoolRail>(true) && school.GetComponentInChildren<SchoolLatch>(true),"Missing gate hardware");
@@ -183,6 +199,7 @@ namespace Tavda3D
                 Check(school.GetComponentInChildren<SchoolTufts>(true) && world.GetComponentsInChildren<SchoolVerge>(true).Length==2,"Missing grass");
                 world.SetStudy(true,2);
                 Check(stem.gameObject.activeInHierarchy && stem.GetComponent<MeshRenderer>().sharedMaterial,"Unlit July variant");
+                Parking(false);
                 var angular=stem.transform.parent.GetComponent<MeshRenderer>();
                 var refined=school.Find("q01_vegetation/School grove");
                 Check(angular && angular.forceRenderingOff && refined.gameObject.activeInHierarchy,"No July crown switch");
@@ -195,6 +212,10 @@ namespace Tavda3D
                 Check(stem.gameObject.activeInHierarchy,"Cannot restore July vegetation");
                 world.SetStudy(false,2);
                 Check(!stem.gameObject.activeInHierarchy,"A dated tree leaked to base");
+                Parking(false);
+                world.SetStudy(true,5);
+                Parking(true);
+                Debug.Log("[School40] Six V01 cars, trim, glass and date-specific contact passed");
                 world.SetStudy(true,0);
                 Check(!stem.gameObject.activeInHierarchy && !angular.forceRenderingOff && refined.gameObject.activeInHierarchy,"A dated tree leaked to main study");
                 Debug.Log("[School40] July 293 anchor mask and original collider restored to 380 anchors");
@@ -208,6 +229,7 @@ namespace Tavda3D
                     try{File.WriteAllBytes(Path.Combine(dir,$"tour-{index:00}.png"),snap.EncodeToPNG());}
                     finally{UnityEngine.Object.Destroy(snap);}
                 }
+                Debug.Log($"[School40] All {SchoolVisit.Stops.Length} stops and return passed");
                 var eyeBefore=city.transform.position;
                 var poseBefore=city.transform.rotation;
                 var fovBefore=city.fieldOfView;
