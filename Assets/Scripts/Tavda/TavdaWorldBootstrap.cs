@@ -138,6 +138,7 @@ namespace Tavda3D
 
         void Update()
         {
+            if (TavdaInteriors.BlocksCity(this)) return;
             if (Input.GetKeyDown(KeyCode.F7))
             {
                 TavdaDriveTrial.Open(this,false);
@@ -157,7 +158,8 @@ namespace Tavda3D
                 loadDistrict = !loadDistrict;
                 try { Rebuild(); }
                 catch { loadDistrict = !loadDistrict; throw; }
-                if (loadDistrict && Kirova) OpenKirova59(Camera.main.GetComponent<TavdaFreeCameraController>());
+                if (loadDistrict && TryGetComponent<SchoolVisit>(out var tour)) tour.ResumeTour();
+                else if (loadDistrict && Kirova) OpenKirova59(Camera.main.GetComponent<TavdaFreeCameraController>());
             }
         }
 

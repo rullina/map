@@ -150,6 +150,11 @@ namespace Tavda3D
                 mesh.SetTriangles(data.indices[i], i, false);
                 string key = data.names[i];
                 if (colliders && Solid(key)) physical.AddRange(data.indices[i]);
+                if (SchoolLook.Active && (name.StartsWith("q01_",StringComparison.Ordinal) || name=="parking-clear"))
+                {
+                    var surface=SchoolLook.Surface(name,key,data.colors[i],cache);
+                    if(surface){mats[i]=surface;continue;}
+                }
                 bool ground = name.EndsWith("_ground", StringComparison.Ordinal) || name == "q01_roads_seams_nw";
                 string cacheKey = (ground ? "ground|" : "Q01M|") + key;
                 if (!cache.TryGetValue(cacheKey, out var mat) || mat == null)
@@ -191,6 +196,38 @@ namespace Tavda3D
                 owned.Add(collision);
                 SetCollision(collision, data.vertices, physical);
                 go.AddComponent<MeshCollider>().sharedMesh = collision;
+            }
+            if(SchoolLook.Active) {
+                if(name=="q01_optional") SchoolFlowers.Install(go);
+                if(name=="parking-clear"){
+                    // Entrance bedding plants are separate, always under q01_optional.
+                    for(int i=0;i<data.names.Length;i++)
+                        if(data.names[i].StartsWith("bloom_",StringComparison.Ordinal)||data.names[i]=="bush_green")
+                            mesh.SetTriangles(Array.Empty<int>(),i,false);
+                }
+                if(name.StartsWith("q01_",StringComparison.Ordinal)) SchoolLook.Finish(go,cache,owned);
+                if(name=="q01_g1_school1") SchoolMeshFence.Install(go,data.names,owned);
+                if(name=="q01_g1_school1") SchoolWest.Install(go,data.names,owned);
+                if(name=="q01_g1_school1") SchoolGable.Install(go,data.names,owned);
+                if(name=="q01_roads_seams_nw") SchoolTracks.Install(go,data.names,owned);
+                if(name=="q01_optional") SchoolCars.Install(go,data.names,owned);
+                if(name=="q16_46") SchoolL46.Install(go,data.names,owned);
+                if(name=="q06_optional" || name=="Retained q06_optional.bytes") SchoolLine.Install(go,data.names,owned);
+                if(name=="Retained q06_optional.bytes" || name=="q06_optional" || name=="q05_sites" || name=="q05_garden") CorridorGreen.Install(go,data.names,owned);
+                if(name=="q05_context") SchoolMidway.Install(go,data.names,owned);
+                if(name=="q06_ground" || name=="q06_details" || name=="Retained q06_details.bytes") SchoolSlope.Install(go,data.names,owned);
+                if(name=="q16_ground") SchoolAvenue.Install(go,data.names,owned);
+                if(name=="q05_context") SchoolCorner44.Install(go,data.names,owned);
+                if(name=="q05_context") SchoolPanels.Install(go,data.names,owned);
+                if(name=="q05_context") SchoolGarages.Install(go,data.names,owned);
+                if(name=="q05_ground" || name=="q16_ground") SchoolEdges.Install(go,data.names,owned);
+                if(name=="q05_ground" || name=="q16_ground") SchoolVerge.Install(go,data.names,owned);
+                if(name=="q01_roads_seams_nw") SchoolRail.Install(go,data.names,owned);
+                if(name=="plants-gate") SchoolPollard.Install(go,data.names,owned);
+                if(name=="q01_g1_school1") SchoolPatina.Install(go,data.names,owned);
+                if(name=="q01_roads_seams_nw") SchoolUtility.Install(go,data.names,owned);
+                if(name=="q01_ground") SchoolTufts.Install(go,data.names,owned);
+                if(name=="q01_g1_school1") SchoolLatch.Install(go,data.names,owned);
             }
             return go;
         }

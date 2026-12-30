@@ -1,10 +1,52 @@
-# Pages to check locally · Q01.28
+# Pages to check locally · Q01.29
 
-2026-12-29 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
+2026-12-30 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 [Agent task](LOCAL_AGENT.md) · [Source log](Q01/SOURCES.md)
 
 No entry below proves an image exists. Keep each ID until closure.
+
+### WEB-549 · Q01 · P3 · [Kenney · каталог мебели](https://kenney.nl/assets)
+
+2026-12-30 · Поисковый робот не получил доступ. Условия конкретного набора не проверены.
+
+При необходимости проверить карточку вручную. В текущей сборке комплект отсутствует.
+
+### WEB-548 · Q01 · P3 · [Poly Haven · паркет](https://api.polyhaven.com/files/herringbone_parquet)
+
+2026-12-30 · Карточка открылась, загрузка текстуры прервалась по тайм-ауту.
+
+Перед использованием проверить целостность и лицензию всего набора. Файл не применяли.
+
+### WEB-547 · Q01 · P3 · [Poly Haven · трава](https://polyhaven.com/a/grass_ground)
+
+2026-12-30 · Прямое обращение вернуло HTTP 403. Проверили местную карточку материала.
+
+Сопоставить опубликованную карточку с уже проверенной копией при доступе.
+
+### WEB-546 · Q01 · P3 · [Poly Haven · штукатурка](https://polyhaven.com/a/white_stucco)
+
+2026-12-30 · При прямой проверке получили HTTP 403. Сохранили подтверждение из местной ведомости.
+
+Проверить атрибуцию по карточке при возобновлении доступа.
+
+### WEB-545 · Q01 · P3 · [Blender · Instance on Points](https://docs.blender.org/manual/en/5.0/modeling/geometry_nodes/instances/instance_on_points.html)
+
+2026-12-30 · При прямом обращении HTTP 403. Не измеряли ускорение.
+
+Для сравнения провести одинаковый экспорт, проверить геометрию и время.
+
+### WEB-544 · Q01 · P3 · [GDC · процедурный город](https://www.gdcvault.com/play/1025765/Procedurally-Crafting-Manhattan-for-Marvel)
+
+2026-12-30 · Фоновая проверка прервалась до HTTP на этапе допуска. Публичное описание прочитано через поиск.
+
+Для сравнения времени работы нужна проверка на собственных данных.
+
+### WEB-543 · Q01 · P2 · [Школа № 1 · адреса](https://tavda-sosh1.edusite.ru/sveden/objects)
+
+2026-12-30 · Фоновая проверка прервалась до HTTP на этапе допуска. Открытую страницу проверили через поиск.
+
+По открытой карточке различать корпуса на улице Пушкина, 27 и 29. Новых точных снимков всех фасадов нет.
 
 ### WEB-542 · Q16 · P2 · [Западнее входа · сток · ok.ru](https://ok.ru/tavdanews/topic/7199757961623)
 

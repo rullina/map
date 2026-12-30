@@ -1,8 +1,54 @@
-# Design · Q01.28
+# Design · Q01.29
 
-2026-12-29 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
+2026-12-30 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 Owner decisions are separate from hypotheses and test results. P0 has the highest priority.
+
+<a id="ограничения"></a>
+
+## Constraints
+
+### D-21 · От школы № 1 до улицы Ленина
+
+P0 · Keep · [Source](../docs/Q01/SCHOOL40.md)
+
+В этом проходе прорабатываем существующие улицы и дворы до улицы Ленина в пределах примерно километра от школы. Для жилых домов разрешены вымышленные комнаты с умеренной детализацией. Приоритет севернее улицы Кирова, грунт Q32 сохраняется.
+
+### C-01 · Consistent terrain
+
+P0 · Keep · Project rule
+
+Preserve grade and a common movement surface. Never infer pothole depth from color.
+
+### C-02 · Imagery age
+
+P1 · Keep · Owner clarification
+
+Prefer recent, informative, located views. Use 30 years as guidance without a strict cutoff.
+
+### C-03 · Build and verification
+
+P0 · Keep · Technical limit
+
+C# compilation leaves import, shaders, performance and PhysX unverified. Require Unity evidence.
+
+### C-04 · Target editor
+
+P0 · Keep · Owner
+
+Open, build and check in Unity 6000.3.30f1 LTS.
+
+### C-05 · Use existing assets
+
+P0 · Keep · Owner
+
+Select suitable material under purchased licenses and the owner’s personal permissions. Retain required attribution.
+
+### C-06 · Desktop only
+
+P0 · Keep · Owner
+
+Develop, build and verify on desktop. Exclude phones, tablets and mobile emulation from requirements and tests.
 
 <a id="идеи"></a>
 
@@ -101,46 +147,6 @@ Keep the map in Unity. After checking Q01 against real photos, connect several b
 P1 · Keep · Owner
 
 Find a cell in Atlas and give the agent its short ID or a task listing open checks.
-
-<a id="ограничения"></a>
-
-## Constraints
-
-### C-01 · Consistent terrain
-
-P0 · Keep · Project rule
-
-Preserve grade and a common movement surface. Never infer pothole depth from color.
-
-### C-02 · Imagery age
-
-P1 · Keep · Owner clarification
-
-Prefer recent, informative, located views. Use 30 years as guidance without a strict cutoff.
-
-### C-03 · Build and verification
-
-P0 · Keep · Technical limit
-
-C# compilation leaves import, shaders, performance and PhysX unverified. Require Unity evidence.
-
-### C-04 · Target editor
-
-P0 · Keep · Owner
-
-Open, build and check in Unity 6000.3.30f1 LTS.
-
-### C-05 · Use existing assets
-
-P0 · Keep · Owner
-
-Select suitable material under purchased licenses and the owner’s personal permissions. Retain required attribution.
-
-### C-06 · Desktop only
-
-P0 · Keep · Owner
-
-Develop, build and verify on desktop. Exclude phones, tablets and mobile emulation from requirements and tests.
 
 <a id="референсы"></a>
 

@@ -147,6 +147,19 @@ namespace Tavda3D
             }
         }
 
+        internal GameObject CorridorShop { get; private set; }
+        internal void CorridorLots(bool visible)
+        {
+            if (!district) { CorridorShop=null; return; }
+            BuildingContext(visible);
+            CorridorShop=null;
+            for(int i=0;i<parcels.Length;i++) {
+                if(!(parcels[i].id=="Q16-128848227" || parcels[i].id=="Q33-128818913" || parcels[i].id=="Q14-274846259" || parcels[i].id=="Q15-273447653" || parcels[i].id=="Q20-129176850" || parcels[i].id=="Q22-274846127" || parcels[i].id=="Q34-336079959"))continue;
+                if(visible)PrepareParcel(i);
+                if(lots[i])lots[i].SetActive(visible);
+                if(visible&&parcels[i].id=="Q16-128848227")CorridorShop=lots[i];
+            }
+        }
         public TavdaTeleportPoint InspectParcel(int index)
         {
             var parcel=parcels[index];

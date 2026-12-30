@@ -5,6 +5,7 @@ Shader "Tavda3D/URP/DistrictGround"
         _BaseMap ("Surface color", 2D) = "white" {}
         _DetailNormal ("OpenGL tangent normal", 2D) = "bump" {}
         _Arm ("Occlusion roughness metallic", 2D) = "white" {}
+        _NearField ("Ground skylight",2D) = "black" {}
         _Grade ("Lighting gradient", 2D) = "black" {}
         _Coverage ("Road and grass edges", 2D) = "black" {}
         _GradeUV ("Ground transform", Vector) = (0,0,1,1)
@@ -50,6 +51,7 @@ Shader "Tavda3D/URP/DistrictGround"
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
             TEXTURE2D(_DetailNormal); SAMPLER(sampler_DetailNormal);
             TEXTURE2D(_Arm); SAMPLER(sampler_Arm);
+            TEXTURE2D(_NearField); SAMPLER(sampler_NearField);
             TEXTURE2D(_Grade); SAMPLER(sampler_Grade);
             TEXTURE2D(_Coverage); SAMPLER(sampler_Coverage);
 
@@ -121,6 +123,24 @@ Shader "Tavda3D/URP/DistrictGround"
                 }
                 else albedo*=1+.22h*wide+.105h*fine;
 
+                // R is horizon loss near solids. Only G brings late-summer variations into the selected sector.
+                half2 localField=SAMPLE_TEXTURE2D(_NearField,sampler_NearField,(p+float2(1984,1120))/float2(1792,1248)).rg;
+                half variation=localField.g;
+                if(_Kind<1.5){
+                    float2 swath=mul(float2x2(.82,.57,-.57,.82),p);
+                    half breaks=Noise(swath*float2(.17,.65)+macro*1.34);
+                    half dry=smoothstep(.36h,.84h,macro*.29h+spots*.22h+middle*.21h+breaks*.28h+grain*.093h);
+                    half3 herb=lerp(half3(.56,.74,.66),half3(1.09,.86,.63),dry);
+                    half fleck=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,b*.241).g*_Gain.g;
+                    herb*=clamp(.88h+fleck*.85h,.79h,1.23h);
+                    albedo*=lerp(1.h,herb,variation*(.92h-.37h*cover.r));
+                } else if(_Kind>4.5){
+                    half streak=Noise(p*.72+13.12)-.5h;
+                    half pocket=smoothstep(.58h,.90h,spots*.48h+middle*.33h+macro*.19h+grain*.19h);
+                    albedo*=1.h+variation*(streak*.18h+fine*.105h-pocket*.19h);
+                }
+                ao*=1.h-.89h*localField.r;
+                albedo*=1.h-.43h*localField.r;
                 Light sun=GetMainLight(TransformWorldToShadowCoord(i.world));
                 half3 view=GetWorldSpaceNormalizeViewDir(i.world);
                 half3 h=SafeNormalize(sun.direction+view);

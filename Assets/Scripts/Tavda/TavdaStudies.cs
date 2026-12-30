@@ -510,6 +510,27 @@ namespace Tavda3D
                 original59.gameObject.SetActive(!old);
             }
             foreach (var (obj,mode) in additions) obj.SetActive(enabled && Matches(mode));
+            if(SchoolLook.Active){
+                CorridorLots(enabled && Current==0);
+                foreach(var pair in replacements){
+                    if(pair.Key.name!="q01_optional")continue;
+                    var fittings=pair.Key.Find("School car fittings");
+                    if(fittings)fittings.gameObject.SetActive(pair.Key.GetComponent<MeshRenderer>().enabled);
+                }
+                foreach(var (obj,mode) in additions){
+                    if(mode!="school" || obj.name!="plants-strip")continue;
+                    var root=obj.transform.parent;
+                    var grove=root.Find("School grove");
+                    if(!grove)continue;
+                    bool show=enabled && Current==0;
+                    // Preserve the dated colliders, switch only the renderer of overlapping crowns.
+                    grove.gameObject.SetActive(!enabled || show);
+                    foreach(var renderer in obj.GetComponentsInChildren<MeshRenderer>(true))renderer.forceRenderingOff=show;
+                    if(show)root.GetComponent<MeshRenderer>().enabled=true;
+                }
+                foreach(var (obj,mode) in additions)
+                    if(mode=="gate" && obj.name=="plants-gate") SchoolGrove.SelectGate(obj,enabled && Current==2);
+            }
             Physics.SyncTransforms();
         }
     }
