@@ -13,6 +13,12 @@ namespace Tavda3D
         [MenuItem("Tavda 3D/Q01 - Rebuild twice and check")]
         public static void Run()
         {
+            foreach (var step in Stages()) { }
+        }
+
+        // The batch runner can let Unity release deferred objects between rebuilds.
+        internal static System.Collections.Generic.IEnumerable<int> Stages()
+        {
             var root = UnityEngine.Object.FindFirstObjectByType<TavdaWorldBootstrap>();
             if (!Application.isPlaying) throw new InvalidOperationException("Press Play before checking Q01.");
             if (root == null) throw new InvalidOperationException("Open Assets/Scenes/TavdaMain.unity");
@@ -97,6 +103,7 @@ namespace Tavda3D
                 }
                 if(checks<500) throw new Exception("Too few terrain checks");
                 Debug.Log($"[Q01] Pass {pass}/2: {faces} triangles, {checks} matched collider heights.");
+                yield return pass;
             }
         }
     }
