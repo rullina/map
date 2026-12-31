@@ -1,5 +1,9 @@
 # Tavda 1:1 · District and School No. 1
 
+**Школа № 1 → улица Ленина** · [Что изменилось](docs/Q01/SCHOOL41.md) · [Материалы и источники](docs/Q01/SCHOOL41_SOURCES.md) · [Сборка и проверки](tools/school41/README.md)
+
+В проекте Unity есть маршрут с 49 остановками и 41 дом с вымышленной планировкой. Откройте корневую папку в Unity 6000.3.30f1, выберите сцену `Assets/Scenes/TavdaMain.unity` и соберите игру для Windows x64. Обзор начинается в собранной игре. **F2** и **F3** переключают остановки, **F4** открывает дом, **F5** возвращает к школе, **P** включает прогулку, **F1** скрывает подсказки. Как выглядит школа сегодня, ещё предстоит сверить по фотографиям.
+
 **Центр Тавды** · [Парк со стороны улицы Ленина](docs/Park/index.html) · [Покрытия и источники](docs/Park/README.md) · [Испытание машины у парка · F7](docs/Park/Traction.md)
 
 **District 20** · [Q32, trees, school and parked cars](docs/District20/README.md) · [25-cell walkthrough](docs/District20/Walkthrough.html)

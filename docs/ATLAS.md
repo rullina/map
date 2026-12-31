@@ -1,4 +1,4 @@
-# Tavda Atlas · Q01.31
+# Tavda Atlas · Q01.32
 
 2026-12-31 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
@@ -422,6 +422,10 @@ Unity **6000.3.30f1** · URP 17.3.0
 **Isolate the first cell**. M switches to school-only mode. Play Mode verifies neighboring geometry is absent. [Source](../docs/Q01/DISTRICT.md)
 
 ## Journal
+
+### E-77 · Q01 · 2026-12-31 · Школа и маршрут до улицы Ленина в проекте Unity
+
+В проект добавили игровые модели и текстуры School41, 41 вымышленную планировку и обзор с 49 остановками. Сравнить школьные ворота, Народную улицу и подход к парку можно по кадрам из игры. Вид современного входа и форма канав требуют сверки. [Materials](../docs/Q01/SCHOOL41.md)
 
 ### E-76 · Q01 · 2026-12-31 · От школьных ворот до улицы Ленина
 
