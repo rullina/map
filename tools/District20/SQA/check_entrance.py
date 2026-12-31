@@ -186,6 +186,20 @@ def check_vehicle_layout(objects, split_vehicle_collision):
 
 
 def verify(root, baseline):
+    # The School41 hooks run after physical indices have been collected.
+    # Bind both new spans to the split-vehicle helper as a single version.
+    # Keep legacy source pins and all measured geometry identical.
+    if (root / RUNTIME / "SchoolLook.cs").is_file():
+        current = baseline["school41"]
+        profiles = dict(baseline["input_profiles"])
+        profile = profiles[current["helper"]]
+        profiles[current["helper"]] = {
+            **profile, "study_sha256": {**profile["study_sha256"], **current["study"]},
+        }
+        baseline = {
+            **baseline, "input_profiles": profiles,
+            "physics_sha256": {**baseline["physics_sha256"], **current["physics"]},
+        }
     helper, route, split_vehicle_collision = load_helper(root, baseline)
     runtime = physics_contract(root)
     # The render index width changed in #50. Pin the allocation and transform
