@@ -1,6 +1,6 @@
-# Design · Q01.30
+# Design · Q01.31
 
-2026-12-30 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
+2026-12-31 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 Owner decisions are separate from hypotheses and test results. P0 has the highest priority.
 

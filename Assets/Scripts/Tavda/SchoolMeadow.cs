@@ -102,6 +102,7 @@ namespace Tavda3D
                 var bytes = patch.GetVertexData<byte>().AsSpan();
                 if (bytes.Length != n*32) throw new InvalidDataException("Meadow stride");
                 Read(input, bytes);
+                School41R16.AdjustSprays(mesh.name, bytes);
                 var rows = MemoryMarshal.Cast<byte, float>(bytes);
                 for (int i = 0; i < rows.Length; i += 8)
                 {

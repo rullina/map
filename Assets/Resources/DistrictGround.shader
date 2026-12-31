@@ -55,6 +55,7 @@ Shader "Tavda3D/URP/DistrictGround"
             TEXTURE2D(_Grade); SAMPLER(sampler_Grade);
             TEXTURE2D(_Coverage); SAMPLER(sampler_Coverage);
 
+            #include "School41Path.hlsl"
             // The field is continuous in district coordinates, including negative X and Z.
             float Noise(float2 p)
             {
@@ -74,6 +75,7 @@ Shader "Tavda3D/URP/DistrictGround"
 
             // Private preview. The date switch must remove all six car footprints together.
             float _SchoolCourt;
+            float _School41SingleSky;
             float CourtShadow(float2 p, float2 centre, float2 axis)
             {
                 float2 d=p-centre;
@@ -179,8 +181,11 @@ Shader "Tavda3D/URP/DistrictGround"
                     half pocket=smoothstep(.58h,.90h,spots*.48h+middle*.33h+macro*.19h+grain*.19h);
                     albedo*=1.h+variation*(streak*.18h+fine*.105h-pocket*.19h);
                 }
-                ao*=1.h-.89h*localField.r;
-                albedo*=1.h-.43h*localField.r;
+                // Baked horizon and parked vehicles reduce skylight once. Keep material AO independent.
+                half legacy = 1.h - _School41SingleSky;
+                half skyLoss = .89h*localField.r;
+                ao*=1.h-skyLoss*legacy;
+                albedo*=1.h-.43h*localField.r*legacy;
                 // Isolate the parking apron by distance along and across the existing twin rail.
                 float2 rel=p-float2(-1230.87,-312.61);
                 if (_Kind>2.5 && _Kind<4.5 && variation>.002h && abs(rel.x)<34 && abs(rel.y)<24)
@@ -216,6 +221,7 @@ Shader "Tavda3D/URP/DistrictGround"
                     half3 weeds=lerp(half3(.065,.078,.024),half3(.196,.156,.066),spots*.63+small*.37);
                     sand=lerp(sand,weeds*(.48+mote*.87),clump*.95);
                     albedo=lerp(albedo,sand,apron);
+                    S41PathWear(lane,range,grain,.76h,clump,albedo);
                     if (_SchoolCourt>.5 && d>.8 && d<7.1)
                     {
                         float shade=0;
@@ -225,8 +231,9 @@ Shader "Tavda3D/URP/DistrictGround"
                         shade=max(shade,CourtShadow(p,float2(-1217.3807,-304.4206),float2(0.9918588,0.1273429)));
                         shade=max(shade,CourtShadow(p,float2(-1212.5456,-302.9828),float2(0.9877611,0.1559741)));
                         shade=max(shade,CourtShadow(p,float2(-1209.4960,-301.6873),float2(0.9865752,0.1633075)));
-                        ao*=1.h-.76h*shade;
-                        albedo*=1.h-.51h*shade;
+                        skyLoss=max(skyLoss,.76h*shade);
+                        ao*=1.h-.76h*shade*legacy;
+                        albedo*=1.h-.51h*shade*legacy;
                     }
                 }
                 // The two bends follow the retained local road centrelines, IDs 231316186 and 46033695.
@@ -290,7 +297,7 @@ Shader "Tavda3D/URP/DistrictGround"
                 half noH=saturate(dot(n,h));
                 half broad=pow(noH,lerp(58.h,6.h,rough*rough));
                 half spec=.018h*broad*(1.12h-rough);
-                half3 indirect=max(SampleSH(n),half3(.05,.058,.069));
+                half3 indirect=max(SampleSH(n),half3(.05,.058,.069))*(1.h-skyLoss*_School41SingleSky);
                 half3 direct=sun.color*sun.shadowAttenuation*noL;
                 half3 result=albedo*ao*indirect+direct*(albedo*lerp(1.h,ao,.37h)+spec);
                 return half4(MixFog(result,i.fog),1);

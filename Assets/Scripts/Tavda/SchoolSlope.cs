@@ -16,7 +16,8 @@ namespace Tavda3D
             464,465, 467,468, 472,472, 475,495, 497,497, 499,500, 502,502,
             504,504, 519,521, 523,524, 526,527, 530,544
         };
-        static readonly int[] Tracks = {0,86};
+        // 219-236 cover way 231316186. DistrictGround already shades this gravel across Q06/Q05.
+        static readonly int[] Tracks = {0,86, 219,236};
 
         // Source way 93323493 in Q06 coordinates, ordered towards улица 9 Января.
         static readonly Vector2[] Way = {
@@ -107,13 +108,13 @@ namespace Tavda3D
                 int[] wear=source.GetTriangles(Decal);
                 if(Signature(source.vertices,wear)!=0x70058ebau) return;
                 var keep=Keep(wear,Tracks,null);
-                if(keep.Count!=150*3) return;
+                if(keep.Count!=132*3) return;
                 // InstantiatePart created this renderer mesh specifically for this
                 // object. Its physical mesh already has independent buffers.
                 var collider=part.GetComponent<MeshCollider>();
                 if(!collider || !collider.sharedMesh || collider.sharedMesh==source) return;
                 source.SetTriangles(keep,Decal,false);
-                Debug.Log("[School40] SchoolSlope "+label+" retained 150 of 237 road_worn faces");
+                Debug.Log("[School41] SchoolSlope "+label+" retained 132 of 237 road_worn faces");
                 return;
             }
 

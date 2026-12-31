@@ -41,6 +41,8 @@ namespace Tavda3D
             // Each baked record stores a source face, two 16-bit barycentric
             // weights and local vigour. Reconstruct on the real triangle.
             byte[] data = Convert.FromBase64String(west ? Roots05 : Roots16);
+            var r08 = west ? null : School41R08.Install(part, names, owned, data);
+            int[] stoops = !west && School41R07.SameApproaches() ? new int[] { 806,809,813,814,818,819,820,821,822,823,824,827,835,837,934,935,936,937,938,939,943,1854,1858,1866,1870,1879,1882,1886,1991,1995,1998,2000 } : null;
             var groups = new Dictionary<int,List<int>>();
             var anchors = new Vector3[data.Length / 7];
             for (int n = 0; n < anchors.Length; ++n)
@@ -54,6 +56,8 @@ namespace Tavda3D
                 Vector3 p = a + (v[ids[face+1]] - a) * (u / 65535f)
                               + (v[ids[face+2]] - a) * (w / 65535f);
                 anchors[n] = p;
+                if (r08 != null && r08[n]) continue;
+                if (stoops!=null && System.Array.BinarySearch(stoops,n)>=0) continue;
                 int cell = (int)((p.x + 150) / 14) + 32 * (int)((p.z + 150) / 14);
                 if (!groups.TryGetValue(cell, out var list)) groups[cell] = list = new List<int>();
                 list.Add(n);

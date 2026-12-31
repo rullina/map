@@ -133,6 +133,7 @@ namespace Tavda3D
         static bool ReflectsSky(Shape shape, Surface s)
         {
             if (s.leaf || s.both || s.cutoff != 0) return false;
+            if (shape.file == School41R24.FileKey && s.name == School41R24.Pane) return true;
             return (shape.file == "K59-274846205.bytes" && s.name == "K59 Glass") ||
                    (shape.file == "Q02-274846201.bytes" &&
                     (s.name == "K57 Glaze0" || s.name == "K57 Glaze1" || s.name == "K57 Glaze2"));
@@ -258,7 +259,10 @@ namespace Tavda3D
 
         MeshRenderer Attach(Transform root,Shape s,bool solid,bool collisionOnly=false)
         {
-            byte[] data=File.ReadAllBytes(FilePath(s.file));
+            byte[] data = SchoolLook.Active && !solid && !collisionOnly &&
+                s.file == School41R24.FileKey && root.name == "Q16-128848227"
+                ? School41R24.Read(FilePath(s.file), ref s)
+                : File.ReadAllBytes(FilePath(s.file));
             using var bin=new BinaryReader(new MemoryStream(data,false));
             if (bin.ReadUInt32()!=0x31445654) throw new InvalidDataException(s.file);
             int n=bin.ReadInt32(), ni=bin.ReadInt32(), nm=bin.ReadInt32();
@@ -361,6 +365,9 @@ namespace Tavda3D
             groupLOD.SetLODs(levels.ToArray());
             if (SchoolLook.Active && s.owner=="V01" && s.mode=="parking") SchoolCarTrim.Install(near,s.mesh.sha256,groupLOD,owned);
             groupLOD.RecalculateBounds();
+            if (SchoolLook.Active && s.mode=="strip" && s.kind=="plant" && !s.solid &&
+                !alternative && (s.owner=="T11" || s.owner=="T13"))
+                School41R30.Install(near, s.mesh.sha256, groupLOD, owned);
             additions.Add((model,s.mode));
         }
         public void Build(Transform group,TavdaKirova row,Shader lit,Shader tri,Dictionary<string,Material> cache,
@@ -390,6 +397,8 @@ namespace Tavda3D
                     if (school) partName="plants-prior";
                 }
                 if (!modes.Add(p.mode)) throw new InvalidDataException("Duplicate replacement "+p.mode);
+                if (SchoolLook.Active && p.mode=="parking" && partName=="parking-clear" && p.target=="Q01/q01_optional")
+                    modes.Add("gate");
                 var data=TavdaQuarterMesh.Read(FilePath(p.file),p.triangles);
                 if (data.vertices.Length!=p.vertices) throw new InvalidDataException(p.file);
                 var child=TavdaQuarterMesh.InstantiatePart(data,original,partName,
@@ -465,6 +474,16 @@ namespace Tavda3D
             }
             foreach (var s in index.objects)
                 if (row || s.owner=="V01" || s.owner=="T01" || s.mode=="strip" || (s.mode=="outline" && s.owner!="T02")) Model(s,group,vegetation,optional);
+            if (SchoolLook.Active)
+            {
+                opposite = School41Opposite.Install(group,meshes);
+                School41R04.Install(group);
+                // The retained Q06 group and the two Q05 lots bypass the vegetation hierarchy.
+                // Register the visual children once. Never hide their parent surfaces or colliders.
+                foreach (var t in group.GetComponentsInChildren<Transform>(true))
+                    if (t.name=="Corridor trees" || t.name=="Q16 canopy preview")
+                        vegetation.Add(t.gameObject);
+            }
             Debug.Log($"[Studies] {Count} objects, {SourceTriangles} triangles across all dates. {removals.Count} part selectors.");
         }
 
@@ -489,13 +508,29 @@ namespace Tavda3D
                 default: throw new InvalidDataException("Unrecognized observation "+mode);
             }
         }
+        School41Opposite opposite;
+        bool detailsVisible = true;
+        static readonly int Court = Shader.PropertyToID("_SchoolCourt");
+        void RefreshCourt()
+        {
+            Shader.SetGlobalFloat(Court, SchoolLook.Active && detailsVisible && Enabled &&
+                (Current==0 || Current==5) ? 1 : 0);
+        }
+        internal void SetDetails(bool value)
+        {
+            if (detailsVisible==value) return;
+            detailsVisible=value;
+            RefreshCourt();
+        }
+
         public void Select(bool enabled,int frame)
         {
             if ((uint)frame>=Labels.Length) throw new ArgumentOutOfRangeException(nameof(frame));
             HideParcel();
             Current=frame;
-            Shader.SetGlobalFloat("_SchoolCourt", SchoolLook.Active && enabled && (frame==0 || frame==5) ? 1 : 0);
             Enabled=enabled;
+            RefreshCourt();
+            opposite?.Select(enabled,frame);
             SelectVerge(false);
             foreach (var pair in replacements)
             {
@@ -512,7 +547,9 @@ namespace Tavda3D
                 historical59.gameObject.SetActive(old);
                 original59.gameObject.SetActive(!old);
             }
-            foreach (var (obj,mode) in additions) obj.SetActive(enabled && Matches(mode));
+            foreach (var (obj,mode) in additions)
+                obj.SetActive(enabled && (Matches(mode) || (SchoolLook.Active && Current==2 &&
+                    mode=="parking" && obj.name=="parking-clear")));
             if(SchoolLook.Active){
                 CorridorLots(enabled && Current==0);
                 foreach(var pair in replacements){

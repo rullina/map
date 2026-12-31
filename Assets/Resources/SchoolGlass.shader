@@ -112,6 +112,7 @@ Shader "Tavda3D/URP/SchoolGlass"
                 float4 pane : TEXCOORD2;
                 nointerpolation float4 decor : TEXCOORD3;
                 float haze : TEXCOORD4;
+                nointerpolation float splitPair : TEXCOORD5;
             };
 
             Varyings PaneVertex(Attributes v)
@@ -137,29 +138,70 @@ Shader "Tavda3D/URP/SchoolGlass"
                 if (opening.z > .9) dims = float2(4.23424, 2.46);
                 if (opening.z < .5) dims = float2(1.80424, 1.46);
                 o.pane = float4(x, v.positionOS.y - dims.x, opening.z, dims.y);
+                // Lower W5 and W6 have a single central bar in the transom (SchoolWest).
+                o.splitPair = !upper && (bay == 8 || bay == 9) ? 1 : 0;
                 // Entirely fictional furnishing choices, one stable set per bay.
                 float4 key = (float)bay + (upper ? 91.0 : 0.0) + float4(61, 14, 37, 5);
                 o.decor = (fmod(key * key * float4(7, 13, 29, 17) + 7, 251.0) + .5) / 251.0;
                 return o;
             }
 
-            float Grain(float2 p)
-            {
-                float3 v = frac(p.xyx * float3(.1031, .11369, .13787));
-                v += dot(v, v.yzx + 19.19);
-                return frac((v.x + v.y) * v.z);
-            }
+            // Evaluate four corners together. A cell shares its edge samples
+            // with its neighbours, including across the local coordinate axes.
             float Noise(float2 p)
             {
                 float2 ij = floor(p);
                 float2 f = frac(p);
                 f = f * f * (3 - 2 * f);
-                return lerp(lerp(Grain(ij), Grain(ij + float2(1,0)), f.x),
-                            lerp(Grain(ij + float2(0,1)), Grain(ij + 1), f.x), f.y);
+                float4 col = ij.x + float4(0,1,0,1);
+                float4 x = frac(col*.1031);
+                float4 y = frac((ij.y + float4(0,0,1,1))*.11369);
+                float4 z = frac(col*.13787);
+                float4 h = x*(y+19.19) + y*(z+19.19) + z*(x+19.19);
+                float4 v = frac((x+y+2*h)*(z+h));
+                float2 row = lerp(v.xz,v.yw,f.x);
+                return lerp(row.x,row.y,f.y);
             }
 
-            float3 ReflectTrees(float3 sky, float3 p, float3 ray, float angularPixel, float day)
+            // Bend the reflection within the existing lights. No simulated bars.
+            // The five mesh strips use the same coordinates and continuous room ray.
+            float2 GlassTilt(float4 pane, float4 seed, float pair)
             {
+                float2 uv = pane.xy / pane.zw;
+                float2 cell = uv - float2(0, .5);
+                if (pane.z > .5)
+                {
+                    float x = .5 + .5 * uv.x;
+                    float rail = pane.w - .48;
+                    bool top = pane.y > rail;
+                    float column = (x < .36) ? (x - .18) / .36 : (x < .68 ? (x - .52) : (x - .84)) / .32;
+                    cell.x = top && pair > .5 ? (x - (x < .5 ? .25 : .75)) * 2 : column;
+                    cell.y = (top ? (pane.y - rail) / .48 : pane.y / rail) - .5;
+                    // At a glancing angle the front rail can project clear of its
+                    // centreline. Ease the bow to zero at the join.
+                    cell *= saturate((.5-abs(cell))*9);
+                    cell.x *= saturate(abs(pane.y-rail)*18);
+                }
+                float2 bow = cell * (.005 + .004 * seed.w);
+                float warp = sin(4.5 * pane.y + 2.7 * pane.x + 6.28 * seed.x);
+                return (seed.yz - .5) * .005 + bow + float2(.0014, .0008) * warp;
+            }
+
+            float3 ReflectTrees(float3 sky, float3 p, float3 ray, float3 shift,
+                                float angularPixel, float footprint, float day)
+            {
+                // Below the horizon, sample a soft lawn colour on a common local
+                // ground plane. Lose contrast near the horizon before it can alias.
+                [branch] if (ray.y < -.019)
+                {
+                    float down = max(.025, -ray.y);
+                    float yardDepth = (p.y - .96) / down;
+                    float grass = Noise((p.xz + ray.xz * yardDepth) * .43);
+                    float detail = 1 - smoothstep(.25, 1.5, (footprint + angularPixel * yardDepth) / down);
+                    float3 yard = lerp(float3(.095,.117,.060), float3(.30,.315,.15), .5 + (grass-.5)*detail);
+                    sky = lerp(sky, yard * day, .8 * smoothstep(.019,.16,-ray.y));
+                }
+
                 // Project the reflected ray onto the vertical plane through each
                 // stem. This keeps the canopy parallax consistent across windows.
                 float invXZ = rsqrt(max(.0001, dot(ray.xz, ray.xz)));
@@ -167,15 +209,18 @@ Shader "Tavda3D/URP/SchoolGlass"
                 float2 lateral = float2(-forward.y, forward.x);
                 float closest = 1.52;
                 float2 pattern = 0;
-                float pixel = .02, stem = 0;
+                float pixel = .02, stem = 0, radius = 1;
                 [loop] for (int j = 0; j < 24; ++j)
                 {
                     float4 tree = Trees[j];
                     float2 offset = tree.xz - p.xz;
                     float depth = dot(offset, forward) * invXZ;
-                    if (depth <= .5) continue;
-                    float2 q = float2(dot(offset, lateral), p.y + depth * ray.y - tree.y) / tree.w;
-                    float w = max(.001, angularPixel * depth / tree.w);
+                    float side = dot(offset, lateral);
+                    float span = footprint + angularPixel * depth;
+                    // 1.24 exceeds sqrt(1.52). Include the entire filtered stem too.
+                    if (depth <= .5 || abs(side) > max(1.24*tree.w, .055*tree.w + span)) continue;
+                    float2 q = float2(side, p.y + depth * ray.y - tree.y) / tree.w;
+                    float w = max(.001, span / tree.w);
                     float trunk = (1 - smoothstep(.032 - w, .055 + w, abs(q.x))) * saturate(.07 / w);
                     stem = max(stem, trunk * smoothstep(-2.13,-1.92,q.y) * (1 - smoothstep(-.6,-.2,q.y)));
                     q.y *= .88;
@@ -186,20 +231,31 @@ Shader "Tavda3D/URP/SchoolGlass"
                         closest = r2;
                         pattern = q + tree.xz * .31;
                         pixel = w;
+                        radius = tree.w;
                     }
                 }
                 float3 reflection = lerp(sky, float3(.038,.032,.022) * day, .83 * stem);
                 if (closest < 1.52)
                 {
                     float masses = Noise(pattern * 3.6);
-                    float boughs = Noise(pattern * 11.0);
-                    float leaves = lerp(Noise(pattern * 47.0), .5, smoothstep(.003,.025,pixel));
+                    float boughs = lerp(Noise(pattern * 11.0), .5, smoothstep(.027,.105,pixel));
+                    // Reproject the second sheet onto this crown plane. Only leaf
+                    // gaps need the second sample; sky and large forms share a ray.
+                    float leaves = .5;
+                    [branch] if (pixel < .028)
+                    {
+                        float2 offset = float2(-dot(shift.xz,lateral),
+                            .88*(shift.y - dot(shift.xz,forward)*invXZ*ray.y)) / radius;
+                        float front = Noise(pattern * 43.0);
+                        float rear = Noise((pattern + offset) * 43.0);
+                        leaves = lerp(lerp(front,rear,.39), .5, smoothstep(.006,.028,pixel));
+                    }
                     float d = closest + (masses-.5)*.47 + (boughs-.5)*.33 + (leaves-.5)*.28;
                     float silhouette = 1 - smoothstep(.77 - pixel,1.04 + pixel,d);
-                    float gaps = smoothstep(.16,.48,.45*boughs + .55*leaves);
-                    float3 crown = lerp(float3(.018,.032,.019),float3(.145,.178,.064),
-                                        saturate(.15 + masses*.52 + boughs*.32));
-                    reflection = lerp(reflection, crown*day, silhouette * (.36 + .58*gaps));
+                    float gaps = smoothstep(.19,.47,.38*boughs + .62*leaves);
+                    float flecks = saturate((masses*.51 + boughs*.31 + leaves*.18 - .32)*2.45);
+                    float3 crown = lerp(float3(.013,.032,.025),float3(.23,.271,.085),flecks*flecks);
+                    reflection = lerp(reflection, crown*day, silhouette * (.23 + .74*gaps));
                 }
                 return reflection;
             }
@@ -211,6 +267,72 @@ Shader "Tavda3D/URP/SchoolGlass"
                 return (1 - smoothstep(radius-feather, radius+feather, abs(d))) * saturate(2*radius / pixel);
             }
 
+            float BoxCover(float2 p, float2 halfSize, float feather)
+            {
+                float2 edge = abs(p) - halfSize;
+                return 1 - smoothstep(-feather,feather,max(edge.x,edge.y));
+            }
+
+            // A notional painted room in metres. Trace to the first surface so
+            // oblique rays see a side wall and the upper storey shows a ceiling.
+            float3 RoomShell(float2 xy, float2 slope, float4 seed, float pixel,
+                             float3 tint, float3 incoming, float day)
+            {
+                float2 entry = xy + float2(.8*(seed.z-.5), -.97);
+                float2 size = float2(2.45 + 1.4 * seed.y, 1.80);
+                float2 walls = (size - sign(slope)*entry) / max(abs(slope), .0001);
+                float depth = min(4.4 + 1.6*seed.z, min(walls.x, walls.y));
+                float2 hit = entry + depth*slope;
+                float feather = .012 + pixel*2;
+                float3 paint = lerp(float3(.047,.089,.104) + .11*tint, float3(.145,.109,.073), seed.w);
+                float3 surface;
+                if (depth == walls.y)
+                {
+                    // Daylight on a matte ceiling and a flush diffuser. No emission.
+                    float2 tile = float2(hit.x + .8*seed.y, depth - .9 - seed.z);
+                    float lamp = BoxCover(tile,float2(.63,.154),feather);
+                    surface = slope.y > 0 ? paint * (1.04 + .72*lamp)
+                                          : float3(.047,.025,.017);
+                }
+                else
+                {
+                    bool side = depth == walls.x;
+                    float u = side ? depth - 2.12 : hit.x;
+                    float dado = 1 - smoothstep(-.39-feather,-.39+feather,hit.y);
+                    surface = lerp(paint, float3(.030,.056,.057), .86*dado);
+                    float board = BoxCover(float2(u + seed.z - .45, hit.y - .17),
+                                           float2(.74+.47*seed.x, .53), feather);
+                    float3 panel = lerp(float3(.010,.026,.025),float3(.18,.163,.124),step(.69,seed.y));
+                    surface = lerp(surface, panel, board * .90);
+                    // Light falls off into the corner, then across the back wall.
+                    float wash = saturate(1 - .21*depth) * (side ? 1.0 : .25);
+                    float seam = min(size.y - abs(hit.y), side ? 4.4 + 1.6*seed.z - depth : size.x - abs(hit.x));
+                    surface *= (.63 + .74*wash) * (.70 + .30*smoothstep(0,.27,seam));
+                }
+                float3 body = surface * (day*(.36+.32*seed.y) + incoming*.56);
+
+                // One nearer low bookcase, visible in only part of the openings.
+                // The back, face and curtain intersect the eye ray at different depths.
+                float nearZ = 1.05 + .72*seed.z;
+                if (nearZ < depth && seed.y > .32)
+                {
+                    float2 q = entry + nearZ*slope;
+                    q.x -= (seed.z - .5) * 3.4;
+                    float top = -.62 + .34*seed.w;
+                    float aa = .006 + pixel*1.45;
+                    float width = .66+.37*seed.y;
+                    float mask = 1-smoothstep(-aa,aa,max(abs(q.x)-width,q.y-top));
+                    float shelf = Stripe(q.y-top+.026,.026,aa) + .55*Stripe(q.y-top+.40,.018,aa);
+                    float uprights = Stripe(abs(q.x)-width+.025,.025,aa);
+                    float books = BoxCover(q - float2(-.18,top-.25),float2(.35,.12),aa);
+                    float spines = 1 - smoothstep(.016,.071,pixel);
+                    float3 wood = lerp(float3(.016,.019,.017),float3(.188,.122,.062),saturate(shelf + .68*uprights));
+                    wood += books * float3(.068,.048,.034) * (1 + .60*spines*sin(88*q.x));
+                    body = lerp(body, wood * (.76*day + .94*incoming), mask);
+                }
+                return body;
+            }
+
             float3 BehindPane(float4 pane, float4 random, float2 slope, float pixel,
                               float3 ambient, float3 sun, float3 tint, float day)
             {
@@ -219,26 +341,17 @@ Shader "Tavda3D/URP/SchoolGlass"
                 bool classroom = halfWidth > .5 && halfWidth < .9;
                 float2 xy = pane.xy;
                 float3 incoming = ambient + sun * .33;
-                float3 cool = .12*tint + float3(.004, .008, .011);
-                float3 warm = float3(.039,.029,.017);
-                float3 room = lerp(cool, warm, random.w * .76);
-                // Trace to the first wall, ceiling or floor of a shallow room.
-                float2 size = float2(2.45 + 1.4 * random.y, 1.80);
-                float2 entry = float2(xy.x + .8*(random.z-.5), xy.y - .97);
-                float2 walls = (size - sign(slope) * entry) / max(abs(slope), .0001);
-                float z = min(4.4 + 1.6 * random.z, min(walls.x, walls.y));
-                float2 back = entry + z * slope;
-                float3 shade = room * (.58 + .28 * back.y + .33 * random.y);
-                if (z == walls.y) shade *= slope.y > 0 ? 1.36 : .52;
-                else if (z == walls.x) shade *= 1.22;
-                // Only broad, subdued shapes remain visible through clear glass.
-                float wallX = z == walls.x ? z - 2.25 : back.x;
-                float panel = (1 - smoothstep(.95,1.01,abs(wallX + .5*random.z))) *
-                              (1 - smoothstep(.49,.53,abs(back.y-.14)));
-                shade = lerp(shade, float3(.009,.016,.015), panel * .78);
-                float cabinet = smoothstep(.7,.76,wallX) * (1 - smoothstep(-.21,-.14,back.y));
-                shade = lerp(shade, float3(.035,.021,.012), .75*cabinet);
-                float3 body = shade * day + incoming * (.017 + .067 * tint);
+                float3 body;
+                // Door lights and high gym windows get a quiet, empty backing.
+                if (classroom)
+                {
+                    body = RoomShell(xy, slope, random, pixel, tint, incoming, day);
+                }
+                else
+                {
+                    float wash = saturate(.32 + .55*xy.y/height + .14*slope.y);
+                    body = (day*.45 + incoming*.6) * lerp(.18*tint, float3(.125,.146,.146), wash);
+                }
 
                 if (classroom && random.x >= .27 && random.x < .62)
                 {
@@ -250,12 +363,13 @@ Shader "Tavda3D/URP/SchoolGlass"
                     float cycle = (pos.y - edge) / spacing;
                     float fade = 1 - smoothstep(.18,.60,pixel/spacing);
                     float angle = cycle * 6.283185;
-                    float slat = (.68 + .24*cos(angle) + .08*sin(2*angle));
+                    float slat = (.66 + .30*cos(angle) + .10*sin(2*angle));
                     float ribbon = Stripe(abs(pos.x)-.51, .008, pixel);
-                    float3 slats = lerp(float3(.43,.49,.47),float3(.75,.69,.54),random.w);
-                    slats *= (.19*day + incoming*.67) * (lerp(.68,slat,fade) + .19*ribbon);
-                    slats = lerp(slats, (.17*day + incoming*.48)*.48, Stripe(pos.y-edge,.014,pixel));
-                    body = lerp(body, slats, cover * (.68+.21*random.y));
+                    float3 slats = lerp(float3(.51,.62,.64),float3(.79,.70,.48),random.w);
+                    slats *= (.20*day + incoming*.93) * (lerp(.66,slat,fade) + .22*ribbon);
+                    slats = lerp(slats, (.12*day + incoming*.41)*.52, Stripe(pos.y-edge,.014,pixel));
+                    float closed = saturate(.62 + .25*random.y + .15*abs(slope.y));
+                    body = lerp(body, slats, cover * closed);
                 }
                 else if (classroom && random.x >= .62)
                 {
@@ -271,21 +385,26 @@ Shader "Tavda3D/URP/SchoolGlass"
                     float folds = (edge + .022*sin(5*h + pos.x*6)) / period;
                     float angle = 6.283185 * folds;
                     float fade = 1 - smoothstep(.18,.57,pixel/period);
-                    float drape = .73 + fade*(.19*sin(angle) + .062*cos(2*angle + .5));
-                    drape *= .78 + .22*h + .12*Stripe(edge-.017,.010,pixel);
-                    float3 fabric = lerp(float3(.54,.57,.51),float3(.84,.69,.51),random.w);
-                    fabric *= (.16*day + incoming*.68) * drape;
-                    body = lerp(body, fabric, cover * (.77 + .16*random.z));
+                    float drape = .72 + fade*(.26*sin(angle) + .083*cos(2*angle + .5));
+                    drape *= .75 + .25*h + .19*Stripe(edge-.017,.010,pixel);
+                    float3 fabric = lerp(float3(.46,.61,.65),float3(.90,.70,.48),random.w);
+                    fabric *= (.18*day + incoming*.94) * drape;
+                    body = lerp(body, fabric, cover * (.71 + .20*random.z));
                 }
 
                 // Inner reveal and contact shadow. Exterior rails, beads and
                 // their real shadows come exclusively from the original model.
-                float2 recess = xy + slope * .105;
-                float boundary = min(halfWidth - abs(recess.x), min(recess.y, height-recess.y));
-                float3 jamb = (.085*day + incoming*.15) * float3(.38,.34,.29);
+                // Inside the recess the upward-facing sill catches more daylight
+                // than the sides and the underside of the head.
+                float2 recess = xy + slope * .165;
+                float side = halfWidth - abs(recess.x);
+                float boundary = min(side, min(recess.y, height-recess.y));
+                float sill = 1 - smoothstep(-pixel,pixel,recess.y - side);
+                float bounce = lerp(.11,.37,sill) * (.66+.34*saturate(-boundary*18));
+                float3 jamb = (day + incoming*1.7) * float3(.54,.49,.39) * bounce;
                 body = lerp(jamb, body, smoothstep(-pixel,.012+pixel,boundary));
                 float edge = min(halfWidth - abs(xy.x), min(xy.y, height-xy.y));
-                return body * (.66 + .34*smoothstep(.025,.17,edge));
+                return body * (.60 + .40*smoothstep(.023,.143,edge));
             }
 
             half4 PaneFragment(Varyings i) : SV_Target
@@ -298,11 +417,11 @@ Shader "Tavda3D/URP/SchoolGlass"
                 float cosine = saturate(dot(N,V));
                 float2 slope = -float2(dot(V,tangent),V.y) / max(.18, cosine);
                 float pixel = max(.0005, length(fwidth(i.pane.xy + slope*.2)));
-                float2 sheet = i.pane.xy / i.pane.zw;
-                float2 tilt = (i.decor.yz - .5) * .004 + (sheet - float2(0,.5)) * .0025;
+                float2 tilt = GlassTilt(i.pane, i.decor, i.splitPair);
                 float3 surface = normalize(N + tangent * tilt.x + float3(0,tilt.y,0));
                 float3 ray = reflect(-V,surface);
-                float angularPixel = max(.00002, length(fwidth(ray)));
+                // Use the continuous eye ray to filter the reflection across bars.
+                float angularPixel = max(.00002, length(fwidth(V)));
 
                 Light light = GetMainLight(TransformWorldToShadowCoord(ws),ws,half4(1,1,1,1));
                 float3 tint = _BaseColor.rgb;
@@ -328,11 +447,13 @@ Shader "Tavda3D/URP/SchoolGlass"
                     float3 upper = lerp(float3(.52,.67,.78),float3(.16,.32,.56),saturate(ray.y));
                     sky = lerp(float3(.12,.15,.09), upper, smoothstep(-.24,.03,ray.y)) * day;
                 }
-                float3 environment = ReflectTrees(sky, i.positionOS, TransformWorldToObjectDir(ray), angularPixel, day);
-                // Two air/glass interfaces. Preserve the sky in shadow, while
-                // occluding the narrow sun glint and light on interior fabrics.
-                float f = .041 + .959 * pow(1-cosine, 5);
-                float reflection = (2*f)/(1+f);
+                // Approximate two sheets with four interfaces. A notional 12 mm
+                // gap gives the second reflection a 24 mm round trip at normal incidence.
+                float3 shift = TransformWorldToObjectDir(tangent*slope.x + float3(0,slope.y,0), false) * .024;
+                float3 environment = ReflectTrees(sky, i.positionOS, TransformWorldToObjectDir(ray),
+                                                  shift, angularPixel, pixel, day);
+                float f = .041 + .959 * pow(1-saturate(dot(surface,V)), 5);
+                float reflection = (4*f)/(1+3*f);
                 float3 glazing = lerp(float3(.91,.94,.96), tint, .085);
                 float3 lit = lerp(interior * glazing, environment, reflection);
                 float glint = saturate(dot(ray,light.direction));

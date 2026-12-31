@@ -1,6 +1,7 @@
 """Validate a connected set of cells and combine exterior geometry in one world-space OBJ."""
 import argparse
 import csv
+from decimal import Decimal, DecimalException
 import json
 import math
 from pathlib import Path
@@ -27,8 +28,14 @@ def check_pair(q,a,other,b):
         need(row[1]==other,'Wrong neighbor ID')
         for i,candidate in enumerate(remaining):
             if candidate[1]!=q or row[2]!=candidate[2] or row[12]!=candidate[12]:continue
-            if not all(abs(float(row[k])-float(candidate[k]))<=.001 for k in (4,5,8,9,11)):continue
-            if not abs((float(row[10])-float(candidate[10]))%360-180)<=.1:continue
+            # Compare the CSV decimals at the inclusive limits without adding slack.
+            try:
+                if not all(abs(Decimal(row[k])-Decimal(candidate[k])) <= Decimal(".001")
+                           for k in (4,5,8,9,11)):continue
+                separation = abs(Decimal(row[10])-Decimal(candidate[10])) % 360
+                if abs(separation-180) > Decimal(".1"):continue
+            except DecimalException:
+                continue
             remaining.pop(i)
             break
         else:raise ValueError(f'{q}/{other}: unmatched exit {row[2]}')

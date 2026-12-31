@@ -31,11 +31,20 @@ namespace Tavda3D
             "across-entry|На другой стороне улицы Пушкина",
             "roadgreen-fence|Обочина на Народной улице",
             "corner-front|Поворот на улицу 9 Января",
-            "retail-west|Витрины на улице Ленина"
+            "retail-west|Витрины на улице Ленина",
+            "summer-match-west|У ворот · июль, пример света",
+            "summer-match-east|К перекрёстку · июль",
+            "summer-opp-register245|Напротив школы · июль",
+            "r09-leaves|Двери школы","r10-outside|Козырёк у входа",
+            "r11-drop|Карниз вдоль фасада","r15-grove|Берёзы у школы",
+            "r17-stems|Клумбы у крыльца","r18-west-weld|Ограда вдоль улицы",
+            "r22-blue|Подъезды на улице 9 Января",
+            "r23-middle-stack|Балконы на улице Ленина",
+            "r24-corner|Угловой вход у дома № 48"
         };
         int index=-1;
         float until;
-        bool hidden;
+        bool hidden, tourLight;
         string label;
         GUIStyle large,small;
         public static SchoolVisit Attach(TavdaWorldBootstrap w,SchoolCameraReview.Roll roll){
@@ -55,7 +64,11 @@ namespace Tavda3D
             index=(n+Stops.Length)%Stops.Length;
             string[] loc=Stops[index].Split('|');
             var v=byKey[loc[0]];
-            world.SetStudy(true,v.key.StartsWith("u46-",StringComparison.Ordinal)?2:0);
+            world.SetStudy(true,v.Study);
+            // Preserve a manually chosen clock when leaving an example.
+            if (tourLight && world.Daylight.IsGateExample) world.Daylight.Restore();
+            tourLight = v.light=="summer" && !world.Daylight.Active;
+            if (tourLight) v.ApplyLight(world.Daylight);
             f.MoveTo(new TavdaTeleportPoint{Name=loc[1],Position=v.p,LookTarget=v.t,StudyFloor=v.floor,VerticalFieldOfView=v.fov});
             until=Time.unscaledTime+8;label=loc[1];
         }
@@ -80,7 +93,12 @@ namespace Tavda3D
             if(Input.GetKeyDown(KeyCode.F3))Show(index+1);
             if(Input.GetKeyDown(KeyCode.F4)&&!Input.GetKey(KeyCode.LeftAlt)&&!Input.GetKey(KeyCode.RightAlt))Room();
             if(Input.GetKeyDown(KeyCode.F5))Show(0);
-            if(Input.GetKeyDown(KeyCode.T)||Input.GetKeyDown(KeyCode.Y))until=0;
+            if(Input.GetKeyDown(KeyCode.T)||Input.GetKeyDown(KeyCode.Y))
+            {
+                if (tourLight && world.Daylight.IsGateExample) world.Daylight.Restore();
+                tourLight=false;
+                until=0;
+            }
         }
         static void Fill(Rect r,Color c){
             var prev=GUI.color;GUI.color=c;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=prev;

@@ -12,7 +12,16 @@ namespace Tavda3D
     internal static class SchoolCameraReview
     {
         [Serializable] public class Pose {
-            public string key,home;
+            public string key,home,era,light;
+            public int Study => era=="gate" || (string.IsNullOrEmpty(era) &&
+                key.StartsWith("u46-",StringComparison.Ordinal)) ? 2 : 0;
+            public void ApplyLight(TavdaDaylight sun)
+            {
+                if (light=="summer") sun.Set(3,1078);
+                else if (light=="winter") sun.Set(2,805);
+                else if (string.IsNullOrEmpty(light) || light=="original" || light=="restore") sun?.Restore();
+                else throw new InvalidDataException("Unsupported light "+light);
+            }
             public int floor;
             public bool historical;
             public Vector3 p,t;
@@ -172,6 +181,15 @@ namespace Tavda3D
             }
             double deadline=Time.realtimeSinceStartupAsDouble+20;
             while(!UnityEngine.Rendering.SplashScreen.isFinished&&Time.realtimeSinceStartupAsDouble<deadline)yield return null;
+            if (Flag("-r28"))
+            {
+                var poses = data.views.Where(p => string.IsNullOrEmpty(p.home)).Select(p =>
+                    new TavdaTeleportPoint { Name=p.key, Position=p.p, LookTarget=p.t,
+                        StudyFloor=p.floor, VerticalFieldOfView=p.fov }).ToArray();
+                var probe = R28Probe.Run(world,poses);
+                while (probe.MoveNext()) yield return probe.Current;
+                yield break;
+            }
             if(Flag("-school40Visit")){
                 var tour=SchoolVisit.Attach(world,data);
                 var targets=Enumerable.Range(0,SchoolVisit.Stops.Length).Concat(new[]{0}).ToArray();
@@ -188,6 +206,15 @@ namespace Tavda3D
                     Check(lod && lod.GetLODs()[0].renderers.Contains(mesh),"Detached trim");
                 }
                 void Parking(bool on){
+                    var props=school.Find("q01_optional");
+                    var clear=props.Find("parking-clear");
+                    bool clean=on || (world.Studies.Enabled && world.Studies.Current==2);
+                    Check(props.GetComponent<MeshRenderer>().enabled!=clean &&
+                        props.GetComponent<MeshCollider>().enabled!=clean &&
+                        props.Find("School car fittings").gameObject.activeInHierarchy!=clean &&
+                        clear.gameObject.activeInHierarchy==clean &&
+                        clear.GetComponent<MeshCollider>().enabled, "Parking reset changed legacy solids");
+
                     Check(trims.All(m=>m.gameObject.activeInHierarchy==on) &&
                         Mathf.Abs(Shader.GetGlobalFloat("_SchoolCourt")-(on?1f:0f))<.01f,"Car shade/visibility mismatch");
                 }
@@ -287,7 +314,8 @@ namespace Tavda3D
             int frames=0;
             foreach(var item in data.views){
                 if(wanted!=null&&!wanted.Contains(item.key))continue;
-                int study=item.key.StartsWith("u46-",StringComparison.Ordinal)?2:0;
+                int study=item.Study;
+                item.ApplyLight(world.Daylight);
                 if(world.Studies.Enabled==item.historical || world.Studies.Current!=study)world.SetStudy(!item.historical,study);
                 if(study==2)Check(world.ActiveTile.GetComponentInChildren<SchoolPollard>(),"Missing pollard in July");
                 Clean=item.key!="01-gate-ui";
@@ -311,6 +339,8 @@ namespace Tavda3D
                 }
                 yield return null;yield return null;yield return new WaitForEndOfFrame();
                 Check(cam.isActiveAndEnabled,"Inactive camera");
+                Check(world.Studies.Enabled!=item.historical && world.Studies.Current==study,"Wrong date "+item.key);
+                Check((world.Daylight?.Active ?? false)==(item.light=="summer" || item.light=="winter"),"Wrong lighting "+item.key);
                 var raw=ScreenCapture.CaptureScreenshotAsTexture();
                 Check(raw && raw.width>=1024 && raw.height>=576,"Invalid player framebuffer");
                 try{
@@ -318,6 +348,14 @@ namespace Tavda3D
                     var cp=cam.transform.position;
                     string info=string.Format(CultureInfo.InvariantCulture,"{0} {1}x{2} position={3} rotation={4} fov={5}",item.key,raw.width,raw.height,cp.ToString("F4"),cam.transform.eulerAngles.ToString("F3"),cam.fieldOfView);
                     File.AppendAllText(Path.Combine(dir,"frames.txt"),info+Environment.NewLine);
+                    string record = string.Format(CultureInfo.InvariantCulture,
+                        "{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10:F3},{11:F3},{12},{13}",
+                        item.key,raw.width,raw.height,cp.x,cp.y,cp.z,cam.fieldOfView,
+                        world.Studies.Enabled ? study : -1, world.showIllustrativeDetails,world.showVegetation,
+                        world.Daylight.Active ? world.Daylight.Position.AzimuthDegrees : -1.0,
+                        world.Daylight.Active ? world.Daylight.Position.ElevationDegrees : -1.0,
+                        item.light ?? "original",Shader.GetGlobalFloat("_SchoolCourt"));
+                    File.AppendAllText(Path.Combine(dir,"conditions.csv"),record+Environment.NewLine);
                     Debug.Log("[School40] "+info);
                 }
                 finally{UnityEngine.Object.Destroy(raw);}
@@ -327,6 +365,7 @@ namespace Tavda3D
             }
             if(rooms.Current>=0)rooms.ReturnToCity();
             world.SetStudy(true,0);
+            world.Daylight?.Restore();
             Check(frames>0 && (wanted==null||frames==wanted.Count),"Missing screenshots");
             Check(rooms.Views.Count==105 && city.enabled,"Failed restoration");
         }

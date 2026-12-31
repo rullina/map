@@ -60,8 +60,9 @@ namespace Tavda3D
                 var destination = renderGraph.CreateTexture(descriptor);
 
                 // With +X east and -Z north, Unity's north-facing camera has west on its right.
-                renderGraph.AddBlitPass(source, destination, new Vector2(-1, 1), Vector2.right,
-                    filterMode: RenderGraphUtils.BlitFilterMode.ClampNearest, passName: descriptor.name);
+                if (!School41R26.TryBlit(renderGraph, frameData, source, destination))
+                    renderGraph.AddBlitPass(source, destination, new Vector2(-1, 1), Vector2.right,
+                        filterMode: RenderGraphUtils.BlitFilterMode.ClampNearest, passName: descriptor.name);
                 resources.cameraColor = destination;
             }
         }

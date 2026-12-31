@@ -9,11 +9,22 @@ import sys
 sys.dont_write_bytecode = True
 
 
+EXIT_HEADERS = {
+    ("edge", "neighbor", "way", "name", "x", "z", "lat", "lon", "ground Y", "surface Y",
+     f"outward azimuth {unit}", "estimated width m", "surface OSM")
+    for unit in ("degrees", "deg", "°")
+}
+
+
 def read_exits(path, tile, grid, border):
     with path.open(encoding="utf-8-sig", newline="") as stream:
         rows = csv.reader(stream, strict=True)
-        if len(next(rows, ())) != 13:
-            raise ValueError("Expected a 13-column seams.csv header")
+        if tuple(next(rows, ())) not in EXIT_HEADERS:
+            raise ValueError("Invalid seams.csv header or column order")
+        box = grid[tile]
+        limits = {"N": (5, box.zmin, 0), "E": (4, box.xmax, 90),
+                  "S": (5, box.zmax, 180), "W": (4, box.xmin, 270)}
+        tol = .001
         exits = []
         for number, row in enumerate(rows, 2):
             if (len(row) != 13 or row[0] not in border.SIDES or row[1] not in grid
@@ -24,6 +35,13 @@ def read_exits(path, tile, grid, border):
                 raise ValueError(f"Wrong neighbor on row {number}")
             if not all(math.isfinite(float(row[i])) for i in range(4, 12)) or float(row[11]) <= 0:
                 raise ValueError(f"Invalid exit measurements on row {number}")
+            axis, edge, outward = limits[side]
+            if not (edge - tol <= float(row[axis]) <= edge + tol
+                    and box.xmin - tol <= float(row[4]) <= box.xmax + tol
+                    and box.zmin - tol <= float(row[5]) <= box.zmax + tol):
+                raise ValueError(f"Exit outside {tile}/{side} on row {number}")
+            if abs((float(row[10]) - outward + 180) % 360 - 180) > 90:
+                raise ValueError(f"Inward exit on {tile}/{side} row {number}")
             exits.append(row)
     return exits
 

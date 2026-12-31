@@ -392,7 +392,7 @@ namespace Tavda3D
 
                 Run(R(34,1),R(32),4.146f);
                 ShopSkin(26.31f);
-                Display(.57f,3.72f,2,16);
+                if (!School41R07.TryBuild(R(12,1),R(8),R(34,1),R(32),Entrance,Face)) Display(.57f,3.72f,2,16);
                 Run(R(30,1),R(30),11.03f);
                 ShopSkin(26.31f);
                 Display(.41f,5.11f,3,17);

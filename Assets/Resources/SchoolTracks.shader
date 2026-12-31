@@ -86,23 +86,42 @@ Shader "Tavda3D/URP/SchoolTracks"
             }
 
             // All offsets are in metres. Both wheel paths follow the same bend with separate wear.
-            float2 Wheel(float across, float north, float grit, float mottling)
+            float2 Wheel(float across, float north, float grit, float mottling, float chip)
             {
                 float side = across < 0 ? -1 : 1;
                 float s = north - 356;
                 float wander = Variation(float2(s*.105, 23.6)) - .5;
                 float drift = Variation(float2(s*.32, side*4.8)) - .5;
                 float width = Variation(float2(s*.67, side*8.3));
-                float polish = Variation(float2(s*.19, side*2.2));
-                float track = abs(across - wander*.23 - drift*.11) - .92;
+                float polish = Variation(float2(s*.59, side*2.2));
+                float track = abs(across - wander*.26 - drift*.13) - .92;
                 float rake = Variation(float2(across*29.0, s*1.62)) - .5;
-                rake *= 1-smoothstep(.018, .085, fwidth(across));
-                float edge = abs(track) + rake*.063 + mottling*.094 + grit*.037;
-                float radius = .092 + .090*width;
-                float core = 1-smoothstep(radius*.40, radius+.115, edge);
-                float loose = (1-smoothstep(.06, .22, abs(edge-radius-.052))) * (1-core);
-                float use = (.25+.75*smoothstep(.13,.83,polish+.38*drift)) * (1+.26*rake);
-                return saturate(float2(core*use, loose*(.45+.55*width)));
+                rake *= 1-smoothstep(.018,.065,fwidth(across)+.056*fwidth(north));
+                float edge = abs(track) + rake*.071 + mottling*.115 + grit*.044 + chip*.048;
+                float radius = .076 + .121*width;
+                float core = 1-smoothstep(radius*.36, radius+.110, edge);
+                float loose = (1-smoothstep(.025,.204,abs(edge-radius-.040))) * (1-core);
+                // Loose fines die out with the compacted patch, exposing the same stones in both.
+                float contact = .68*polish+.32*width+.21*drift+.47*mottling+.29*chip+.17*rake;
+                float use = (.08+.89*smoothstep(.18,.78,contact))*(1+.23*rake);
+                return saturate(float2(core,loose*(.42+.58*width))*use);
+            }
+
+            // Distances to the clipped Q01 faces in world metres. Return road wear and
+            // the deposit from adjoining sand/gravel. The north-west half meets dirt.
+            float2 Approach(float x, float north, float across, float fleck, float chip)
+            {
+                float south = north-290.53 + .29*(x+1190.72);
+                float crossroad = abs(north-401.58 + .30*(x+1166.25))-3.04;
+                float endRoad = 501.97-north - .297*(x+1136.46);
+                float entry = min(south,crossroad);
+                float fade = smoothstep(1.08,6.1,min(entry,endRoad));
+                // The west shoulder stops at the existing footway near Z = -302.
+                float path = (1-smoothstep(1.06,2.45,abs(north-302.15)))*smoothstep(1.48,2.23,-across);
+                float scatter = .46*fleck+.24*chip;
+                float dust = max(1-smoothstep(.18,2.35,entry+scatter),
+                                 (1-smoothstep(.18,2.35,endRoad+scatter))*smoothstep(.01,.58,across));
+                return float2(fade*(1-path),.82*dust*(1-smoothstep(1.81,2.25,abs(across))));
             }
 
             half4 SurfaceRoad(RoadVertex i) : SV_Target
@@ -130,37 +149,42 @@ Shader "Tavda3D/URP/SchoolTracks"
                 original *= 1-.36*saturate(edge);
 
                 // The scanned stone field stays continuous across both patches of compacted fines.
-                float2 wear = Wheel(across, north, pebble, fleck);
-                float influence = smoothstep(291.4,298.2,north) * (1-smoothstep(493.8,500.1,north))
-                                * smoothstep(4.3,9.0,abs(north-401.6));
-                float farFade = 1-smoothstep(18,70,range);
-                wear *= farFade;
-                float chop = Variation(p*4.64)-.5;
-                float rim = abs(across) + .42*(middle-.5) + .41*fleck + .19*chop + .105*pebble;
-                float spill = smoothstep(1.62,2.48,rim);
-                float verge = smoothstep(2.20,2.94,rim-.10*edge);
-                float fines = saturate(.15+.16*fleck+.12*(middle-.5)+.57*wear.x+.22*wear.y+.12*spill);
+                float detail = 1-smoothstep(.045,.21,fwidth(p.x)+fwidth(p.y));
+                float chop = (Variation(p*4.64)-.5)*detail;
+                float2 wear = Wheel(across,north,pebble,fleck,chop)*(1-smoothstep(18,70,range));
+                float2 approach = Approach(p.x,north,across,fleck,chop);
+                float influence = approach.x;
+                float side = abs(across);
+                float rim = side + .57*(middle-.5) + .56*fleck + .31*chop + .14*pebble;
+                float spill = smoothstep(1.65,2.48,rim);
+                float fines = saturate(.15+.16*fleck+.12*(middle-.5)+.49*wear.x+.15*wear.y+.12*spill);
                 half3 dust = gravel*half3(.358,.286,.225)*(1+.17*fleck+.12*chop);
                 half3 stones = earth*(.63+.22*(patch-.5)+.13*fleck+.14*spill);
                 half3 lane = lerp(stones,dust,fines);
-                lane *= 1+.14*wear.x-.065*wear.y+.10*chop;
-                // Only the inside of the original 65 cm shoulder can approach the grass hue.
-                half3 seed = gravel*half3(.56,.75,.35)*(1+.19*fleck+.14*pebble);
-                lane = lerp(lane,seed,verge*.91);
+                lane *= 1+.10*wear.x-.055*wear.y+.10*chop;
+
+                // Break up the 65 cm shoulder from within. Close the last gaps at the grass lip.
+                float verge = smoothstep(2.31,2.79,rim-.14*edge)*smoothstep(2.25,2.40,side);
+                verge = lerp(verge,1,smoothstep(2.69,2.90,side));
+                half3 seed = gravel*half3(.373,.572,.239)*(1+.23*fleck+.30*chop+.21*pebble);
+                lane = lerp(lane,seed,verge);
                 half3 albedo = lerp(original,lane,influence);
+                half3 crossing = gravel*half3(.62,.54,.44)*(1+.22*(patch-.5)+.105*fleck);
+                albedo = lerp(albedo,crossing,approach.y);
+                float gritMix = lerp(fines*influence,1,approach.y);
 
                 half2 na = SAMPLE_TEXTURE2D(_DirtN,sampler_DirtN,uv).xy*2-1;
                 half2 nb = SAMPLE_TEXTURE2D(_DirtN,sampler_DirtN,rot).xy*2-1;
                 nb = half2(.6*nb.x+.8*nb.y,-.8*nb.x+.6*nb.y);
                 half2 ng = SAMPLE_TEXTURE2D(_GritN,sampler_GritN,sand).xy*2-1;
                 ng = half2(.8*ng.x-.6*ng.y,.6*ng.x+.8*ng.y);
-                half2 micro = lerp(lerp(na,nb,mixDirt)*.56,ng*.67,fines*influence);
+                half2 micro = lerp(lerp(na,nb,mixDirt)*.56,ng*.67,gritMix);
                 micro *= (1-.24*wear.x*influence)*(1-smoothstep(25,132,range));
                 float2 g = SAMPLE_TEXTURE2D(_Grade,sampler_Grade,p*_GradeUV.zw+_GradeUV.xy).rg;
                 half3 n = normalize(half3(g.x+micro.x,1,g.y-micro.y));
                 half2 arm = lerp(SAMPLE_TEXTURE2D(_DirtArm,sampler_DirtArm,uv).rg,
                                  SAMPLE_TEXTURE2D(_DirtArm,sampler_DirtArm,rot).rg,mixDirt);
-                arm = lerp(arm,SAMPLE_TEXTURE2D(_GritArm,sampler_GritArm,sand).rg,fines*influence);
+                arm = lerp(arm,SAMPLE_TEXTURE2D(_GritArm,sampler_GritArm,sand).rg,gritMix);
                 half ao = lerp(1.0h,arm.x,.71h);
                 half rough = clamp(arm.y-.04*wear.x*influence,.55,.98);
                 #if defined(_MAIN_LIGHT_SHADOWS_SCREEN)

@@ -2,7 +2,7 @@
 
 Start with the owner's view. Match world position, heading, vertical FOV, resolution, lighting, active layers, build and date. If the pose is unknown, use the closest reproducible preset and label it approximate. Distinguish Editor, Player, Blender and source photographs.
 
-For buildings and street details apply the [per-property requirements](properties.md) before modeling and on review.
+Check the evidence date against the selected object set separately from simulated sun and weather. A changed layer, season or vehicle breaks a single-variable comparison. For a lighting test keep the build, pose, object set and collisions fixed. Compare original light, low winter sun, then restored original. Verify restoration. Mark subpixel details unresolved. Passing a route or a build cannot establish resemblance.
 
 Prioritize street-level fidelity in the existing central cells, especially улица Ленина and parks. Compare matched pedestrian views against dated references before proposing more coverage. Keep the Q32 ground and basic context south of улица Кирова. Expand only when the owner changes that priority.
 
@@ -12,7 +12,7 @@ Check the local ground profile at foot and wheel height. Match evidenced kerbs, 
 
 - Check each local name, address, abbreviation and sign against its source. Keep spelling, script, punctuation and house suffixes exact in queries, records and labels. Record conflicting forms separately with their sources. Keep existing IDs and aliases stable. Never infer an original spelling from a romanized ID.
 - For street-level work, Google Street View and Yandex Maps road photos (Mirrors) are sufficient when they cover the question. A missing 2GIS panorama is no blocker. Check imagery direction, dates and two location clues. Mirrors frames are directional. A satellite copyright date is not a capture date. One loaded page does not establish street coverage.
-- Tie features to the correct address and side of the road. Compare both approaches at junctions. Preserve parallel carriageways, median paths and side roads separately. Check the street interval against the actual grid. At School No. 1 the initial Kirova pair is Rabochaya → Narodnaya → Zavodskaya. The SKhT direction runs west along Kirova. North and east are separate expansion directions.
+- Tie features to the correct address and side of the road. Compare both approaches at junctions. Preserve parallel carriageways, median paths and side roads separately. Check the street interval against the actual grid. At школа № 1 the first two intervals on улица Кирова run Рабочая улица → Народная улица → Заводская улица (map/cells.csv for street names). The SKhT direction runs west along улица Кирова. North and east are separate expansion directions.
 - Log source URLs, date, pose, scope, occlusion, rights and confidence in the assigned cell. Separate observations from inferred dimensions, illustrative objects and unknowns. Preserve attribution. Keep restricted images, people, plates and credentials out of shared files. For Q01 use the target period in docs/Q01/SOURCES.md. Flag later changes.
 
 ## When relief looks flat
@@ -31,4 +31,4 @@ Record an actionable entry in the cell review with observation, scope, expected 
 
 ### Camera replay
 
-Save the exact XYZ, yaw, pitch, vertical FOV, frame dimensions, switch states and asset revision. Account for the final horizontal reflection in the district camera. Isolate suspected renderers from the same eye position, then compare the silhouette against all foreground geometry. A distant crown can appear only after the nearer one is removed. Recheck the projected frame, yard-level parallax and overhead registration. A rendered outline alone cannot prove a particular tree, species, trunk or garden boundary.
+Save XYZ, yaw, pitch, vertical FOV, frame dimensions, switch states and asset revision. For a photo fit use multiple stable landmarks, report residuals on held-out points and distinguish fitted poses from surveyed ones. Account for the final horizontal reflection in the district camera. Isolate suspected renderers from the same eye position, then compare the silhouette against all foreground geometry. A distant crown can appear only after the nearer one is removed. Recheck the projected frame, yard-level parallax and overhead registration. A rendered outline alone cannot prove a particular tree, species, trunk or garden boundary.
