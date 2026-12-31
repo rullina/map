@@ -12,11 +12,19 @@ using UnityEngine;
 public static class MapReviewRunner
 {
     const string Key = "Tavda.MapReviewRunner";
-    enum Phase { Idle, Starting, Entering, Desktop, Release, Sweep, Exiting }
+    enum Phase { Idle, Starting, Entering, StartupSweep, Desktop, Release, Sweep, Exiting }
     static Phase State
     {
         get => (Phase)SessionState.GetInt(Key, 0);
         set => SessionState.SetInt(Key, (int)value);
+    }
+    static bool DesktopOnly => Array.IndexOf(Environment.GetCommandLineArgs(), "-mapReviewDesktop") >= 0;
+    static bool DistrictOnly => Array.IndexOf(Environment.GetCommandLineArgs(), "-mapReviewDistrict") >= 0;
+    static string fault;
+    static void Watch(string message, string stack, LogType kind)
+    {
+        if (kind == LogType.Exception || kind == LogType.Error || kind == LogType.Assert)
+            fault ??= message;
     }
     static double start;
     static int lastFrame;
@@ -34,6 +42,7 @@ public static class MapReviewRunner
     {
         if (!Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode)
             throw new InvalidOperationException("Start in batch mode outside Play.");
+        if (DesktopOnly && DistrictOnly) throw new InvalidOperationException("Choose one review or omit both switches.");
         if (Directory.Exists(Output)) throw new InvalidOperationException("Use an empty log directory.");
         // Keep the full district review from competing with idle import processes.
         AssetDatabase.DesiredWorkerCount = 1;
@@ -44,6 +53,7 @@ public static class MapReviewRunner
 
     static void Stop(int code)
     {
+        Application.logMessageReceived -= Watch;
         SessionState.SetInt(Key + ".exit", code);
         State = Phase.Exiting;
         try { stages?.Dispose(); }
@@ -52,6 +62,14 @@ public static class MapReviewRunner
             stages = null;
             if (EditorApplication.isPlayingOrWillChangePlaymode) EditorApplication.ExitPlaymode();
         }
+    }
+
+    static void StartDistrict()
+    {
+        Directory.CreateDirectory(Output);
+        stages = TavdaDistrictCheck.Stages().GetEnumerator();
+        State = Phase.Release;
+        lastFrame = Time.frameCount;
     }
 
     static void Poll()
@@ -82,20 +100,31 @@ public static class MapReviewRunner
             {
                 Application.runInBackground = true;
                 start = EditorApplication.timeSinceStartup;
+                Application.logMessageReceived += Watch;
+                GC.Collect();
+                sweep = Resources.UnloadUnusedAssets();
+                State = Phase.StartupSweep;
+                return;
+            }
+            if (EditorApplication.timeSinceStartup - start > 1500) throw new TimeoutException("District review");
+            if (fault != null) throw new InvalidOperationException(fault);
+            if (State == Phase.StartupSweep)
+            {
+                if (!sweep.isDone) return;
+                GC.Collect();
+                if (DistrictOnly) { StartDistrict(); return; }
                 State = Phase.Desktop;
                 Debug.Log("[MapReviewRunner] Begin desktop");
                 TavdaDesktopReview.Begin();
                 return;
             }
-            if (EditorApplication.timeSinceStartup - start > 1500) throw new TimeoutException("District review");
             if (State == Phase.Desktop)
             {
                 string verdict = Path.Combine(Output, "result.txt");
                 if (!File.Exists(verdict)) return;
                 if (File.ReadAllText(verdict).Trim() != "PASS") { Stop(2); return; }
-                stages = TavdaDistrictCheck.Stages().GetEnumerator();
-                State = Phase.Release;
-                lastFrame = Time.frameCount;
+                if (DesktopOnly) { Debug.Log("[MapReviewRunner] Desktop passed"); Stop(0); return; }
+                StartDistrict();
                 return;
             }
             if (State == Phase.Release)
@@ -116,8 +145,9 @@ public static class MapReviewRunner
                 State = Phase.Release;
                 return;
             }
+            if (fault != null) throw new InvalidOperationException(fault);
             File.WriteAllText(Path.Combine(Output, "district.txt"), "PASS");
-            Debug.Log("[MapReviewRunner] Desktop and district passed");
+            Debug.Log(DistrictOnly ? "[MapReviewRunner] District passed" : "[MapReviewRunner] Desktop and district passed");
             Stop(0);
         }
         catch (Exception error)
