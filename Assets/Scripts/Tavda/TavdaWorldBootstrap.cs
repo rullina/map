@@ -81,6 +81,7 @@ namespace Tavda3D
                 sun.transform.rotation = Quaternion.LookRotation(-(Vector3)sky.GetVector("_SunDir"));
                 Daylight = new TavdaDaylight(sun, sky);
                 Daylight.SkyChanged += () => Studies?.BindPaneSky(sky);
+                if (SchoolLook.Active) School41Shadows.Install(Camera.main, sun);
             }
             if (Kirova)
             {
@@ -138,6 +139,7 @@ namespace Tavda3D
 
         void Update()
         {
+            if (TavdaInteriors.BlocksCity(this)) return;
             if (Input.GetKeyDown(KeyCode.F7))
             {
                 TavdaDriveTrial.Open(this,false);
@@ -150,6 +152,7 @@ namespace Tavda3D
             if (Input.GetKeyDown(KeyCode.K)) ShowKirova(!Detailed);
             if (Input.GetKeyDown(KeyCode.B)) showIllustrativeDetails = !showIllustrativeDetails;
             SetVisible(optional, showIllustrativeDetails);
+            Studies?.SetDetails(showIllustrativeDetails);
             if (Input.GetKeyDown(KeyCode.V)) showVegetation = !showVegetation;
             SetVisible(vegetation, showVegetation);
             if (Input.GetKeyDown(KeyCode.M))
@@ -157,7 +160,8 @@ namespace Tavda3D
                 loadDistrict = !loadDistrict;
                 try { Rebuild(); }
                 catch { loadDistrict = !loadDistrict; throw; }
-                if (loadDistrict && Kirova) OpenKirova59(Camera.main.GetComponent<TavdaFreeCameraController>());
+                if (loadDistrict && TryGetComponent<SchoolVisit>(out var tour)) tour.ResumeTour();
+                else if (loadDistrict && Kirova) OpenKirova59(Camera.main.GetComponent<TavdaFreeCameraController>());
             }
         }
 
@@ -304,6 +308,7 @@ namespace Tavda3D
             optional = props;
             vegetation = green;
             SetVisible(optional,showIllustrativeDetails);
+            Studies?.SetDetails(showIllustrativeDetails);
             SetVisible(vegetation,showVegetation);
             var first=ActiveTile.Find("q01_floor_1").gameObject;
             var second=ActiveTile.Find("q01_floor_2").gameObject;

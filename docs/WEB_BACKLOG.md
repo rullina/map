@@ -1,10 +1,292 @@
-# Pages to check locally · Q01.28
+# Pages to check locally · Q01.32
 
-2026-12-29 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
+2026-12-31 · [Map](../index.html) · [Workflow](WORKFLOW.md) · [Data](../map/atlas.json)
 
 [Agent task](LOCAL_AGENT.md) · [Source log](Q01/SOURCES.md)
 
 No entry below proves an image exists. Keep each ID until closure.
+
+### WEB-589 · Q16 · P3 · [ЦИАН, улица Ленина, 44](https://ekb.cian.ru/dom/sverdlovskaya-oblast-tavda-ulica-lenina-dom-44-2358669/)
+
+2026-12-31 · Появилась CAPTCHA. Проверку остановили.
+
+Проверить дату и положение перехода относительно угла дома.
+
+### WEB-588 · Q16 · P3 · [улица Ленина · img.motivtelecom.ru](https://img.motivtelecom.ru/docs/SO2026.pdf)
+
+2026-12-31 · Не удалось прочитать содержимое страницы.
+
+Тавда, улица Ленина. Уточнить, указаны ли дома 44 и 46 отдельно.
+
+### WEB-587 · Q16 · P3 · [улица Ленина · cell.motivtelecom.ru](https://cell.motivtelecom.ru/uploads/files/files/free_unlim_int.pdf)
+
+2026-12-31 · Содержимое вложенного окна прочитано не полностью.
+
+Проверить упоминание адреса дома 44 в приложении к правилам акции и период действия.
+
+### WEB-586 · Q16 · P3 · [улица Ленина · ok.ru](https://ok.ru/tavdagazeta/topic/158184928206938)
+
+2026-12-31 · HTTP 404. Указанный адрес не найден.
+
+Тавда, улица Ленина, 46. Сверить сторону входа пункта выдачи и дату сообщения.
+
+### WEB-585 · Q16 · P3 · [улица Ленина · yandex.ru](https://yandex.ru/maps/20685/tavda/?l=mrc&ll=65.262900%2C58.049960&mrc%5Bid%5D=3026252635&mrc%5BsegmentIndex%5D=100&z=18)
+
+2026-12-31 · HTTP 429. Запросы ограничены.
+
+Тавда, улица Ленина, 46. Проверить дату западного вида и видимость входов торгового ряда.
+
+### WEB-584 · Q16 · P3 · [улица Ленина · google.com](https://www.google.com/maps/@?api=1&map_action=pano&pano=EgOwC_4XnZhPAJ7_0YcKwQ&heading=213)
+
+2026-12-31 · Текста не хватило для проверки подписи и даты.
+
+Тавда, пересечение с Пролетарской. Проверить вид на угол дома со стороны улицы и дату съёмки.
+
+### WEB-583 · Q16 · P3 · [улица Ленина · tavda.jsprav.ru](https://tavda.jsprav.ru/shashlyichnyie/)
+
+2026-12-31 · Содержимое вложенного окна прочитано не полностью.
+
+Проверить, к какому адресу в Тавде отнесено название в справочнике.
+
+### WEB-582 · Q16 · P3 · [улица Ленина · krasnoeibeloe.ru](https://krasnoeibeloe.ru/about/news/my-otkryli-10-novykh-magazinov-krasnoe-beloe/)
+
+2026-12-31 · Появилась CAPTCHA. Проверку остановили.
+
+Различить улицы в сообщении об открытии, исключить совпадение номера дома.
+
+### WEB-581 · Q16 · P3 · [улица Ленина · ok.ru](https://ok.ru/zolotoylom/topic/151377829707833)
+
+2026-12-31 · При просмотре часть документа оказалась за пределами кадра.
+
+Проверить прежнее упоминание адреса в открытом сообщении сети и его дату.
+
+### WEB-580 · Q16 · P3 · [улица Ленина · 585zolotoy.ru](https://www.585zolotoy.ru/contacts/shops/tavda/)
+
+2026-12-31 · Часть информации на графическом слое осталась нечитаемой.
+
+Проверить адрес в списке магазинов Тавды, наличие даты и упоминания входа.
+
+### WEB-579 · Q16 · P3 · [улица Ленина · ekb.cian.ru](https://ekb.cian.ru/rent/commercial/337188587/)
+
+2026-12-31 · При проверке не хватило части содержимого.
+
+Тавда, улица Ленина, 44. Проверить угловое помещение и упоминание входа с улицы.
+
+### WEB-578 · Q06 · P3 · [улица 9 Января · yandex.ru](https://yandex.ru/maps/20685/tavda/?ll=65.2556357%2C58.0490543&z=19&l=map%2Cstv%2Csta)
+
+2026-12-31 · Задача остановлена до открытия страницы. Клиент не смог задействовать второй экран. Ответа HTTP нет.
+
+Проверить слой уличных снимков у перекрёстка в Тавде на улице 9 Января
+
+### WEB-577 · Q06 · P3 · [улица 9 Января · google.com](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.0486562,65.2580743&heading=121&pitch=2&fov=77)
+
+2026-12-31 · Задача остановлена до открытия страницы. Клиент не смог задействовать второй экран. Ответа HTTP нет.
+
+Проверить дату и улицу на панораме у выезда с Заводской улицы в Тавде
+
+### WEB-576 · Q06 · P3 · [Народная улица · kartaview.org](https://kartaview.org/map/@58.04893,65.25555,18z)
+
+2026-12-31 · Часть информации на графическом слое осталась нечитаемой.
+
+Тавда. Уточнить, доступна ли датированная уличная съёмка на подходе по Народной улице к улице 9 Января.
+
+### WEB-575 · Q06 · P3 · [Народная улица · dominfo.ru](https://dominfo.ru/dom/9-yanvarya-62-tavda)
+
+2026-12-31 · Сетевой сбой после установки соединения. Причина неизвестна.
+
+Тавда. Поиск опубликованного общего вида дороги у торца дома на ул. 9 Января, д. 62.
+
+### WEB-574 · Q06 · P3 · [Народная улица · commons.wikimedia.org](https://commons.wikimedia.org/wiki/Category:Tavda)
+
+2026-12-31 · При просмотре часть документа оказалась за пределами кадра.
+
+Тавда. Поиск подписанных снимков Народной улицы и улицы 9 Января в открытом каталоге.
+
+### WEB-573 · Q06 · P3 · [Народная улица · tavda.info](https://tavda.info/photo/1)
+
+2026-12-31 · Страница не завершила загрузку при проверке.
+
+Тавда. Уличные снимки в городском фотоальбоме. Проверка подписей улиц.
+
+### WEB-572 · Q06 · P3 · [Народная улица · api.panoramax.xyz](https://api.panoramax.xyz/api/search?bbox=65.25378,58.04589,65.25590,58.04919&limit=5)
+
+2026-12-31 · Не удалось прочитать содержимое страницы.
+
+Тавда. Проверка доступных общих видов Народной улицы от улицы Пушкина до улицы 9 Января.
+
+### WEB-571 · Q06 · P3 · [Народная улица · server.arcgisonline.com](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=65.2529,58.04564,65.2568,58.04972&bboxSR=4326&size=743,1467&imageSR=3857&format=jpg&f=image)
+
+2026-12-31 · HTTP 500. Сервер не вернул снимок в этом запросе.
+
+Участок Народной улицы между двумя перекрёстками целиком. Вид сверху.
+
+### WEB-570 · Q06 · P3 · [Народная улица · mapillary.com](https://www.mapillary.com/app/?lat=58.048914&lng=65.25554&z=18)
+
+2026-12-31 · Текста не хватило для проверки подписи и даты.
+
+Тавда. Проверка наличия доступных снимков на подходе по Народной улице к улице 9 Января.
+
+### WEB-569 · Q06 · P3 · [Народная улица · google.com](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.0490543%2C65.2556360&heading=199&pitch=-6&fov=85)
+
+2026-12-31 · Задача остановлена до открытия страницы. Клиент не смог задействовать второй экран. Ответа HTTP нет.
+
+Тавда. Проверка обратного вида от улицы 9 Января к проезду Калинина по Народной улице, дата и доступность.
+
+### WEB-568 · Q01 · P3 · [Улица Пушкина · вид напротив](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=58.0461765,65.2534828&heading=245&pitch=-5&fov=75)
+
+2026-12-31 · Задача остановлена до открытия страницы. Клиент не смог задействовать второй экран. Ответа HTTP нет.
+
+Сверить дату панорамы по направлению к Рабочей.
+
+### WEB-567 · Q01 · P3 · [Дата съёмки двора](https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?geometry=65.252547,58.0469782&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=1&mapExtent=65.25176,58.04640,65.25334,58.04755&imageDisplay=296,407,96&returnGeometry=false&f=pjson)
+
+2026-12-31 · Задача остановлена до открытия страницы. Клиент не смог задействовать второй экран. Ответа HTTP нет.
+
+Сопоставить дату и идентификатор спутникового снимка.
+
+### WEB-566 · Q01 · P3 · [История школы](https://tavda.info/legends/city)
+
+2026-12-31 · Задача остановлена до открытия страницы. Клиент не смог задействовать второй экран. Ответа HTTP нет.
+
+Проверить подпись и наличие вида сзади.
+
+### WEB-565 · Q01 · P3 · [Западная стена школы](https://www.tavda-sosh1.edusite.ru/p27aa1.html)
+
+2026-12-31 · Задача остановлена до открытия страницы. Клиент не смог задействовать второй экран. Ответа HTTP нет.
+
+Установить дату исторического снимка и адрес здания.
+
+### WEB-564 · Q01 · P3 · [ЕИС, журнал событий закупки](https://zakupki.gov.ru/epz/order/notice/ea20/view/event-journal.html?regNumber=0162300033225000064)
+
+2026-12-31 · Не удалось стабильно отобразить журнал.
+
+Проверить дату работ и точный корпус по документам.
+
+### WEB-563 · Q01 · P3 · [Управление образованием, подведомственные учреждения](https://mou-tavda.uoedu.ru/site/section?id=117)
+
+2026-12-31 · При просмотре часть документа оказалась за пределами кадра.
+
+Проверить, виден ли главный вход именно на улице Пушкина, 29 и известен ли месяц съёмки.
+
+### WEB-562 · Q01 · P2 · [Галерея «Точка роста»](https://tavda-sosh1.edusite.ru/point/gallery.html)
+
+2026-12-31 · При просмотре часть документа оказалась за пределами кадра.
+
+Проверить, виден ли главный вход именно на улице Пушкина, 29 и известен ли месяц съёмки.
+
+### WEB-561 · Q01 · P3 · [тавдинка.рф, линейки в школах округа](https://xn--80aafiumu9a.xn--p1ai/novosti/obrazovanie/550-tysyach-shkolnikov-seli-za-party-v-sverdlovskoy-oblasti-a/)
+
+2026-12-31 · Не все динамические блоки удалось проверить.
+
+Проверить, виден ли главный вход именно на улице Пушкина, 29 и известен ли месяц съёмки.
+
+### WEB-560 · Q01 · P2 · [Яндекс Карты, № 29](https://yandex.ru/maps/org/shkola_1_imeni_a_s_pushkina/169142690971/)
+
+2026-12-31 · Сначала не хватало доступной памяти. При открытии карты получен HTTP 429.
+
+Проверить, виден ли главный вход именно на улице Пушкина, 29 и известен ли месяц съёмки.
+
+### WEB-559 · Q01 · P2 · [Отдельный JPEG школьного крыльца](https://tavda-sosh1.edusite.ru/sveden/photo/29ecc37b-307e-4b43-a198-0b61852dbbe8.jpg)
+
+2026-12-31 · Средство просмотра не открыло файл. Статус HTTP неизвестен.
+
+Проверить, виден ли главный вход именно на улице Пушкина, 29 и известен ли месяц съёмки.
+
+### WEB-558 · Q01 · P3 · [Сайт школы](https://tavda-sosh1.edusite.ru/)
+
+2026-12-31 · При просмотре часть документа оказалась за пределами кадра.
+
+Проверить, виден ли главный вход именно на улице Пушкина, 29 и известен ли месяц съёмки.
+
+### WEB-557 · Q01 · P3 · [Документы школы](https://tavda-sosh1.edusite.ru/sveden/document)
+
+2026-12-31 · При просмотре часть документа оказалась за пределами кадра.
+
+Проверить дату работ и точный корпус по документам.
+
+### WEB-556 · Q01 · P3 · [Основные сведения школы](https://tavda-sosh1.edusite.ru/sveden/common)
+
+2026-12-31 · Часть информации на графическом слое осталась нечитаемой.
+
+Проверить, виден ли главный вход именно на улице Пушкина, 29 и известен ли месяц съёмки.
+
+### WEB-555 · Q01 · P3 · [ЕИС, вкладка документов того же извещения](https://zakupki.gov.ru/epz/order/notice/ea20/view/documents.html?regNumber=0162300033225000064)
+
+2026-12-31 · Не удалось получить устойчивый список документов.
+
+Проверить дату работ и точный корпус по документам.
+
+### WEB-554 · Q01 · P3 · [ЕИС, объект закупки № 0162300033225000064](https://zakupki.gov.ru/epz/order/notice/ea20/view/common-info.html?regNumber=0162300033225000064)
+
+2026-12-31 · При просмотре часть документа оказалась за пределами кадра.
+
+Проверить дату работ и точный корпус по документам.
+
+### WEB-553 · Q01 · P3 · [Контур.Закупки, закупки школы](https://zakupki.kontur.ru/customers/6634007511)
+
+2026-12-31 · HTTP 403. Доступ к документу отклонён.
+
+Проверить дату работ и точный корпус по документам.
+
+### WEB-552 · Q01 · P3 · [Школьная группа из перечня управления образованием](https://vk.com/club213795761)
+
+2026-12-31 · После переадресации не подтверждены альбом и дата фотографий.
+
+Проверить, виден ли главный вход именно на улице Пушкина, 29 и известен ли месяц съёмки.
+
+### WEB-551 · Q01 · P3 · [Страница об объектах питания](https://www.tavda-sosh1.edusite.ru/sveden/catering)
+
+2026-12-31 · Не установлено соединение TLS. Причина неизвестна.
+
+Проверить, виден ли главный вход именно на улице Пушкина, 29 и известен ли месяц съёмки.
+
+### WEB-550 · Q01 · P3 · [Сведения об объектах школы](https://www.tavda-sosh1.edusite.ru/sveden/objects)
+
+2026-12-31 · Задача остановлена до открытия страницы. Клиент не смог задействовать второй экран. Ответа HTTP нет.
+
+Проверить, виден ли главный вход именно на улице Пушкина, 29 и известен ли месяц съёмки.
+
+### WEB-549 · Q01 · P3 · [Kenney · каталог мебели](https://kenney.nl/assets)
+
+2026-12-30 · Поисковый робот не получил доступ. Условия конкретного набора не проверены.
+
+При необходимости проверить карточку вручную. В текущей сборке комплект отсутствует.
+
+### WEB-548 · Q01 · P3 · [Poly Haven · паркет](https://api.polyhaven.com/files/herringbone_parquet)
+
+2026-12-30 · Карточка открылась, загрузка текстуры прервалась по тайм-ауту.
+
+Перед использованием проверить целостность и лицензию всего набора. Файл не применяли.
+
+### WEB-547 · Q01 · P3 · [Poly Haven · трава](https://polyhaven.com/a/grass_ground)
+
+2026-12-30 · Прямое обращение вернуло HTTP 403. Проверили местную карточку материала.
+
+Сопоставить опубликованную карточку с уже проверенной копией при доступе.
+
+### WEB-546 · Q01 · P3 · [Poly Haven · штукатурка](https://polyhaven.com/a/white_stucco)
+
+2026-12-30 · При прямой проверке получили HTTP 403. Сохранили подтверждение из местной ведомости.
+
+Проверить атрибуцию по карточке при возобновлении доступа.
+
+### WEB-545 · Q01 · P3 · [Blender · Instance on Points](https://docs.blender.org/manual/en/5.0/modeling/geometry_nodes/instances/instance_on_points.html)
+
+2026-12-30 · При прямом обращении HTTP 403. Не измеряли ускорение.
+
+Для сравнения провести одинаковый экспорт, проверить геометрию и время.
+
+### WEB-544 · Q01 · P3 · [GDC · процедурный город](https://www.gdcvault.com/play/1025765/Procedurally-Crafting-Manhattan-for-Marvel)
+
+2026-12-30 · Фоновая проверка прервалась до HTTP на этапе допуска. Публичное описание прочитано через поиск.
+
+Для сравнения времени работы нужна проверка на собственных данных.
+
+### WEB-543 · Q01 · P2 · [Школа № 1 · адреса](https://tavda-sosh1.edusite.ru/sveden/objects)
+
+2026-12-30 · Фоновая проверка прервалась до HTTP на этапе допуска. Открытую страницу проверили через поиск.
+
+По открытой карточке различать корпуса на улице Пушкина, 27 и 29. Новых точных снимков всех фасадов нет.
 
 ### WEB-542 · Q16 · P2 · [Западнее входа · сток · ok.ru](https://ok.ru/tavdanews/topic/7199757961623)
 
@@ -254,7 +536,7 @@ Match the fence opening, facade and pavement edge in one dated street view.
 
 ### WEB-501 · Q16 · P2 · [улица Ленина, 46 · тротуар · mirkvartir.ru](https://www.mirkvartir.ru/374918411/)
 
-2026-12-29 · HTTP 200, partial text. The same two exterior views as in the October listing. No independent angle.
+2026-12-31 · HTTP 200, partial text. The same two exterior views as in the October listing. No independent angle.
 
 Match the fence opening, facade and pavement edge in one dated street view.
 
@@ -266,7 +548,7 @@ Match the fence opening, facade and pavement edge in one dated street view.
 
 ### WEB-499 · Q16 · P2 · [улица Ленина, 46 · тротуар · mirkvartir.ru](https://www.mirkvartir.ru/372084437/)
 
-2026-12-29 · Reader HTTP status unknown. The two exterior views also appear in the December listing. Count them once.
+2026-12-31 · Reader HTTP status unknown. The two exterior views also appear in the December listing. Count them once.
 
 Match the fence opening, facade and pavement edge in one dated street view.
 
@@ -1124,7 +1406,7 @@ Find the drawings and as-built limits from an independent source.
 
 ### WEB-356 · Q16 · P2 · [ФотоПланета · улица Ленина](https://foto-planeta.com/photo/127688.html)
 
-2026-12-29 · 200, generated gaps. No confirmed view toward the entrance.
+2026-12-31 · 200, generated gaps. No confirmed view toward the entrance.
 
 Check road orientation and capture date.
 
@@ -1142,7 +1424,7 @@ Identify a facade frame and the turn toward ГПКиО.
 
 ### WEB-353 · Q16 · P2 · [Пятерочка · проезд](https://urbanplaces.su/ru_sverdlovskaya-oblast/tavda/card-70000001053828383-piaterochka)
 
-2026-12-29 · 200, generated gaps. Separate address fragments cannot establish the shop entrance.
+2026-12-31 · 200, generated gaps. Separate address fragments cannot establish the shop entrance.
 
 Verify a sight line at № 46.
 
@@ -1154,7 +1436,7 @@ Do not infer ground height from the prior record.
 
 ### WEB-351 · Q16 · P1 · [585 Золотой · улица Ленина, 48](https://www.585zolotoy.ru/contacts/shops/tavda/177bec10-c02d-49b1-9fd1-4067aeacb533/)
 
-2026-12-29 · 200, partial, canvas and clipping. No verified street surface in the text.
+2026-12-31 · 200, partial, canvas and clipping. No verified street surface in the text.
 
 Check the driveway and apron.
 

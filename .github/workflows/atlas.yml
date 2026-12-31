@@ -26,6 +26,9 @@ on:
       - 'tools/test_border_profile.py'
       - 'tools/requirements-atlas.txt'
       - 'tools/test_progress_import.py'
+      - 'tools/school41/**'
+      - 'Assets/StreamingAssets/school40/**'
+      - 'Packages/packages-lock.json'
       - 'Packages/manifest.json'
       - 'ProjectSettings/ProjectVersion.txt'
   push:
@@ -53,6 +56,9 @@ on:
       - 'tools/test_border_profile.py'
       - 'tools/requirements-atlas.txt'
       - 'tools/test_progress_import.py'
+      - 'tools/school41/**'
+      - 'Assets/StreamingAssets/school40/**'
+      - 'Packages/packages-lock.json'
       - 'Packages/manifest.json'
       - 'ProjectSettings/ProjectVersion.txt'
   workflow_dispatch:
@@ -74,6 +80,11 @@ jobs:
           python-version: '3.12'
       - name: Check generated Atlas files
         run: python map/build.py --check
+      - name: Verify portable School41 data and editing round trips
+        run: |
+          python -B tools/school41/check_checkout.py
+          python -B tools/school41/check_seams.py
+          python -B -m unittest discover -s tools/school41 -p 'test_*.py' -v
       - name: Test cell claims and Q01 assembly
         run: |
           python tools/test_live.py -v

@@ -21,6 +21,7 @@ namespace Tavda3D
              w.Detailed, w.EastDetailed, w.NeighborhoodDetail, w.showIllustrativeDetails, w.showVegetation);
 
         public bool Active => body;
+        internal void WaitForNeutral() => waitForRelease=true;
         public void Stop()
         {
             warningUntil = 0;
@@ -183,7 +184,7 @@ namespace Tavda3D
             }
             ground = floor;
             shop = studies != null && studies.AtLenina48
-                ? studies.SelectedLot.GetComponentInChildren<MeshCollider>() : null;
+                ? studies.SelectedLot.GetComponentInChildren<MeshCollider>() : (SchoolLook.Active && studies!=null && studies.CorridorShop ? studies.CorridorShop.GetComponentInChildren<MeshCollider>() : null);
             scene = Scene(camera.Source);
             camera.transform.position = settled + Vector3.up * TavdaFreeCameraController.EyeHeight;
             warningUntil = 0;
@@ -248,9 +249,9 @@ namespace Tavda3D
         {
             if (paused || (!Active && Time.unscaledTime >= warningUntil)) return;
             GUI.Box(new Rect(14, Screen.height - 90, Mathf.Min(490, Screen.width - 28), 28),
-                !Active ? "Walk unavailable here. Try open ground away from the edge." :
-                waitForRelease ? "Walk paused   ·   Release movement keys and RMB" :
-                "Walk   ·   WASD move    RMB look    P return    G follow terrain");
+                !Active ? "Здесь нельзя встать. Выберите открытое место на земле." :
+                waitForRelease ? "Пауза   ·   Отпустите клавиши движения и правую кнопку мыши" :
+                "Пешком   ·   WASD — шаг    ПКМ — обзор    P — выход    G — по рельефу");
         }
     }
 }

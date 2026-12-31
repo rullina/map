@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from math import cos, radians, sin, tan
 from pathlib import Path
+import re
 import struct
 
 import numpy as np
@@ -155,6 +156,21 @@ def stereo(parent):
     return pairs
 
 
+def check_selection(runtime, school):
+    # The archive has no SchoolLook. Its successor adds one parking object in frame 2.
+    token = r'"(?:\\.|[^"\\])*"|//[^\n]*|/\*.*?\*/'
+    code = re.sub(token, lambda m: ' ' if m[0].startswith('/') else m[0], runtime, flags=re.S)
+    code = ' '.join(line.strip() for line in code.splitlines())
+    visible = 'Matches(mode)'
+    if school:
+        visible = ('(Matches(mode) || (SchoolLook.Active && Current==2 && '
+                   'mode=="parking" && obj.name=="parking-clear"))')
+    for rule in ('case "outline": return Current==6;',
+                 f'foreach (var (obj,mode) in additions) obj.SetActive(enabled && {visible});',
+                 '"Aerial study only  /  Unsupported crowns and western shrub"'):
+        require(code.count(rule) == 1, 'recheck frame selection')
+
+
 def audit(root, sources=None):
     stream = root / 'Assets/StreamingAssets'
     details = stream / 'Details'
@@ -162,10 +178,9 @@ def audit(root, sources=None):
     rows = read(details / 'index.json')['objects']
     placement = read(docs / 'T12/placement.json')
     check_inventory(rows, placement)
-    runtime = (root / 'Assets/Scripts/Tavda/TavdaStudies.cs').read_text(encoding='utf8')
-    for rule in ('case "outline": return Current==6;', 'obj.SetActive(enabled && Matches(mode))',
-                 'Aerial study only  /  Unsupported crowns and western shrub'):
-        require(rule in runtime, 'recheck frame selection')
+    scripts = root / 'Assets/Scripts/Tavda'
+    check_selection((scripts / 'TavdaStudies.cs').read_text(encoding='utf8'),
+                    (scripts / 'SchoolLook.cs').is_file())
     if sources:
         require(digest(sources / 'T12/T12.blend') == BLEND, 'editable source')
         require(read(sources / 'T12/placement.json') == placement, 'local placement')

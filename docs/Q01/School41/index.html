@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тавда · От школы до улицы Ленина</title>
+<style>
+:root{color-scheme:light;--ink:#162e29;--paper:#f6f6f0;--edge:#d7ddd3;--muted:#52685e;--lime:#d5f785;--pine:#144b40}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Segoe UI",Arial,sans-serif}
+main{max-width:1760px;width:94%;margin:auto;padding-bottom:42px}
+header,.row,nav,.actions,.mast,.numbers{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mast{border-bottom:1px solid var(--edge);padding:20px 0 16px;font-size:13px;font-weight:600;letter-spacing:.075em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:12px}.brand svg{width:29px;height:29px}
+.light{color:var(--muted)}
+header{padding:21px 0 23px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,2.95vw,54px);letter-spacing:-.045em;line-height:1.14;font-weight:650}
+h2{font-size:clamp(22px,1.8vw,34px);letter-spacing:-.025em;line-height:1.17}
+h3{font-size:18px;margin-bottom:8px}
+a{color:var(--pine);text-underline-offset:4px}
+button,select{background:transparent;color:inherit;font:inherit;cursor:pointer;border:1px solid #bac6bd;border-radius:8px;padding:9px 15px}
+button:hover,select:hover{background:#e7eddf}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e78f32;outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+.strong{background:var(--pine);color:white;text-decoration:none;border-radius:8px;padding:11px 18px;font-weight:600;white-space:nowrap}
+.strong:hover{background:#076551}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(288px,24vw,392px);gap:clamp(18px,2vw,36px);align-items:start}
+#screen{position:relative;isolation:isolate;overflow:hidden;background:#23352f;border-radius:12px;aspect-ratio:1320/855;--split:35%;touch-action:pan-y}
+#screen img{display:block;position:absolute;width:100%;height:100%;inset:0;object-fit:contain;user-select:none;pointer-events:none}
+#previous{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#rule{pointer-events:none;position:absolute;inset:0 auto 0 var(--split);width:2px;background:white;box-shadow:0 0 5px #0007}
+#rule::after{content:"‹  ›";letter-spacing:1px;white-space:pre;font:600 18px/36px "Segoe UI",sans-serif;width:36px;text-align:center;position:absolute;border-radius:32px;transform:translate(-50%,-50%);top:50%;left:50%;color:var(--ink);background:var(--lime);box-shadow:0 1px 9px #0003}
+#slide{cursor:ew-resize;appearance:none;position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0}
+#screen:focus-within{outline:3px solid #e78f32;outline-offset:3px}
+.tag{position:absolute;top:14px;border-radius:6px;font-weight:600;font-size:13px;letter-spacing:.02em;padding:6px 11px;pointer-events:none}
+#left{left:14px;background:#172d26dc;color:#fff}
+#right{right:14px;background:var(--lime)}
+[hidden]{display:none!important}
+nav{margin-top:11px;font-size:14px}
+#buttons{display:flex;align-items:center;gap:6px}
+#buttons button{padding:7px 15px}
+#buttons button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+#viewfile{font-weight:600}
+aside{display:flex;flex-direction:column;gap:14px}
+.numeral{color:var(--pine);font-size:13px;font-weight:650;letter-spacing:.085em}
+#note{color:var(--muted);font-size:15px;min-height:4.4em}
+.actions{gap:8px;justify-content:flex-start}
+.actions button{font-weight:600;flex:1;padding:8px}
+#list{display:flex;flex-direction:column;gap:3px;max-height:clamp(180px,31vh,414px);overflow:auto;padding-right:4px;scrollbar-width:thin}
+#list button{width:100%;border:0;display:flex;align-items:center;text-align:left;gap:12px;padding:7px 10px;font-size:15px;line-height:1.25}
+#list button b{font-variant-numeric:tabular-nums;font-size:12px;font-weight:600;color:var(--muted)}
+#list button[aria-current=true]{background:var(--pine);color:white}
+#list button[aria-current=true] b{color:var(--lime)}
+#more{width:100%;font-size:14px;text-overflow:ellipsis;padding:9px;min-width:0}
+.divider{height:1px;background:var(--edge)}
+.numbers{padding:22px 0;margin:24px 0;border-block:1px solid var(--edge);display:grid;grid-template-columns:repeat(4,1fr)}
+.numbers b{font-size:clamp(25px,2.2vw,39px);font-weight:600;letter-spacing:-.04em;line-height:1.12;display:block}
+.numbers span{font-size:14px;color:var(--muted)}
+.footer{display:grid;grid-template-columns:1fr 1fr;gap:48px;font-size:15px}
+.footer p{color:var(--muted)}
+kbd{display:inline-block;font:600 13px "Segoe UI";border-radius:4px;background:#e4e9e0;color:var(--ink);padding:2px 6px;margin:2px 1px}
+#info{font-size:13px}
+@media(max-width:1180px){main{width:96%}.stage{gap:17px;grid-template-columns:minmax(0,1fr) 280px}aside{gap:10px}#list{max-height:190px}#info{display:none}#note{min-height:0}#buttons button{padding:6px 11px}}
+</style>
+<main>
+<div class="mast"><div class="brand"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#144b40"/><path d="M7 22V9h8v10h8" stroke="#d5f785" stroke-width="2.1"/><circle cx="7" cy="22" r="2.7" fill="#d5f785"/><circle cx="23" cy="19" r="2.7" fill="white"/></svg>Тавда &nbsp; / &nbsp; School41</div><div class="light">31 декабря 2026 &nbsp; · &nbsp; Кадры из игры &nbsp; / &nbsp; Windows</div></div>
+<header><h1>От школы № 1 до улицы Ленина</h1><a class="strong" href="https://github.com/rullina/map/blob/main/docs/Q01/SCHOOL41.md">О проекте &nbsp; ↗</a></header>
+<div class="stage">
+<section aria-label="Кадр из игры">
+ <div id="screen"><img id="current" alt=""><img id="previous" alt=""><span class="tag" id="left">Было · 40</span><span class="tag" id="right">Стало · 41</span>
+ <span id="rule"></span><input type="range" id="slide" min="0" max="100" aria-label="Доля предыдущего кадра слева" value="35"></div>
+ <nav><div id="buttons"><button id="old">Было</button><button id="split">Сравнить</button><button id="now">Стало</button></div>
+ <span class="light" id="info"></span><a id="viewfile" target="_blank" rel="noopener">Открыть кадр ↗</a></nav>
+</section>
+<aside>
+ <div class="row"><span class="numeral" id="index"></span><span class="light" id="tag"></span></div>
+ <h2 id="title" aria-live="polite"></h2><p id="note"></p>
+ <div class="actions"><button id="back">← &nbsp; Назад</button><button id="forward">Дальше &nbsp; →</button></div>
+ <div class="divider"></div><div id="list" aria-label="Выбранные виды"></div>
+ <label for="more" class="numeral">ВСЕ РАКУРСЫ</label><select id="more" aria-label="Все ракурсы"></select>
+</aside>
+</div>
+<div class="numbers"><div><b>2 118 м</b><span>пешком до парка и обратно</span></div><div><b>49</b><span>остановок в игре</span></div><div><b>225</b><span>маршрутов по комнатам в 41 доме</span></div><div><b>9</b><span>пар кадров с одной точки</span></div></div>
+<div class="footer"><section><h3>Как смотреть</h3><p>Перетащите разделитель на кадре. Стрелки на клавиатуре переключают виды. В собранной игре откройте <b>Tavda.exe</b>. <kbd>F2</kbd> <kbd>F3</kbd> меняют точку обзора, <kbd>F4</kbd> открывает жилой дом, <kbd>F5</kbd> возвращает к школе, <kbd>P</kbd> включает прогулку, <kbd>F1</kbd> скрывает подсказки.</p></section>
+<section><h3>Что пока приблизительно</h3><p>Июль 2020 года и сентябрь 2024 года показаны отдельно. Дальний план упрощён. Форма крон, современный вид входа, отдельные двери и глубина канав требуют сверки. Планировки домов вымышлены. <a href="../../../index.html">Атлас района ↗</a></p></section></div>
+</main>
+<script>
+const rows={"u46-match-west":["frames/u46-match-west.png","frames/baseline-u46-match-west.png"],"u46-match-east":["frames/u46-match-east.png","frames/baseline-u46-match-east.png"],"summer-opp-register245":["frames/summer-opp-register245.png",""],"summer-match-west":["frames/summer-match-west.png",""],"02-school":["frames/02-school.png","frames/baseline-02-school.png"],"04-porch":["frames/04-porch.png","frames/baseline-04-porch.png"],"r09-pull":["frames/r09-pull.png",""],"03-grove":["frames/03-grove.png","frames/baseline-03-grove.png"],"r17-stems":["frames/r17-stems.png",""],"H01-room":["frames/H01-room.png","frames/baseline-H01-room.png"],"r05-join":["frames/r05-join.png",""],"r27-join":["frames/r27-join.png",""],"lenina-5":["frames/lenina-5.png","frames/baseline-lenina-5.png"],"r07-46-west":["frames/r07-46-west.png",""],"L46-balconies":["frames/L46-balconies.png","frames/baseline-L46-balconies.png"],"r24-landing":["frames/r24-landing.png",""],"r08-join":["frames/r08-join.png",""],"park-threshold":["frames/park-threshold.png","frames/baseline-park-threshold.png"]},stories=[["u46-match-west","Вдоль школьной ограды","Сравните край стоянки, кроны над тротуаром и траву справа. Машины другого периода убраны из июльского вида."],["u46-match-east","В обратную сторону","У сетки появились зелёные побеги, у дорожки видны примятые стебли. Форма обрезанного дерева восстановлена приблизительно."],["summer-opp-register245","Дом напротив","За кустами видны красный фасад, фронтон и синяя крыша. Форма зарослей и глубина строений условны."],["summer-match-west","Июльский свет","Семь новых крон и тени на тротуаре. Для проверки света взяли 23 июля, 17:58 по местному времени. Час съёмки панорамы неизвестен."],["02-school","Главный вход","Улица Пушкина, 29. Сравните двери, козырёк, оконные рамы и клумбы. Свежий снимок входа с подтверждённой датой найти не удалось."],["04-porch","Крыльцо школы","Под козырьком виднее примыкания и крепления. Мелкие детали восстановлены приблизительно."],["r09-pull","Ручки двери","Детали входной двери крупным планом. Реальные размеры фурнитуры неизвестны."],["03-grove","Деревья у сетки","У трёх ближайших стволов изменены основания. Присмотритесь к листве, окнам за ветвями и сетке."],["r17-stems","Клумбы у крыльца","Листья и стебли на открытом грунте. Точную посадку растений по снимкам установить нельзя."],["H01-room","Жилой дом","Один из 41 дома с вымышленной планировкой. Комнаты добавлены для прогулки и не описывают настоящую квартиру."],["r05-join","Народная улица","Уточнён стык плит с гравием. Физическая поверхность осталась прежней."],["r27-join","Поворот ограды","Шесть пролётов продолжают ограду до угла по существующему рельефу."],["lenina-5","Улица 9 Января","На пути к улице Ленина. Присмотритесь к фасадам и кромке проезда. На этом участке убрали наложение дорожных материалов."],["r07-46-west","Улица Ленина, 46","Добавили подходы к входам и уточнили проём. Расположение двери и вид за витринами пока условны."],["L46-balconies","Балконы","Сравните боковые стыки рам со стенами и углы поручней."],["r24-landing","Улица Ленина, 48","Площадка у входа с западной стороны. Отделка и мелкие детали требуют сверки."],["r08-join","Подход к переходу","Полоса длиной 27,18 м соединяет тротуар с переходом. Ширина и форма поворота предварительные."],["park-threshold","У входа в парк","До этой точки и обратно прошли 2 118 м. Бордюр у парка проверили отдельно. За улицу Ленина карту не расширяли."]],keys=Object.keys(rows);
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+let key,idx,ratio=35,mode=35;
+const pair=k=>Boolean(rows[k][1]);
+const featured=stories.map(x=>x[0]);
+function setSlide(v){
+ const paired=pair(key);v=paired?Number(v):0;
+ $('slide').value=v;$('screen').style.setProperty('--split',v+'%');
+ $('previous').hidden= !paired||!v;$('left').hidden= !paired||v<=12;$('right').hidden=v>=88;
+ $('rule').hidden= !paired||!v||v===100;$('slide').hidden= !paired;
+ $('buttons').hidden= !paired;
+ $('right').textContent=paired?'Стало · 41':'School41';
+ $('viewfile').href=rows[key][v===100?1:0];
+ $('viewfile').textContent=v===100?'Открыть прежний кадр ↗':'Открыть кадр ↗';
+ for(const [id,down] of [['old',v===100],['split',v>0&&v<100],['now',v===0]])$(id).setAttribute('aria-pressed',String(down));
+ $('info').textContent=paired&&v>0&&v<100?'Перемещайте разделитель':'Исходный PNG из игры';
+ if(paired){mode=v;if(v>0&&v<100)ratio=v}
+}
+function show(k){
+ if(!Object.prototype.hasOwnProperty.call(rows,k))k=featured[0];key=k;idx=featured.indexOf(k);
+ let entry=stories[idx];const label=entry?entry[1]:k;
+ $('index').textContent=entry?pad(idx+1)+' / '+stories.length:'КАДР '+(keys.indexOf(k)+1)+' / '+keys.length;
+ $('title').textContent=label;$('note').textContent=entry?entry[2]:pair(k)?'В двух сборках совпадают положение камеры, направление и угол обзора.':'Дополнительный ракурс из версии для Windows.';
+ $('tag').textContent=k.startsWith('summer-')||k.startsWith('u46-match-')?'Июль 2020':k.startsWith('match-')?'Сентябрь 2024':pair(k)?'Две версии':'School41';
+ $('current').alt='School41 · '+label;$('current').src=rows[k][0];
+ $('screen').style.aspectRatio=rows[k][0].includes('/match-31-')?'1320/855':'1600/900';
+ if(pair(k)){$('previous').alt='School40 · '+label;$('previous').src=rows[k][1]}else{$('previous').removeAttribute('src');$('previous').alt=''}
+ $('more').value=k;
+ for(const [i,b] of Array.from($('list').children).entries()){
+  b.setAttribute('aria-current',String(i===idx));if(i===idx){
+   const box=$('list').getBoundingClientRect(),r=b.getBoundingClientRect();
+   if(r.bottom>box.bottom)$('list').scrollTop+=r.bottom-box.bottom;
+   if(r.top<box.top)$('list').scrollTop+=r.top-box.top;
+  }
+ }
+ setSlide(mode);
+}
+function turn(d){let a=idx<0?keys:featured;show(a[(a.indexOf(key)+d+a.length)%a.length])}
+for(const [i,s] of stories.entries()){
+ const b=document.createElement('button'),num=document.createElement('b');num.textContent=pad(i+1);
+ b.append(num,s[1]);b.onclick=()=>show(s[0]);$('list').appendChild(b)
+}
+for(const k of keys){let opt=new Option((pair(k)?'↔  ':'     ')+(stories.find(x=>x[0]===k)?.[1]||k),k);$('more').add(opt)}
+$('more').onchange=e=>show(e.target.value);$('slide').oninput=e=>setSlide(e.target.value);
+$('old').onclick=()=>setSlide(100);$('split').onclick=()=>setSlide(ratio);$('now').onclick=()=>setSlide(0);
+$('forward').onclick=()=>turn(1);$('back').onclick=()=>turn(-1);
+document.addEventListener('keydown',e=>{if(e.target.matches('select,input')||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}
+});
+const initial=()=>show(decodeURIComponent(location.hash.slice(1)));window.addEventListener('hashchange',initial);initial();
+</script>
+</html>

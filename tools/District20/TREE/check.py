@@ -61,8 +61,26 @@ def loader_check(source):
                     'p.mode=school ? "prior" : "masked"', 'case "masked": return Current!=2;',
                     'case "school": return Current==0 || Current==5;',
                     'case "prior": return Current!=0 && Current!=2 && Current!=5;',
-                    'case "gate": return Current==2;', 'obj.SetActive(enabled && Matches(mode))'):
+                    'case "gate": return Current==2;'):
         assert snippet in text, snippet
+    if (source.parent / 'SchoolLook.cs').is_file():
+        # Only parking-clear has the extra July activation. No plant shares it.
+        # Overlapping foliage hides via the renderer, preserving the study collider.
+        required = (
+            'foreach (var (obj,mode) in additions) obj.SetActive(enabled && (Matches(mode) || '
+            '(SchoolLook.Active && Current==2 && mode=="parking" && obj.name=="parking-clear")));',
+            'if(mode!="school" || obj.name!="plants-strip")continue;',
+            'bool show=enabled && Current==0;',
+            'grove.gameObject.SetActive(!enabled || show);',
+            'foreach(var renderer in obj.GetComponentsInChildren<MeshRenderer>(true))'
+            'renderer.forceRenderingOff=show;',
+            'if(mode=="gate" && obj.name=="plants-gate") SchoolGrove.SelectGate(obj,enabled && Current==2);',
+        )
+        normalized = ''.join(text.split())
+        for snippet in required:
+            assert ''.join(snippet.split()) in normalized, snippet
+    else:
+        assert 'obj.SetActive(enabled && Matches(mode))' in text
     for frame in range(7):
         active = [frame in (0, 5), frame not in (0, 2, 5), frame==2]
         assert sum(active)==1

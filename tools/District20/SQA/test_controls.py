@@ -156,6 +156,25 @@ def run(root):
             rejects(lambda: verify(root, baseline), "Runtime collider source changed")
         print("PASS control:", change.__name__, "rejected")
 
+    if (root / sqa["RUNTIME"] / "SchoolLook.cs").is_file():
+        study = root / sqa["RUNTIME"] / "TavdaStudies.cs"
+        changes = [
+            (study, "&& !solid && !collisionOnly", "&& !collisionOnly", "Study collider source"),
+            (study, "SchoolAutoFinish.Install(near);", "near.SetActive(false);", "Study collider source"),
+            (loader, "colliders && Solid(key)", "colliders || Solid(key)", "Runtime collider source"),
+            (loader, "sharedMesh = collision;", "sharedMesh = mesh;", "Runtime collider source"),
+        ]
+        for target, before, after, expected in changes:
+            require(before in read_text(target), f"Missing fixture {before}")
+
+            def modified(path, *args, **kwargs):
+                source = read_text(path, *args, **kwargs)
+                return source.replace(before, after) if path == target else source
+
+            with patch.object(Path, "read_text", modified):
+                rejects(lambda: verify(root, baseline), expected)
+            print("PASS control: guard rejected change to", before)
+
     def changed_helper(path, *args, **kwargs):
         if path != helper:
             return read_text(path, *args, **kwargs)

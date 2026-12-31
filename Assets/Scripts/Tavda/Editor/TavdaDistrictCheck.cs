@@ -13,6 +13,12 @@ namespace Tavda3D
         [MenuItem("Tavda 3D/District - Check joins and both loading modes")]
         public static void Run()
         {
+            foreach (var step in Stages()) { }
+        }
+
+        // The batch runner can let Unity release deferred objects between rebuilds.
+        internal static System.Collections.Generic.IEnumerable<int> Stages()
+        {
             if (!Application.isPlaying) throw new InvalidOperationException("Enter Play Mode first.");
             var root = UnityEngine.Object.FindFirstObjectByType<TavdaWorldBootstrap>();
             var cam = Camera.main.GetComponent<TavdaFreeCameraController>();
@@ -31,8 +37,9 @@ namespace Tavda3D
                 root.Rebuild();
                 if (root.ActiveGroup.childCount != 1 || cam.PlaceOnGround(new Vector3(-900,0,-120)))
                     throw new Exception("School mode leaked district geometry");
+                yield return 0;
                 root.loadDistrict = true;
-                TavdaQ01Check.Run();
+                foreach (var pass in TavdaQ01Check.Stages()) yield return pass;
                 if (root.ActiveGroup.childCount != cells.Count) throw new Exception("Cell count");
                 root.SetStudy(true,0);
                 TavdaKirova.Check(root,cam);

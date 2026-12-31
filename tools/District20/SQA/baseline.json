@@ -49,5 +49,16 @@
         "vehicle_collider_selection": "435b7671839755893daa5b962aff124645ffb4a2cfcea2784b845c62fe99e141"
       }
     }
+  },
+  "school41": {
+    "helper": "4d39b54f101f26f978b23024fa2d46b8876058298586583724440f7524745800",
+    "study": {
+      "vehicle_mesh_loader": "7ceb729493a266a82684fae676f4e324350a3cea5713abdf1f8ba39d27fb0aba",
+      "vehicle_collider_selection": "909a0830aa4ed1c5a0a1f3a2d0ac2c9ef22ffe6d136f9b361afe5470619ca7c9"
+    },
+    "physics": {
+      "collision_indices_source": "d7b6076be19d6474f869c67177aca945547fc97766e73e48f3587b72a2151225",
+      "collider_assignment": "ba1666741785963a85978801cb98de9e77d40cd6228c1b2a18d2cffbb04970ad"
+    }
   }
 }

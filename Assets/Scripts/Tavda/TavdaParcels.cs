@@ -103,7 +103,7 @@ namespace Tavda3D
             if (ActiveParcel>=0 && parcels[ActiveParcel].cell=="Q04") HideParcel();
         }
 
-        void HideParcel()
+        void HideParcel(bool restoreCorridor=true)
         {
             if (ActiveParcel<0) return;
             for (int i=0;i<lots.Length;i++)
@@ -115,6 +115,7 @@ namespace Tavda3D
             }
             ActiveParcel=-1;
             SelectVerge(false);
+            if (restoreCorridor && SchoolLook.Active && Enabled && Current==0) CorridorLots(true);
         }
 
         void PrepareParcel(int index)
@@ -147,6 +148,19 @@ namespace Tavda3D
             }
         }
 
+        internal GameObject CorridorShop { get; private set; }
+        internal void CorridorLots(bool visible)
+        {
+            if (!district) { CorridorShop=null; return; }
+            BuildingContext(visible);
+            CorridorShop=null;
+            for(int i=0;i<parcels.Length;i++) {
+                if(!(parcels[i].id=="Q16-128848227" || parcels[i].id=="Q33-128818913" || parcels[i].id=="Q14-274846259" || parcels[i].id=="Q15-273447653" || parcels[i].id=="Q20-129176850" || parcels[i].id=="Q22-274846127" || parcels[i].id=="Q34-336079959"))continue;
+                if(visible)PrepareParcel(i);
+                if(lots[i])lots[i].SetActive(visible);
+                if(visible&&parcels[i].id=="Q16-128848227")CorridorShop=lots[i];
+            }
+        }
         public TavdaTeleportPoint InspectParcel(int index)
         {
             var parcel=parcels[index];
@@ -154,7 +168,7 @@ namespace Tavda3D
             // old fence at 63 intersects the September shed and boards at 65.
             for (int i=0;i<lots.Length;i++)
                 if (Together(index,i)) PrepareParcel(i);
-            Select(true,parcel.frame);
+            SelectFrame(true,parcel.frame,inspecting:true);
             var prior=originals[index];
             if (prior && parcel.cell=="Q02" && !world.Detailed) world.ShowKirova(true);
             if (prior && parcel.cell!="Q02" && !world.NeighborhoodDetail)

@@ -3595,8 +3595,8 @@
       ],
       "static": true,
       "cache": "q01_g1_school1.bytes",
-      "triangles": 33835,
-      "vertices": 59659
+      "triangles": 35740,
+      "vertices": 64268
     },
     {
       "file": "q01_g2_nw_row.obj",
@@ -3703,8 +3703,8 @@
       ],
       "static": true,
       "cache": "q01_optional.bytes",
-      "triangles": 6112,
-      "vertices": 14216
+      "triangles": 7956,
+      "vertices": 21829
     },
     {
       "file": "q01_floor_1.obj",
@@ -3715,8 +3715,8 @@
       ],
       "static": true,
       "cache": "q01_floor_1.bytes",
-      "triangles": 14828,
-      "vertices": 29561
+      "triangles": 49048,
+      "vertices": 97741
     },
     {
       "file": "q01_floor_2.obj",
@@ -3727,10 +3727,10 @@
       ],
       "static": true,
       "cache": "q01_floor_2.bytes",
-      "triangles": 13920,
-      "vertices": 27756
+      "triangles": 49168,
+      "vertices": 93508
     }
   ],
-  "total_triangles": 130032,
+  "total_triangles": 203249,
   "illustrative_trees": 222
 }

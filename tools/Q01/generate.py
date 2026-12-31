@@ -123,7 +123,7 @@ def hip(mat,c,u,w,d,y,h):
     top(mat,P(a,y),P(b,y),s,r);top(mat,P(e,y),P(f,y),r,s)
     top(mat,P(b,y),P(e,y),s);top(mat,P(f,y),P(a,y),r)
     beam('roof_ridge',c-peak,c+peak,.16,y+h-.05,y+h+.06)
-def fence(a,b,material='metal_fence_dark',ht=1.7,rails=True):
+def fence(a,b,material='metal_fence_dark',ht=1.7,rails=True,*,gate_start=False,gate_end=False):
     delta=b-a;length=math.hypot(*delta)
     if length<.45:return
     u=delta/length;count=math.ceil(length/2.65)
@@ -134,20 +134,49 @@ def fence(a,b,material='metal_fence_dark',ht=1.7,rails=True):
         if j==0:continue
         other=a+delta*((j-1)/count)
         v=left(u)*.022
+        first=gate_start and j==1
+        last=gate_end and j==count
         def board(y0,y1):
             h0=H(other);h1=ground
             wall(material,other-v,p-v,h0+y0,h0+y1,h1+y0,h1+y1)
             wall(material,p+v,other+v,h1+y0,h1+y1,h0+y0,h0+y1)
             top(material,P(other-v,h0+y1),P(p-v,h1+y1),P(p+v,h1+y1),P(other+v,h0+y1))
+            if first or last:
+                # Seat the rail on the line post opposite the gate post.
+                c,h=(p-u*.05,h1) if first else (other+u*.05,h0)
+                solid(material,c,.022,.07,h+y0-.015,h+y1+.015,u,True)
         if rails:
             board(.24,.31);board(ht-.16,ht-.09)
-            for t in np.arange(.20,length/count-.1,.31):
+            stations=np.arange(.20,length/count-.1,.31)
+            for i,t in enumerate(stations):
                 k=other+u*t;y=H(k)
+                # Keep the gate-edge picket intact. Center the others inside both rails.
+                if (first and i>0) or (last and i<len(stations)-1):
+                    solid(material,k,.036,.022,y+.12,y+ht,u,True)
+                    continue
                 wall(material,k-u*.018,k+u*.018,y+.12,y+ht)
                 wall(material,k+u*.018+v,k-u*.018+v,y+.12,y+ht)
         else:board(-.12,ht)
 def fieldLine(a,b,w=.115):
-    drape('paint_sport',LineString([a,b]).buffer(w/2,cap_style=2))
+    # Estimated edge wear in metres from opposite ends, clear of the circle crossings.
+    length=math.dist(a,b)
+    if length<1 or w<=0:
+        return drape('paint_sport',LineString([a,b]).buffer(w/2,cap_style=2))
+    def edge(p,q,scuffs):
+        along=np.subtract(q,p)/length
+        side=left(along)
+        rim=p+side*(w/2)
+        points=[rim]
+        for start,span,depth in scuffs:
+            if start+span>length-.5:break
+            s=rim+along*start
+            run=along*span
+            loss=side*min(depth,w*.1)
+            points.extend((s,s+.22*run-loss,s+.69*run-.6*loss,s+run))
+        return points+[q+side*(w/2)]
+    first=edge(a,b,[(1.34,.19,.009),(4.17,.08,.006),(4.32,.24,.011),(7.83,.13,.007),(15.63,.21,.009)])
+    second=edge(b,a,[(2.21,.12,.006),(6.14,.23,.010),(10.92,.17,.008),(13.25,.09,.006),(17.38,.14,.010)])
+    drape('paint_sport',Polygon(first+second))
 
 # Four building parts from OSM. Preserve the complete external outline including the jog at the gym.
 sid=291268462
@@ -186,7 +215,22 @@ def addSchool():
         for n in range(bays):
             pos=p+(q-p)*((n+.5)/bays)
             if min(math.dist(pos,k) for k in gateNodes)<1.95:continue
-            if isHall:window(pos,d,1.93,base+3.27,base+5.73,True)
+            if isHall:
+                w,b,t=1.93,base+3.27,base+5.73
+                window(pos,d,w,b,t,True)
+                # Render estimate. Split the lower lights midway, following the splayed beads in glaze().
+                rail=(b+t-.48)/2
+                v=school_finish.plane(pos,d)
+                bars=(-w/2,-.14*w,.18*w,w/2)
+                for x0,x1 in zip(bars,bars[1:]):
+                    lo,hi=x0+.034,x1-.034
+                    face('trim_window_sch_wash',v(lo,rail-.03,.085),v(lo,rail+.03,.085),
+                         v(hi,rail+.03,.085),v(hi,rail-.03,.085))
+                    for side in (-1,1):
+                        front,back=rail+side*.03,rail+side*.043
+                        strip=[v(lo,front,.085),v(hi,front,.085),
+                               v(hi-.013,back,.033),v(lo+.013,back,.033)]
+                        face('trim_window_sch_return',*(strip if side<0 else strip[::-1]))
             else:
                 window(pos,d,1.52,base+.79,base+2.85,True)
                 if not isLow:window(pos,d,1.52,base+4.30,base+6.34,True)
@@ -223,9 +267,25 @@ def addSchool():
     solid('yellow_canopy',entrance+out*1.26,3.96,2.56,base+2.84,base+2.99,u,True)
     front=entrance+out*2.55
     face('yellow_canopy',P(front+u*1.98,base+2.96),P(front,base+3.72),P(front-u*1.98,base+2.96))
+    # Estimated fold. Bridge the 10 mm setback and extend the gable pitch to each eave.
+    trim='trim_window_sch_return'
+    header=entrance+out*2.54
+    ridge=entrance+out*2.60
+    chord=base+2.96
+    hem=chord-(2.06-1.98)*(3.72-2.96)/1.98
+    face(trim,P(front+u*1.98,chord),P(front-u*1.98,chord),P(header-u*1.98,chord),P(header+u*1.98,chord))
     for side in (-1,1):
         a=entrance+side*u*2.06
         top('roof_galvanized',P(a,base+2.97),P(a+out*2.60,base+2.97),P(entrance+out*2.60,base+3.76),P(entrance,base+3.76))
+        # Rake and side folds share a mitre. Reverse the fans on the opposite slope.
+        inner=side*u*1.98
+        corner=P(front+inner,chord)
+        tip=P(a+out*2.60,hem)
+        eave=P(a+out*2.60,base+2.97)
+        face(trim,tip,*(eave,P(ridge,base+3.76),P(ridge,base+3.72))[::side])
+        face(trim,tip,*(P(a,hem),P(a,base+2.97),eave)[::side])
+        face(trim,tip,*(P(ridge,base+3.72),P(front,base+3.72),corner)[::side])
+        face(trim,tip,*(corner,P(header+inner,chord),P(entrance+inner,chord),P(a,hem))[::side])
         solid('yellow_canopy',entrance+side*u*1.64+out*.40,.38,.84,base+2.27,base+2.88,u,True)
     solid('access_button',entrance+u*1.72+out*.09,.22,.14,base+1.02,base+1.32,u)
     solid('handle',entrance+u*1.72+out*.18,.11,.045,base+1.10,base+1.21,u)
@@ -233,8 +293,24 @@ def addSchool():
     for j in [-1,1]:
         solid('metal_fence_dark',entrance+u*1.94*j+out*2.36,.12,.12,base,base+2.95,u)
     solid('porch_concrete',entrance+out*1.26,4.14,2.52,ground-.68,base+.015,u)
+    # Estimated abrasion on the risers only (centre, half-width, drop in metres).
+    wear=(
+        ((-.48,.21,.012),(.16,.27,.016),(.64,.08,.009)),
+        ((-.31,.29,.015),(.39,.17,.011)),
+        ((-.72,.09,.010),(-.19,.23,.013),(.32,.18,.017)),
+        ((-.46,.16,.011),(.09,.31,.014),(.78,.12,.010)),
+    )
     for i in range(4):
-        solid('porch_concrete',entrance+out*(2.695+i*.35),4.14,.35,ground-.63,base-.115*(i+1),u)
+        c=entrance+out*(2.695+i*.35)
+        tread=base-.115*(i+1)
+        solid('porch_concrete',c,4.14,.35,ground-.63,tread,u)
+        # Seat the perimeter on the front. The render-only centre clears it by 2 mm.
+        for x,w,h in wear[i]:
+            p=c+out*.175+u*x
+            a=P(p-u*w,tread-.003)
+            face('trim_window_sch_return',P(p+out*.002,tread-.46*h),a,
+                 P(p-u*(.32*w),tread-h),P(p+u*(.53*w),tread-.69*h),
+                 P(p+u*w,tread-.004),P(p+u*(.14*w),tread-.001),a)
     for sign in (-1,1):
         for j in (1.0,2.43,3.8):
             p=entrance+out*j+u*sign*2
@@ -251,9 +327,11 @@ def addSchool():
         solid('door_dark',p,1.45,.25,H(p)-.10,base+2.18,axis)
     ring=ext[93323430]
     for a,b in loops(ring.exterior):
-        if math.dist(a,nodes[2047562343])<.10:a=a+unit(b-a)*2.23
-        if math.dist(b,nodes[2047562343])<.10:b=b+unit(a-b)*2.23
-        fence(a,b)
+        gate_start=math.dist(a,nodes[2047562343])<.10
+        gate_end=math.dist(b,nodes[2047562343])<.10
+        if gate_start:a=a+unit(b-a)*2.23
+        if gate_end:b=b+unit(a-b)*2.23
+        fence(a,b,gate_start=gate_start,gate_end=gate_end)
     for s in (-1,1):
         p=nodes[2047562343]+u*s*2.24
         solid('metal_fence_dark',p,.18,.18,H(p)-.33,H(p)+2.12,u)

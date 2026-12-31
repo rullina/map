@@ -14,6 +14,8 @@ namespace Tavda3D
         readonly Vector4 originalSun;
         static readonly string[] Dates = { "21 Jun", "20 Sep", "21 Dec" };
         static readonly int[] Months = { 6, 9, 12 };
+        static readonly string[] LocalDates = { "21 июня", "20 сент.", "21 дек.", "23 июля" };
+        internal bool IsGateExample => Active && selected == 3 && minute == 1078;
         int selected;
         int minute = 760;
         internal event Action SkyChanged;
@@ -36,12 +38,14 @@ namespace Tavda3D
 
         public void Set(int preset, int minuteOfDay)
         {
-            if ((uint)preset >= Months.Length) throw new ArgumentOutOfRangeException(nameof(preset));
+            if ((uint)preset >= Months.Length && !(SchoolLook.Active && preset==3)) throw new ArgumentOutOfRangeException(nameof(preset));
             if ((uint)minuteOfDay >= 1440) throw new ArgumentOutOfRangeException(nameof(minuteOfDay));
             selected = preset;
             minute = minuteOfDay;
             Active = true;
-            var local = new DateTimeOffset(2026, Months[preset], preset == 1 ? 20 : 21,
+            // A reproducible low-angle lighting example. The actual instant of the panorama is unknown.
+            var local = new DateTimeOffset(preset == 3 ? 2020 : 2026, preset == 3 ? 7 : Months[preset],
+                preset == 3 ? 23 : preset == 1 ? 20 : 21,
                 minute / 60, minute % 60, 0, TavdaSolarPosition.TavdaOffset);
             Position = TavdaSolarPosition.Evaluate(local);
             var sun = new Vector3((float)Position.X, (float)Position.Y, (float)Position.Z);
@@ -82,16 +86,21 @@ namespace Tavda3D
 
         public void Draw()
         {
-            GUILayout.BeginArea(new Rect(459, 14, 326, 201), "Tavda  /  Light study", GUI.skin.window);
-            GUILayout.Label("2026    ·    Local time UTC+05    ·    Lighting only");
-            int date = GUILayout.SelectionGrid(Active ? selected : -1, Dates, 3);
+            GUILayout.BeginArea(new Rect(459, 14, 326, 201), SchoolLook.Active ? "Тавда  /  Освещение" : "Tavda  /  Light study", GUI.skin.window);
+            GUILayout.Label(SchoolLook.Active
+                ? (selected==3 ? "2020    ·    UTC+05    ·    Пример света" : "2026    ·    UTC+05    ·    Освещение")
+                : "2026    ·    Local time UTC+05    ·    Lighting only");
+            int date = GUILayout.SelectionGrid(Active ? selected : -1, SchoolLook.Active ? LocalDates : Dates, SchoolLook.Active ? 4 : 3);
             if (date >= 0 && (!Active || date != selected)) Set(date, minute);
             int m = Mathf.RoundToInt(GUILayout.HorizontalSlider(minute, 0, 1439));
             if (m != minute) Set(selected, m);
-            GUILayout.Label(Active ? $"{minute/60:00}:{minute%60:00}    Sun {Position.ElevationDegrees:F1}°    Bearing {Position.AzimuthDegrees:F1}°"
+            if (SchoolLook.Active)
+                GUILayout.Label(Active ? $"{minute/60:00}:{minute%60:00}    Высота {Position.ElevationDegrees:F1}°    Азимут {Position.AzimuthDegrees:F1}°"
+                    : "Выберите дату или время");
+            else GUILayout.Label(Active ? $"{minute/60:00}:{minute%60:00}    Sun {Position.ElevationDegrees:F1}°    Bearing {Position.AzimuthDegrees:F1}°"
                 : "Choose a date or move the time slider");
-            if (GUILayout.Button("Restore original inspection light")) Restore();
-            GUILayout.Label("The building date and vegetation stay fixed.");
+            if (GUILayout.Button(SchoolLook.Active ? "Вернуть исходный свет" : "Restore original inspection light")) Restore();
+            GUILayout.Label(SchoolLook.Active ? "Меняется только свет." : "The building date and vegetation stay fixed.");
             GUILayout.EndArea();
         }
     }

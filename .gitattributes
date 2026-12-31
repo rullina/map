@@ -13,3 +13,9 @@ docs/Park/index.html text eol=lf
 *.glb binary
 *.fbx binary
 docs/District19/Q01/clearance.json text eol=lf
+Assets/Resources/School*.bytes binary
+Assets/StreamingAssets/school40/**/*.bin binary
+Assets/StreamingAssets/school40/**/*.rg binary
+Assets/StreamingAssets/school40/**/*.txt text eol=lf
+Assets/StreamingAssets/school40/**/*.meta text eol=lf
+tools/school41/*.json text eol=lf

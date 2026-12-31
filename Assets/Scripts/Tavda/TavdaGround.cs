@@ -9,7 +9,31 @@ namespace Tavda3D
     // The buffers describe lighting and surface coverage. They never move a vertex.
     internal static class TavdaGround
     {
-        static Texture2D grade, verges;
+        static Texture2D grade, verges, nearField;
+        public static void Shade(Material mat)
+        {
+            if (!SchoolLook.Active) return;
+            if (!nearField)
+            {
+                const int width=3584, height=2496;
+                var bytes=new byte[width*height*2];
+                using var file=File.OpenRead(Path.Combine(Application.streamingAssetsPath,"school40","canopy-ground.rg"));
+                using var stream=new DeflateStream(file,CompressionMode.Decompress);
+                int offset=0;
+                while(offset<bytes.Length){
+                    int n=stream.Read(bytes,offset,bytes.Length-offset);
+                    if(n<=0)throw new InvalidDataException("School40 shade field");
+                    offset+=n;
+                }
+                if(stream.ReadByte()!=-1)throw new InvalidDataException("Shade field bounds");
+                nearField=new Texture2D(width,height,TextureFormat.RG16,false,true){
+                    name="School40 grade light",filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp
+                };
+                nearField.LoadRawTextureData(bytes);
+                nearField.Apply(false,true);
+            }
+            mat.SetTexture("_NearField",nearField);
+        }
         static Vector4 gradeUV, vergeUV;
 
         static Texture2D Field(string file, uint magic, TextureFormat format, int stride,
@@ -101,11 +125,14 @@ namespace Tavda3D
             mat.SetVector("_CoverageUV",vergeUV);
             mat.SetFloat("_Metres",period);
             mat.SetFloat("_Kind",type);
+            Shade(mat);
             return mat;
         }
 
         public static void Clear()
         {
+            if(nearField) UnityEngine.Object.Destroy(nearField);
+            nearField=null;
             if (grade) UnityEngine.Object.Destroy(grade);
             if (verges) UnityEngine.Object.Destroy(verges);
             grade=verges=null;

@@ -64,6 +64,8 @@ if args.final:
     run('tools/District19/Walkthrough/check_parcels.py')
     run('tools/District19/Walkthrough/check_evidence.py')
     run('tools/District20/QSEAM/check.py','--root','.','--candidate','.')
+    run('tools/school41/check_release.py')
+    run('tools/school41/check_seams.py')
     run('tools/District20/SIGN/check_sign.py')
     run('-I','tools/District20/SQA/check_entrance.py','--root','.')
     run('-I','tools/District20/SQA/test_controls.py','--root','.')

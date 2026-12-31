@@ -34,6 +34,8 @@ namespace Tavda3D
         private float _yaw;
         private float _pitch;
         private bool _showMenu;
+        internal bool VisitMenu=>_showMenu;
+        internal void CloseVisitMenu() => _showMenu = false;
         private Vector2 _scroll;
         private int _viewGroup;
         private bool _browseProperties;
@@ -44,6 +46,7 @@ namespace Tavda3D
         public bool DistrictLoaded { get; set; }
         public MeshCollider Ground { get; set; }
         private readonly TavdaWalk _walk = new TavdaWalk();
+        internal bool SchoolFloor => _section!=0;
         internal bool CanDrive => enabled && DistrictLoaded && !_showMenu && _section == 0 && !_walk.Active;
         private bool _followGround;
         public bool FollowingGround { get => _followGround && !_walk.Active; private set => _followGround = value; }
@@ -119,6 +122,7 @@ namespace Tavda3D
         {
             _camera = GetComponent<Camera>();
             _defaultFieldOfView = _camera.fieldOfView;
+            if (SchoolLook.Active && !GetComponent<SchoolAir>()) gameObject.AddComponent<SchoolAir>();
         }
 
         public void MoveTo(TavdaTeleportPoint tp)
@@ -144,7 +148,11 @@ namespace Tavda3D
         private void Start() => SyncRotation();
         private void OnEnable() => _mouse = Input.mousePosition;
 
-        private void OnDisable() => _walk.Stop();
+        private void OnDisable()
+        {
+            _walk.Stop();
+            if (SchoolLook.Active) _walk.WaitForNeutral();
+        }
         private void OnApplicationFocus(bool focused)
         {
             if (!focused) _walk.Stop();
@@ -160,6 +168,13 @@ namespace Tavda3D
 
         private void Update()
         {
+            if (TavdaInteriors.BlocksCity(Source))
+            {
+                _walk.WaitForNeutral();
+                _walk.ConsumeInput(this,true,_section);
+                _mouse=Input.mousePosition;
+                return;
+            }
             if (Input.GetKeyDown(KeyCode.I) && teleportPoints.Count>=6)
             {
                 if (Source && Source.Studies!=null && Source.Studies.ActiveParcel>=0) Source.SetStudy(true,0);
@@ -214,6 +229,12 @@ namespace Tavda3D
 
         private void OnGUI()
         {
+            if(SchoolCameraReview.Clean)return;
+            if(SchoolVisit.HideStandard && !_showMenu){
+                _walk.Draw();
+                if(FollowingGround)DrawTerrainReadout();
+                return;
+            }
             bool hasKirova = Source && Source.Kirova;
             if (hasKirova && !_showMenu && _section==0 && transform.position.z > -222 && transform.position.x < -1069 && transform.position.x >= -1369)
                 GUI.Box(new Rect(14,14,375,30),Source.Detailed

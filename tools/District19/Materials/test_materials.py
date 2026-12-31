@@ -174,6 +174,30 @@ class ManifestTests(unittest.TestCase):
 
 
 class SourceTests(unittest.TestCase):
+    def test_school41_glazing_selection(self):
+        files = read_sources(ROOT)
+        loader, r24 = "TavdaStudies.cs", "School41R24.cs"
+        if r24 not in files and "School41R24." not in files[loader]:
+            self.skipTest("No School41 visual upload")
+        self.assertEqual(review(files), [])
+        missing = review({k: v for k, v in files.items() if k != r24})
+        self.assertTrue(any("School41R24" in issue for issue in missing), missing)
+        for name, old, new, scope in (
+                (loader, "School41R24.FileKey && s.name", "School41R24.FileKey || s.name", "ReflectsSky"),
+                (loader, "s.name == School41R24.Pane", "true", "ReflectsSky"),
+                (loader, "s.cutoff != 0", "s.cutoff > .5f", "ReflectsSky"),
+                (loader, "SchoolLook.Active && !solid", "SchoolLook.Active", "School41R24"),
+                (loader, 'root.name == "Q16-128848227"', "true", "School41R24"),
+                (r24, '"Q16-128848227.bytes"', '"Q16-128848227-solid.bytes"', "School41R24"),
+                (r24, '"48 R24 entrance glazing"', '"48 shadow"', "School41R24"),
+                (r24, '"48 R24 entrance glazing"', '"48 R24 entranceglazing"', "School41R24"),
+                (r24, "Finish(old[Shadow]", "Finish(old[Steel]", "School41R24")):
+            with self.subTest(old=old, new=new):
+                self.assertIn(old, files[name])
+                changed = files[name].replace(old, new+" /* "+old+" */", 1)
+                issues = review(files | {name: changed})
+                self.assertTrue(any(scope in issue for issue in issues), issues)
+
     def test_source_mutations(self):
         files = read_sources(ROOT)
         self.assertEqual(review(files), [])
@@ -320,7 +344,7 @@ class District19Tests(unittest.TestCase):
                 ("TavdaStudies.cs", "K57 Glaze2", "K57 Glaze3", "ReflectsSky"),
                 ("TavdaStudies.cs", 'pane.SetFloat("_ReflectSky", 0)', 'pane.SetFloat("_ReflectSky", 1)', "ApplyPaneSky"),
                 ("TavdaWorldBootstrap.cs", "studies.BindPaneSky(sky);", "", "WorldBootstrap"),
-                ("TavdaParcels.cs", "PrepareParcel(i);", "", "InspectParcel"),
+                ("TavdaParcels.cs", "if (Together(index,i)) PrepareParcel(i);", "", "InspectParcel"),
                 ("FieldSurface.shader", '_ReflectSky ("Reflect sky on glass", Float) = 0', '_ReflectSky ("Reflect sky on glass", Float) = 1', "Pane shader"),
                 ("FieldSurface.shader", "float _SolarPreview;", "", "UnityPerMaterial"),
                 ("FieldSurface.shader", "lerp(backing, environment, reflectance)", "backing", "Pane color")):

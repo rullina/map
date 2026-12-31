@@ -36,8 +36,11 @@ namespace Tavda3D
         Camera city;
         TavdaFreeCameraController flight;
         TavdaWorldBootstrap district;
-        bool menu, wasMoving, wasUpdating;
+        bool menu, wasMoving, wasUpdating, wasCityEnabled;
         internal bool MenuOpen => menu;
+        internal static bool BlocksCity(TavdaWorldBootstrap w) =>
+            SchoolLook.Active && w && (Input.GetKeyDown(KeyCode.F6) || Input.GetKeyDown(KeyCode.Escape) ||
+            (w.TryGetComponent<TavdaInteriors>(out var r) && r.MenuOpen));
         Vector2 scroll, mouse;
         float yaw, pitch;
         float edgeUntil;
@@ -66,19 +69,117 @@ namespace Tavda3D
             return nearest;
         }
 
+        // Only requested desktop reviews can open the separate fictional catalogue.
+        View[] photoViews;
+        View[] gameViews = Array.Empty<View>();
+        bool ShowingGameViews => gameViews.Length > 0 && ReferenceEquals(views,gameViews);
+
+        static View[] LoadGameViews()
+        {
+            const string flag = "-tavda-house-preview";
+            if (!SchoolLook.Active && Array.IndexOf(Environment.GetCommandLineArgs(),flag) < 0)
+                return Array.Empty<View>();
+            string path = Path.Combine(Application.streamingAssetsPath,"q01_game_homes.json");
+            if (!File.Exists(path)) return Array.Empty<View>();
+            try
+            {
+                var items = JsonUtility.FromJson<Catalogue>(File.ReadAllText(path))?.views;
+                if (items == null || items.Length == 0 || items.Length > 41)
+                    throw new InvalidDataException("Invalid Q01 game catalogue size");
+                var ids = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var v in items)
+                {
+                    if (v == null || v.pin || v.id == null || !v.id.StartsWith("fiction-H",StringComparison.Ordinal)
+                        || !ids.Add(v.id) || v.parts == null || v.parts.Length == 0
+                        || !(v.eye.x > v.left && v.eye.x < v.right && v.eye.z > v.near && v.eye.z < v.far)
+                        || !(v.eye.y > 0 && v.fov >= 15 && v.fov <= 105))
+                        throw new InvalidDataException("Invalid Q01 game view");
+                    foreach (var part in v.parts)
+                    {
+                        if (part == null || !(part.size.x > 0 && part.size.y > 0 && part.size.z > 0)
+                            || (part.shape != "box" && part.shape != "cylinder")
+                            || !ColorUtility.TryParseHtmlString(part.color,out _))
+                            throw new InvalidDataException("Invalid Q01 game part");
+                    }
+                }
+                return items;
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException ||
+                                      e is ArgumentException || e is InvalidDataException)
+            {
+                Debug.LogWarning("Q01 house preview skipped. " + e.Message);
+                return Array.Empty<View>();
+            }
+        }
+
         void Start()
         {
             string file = Path.Combine(Application.streamingAssetsPath, "interiors.json");
             if (!File.Exists(file)) return;
             views = JsonUtility.FromJson<Catalogue>(File.ReadAllText(file)).views;
+            photoViews = views;
+            gameViews = LoadGameViews();
             district = GetComponent<TavdaWorldBootstrap>();
             city = Camera.main;
             flight = city.GetComponent<TavdaFreeCameraController>();
         }
 
+        internal void ToggleCatalogue()
+        {
+            if (Current >= 0 || gameViews.Length == 0) return;
+            views = ShowingGameViews ? photoViews : gameViews;
+            scroll = Vector2.zero;
+        }
+
+        static string PreviewSurface(Part part)
+        {
+            if (part.label == "floor") return "oak";
+            if (part.label == "partition" || part.label == "lintel") return "plaster";
+            if (part.finish == "cloth") return "linen";
+            if (part.finish == "wood") return "veneer";
+            return null;
+        }
+
+        // Only the opt-in game studies have tiling. Photo studies keep their existing cache keys.
+        static void ApplyPreviewSurface(Material mat, string surface, Part part)
+        {
+            string prefix = "q01_life39_" + surface;
+            Texture2D map;
+            Texture2D bump;
+            try
+            {
+                map = TavdaTextureLoader.LoadTexture(prefix + "_color.png");
+                if (!map || !mat.HasProperty("_BaseMap")) return;
+                bump = TavdaTextureLoader.LoadTexture(prefix + "_normal.png", true);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                Debug.LogWarning("Surface not available for this study. " + e.Message);
+                return;
+            }
+            Vector2 repeat = surface == "oak" ? new Vector2(part.size.x, part.size.z) / 2.4f
+                : surface == "linen" ? new Vector2(2f, 2f)
+                : surface == "plaster" ? new Vector2(2.5f, 1.5f) : new Vector2(1f, .53f);
+            mat.SetTexture("_BaseMap", map);
+            mat.SetTextureScale("_BaseMap", repeat);
+            if (bump && mat.HasProperty("_BumpMap"))
+            {
+                mat.SetTexture("_BumpMap", bump);
+                mat.SetTextureScale("_BumpMap", repeat);
+                mat.EnableKeyword("_NORMALMAP");
+            }
+        }
+
         Material Finish(Part part)
         {
+            string surface = ShowingGameViews ? PreviewSurface(part) : null;
             string id = part.color + part.finish;
+            if (surface != null)
+            {
+                id += "/" + surface;
+                if (surface == "oak") id += "/" + part.size.x.ToString("R", System.Globalization.CultureInfo.InvariantCulture)
+                    + "/" + part.size.z.ToString("R", System.Globalization.CultureInfo.InvariantCulture);
+            }
             if (finishes.TryGetValue(id, out var material)) return material;
             material = new Material(Resources.Load<Material>("Q01_Lit").shader) {name = id};
             if (!ColorUtility.TryParseHtmlString(part.color, out var color)) throw new InvalidDataException(id);
@@ -102,6 +203,7 @@ namespace Tavda3D
                 material.EnableKeyword("_EMISSION");
                 material.SetColor("_EmissionColor",color*.68f);
             }
+            if (surface != null) ApplyPreviewSurface(material, surface, part);
             finishes.Add(id, material);
             return material;
         }
@@ -120,16 +222,17 @@ namespace Tavda3D
             if (index < 0 || index >= views.Length) throw new ArgumentOutOfRangeException(nameof(index));
             if (Current < 0)
             {
+                wasCityEnabled = city.enabled;
                 wasMoving = flight.enabled;
                 wasUpdating = district.enabled;
             }
             ClearRoom();
-            var view = views[index];
-            room = new GameObject("Study " + view.id);
-            room.transform.position = Origin;
-            room.SetActive(false);
             try
             {
+                var view = views[index];
+                room = new GameObject("Study " + view.id);
+                room.transform.position = Origin;
+                room.SetActive(false);
                 foreach (var p in view.parts)
                 {
                     bool round = p.shape=="cylinder";
@@ -140,7 +243,7 @@ namespace Tavda3D
                     tr.localPosition = p.center;
                     tr.localRotation = Quaternion.Euler(0,p.yaw,0);
                     tr.localScale = new Vector3(p.size.x, round ? p.size.y*.5f : p.size.y, p.size.z);
-                    obj.GetComponent<Renderer>().sharedMaterial = Finish(p);
+                    obj.GetComponent<Renderer>().sharedMaterial = (ShowingGameViews ? RoomWindow.For(view, p, finishes) : null) ?? Finish(p);
                     // The built-in capsule collider overhangs thin cylinders.
                     var collider = obj.GetComponent<Collider>();
                     collider.enabled = p.solid && !round;
@@ -183,10 +286,8 @@ namespace Tavda3D
             }
             catch
             {
-                ClearRoom();
-                city.enabled = true;
-                flight.enabled = wasMoving;
-                district.enabled = wasUpdating;
+                // A failed replacement may have cleared Current before building the next room.
+                ExitToCity(true);
                 throw;
             }
         }
@@ -206,12 +307,15 @@ namespace Tavda3D
             mouse = Input.mousePosition;
         }
 
-        public void ReturnToCity()
+        public void ReturnToCity() => ExitToCity(Current >= 0);
+
+        void ExitToCity(bool restoreScene)
         {
             menu = false;
-            if (Current < 0) return;
+            if (ShowingGameViews) { views = photoViews; scroll = Vector2.zero; }
+            if (!restoreScene) return;
             ClearRoom();
-            if (city) city.enabled = true;
+            if (city) city.enabled = wasCityEnabled;
             if (flight) flight.enabled = wasMoving;
             if (district) district.enabled = wasUpdating;
             Physics.SyncTransforms();
@@ -221,7 +325,14 @@ namespace Tavda3D
         {
             if (views.Length==0 || !city || !flight) return;
             if (Input.GetKeyDown(KeyCode.Escape)) { ReturnToCity(); return; }
-            if (Input.GetKeyDown(KeyCode.F6)) { menu = !menu; mouse=Input.mousePosition; }
+            if (Input.GetKeyDown(KeyCode.F6))
+            {
+                if (SchoolLook.Active) flight.CloseVisitMenu();
+                menu = !menu;
+                if (!menu && Current < 0 && ShowingGameViews) { views=photoViews; scroll=Vector2.zero; }
+                mouse=Input.mousePosition;
+                return;
+            }
             if (!menu && Current<0 && Input.GetKeyDown(KeyCode.F))
             {
                 int local = NearAddress(city.transform.position);
@@ -270,28 +381,38 @@ namespace Tavda3D
 
         void OnGUI()
         {
+            if(SchoolCameraReview.Clean)return;
             if (views.Length==0 || !flight) return;
             if (!menu)
             {
                 if (Current>=0)
                 {
                     var v = views[Current];
-                    if (Time.unscaledTime<edgeUntil) GUI.Box(new Rect(14,75,280,28),"Study boundary · Unverified edges");
+                    if (Time.unscaledTime<edgeUntil) GUI.Box(new Rect(14,75,280,28),ShowingGameViews ? "Граница игрового макета" : "Граница помещения по фото");
                     GUI.Box(new Rect(14,14,Mathf.Min(780,Screen.width-28),54),
-                        $"{v.venue}  ·  {v.room}  ·  Estimated geometry\nRMB look     WASD walk     Home reset     PgUp / PgDn     F6 list     Esc city");
+                        ShowingGameViews ? $"{v.address}  ·  {v.room}\nПКМ — обзор      WASD — ходьба      F6 — список      Esc — город" :
+                        $"{v.venue}  ·  {v.room}  ·  По фотографиям\nПКМ — обзор     WASD — ходьба     Home — начало     PgUp / PgDn     F6 — список     Esc — город");
                 }
                 else
                 {
-                    if (GUI.Button(new Rect(Screen.width-147,14,133,32),"Interiors   F6")) menu = true;
+                    if (GUI.Button(new Rect(Screen.width-147,14,133,32),"Интерьеры   F6"))
+                    { if (SchoolLook.Active) flight.CloseVisitMenu(); menu=true; }
                     int local=NearAddress(city.transform.position);
                     if (local>=0 && GUI.Button(new Rect(Screen.width-349,52,335,44),
-                        $"F   Nearby study   /   {views[local].venue}\n{views[local].address}  ·  Candidate address")) Visit(local);
+                        $"F   Рядом   /   {views[local].venue}\n{views[local].address}  ·  Адрес предварительный")) Visit(local);
                 }
                 return;
             }
-            GUILayout.BeginArea(new Rect(18,18,Mathf.Min(600,Screen.width-36),Screen.height-36), "Tavda interiors   |   F6",GUI.skin.window);
-            GUILayout.Label("Photo studies in local metres. Open edges mark missing views.");
-            if (GUILayout.Button("Return to city   Esc")) { ReturnToCity(); GUILayout.EndArea(); return; }
+            GUILayout.BeginArea(new Rect(18,18,Mathf.Min(600,Screen.width-36),Screen.height-36), "Тавда  ·  Интерьеры    F6",GUI.skin.window);
+            if (Current < 0 && gameViews.Length > 0 &&
+                GUILayout.Button(ShowingGameViews ? "Фотоматериалы" : "Дома у школы · вымышленные интерьеры"))
+            {
+                ToggleCatalogue();
+            }
+            GUILayout.Label(ShowingGameViews
+                ? "Игровые макеты по контурам домов. Планировки и предметы вымышлены."
+                : "Помещения по фотографиям. На открытых границах нет данных.");
+            if (GUILayout.Button("Вернуться в город    Esc")) { ReturnToCity(); GUILayout.EndArea(); return; }
             scroll = GUILayout.BeginScrollView(scroll);
             for (int i=0;i<views.Length;i++)
             {
