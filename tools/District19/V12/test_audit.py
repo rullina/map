@@ -6,7 +6,7 @@ import unittest
 
 import numpy as np
 
-from audit import KEYS, REFERENCE, audit, check_inventory, read, sample
+from audit import KEYS, REFERENCE, audit, check_inventory, check_selection, read, sample
 
 ROOT = Path(sys.argv.pop(1))
 
@@ -21,6 +21,26 @@ class T12(unittest.TestCase):
         report, _ = audit(ROOT)
         self.assertEqual(report, read(REFERENCE))
         self.assertEqual([r['id'] for r in report['crowns'] if r['q02_vertices']], ['T12-S3'])
+
+    def test_frame_selection(self):
+        base = ('"Aerial study only  /  Unsupported crowns and western shrub"\n'
+                'case "outline": return Current==6;\n'
+                'foreach (var (obj,mode) in additions) obj.SetActive(enabled && Matches(mode));')
+        current = base.replace('Matches(mode)', '(Matches(mode) || (SchoolLook.Active && Current==2 &&\n'
+                               '    mode=="parking" && obj.name=="parking-clear"))')
+        for code, school in ((base, False), (current, True)):
+            check_selection(code, school)
+            with self.assertRaisesRegex(ValueError, 'frame selection'):
+                check_selection(code, not school)
+            for old, new in (('Current==6', 'Current==5 || Current==6'),
+                             ('enabled &&', 'enabled ||'), ('Unsupported crowns', 'Supported crowns')):
+                with self.subTest(old=old, school=school), self.assertRaisesRegex(ValueError, 'frame selection'):
+                    check_selection(code.replace(old, new) + '/*' + code + '*/', school)
+        for old, new in (('SchoolLook.Active && ', ''), ('Current==2', 'Current==5'),
+                         ('mode=="parking"', 'mode=="outline"'), ('obj.name=="parking-clear"', 'true'),
+                         ('"parking-clear"', '"parking-clear "'), ('&& obj.name', '|| obj.name')):
+            with self.subTest(old=old), self.assertRaisesRegex(ValueError, 'frame selection'):
+                check_selection(current.replace(old, new) + '/*' + current + '*/', True)
 
     def test_inventory(self):
         check_inventory(self.rows, self.placements)
