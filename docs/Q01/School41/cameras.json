@@ -1,0 +1,403 @@
+{
+  "build": "60b26e6a856116c9eee6fca6647fc3e3eeba0995",
+  "platform": "Windows x64 D3D11",
+  "unity": "6000.3.30f1",
+  "views": [
+    {
+      "key": "u46-match-west",
+      "width": 1320,
+      "height": 855,
+      "position": [
+        -1231.132,
+        37.7063,
+        -312.4585
+      ],
+      "rotation_deg": [
+        9.687,
+        262.959,
+        0.0
+      ],
+      "vertical_fov_deg": 68.9356,
+      "School41": {
+        "path": "frames/u46-match-west.png",
+        "sha256": "fc4936e914c5b61881cc4308bd7e5c37d5f7a52cf993ab51784914f7b1b9271d"
+      },
+      "School40": {
+        "path": "frames/baseline-u46-match-west.png",
+        "sha256": "4d0139d257ac4f5ceba7619da2cbfe7e082a386300950605e8e3f53600abd61c"
+      }
+    },
+    {
+      "key": "u46-match-east",
+      "width": 1320,
+      "height": 855,
+      "position": [
+        -1231.132,
+        37.7063,
+        -312.4585
+      ],
+      "rotation_deg": [
+        9.489,
+        100.53,
+        0.0
+      ],
+      "vertical_fov_deg": 68.9356,
+      "School41": {
+        "path": "frames/u46-match-east.png",
+        "sha256": "1d24d5ba155ff07086c5e4d4b97c9c096868cce26c0ac8fad9da94afe16b140d"
+      },
+      "School40": {
+        "path": "frames/baseline-u46-match-east.png",
+        "sha256": "c33eb34515622aa86d29986fead69311cf1841652c0ca19fef6f9d8ecadcf612"
+      }
+    },
+    {
+      "key": "summer-opp-register245",
+      "width": 1320,
+      "height": 855,
+      "position": [
+        -1231.132,
+        37.7063,
+        -312.4585
+      ],
+      "rotation_deg": [
+        9.687,
+        302.959,
+        0.0
+      ],
+      "vertical_fov_deg": 75.0,
+      "School41": {
+        "path": "frames/summer-opp-register245.png",
+        "sha256": "107198502969a3e87f3f5d10a10392da9dd676b5be2d27723d104fbe5839dab2"
+      }
+    },
+    {
+      "key": "summer-match-west",
+      "width": 1320,
+      "height": 855,
+      "position": [
+        -1231.132,
+        37.7063,
+        -312.4585
+      ],
+      "rotation_deg": [
+        9.687,
+        262.959,
+        0.0
+      ],
+      "vertical_fov_deg": 68.9356,
+      "School41": {
+        "path": "frames/summer-match-west.png",
+        "sha256": "4c22dccaab0bc527219a6f45481681cbab0ad248ec68ea33d0f0d8121472ba29"
+      }
+    },
+    {
+      "key": "02-school",
+      "width": 1600,
+      "height": 900,
+      "position": [
+        -1241.196,
+        40.249,
+        -308.1284
+      ],
+      "rotation_deg": [
+        1.539,
+        149.966,
+        0.0
+      ],
+      "vertical_fov_deg": 39.0,
+      "School41": {
+        "path": "frames/02-school.png",
+        "sha256": "4e06a782714d434dd62950c3b091feedb165a3b3a7fe923e922027de35b7e3c3"
+      },
+      "School40": {
+        "path": "frames/baseline-02-school.png",
+        "sha256": "b41ad7e39817216a0fe07f689ea58a51a2920d596f218d4872520eb3179f3d19"
+      }
+    },
+    {
+      "key": "04-porch",
+      "width": 1600,
+      "height": 900,
+      "position": [
+        -1230.554,
+        37.769,
+        -325.808
+      ],
+      "rotation_deg": [
+        341.879,
+        122.118,
+        0.0
+      ],
+      "vertical_fov_deg": 42.0,
+      "School41": {
+        "path": "frames/04-porch.png",
+        "sha256": "2f069989010492de52acde8d0c0602e7cac605bfabe1634b2d44fc10ebdd5bf3"
+      },
+      "School40": {
+        "path": "frames/baseline-04-porch.png",
+        "sha256": "cf6a007341389cb39048196325ec81b250ea33e30b7523f026f7b5d06a591193"
+      }
+    },
+    {
+      "key": "r09-pull",
+      "width": 1600,
+      "height": 900,
+      "position": [
+        -1226.646,
+        37.9092,
+        -330.08
+      ],
+      "rotation_deg": [
+        23.538,
+        134.454,
+        0.0
+      ],
+      "vertical_fov_deg": 38.0,
+      "School41": {
+        "path": "frames/r09-pull.png",
+        "sha256": "2791f140dd28384ac48e1f55dd451f0ffc7590e10ef05e58c55201813ad765a1"
+      }
+    },
+    {
+      "key": "03-grove",
+      "width": 1600,
+      "height": 900,
+      "position": [
+        -1242.4,
+        37.65,
+        -316.0
+      ],
+      "rotation_deg": [
+        348.386,
+        217.333,
+        0.0
+      ],
+      "vertical_fov_deg": 46.0,
+      "School41": {
+        "path": "frames/03-grove.png",
+        "sha256": "5b67b8d60a0728c8b1c431fdab34e64a83e2d46fb5d1322c8ea5484a857eb692"
+      },
+      "School40": {
+        "path": "frames/baseline-03-grove.png",
+        "sha256": "f6221a00ccfe02527b0a4b437df10be2e7f8b89ec730ed6a1520ef0d787e9807"
+      }
+    },
+    {
+      "key": "r17-stems",
+      "width": 1600,
+      "height": 900,
+      "position": [
+        -1231.943,
+        36.589,
+        -322.2719
+      ],
+      "rotation_deg": [
+        24.669,
+        199.946,
+        0.0
+      ],
+      "vertical_fov_deg": 45.0,
+      "School41": {
+        "path": "frames/r17-stems.png",
+        "sha256": "76bf5f693f5cd1491dacd85c77f70fbfae929878fbd5c23a39304eaa8a52a28d"
+      }
+    },
+    {
+      "key": "H01-room",
+      "width": 1600,
+      "height": 900,
+      "position": [
+        3.1603,
+        -398.41,
+        1.6055
+      ],
+      "rotation_deg": [
+        9.699,
+        84.362,
+        0.0
+      ],
+      "vertical_fov_deg": 66.0,
+      "School41": {
+        "path": "frames/H01-room.png",
+        "sha256": "bd51c58d46e067294067daf99ce6315e84552baab9d696f840aae29ed738c3ef"
+      },
+      "School40": {
+        "path": "frames/baseline-H01-room.png",
+        "sha256": "bd51c58d46e067294067daf99ce6315e84552baab9d696f840aae29ed738c3ef"
+      }
+    },
+    {
+      "key": "r05-join",
+      "width": 1600,
+      "height": 900,
+      "position": [
+        -1105.551,
+        30.9511,
+        -607.3
+      ],
+      "rotation_deg": [
+        359.533,
+        185.288,
+        0.0
+      ],
+      "vertical_fov_deg": 52.0,
+      "School41": {
+        "path": "frames/r05-join.png",
+        "sha256": "aee9965af2015866575f8afff96961344c278d99694b127079f17d287cc8310f"
+      }
+    },
+    {
+      "key": "r27-join",
+      "width": 1600,
+      "height": 900,
+      "position": [
+        -1072.762,
+        30.7826,
+        -628.1893
+      ],
+      "rotation_deg": [
+        6.143,
+        120.316,
+        0.0
+      ],
+      "vertical_fov_deg": 44.0,
+      "School41": {
+        "path": "frames/r27-join.png",
+        "sha256": "3fe529b000b3c76883c81527eebe434bff763d9030ef203cc08e52c32fb9b5c6"
+      }
+    },
+    {
+      "key": "lenina-5",
+      "width": 1600,
+      "height": 900,
+      "position": [
+        -955.0,
+        31.4833,
+        -582.8821
+      ],
+      "rotation_deg": [
+        357.831,
+        59.287,
+        0.0
+      ],
+      "vertical_fov_deg": 48.0,
+      "School41": {
+        "path": "frames/lenina-5.png",
+        "sha256": "d888236fdf85b28628dd9f68f6386f63adeb88585132968c8e79bbf3b2a7b84d"
+      },
+      "School40": {
+        "path": "frames/baseline-lenina-5.png",
+        "sha256": "da3fd0ce011f3896a86dc82c33344909c3353c46f224fdf430ba1222a89f402c"
+      }
+    },
+    {
+      "key": "r07-46-west",
+      "width": 1600,
+      "height": 900,
+      "position": [
+        -689.9414,
+        23.8452,
+        -731.0859
+      ],
+      "rotation_deg": [
+        4.46,
+        39.749,
+        0.0
+      ],
+      "vertical_fov_deg": 59.0,
+      "School41": {
+        "path": "frames/r07-46-west.png",
+        "sha256": "911104fd6e145876ca685c7ea16c6454f49a7b39df23faafa5bcfce2110e09fa"
+      }
+    },
+    {
+      "key": "L46-balconies",
+      "width": 1600,
+      "height": 900,
+      "position": [
+        -651.5184,
+        22.3437,
+        -741.2604
+      ],
+      "rotation_deg": [
+        344.011,
+        327.081,
+        0.0
+      ],
+      "vertical_fov_deg": 43.0,
+      "School41": {
+        "path": "frames/L46-balconies.png",
+        "sha256": "4bfa62fabedf329c46e77769726e25c36f8b2ce9e226b24d284dd042ace6d0af"
+      },
+      "School40": {
+        "path": "frames/baseline-L46-balconies.png",
+        "sha256": "0079945189beb9860e54efd549a1c33836bf0048422ef89d34b74ca0aaf8137f"
+      }
+    },
+    {
+      "key": "r24-landing",
+      "width": 1600,
+      "height": 900,
+      "position": [
+        -619.613,
+        25.66,
+        -676.6652
+      ],
+      "rotation_deg": [
+        13.465,
+        66.11,
+        0.0
+      ],
+      "vertical_fov_deg": 64.0,
+      "School41": {
+        "path": "frames/r24-landing.png",
+        "sha256": "611b60c484ea3027d18bf395eef426d665a56d6b6fcd0e16305755f7c855ea3c"
+      }
+    },
+    {
+      "key": "r08-join",
+      "width": 1600,
+      "height": 900,
+      "position": [
+        -650.9424,
+        23.442,
+        -718.9879
+      ],
+      "rotation_deg": [
+        11.865,
+        85.223,
+        0.0
+      ],
+      "vertical_fov_deg": 49.0,
+      "School41": {
+        "path": "frames/r08-join.png",
+        "sha256": "b453378ed7a6aceeabb4bd798f68e0a5123583678bf4d9251e91a90882c8d6f5"
+      }
+    },
+    {
+      "key": "park-threshold",
+      "width": 1600,
+      "height": 900,
+      "position": [
+        -636.98,
+        21.25,
+        -740.95
+      ],
+      "rotation_deg": [
+        12.96,
+        213.226,
+        0.0
+      ],
+      "vertical_fov_deg": 49.0,
+      "School41": {
+        "path": "frames/park-threshold.png",
+        "sha256": "7c8dfc325364a6e3501460b7cbaaa5a5b180055b90ce696c7e530e8ab5597889"
+      },
+      "School40": {
+        "path": "frames/baseline-park-threshold.png",
+        "sha256": "7c8dfc325364a6e3501460b7cbaaa5a5b180055b90ce696c7e530e8ab5597889"
+      }
+    }
+  ]
+}
