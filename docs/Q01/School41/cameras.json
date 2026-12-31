@@ -1,5 +1,5 @@
 {
-  "build": "60b26e6a856116c9eee6fca6647fc3e3eeba0995",
+  "build": "d96617aaafb0a4cc4b95133a44a92abe74c571db",
   "platform": "Windows x64 D3D11",
   "unity": "6000.3.30f1",
   "views": [
@@ -372,7 +372,7 @@
       "vertical_fov_deg": 49.0,
       "School41": {
         "path": "frames/r08-join.png",
-        "sha256": "b453378ed7a6aceeabb4bd798f68e0a5123583678bf4d9251e91a90882c8d6f5"
+        "sha256": "953d390916721738676009896e24fac6ea4c05a70364b59d5e367466c5912a36"
       }
     },
     {
