@@ -42,9 +42,9 @@ def packed_gate():
     gate, lamps = e.Mesh(), set()
     lantern = e.lantern
 
-    def mark(mesh, p):
+    def mark(mesh, p, *, gate=False):
         first = len(mesh.bars)
-        lantern(mesh, p)
+        lantern(mesh, p, gate=gate)
         lamps.update(range(first, len(mesh.bars)))
 
     with patch.object(e, "lantern", mark):

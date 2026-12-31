@@ -11,8 +11,8 @@ def sources(root):
         scripts / "TavdaStudies.cs", scripts / "TavdaParcels.cs",
         root / "Assets/Resources/FieldSurface.shader",
         root / "ProjectSettings/ProjectSettings.asset"]
-    for path in (scripts/"TavdaN2Birch.cs", scripts/"TavdaVerge57.cs", scripts/"TavdaWorldBootstrap.cs",
-                 scripts/"TavdaDaylight.cs", scripts/"TavdaParcelModules.cs",
+    for path in (scripts/"School41R24.cs", scripts/"TavdaN2Birch.cs", scripts/"TavdaVerge57.cs",
+                 scripts/"TavdaWorldBootstrap.cs", scripts/"TavdaDaylight.cs", scripts/"TavdaParcelModules.cs",
                  root/"Assets/Shaders/TavdaDaylight.hlsl"):
         if path.is_file():
             files.append(path)
@@ -29,9 +29,8 @@ def has_panes(files):
 
 def compact(source):
     # Preserve quoted strings, remove comment decoys.
-    token = r'"(?:\\.|[^"\\])*"|//[^\n]*|/\*.*?\*/'
-    source = re.sub(token, lambda m: " " if m[0].startswith("/") else m[0], source, flags=re.S)
-    return re.sub(r"\s+", "", source)
+    token = r'"(?:\\.|[^"\\])*"|//[^\n]*|/\*.*?\*/|\s+'
+    return re.sub(token, lambda m: m[0] if m[0].startswith('"') else "", source, flags=re.S)
 
 
 def block(text, signature):
@@ -109,13 +108,27 @@ def review(files):
     expect("SubShader", shader, 'Shader"Tavda3D/URP/FieldSurface"', "Cull[_Cull]", "ZWrite On",
            "TEXTURE2D(_BaseMap);SAMPLER(sampler_BaseMap);", "TEXTURE2D(_Normal);SAMPLER(sampler_Normal);")
     extra = ""
-    if has_panes(files):
+    school = "School41R24.cs" in files or "School41R24." in loader
+    if has_panes(files) or school:
         extra = "half4 _HorizonColor,_GroundColor;float4 _SunDir;float _SolarPreview;float _ReflectSky;"
         guard = block(loader, "staticboolReflectsSky(")
-        expected = ('if(s.leaf||s.both||s.cutoff!=0)return false;'
-                    'return(shape.file=="K59-274846205.bytes"&&s.name=="K59 Glass")||'
-                    '(shape.file=="Q02-274846201.bytes"&&'
-                    '(s.name=="K57 Glaze0"||s.name=="K57 Glaze1"||s.name=="K57 Glaze2"));')
+        expected = 'if(s.leaf||s.both||s.cutoff!=0)return false;'
+        if school:
+            # The extra pane exists only on the local visual upload, outside the four baked panes.
+            expected += 'if(shape.file==School41R24.FileKey&&s.name==School41R24.Pane)return true;'
+            r24 = block(compact(files.get("School41R24.cs", "")), "staticclassSchool41R24{")
+            expect("School41R24", r24, 'internal const string FileKey = "Q16-128848227.bytes";',
+                   'internal const string Pane = "48 R24 entrance glazing";', "Shadow=13,")
+            expect("School41R24", block(r24, "byte[]Read("),
+                   'old[Shadow].name!="48 shadow"',
+                   "groups[next]=Finish(old[Shadow],BitConverter.ToInt32(extra,20),Pane);")
+            expect("School41R24", block(loader, "MeshRendererAttach("),
+                   'byte[]data=SchoolLook.Active&&!solid&&!collisionOnly&&s.file==School41R24.FileKey&&'
+                   'root.name=="Q16-128848227"?School41R24.Read(FilePath(s.file),ref s):'
+                   'File.ReadAllBytes(FilePath(s.file));')
+        expected += ('return(shape.file=="K59-274846205.bytes"&&s.name=="K59 Glass")||'
+                     '(shape.file=="Q02-274846201.bytes"&&'
+                     '(s.name=="K57 Glaze0"||s.name=="K57 Glaze1"||s.name=="K57 Glaze2"));')
         if guard != compact(expected):
             issues.append("ReflectsSky selection changed")
         expect("Finish", finish, "if(ReflectsSky(shape,s)){panes.Add(m);ApplyPaneSky(m);}")
