@@ -278,13 +278,19 @@ namespace Tavda3D
                     world.loadDistrict=false;
                     world.Rebuild();
                     yield return null;yield return null;
+                    Check(world.ActiveGroup.childCount==1 && world.ActiveTile.childCount==12,
+                        "Unexpected school-only hierarchy");
                     Check(!GameObject.Find("School40 illustrative exteriors"),"Leaked city in school-only mode");
                     world.loadDistrict=true;
                     world.Rebuild();
                     tour.ResumeTour();
                     yield return null;yield return null;
                     var restored=GameObject.Find("School40 illustrative exteriors");
-                    Check(restored && restored.transform.parent && restored.transform.childCount==72,"Incomplete district rebuild");
+                    Check(world.ActiveGroup.childCount==25 && world.ActiveTile.childCount==12,
+                        "Unexpected district hierarchy after reload");
+                    Check(restored && restored.transform.parent &&
+                        restored.transform.parent==world.ActiveGroup.Find("Q05") &&
+                        restored.transform.childCount==72,"Incomplete district rebuild");
                     Check(city.enabled && f.enabled && world.Studies.Current==0 && world.Studies.Enabled,"Study restoration");
                     Check(city.transform.position==data.views.First(v=>v.key=="18-walk").p,"Tour did not return to school");
                     var again=world.ActiveTile.GetComponentInChildren<SchoolPollard>(true);

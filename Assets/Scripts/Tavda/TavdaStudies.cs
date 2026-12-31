@@ -523,10 +523,12 @@ namespace Tavda3D
             RefreshCourt();
         }
 
-        public void Select(bool enabled,int frame)
+        public void Select(bool enabled,int frame) => SelectFrame(enabled,frame,false);
+
+        void SelectFrame(bool enabled,int frame,bool inspecting)
         {
             if ((uint)frame>=Labels.Length) throw new ArgumentOutOfRangeException(nameof(frame));
-            HideParcel();
+            HideParcel(restoreCorridor:false);
             Current=frame;
             Enabled=enabled;
             RefreshCourt();
@@ -551,7 +553,8 @@ namespace Tavda3D
                 obj.SetActive(enabled && (Matches(mode) || (SchoolLook.Active && Current==2 &&
                     mode=="parking" && obj.name=="parking-clear")));
             if(SchoolLook.Active){
-                CorridorLots(enabled && Current==0);
+                // A property inspection owns its visible replacements and solid supports.
+                CorridorLots(enabled && Current==0 && !inspecting);
                 foreach(var pair in replacements){
                     if(pair.Key.name!="q01_optional")continue;
                     var fittings=pair.Key.Find("School car fittings");

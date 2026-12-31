@@ -18,8 +18,14 @@ namespace Tavda3D
                 if(districtBlocks)districtBlocks.SetActive(show);
                 return;
             }
+            // Only cells belong directly under the district. The Q05 corridor root
+            // uses district coordinates and shares the lifetime of the loaded cells.
+            var corridor = district.Find("Q05");
+            if (!corridor || corridor.localPosition != Vector3.zero ||
+                corridor.localRotation != Quaternion.identity || corridor.localScale != Vector3.one)
+                throw new InvalidDataException("Missing or transformed Q05 corridor root");
             districtBlocks=new GameObject("School40 illustrative exteriors");
-            districtBlocks.transform.SetParent(district,false);
+            districtBlocks.transform.SetParent(corridor,false);
             using var rd=new BinaryReader(File.OpenRead(Path.Combine(Application.streamingAssetsPath,"school40","blocks.bin")));
             if(rd.ReadUInt32()!=0x30345143)throw new InvalidDataException("Wrong district context");
             int groups=ReadBlockSize(rd,200), buildings=0, tris=0;

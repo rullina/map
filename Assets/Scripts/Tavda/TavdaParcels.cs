@@ -103,7 +103,7 @@ namespace Tavda3D
             if (ActiveParcel>=0 && parcels[ActiveParcel].cell=="Q04") HideParcel();
         }
 
-        void HideParcel()
+        void HideParcel(bool restoreCorridor=true)
         {
             if (ActiveParcel<0) return;
             for (int i=0;i<lots.Length;i++)
@@ -115,6 +115,7 @@ namespace Tavda3D
             }
             ActiveParcel=-1;
             SelectVerge(false);
+            if (restoreCorridor && SchoolLook.Active && Enabled && Current==0) CorridorLots(true);
         }
 
         void PrepareParcel(int index)
@@ -167,7 +168,7 @@ namespace Tavda3D
             // old fence at 63 intersects the September shed and boards at 65.
             for (int i=0;i<lots.Length;i++)
                 if (Together(index,i)) PrepareParcel(i);
-            Select(true,parcel.frame);
+            SelectFrame(true,parcel.frame,inspecting:true);
             var prior=originals[index];
             if (prior && parcel.cell=="Q02" && !world.Detailed) world.ShowKirova(true);
             if (prior && parcel.cell!="Q02" && !world.NeighborhoodDetail)
