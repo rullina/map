@@ -391,7 +391,8 @@ def audit(root):
     if park.is_file():
         required["Park-trees.bytes"] = "3497199b354f1214d917a5cb5dbe6473e944a4f33fed9efb252f5093678d0138"
     if entrance.is_file():
-        required["Park-entrance.bytes"] = "51d63e7313fb11a6a2fd4c0ebe30657290241597bfe2a686d7e04a5b3c8d8491"
+        # U42 gate seating and paint. All ordered bindings and collision data are unchanged.
+        required["Park-entrance.bytes"] = "b6f2d32548edb2f349364e48d3424d71cae02f821724ed28074ad120733132d6"
     additions = read(Path(__file__).with_name("bindings_district20.json"))
     if "School-canopy.bytes" in current or any(
             name.endswith("-visual.bytes") and name.startswith("V01-") for name in current):

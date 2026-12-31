@@ -53,10 +53,22 @@ def paint_rgb(xyz, rgb, faces, node, basis):
     # where the nominal fade is weaker, and sharpen the existing fine grain.
     bias = .10*(grain-chip) - .20*fade
     i, j = rim[(wear[rim] < .85).all(axis=1)].T
+    # Soften alternating chips at both tips of the seven school-side stripes.
+    # Keep the centre stripe, park side and clipped corner links unchanged.
+    tip = (bar > 0) & (abs(u) > 1.87) & (abs(v-bar*.48) <= .16 + 1e-9)
+    links = tip[i] & tip[j]
+    ti, tj = i[links], j[links]
+    drive = bias[i]-bias[j]
+    blend = .20*drive[links]
+    tip_bias = bias - fleck/16
+    np.add.at(tip_bias, ti, -blend)
+    np.add.at(tip_bias, tj, blend)
+    drive[links] = tip_bias[ti]-tip_bias[tj]
+
     # Two neighbours per closed rim. Limit each exchange to half the available
     # fleck and headroom, then balance by area even on short clipped segments.
-    shift = np.clip(bias[i]-bias[j], -.5*np.minimum(fleck[i], .85-wear[j]),
-                                     .5*np.minimum(fleck[j], .85-wear[i]))
+    shift = np.clip(drive, -.5*np.minimum(fleck[i], .85-wear[j]),
+                            .5*np.minimum(fleck[j], .85-wear[i]))
     flow = shift * np.minimum(mass[i], mass[j])
     np.add.at(delta, i, flow/mass[i])
     np.add.at(delta, j, -flow/mass[j])

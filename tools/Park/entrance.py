@@ -158,12 +158,22 @@ def validate(v, faces, textured):
         s,t = (c-a).T
         require(np.all(np.abs(u*t-w*s)>1e-12), "collapsed texture")
 
-def lantern(mesh, p):
+def lantern(mesh, p, *, gate=False):
     mesh.bar(p-UP*.12,p+UP*3.62,.126)
-    for h,r in ((.05,.21),(.22,.156),(2.43,.156),(3.40,.16),(3.52,.205)):
+    collars = ((.05,.21),(.22,.156),(2.43,.156),(3.40,.16),(3.52,.205))
+    if gate:
+        # Seat only the two gate feet 10 mm below grade. The enamel tones are estimates.
+        mesh.lower_rims[len(mesh.bars)] = (49,50,51)
+        mesh.bar(p-UP*.010,p+UP*(.05+.036),.21,color=(66,68,71))
+        mesh.lower_rims[len(mesh.bars)] = (55,57,60)
+        mesh.bar(p+UP*(.22-.036),p+UP*(.22+.036),.156,color=(73,75,78))
+        collars = collars[2:]
+    for h,r in collars:
         mesh.bar(p+UP*(h-.036),p+UP*(h+.036),r)
     top = p+UP*3.56
     mesh.bar(top-UP*.012,top+UP*.016,.20,taper=1.19)
+    if gate:
+        mesh.lower_rims[len(mesh.bars)] = (197,202,204)
     mesh.bar(top,top+UP*.41,.185,TRIM,(205,210,212),taper=1.65)
     for s in (-1,1):
         for t in (-1,1):
@@ -214,7 +224,7 @@ def entrance(mesh):
     # No centre support. The real leaf positions and access hours are unknown.
     posts = [station(t) for t in (-3.54,3.54)]
     for p in posts:
-        lantern(mesh,p)
+        lantern(mesh,p,gate=True)
     for post,start,corner,end in [(posts[0],15,14,13),(posts[1],18,19,20)]:
         edge = RING[corner]
         tip = edge+unit(RING[end]-edge)*28.8
@@ -230,17 +240,27 @@ def entrance(mesh):
             grille(mesh,a,b)
         # Coloured summer ornaments were visible in 2019. The current open
         # truss is the persistent silhouette; do not bake a festival into it.
-        mesh.bar(post+UP*3.18,path[1]+UP*3.18,.06)
+        # Extend each sloping return 6 mm into its gate post (estimate).
+        seat = post+UP*3.18-unit(path[1]-post)*.006
+        mesh.bar(seat,path[1]+UP*3.18,.06)
         mesh.bar(path[1]+UP*3.18,path[2]+UP*3.18,.06,face=ARM)
         mesh.bar(path[1]+UP*2.28,path[1]+UP*3.18,.06)
     t = np.linspace(-1.,1.,17)
     line = np.linspace(*posts,len(t))
     lower = line+UP*(3.23+.18*(1-t*t))[:,None]
+    # Close the lower chord's outer edges with half-width × tan(half the turn).
+    # Both ends stay fixed at the lanterns.
+    stock = .057
+    tangent = unit(np.diff(lower,axis=0))
+    u, v = tangent[:-1], tangent[1:]
+    run = np.zeros(len(lower))
+    run[1:-1] = stock/2*np.linalg.norm(u-v,axis=1)/np.linalg.norm(u+v,axis=1)
     upper = line+UP*(3.55+.53*(1-t*t))[:,None]
     for i,(a,b) in enumerate(zip(lower,upper)):
         mesh.bar(a,b,.031)
         if i:
-            mesh.bar(lower[i-1],a,.057)
+            axis = tangent[i-1]
+            mesh.bar(lower[i-1]-axis*run[i-1],a+axis*run[i],stock)
             # Keep the exposed upper edge just above the black web.
             width = .05
             mesh.bar(upper[i-1],b,width,color=tuple(c+3 for c in BLACK))
