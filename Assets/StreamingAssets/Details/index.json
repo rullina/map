@@ -4564,8 +4564,8 @@
   },
   {
    "file": "parking-clear.bytes",
-   "vertices": 6726,
-   "triangles": 3160,
+   "vertices": 14339,
+   "triangles": 5004,
    "origin": [
     -1219.0,
     35.0,

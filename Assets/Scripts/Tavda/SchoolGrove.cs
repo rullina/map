@@ -86,7 +86,8 @@ namespace Tavda3D
                 // V15 stores grayscale light factors. Restore the original trunk tint
                 // and normalize the neutral U08 multiplier (mean sRGB about 190/255).
                 Color bark = ((Color)new Color32(96, 77, 61, 255)).linear * 1.9f;
-                string nearPath = Path.Combine(folder, "near.bin");
+                string nearPath = Path.Combine(folder, "near.0.bin");
+                if (!File.Exists(nearPath)) nearPath = Path.Combine(folder, "near.bin");
                 bool adaptive = File.Exists(nearPath);
                 string gatePath = Path.Combine(folder, "gate.bin");
                 bool dated = adaptive && File.Exists(gatePath);

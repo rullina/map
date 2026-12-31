@@ -11,12 +11,13 @@ namespace Tavda3D
     public sealed class SchoolGroveLod : MonoBehaviour
     {
         const int PlantCount = 358, Limit = 16, HeaderSize = 4 + 36 * PlantCount;
+        const int TotalBytes = 184383020;
         const string HeaderDigest = "ED73CA793B7AE6B9F2B7632BDFEC5346D5C8ED2AF45C08C35E7E8D56B00C7C07";
         const MeshUpdateFlags Updates = MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontValidateIndices;
 
         sealed class Plant
         {
-            internal int line, kind, first, length, offset, end;
+            internal int line, kind, first, length, offset, end, part;
             internal Vector3 root;
             internal float height, score;
             internal bool wanted, july;
@@ -25,7 +26,7 @@ namespace Tavda3D
 
         readonly Plant[] plants = new Plant[PlantCount];
         readonly List<Plant> nearby = new List<Plant>(PlantCount);
-        string path;
+        string[] files;
         Material[] materials;
         Mesh distant;
         SubMeshDescriptor range;
@@ -38,7 +39,7 @@ namespace Tavda3D
             var lod = group.AddComponent<SchoolGroveLod>();
             try
             {
-                lod.path = filename;
+                lod.files = new[] { filename };
                 lod.materials = shared;
                 lod.draw = draw;
                 lod.range = mesh.GetSubMesh(0);
@@ -58,12 +59,29 @@ namespace Tavda3D
 
         void ReadHeader()
         {
+            // The checked-in parts end between whole plants. Keep the original global
+            // offsets in the pinned table. Earlier standalone builds have one file.
+            string path = files[0];
+            if (Path.GetFileName(path) == "near.0.bin")
+            {
+                files = new string[4];
+                for (int i = 0; i < files.Length; ++i)
+                    files[i] = Path.Combine(Path.GetDirectoryName(path), $"near.{i}.bin");
+            }
+            var boundaries = new int[files.Length + 1];
+            for (int i = 0; i < files.Length; ++i)
+            {
+                long length = new FileInfo(files[i]).Length;
+                if (length <= 0 || length > TotalBytes)
+                    throw new InvalidDataException("Invalid near vegetation part length");
+                boundaries[i + 1] = checked(boundaries[i] + (int)length);
+            }
             using var file = new BinaryReader(File.OpenRead(path));
             // Pin the line IDs, local stems, file offsets and all 358 index intervals
             // together. Only the 12,892-byte table is needed at district startup.
             using var hash = SHA256.Create();
             byte[] header = file.ReadBytes(HeaderSize);
-            if (file.BaseStream.Length != 184383020 ||
+            if (boundaries[files.Length] != TotalBytes ||
                 BitConverter.ToString(hash.ComputeHash(header)).Replace("-", "") != HeaderDigest)
                 throw new InvalidDataException("Mismatched near.bin table");
             using var input = new BinaryReader(new MemoryStream(header));
@@ -82,8 +100,20 @@ namespace Tavda3D
                 cursor += plant.length;
                 if (i > 0) plants[i - 1].end = plant.offset;
             }
-            plants[PlantCount - 1].end = (int)file.BaseStream.Length;
+            plants[PlantCount - 1].end = TotalBytes;
+            if (plants[0].offset != HeaderSize) throw new InvalidDataException("Invalid first plant offset");
+            int part = 0;
+            foreach (var plant in plants)
+            {
+                if (plant.offset == boundaries[part + 1]) ++part;
+                if (part >= files.Length || plant.end <= plant.offset || plant.end > boundaries[part + 1])
+                    throw new InvalidDataException("Invalid near vegetation segment");
+                plant.part = part;
+                plant.offset -= boundaries[part];
+                plant.end -= boundaries[part];
+            }
             if (cursor != range.indexCount) throw new InvalidDataException("Mismatched far mesh");
+            Debug.Log($"[SchoolGrove] {PlantCount} plants in {files.Length} file(s)");
         }
 
         // DateGrove/gate.bin is pinned to these grove.bin and near.bin plants.
@@ -244,6 +274,7 @@ namespace Tavda3D
         {
             bool changed = false;
             BinaryReader file = null;
+            int openPart = -1;
             try
             {
                 // Stage incoming objects hidden. A failed read restores all original
@@ -253,7 +284,12 @@ namespace Tavda3D
                     if (p.wanted == (p.detail != null)) continue;
                     changed = true;
                     if (!p.wanted) continue;
-                    file ??= new BinaryReader(File.OpenRead(path));
+                    if (openPart != p.part)
+                    {
+                        file?.Dispose();
+                        file = new BinaryReader(File.OpenRead(files[p.part]));
+                        openPart = p.part;
+                    }
                     ReadPlant(file, p);
                 }
             }

@@ -51,8 +51,16 @@ class SchoolFinish:
             low = (.93 + .28*drift + .14*wet if joint else .115 + .10*drift + .055*wet)
             high = (.51 + .27*(1-drift) + .36*rng.random()**6 if joint
                     else .415 + .095*drift + .09*rng.random()**6)
+            if joint:
+                shadow = .57*high
+            else:
+                # Match corners in world space. A 140-220 mm drop leaves
+                # a strip of wash above the limestone band at 250 mm.
+                east, _, south = v(x, top, 0)
+                shadow = (.18 + .026*math.sin(.64*east + .41*south)
+                          + .014*math.sin(.91*south - 1.27*east))
             heights = (base, base+.48*low, base+low, (top+base)/2,
-                       top-high, top-.57*high, top)
+                       top-high, top-shadow, top)
             depth = rng.uniform(.014, .021)
             col = [v(x, y, depth) for y in heights]
             foot = v(x, base, 0)
@@ -149,3 +157,15 @@ class SchoolFinish:
         for x in (-h, h):
             end = [v(x,lip,rail), v(x,cap+.009,rail), v(x,cap,nose), v(x,lip,nose)]
             self.face(PREFIX+"return", *(end if x < 0 else end[::-1]))
+
+        # Estimated drip edge. The existing limestone front at 250 mm closes
+        # the back. Slope the top outwards and mitre both ends by 12 mm.
+        sill = half+.11
+        edge = [(sill, b-.042, .250), (sill-.012, b-.046, .262),
+                (sill-.012, b-.070, .262), (sill, b-.064, .250)]
+        left = [v(-x, y, d) for x, y, d in edge]
+        right = [v(x, y, d) for x, y, d in edge]
+        for i, tone in enumerate(("wash", "wash", "return")):
+            self.face(PREFIX+tone, left[i], right[i], right[i+1], left[i+1])
+        self.face(PREFIX+"return", *left)
+        self.face(PREFIX+"return", *right[::-1])

@@ -86,19 +86,90 @@ def decorate(m):
     c=m.entrance-N*.202-u*1.94
     for off in (-.26,.26):solid('print_gold',c,.77,.006,ground+1.975+off,ground+1.986+off,u)
     plaque_letters(m,m.entrance-u*1.94,ground)
+    # Estimated tubular pulls in metres. Sweep from the lower seat up to the upper one.
     for offset in (-.67,.67):
-        solid('handle',m.entrance-N*.27+u*offset,.035,.065,ground+1.33,ground+1.76,u)
+        center=m.entrance+u*offset
+        def ring(depth,y,turn,r=.0175):
+            # The tangent turns from -N through +Y to +N.
+            return [P(center+u*(r*math.cos(t))-N*(depth-r*math.sin(t)*math.sin(turn)),
+                      ground+y+r*math.sin(t)*math.cos(turn)) for t in np.arange(8)*math.tau/8]
+
+        # Both seats enter the red door by 2 mm. The upper one also spans the glazing.
+        lo,hi=1.3475,1.7425
+        rings=[ring(.198,lo,0,.0275),ring(.209,lo,0,.0275),ring(.209,lo,0)]
+        for y,start in ((lo+.030,0),(hi-.030,math.pi/2)):
+            for a in np.linspace(start,start+math.pi/2,4):
+                rings.append(ring(.255+.030*math.sin(a),y-.030*math.cos(a),a))
+        rings.extend([ring(.229,hi,math.pi),ring(.229,hi,math.pi,.0275),ring(.198,hi,math.pi,.0275)])
+        face('handle',*rings[0][::-1])
+        for a,b in zip(rings,rings[1:]):
+            for j in range(len(a)):
+                face('handle',a[j-1],a[j],b[j],b[j-1])
+        face('handle',*rings[-1])
     # Shallow raised planting beds on the verges of the entrance walk, dimensions inferred.
     for sign in (-1,1):
         c=at(43.1+sign*3.85,-7.78);y=H(c)
-        solid('planter',c,2.2,4.55,y-.21,y+.135,u)
-        solid('mulch',c,2.02,4.37,y+.133,y+.157,u)
+        # Bury the skirt below the lowest sampled grade. Keep the planting plane level.
+        hw,hd=1.10,2.275
+        base=min(H(c+a*hw*u+b*hd*N) for a in (-1,0,1) for b in (-1,-.5,0,.5,1))-.21
+        def ring(inset,h):
+            return [P(c+a*(hw-inset)*u+b*(hd-inset)*N,h)
+                    for a,b in ((-1,-1),(1,-1),(1,1),(-1,1))]
+        edge=ring(0,base)
+        face('planter',*edge[::-1])
+        # One shell. Taper the cap above the original wall, then slope the soil down at the rim.
+        for mat,inset,level in (('planter',0,.135),('planter',.01,.177),('planter',.02,.187),
+                                ('planter',.08,.187),('planter',.09,.177),('planter',.09,.133),
+                                ('mulch',.15,.157)):
+            inner=ring(inset,y+level)
+            for i in range(4):
+                face(mat,edge[i-1],edge[i],inner[i],inner[i-1])
+            edge=inner
+        face('mulch',*edge)
         for j in range(7):
             for k in range(3):
                 v=c+(j-3)*.57*N+(k-1)*.60*u
-                m.trunk('bush_green',v,.245,y+.15,y+.265+(k%2)*.05,6)
-                for a,b in ((.09,.08),(-.1,-.09)):
-                    m.trunk(['bloom_red','bloom_cream','bloom_gold'][(j+k)%3],v+a*u+b*N,.105,y+.254,y+.34+(k%2)*.05,6)
+                # Stable phases vary the two beds without advancing the vegetation RNG.
+                phase=(3*j+k)*2.4+sign*.83
+                leaves=y+.268+.027*(k%2)+.012*math.sin(phase)
+                # Keep the six planted corners. Three higher shoots form a sloping crown.
+                bottom,top=[],[]
+                for q in range(6):
+                    azimuth=((q+j+k)%6)*math.tau/6
+                    ray=np.array([math.cos(azimuth),math.sin(azimuth)])
+                    lift=.024*(-1)**q+.008*math.sin(phase+azimuth)
+                    bottom.append(P(v+.245*ray,y+.15))
+                    top.append(P(v+(.19-lift)*ray,leaves+lift-.009))
+                for q in range(6):
+                    face('bush_green',bottom[q-1],top[q-1],top[q],bottom[q])
+                for q in (1,3,5):
+                    face('bush_green',top[(q+1)%6],top[q],top[q-1])
+                face('bush_green',top[4],top[2],top[0])
+                petals=('bloom_red','bloom_cream','bloom_gold')[(j+k)%3]
+                centre='bloom_red' if petals=='bloom_gold' else 'bloom_gold'
+                for i,(a,b) in enumerate(((.09,.08),(-.1,-.09))):
+                    angle=phase+2.3*i
+                    axis=math.cos(angle)*u+math.sin(angle)*N
+                    root=v+a*u+b*N
+                    tip=root+(.014+.006*math.cos(2*angle))*axis
+                    h=leaves+.055+.012*math.cos(3*angle)
+                    foot=P(root,leaves-.050)
+                    crown=P(tip,h+.014)
+                    radius=.048+.003*math.sin(3*angle)
+                    # Four sectors share the stem and centre edges (32 triangles per flower).
+                    across=-m.left(axis)
+                    for d in (axis,across,-axis,-across):
+                        side=-m.left(d)
+                        rim=h+.008-.005*np.dot(d,axis)
+                        s0,s1=(P(tip+.007*r,h-.012) for r in (d-side,d+side))
+                        p0,p1=(P(tip+.013*r,h) for r in (d-side,d+side))
+                        t0,t1=(P(tip+radius*d+w*side,rim) for w in (-.021,.021))
+                        face('bush_green',foot,s1,s0)
+                        face(petals,p0,t0,t1,p1)
+                        face(petals,s0,s1,t1,t0)
+                        face(petals,s0,t0,p0)
+                        face(petals,s1,p1,t1)
+                        face(centre,crown,p0,p1)
     # No number plates, manufacturer marks or driver identities. The parking snapshot is illustrative.
     def car(x,angle,paint,size):
         c=at(x,-23.50);l=math.cos(angle)*N+math.sin(angle)*u;r=m.left(l)
