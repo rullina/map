@@ -35,6 +35,9 @@ public static class MapReviewRunner
         if (!Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode)
             throw new InvalidOperationException("Start in batch mode outside Play.");
         if (Directory.Exists(Output)) throw new InvalidOperationException("Use an empty log directory.");
+        // Keep the full district review from competing with idle import processes.
+        AssetDatabase.DesiredWorkerCount = 1;
+        AssetDatabase.ForceToDesiredWorkerCount();
         start = EditorApplication.timeSinceStartup;
         State = Phase.Starting;
     }
