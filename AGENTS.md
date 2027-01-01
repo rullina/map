@@ -6,11 +6,13 @@
 
 Any input language. Use natural Russian without duplicate translations for all owner communication, including approvals, reports, HTML and infographic captions, even in Git.
 
-Write local history, property descriptions, street and sign records and Atlas captions in Russian. Write GIS, geometry, Unity, data pipelines and technical instructions in English. Match prompts, research, tools, agents, handoffs, docs and GitHub writing to their subject. Use concise English for shared rules and Git metadata.
+Write local history, property descriptions, street and sign records and Atlas captions in Russian. Write GIS, geometry, Unity, data pipelines and technical instructions in English. Match prompts, research, tools, agents, handoffs, docs and GitHub writing to their subject. Use natural English for shared rules and Git metadata.
 
 Keep local names, addresses and terms verbatim even in searches, maps and GitHub. Preserve quotes, commands, paths, identifiers, data and localization. Retain authority, conditions, exceptions, values, evidence, uncertainty, checks and stop rules. Protect dialogue, subtitles, UI, player-facing and third-party material unless targeted.
 
-For writing standards or consequential rewrites use the [writing skill](.agents/skills/ai-optimized-english/SKILL.md).
+For English translations, change only the language by default. Preserve every detail, example, nuance and degree of certainty. Shorten or summarize only on explicit request. Check for omissions and additions against the source.
+
+For AI-optimized English, writing standards or consequential rewrites use the [writing skill](.agents/skills/ai-optimized-english/SKILL.md).
 
 ## Website access
 
