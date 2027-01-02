@@ -1,18 +1,12 @@
 # Tavda 1:1
 
-## AI-optimized English
+## Project text
 
-**Mode MIXED**
+Think in English. Write notes, instructions and other project text in plain English, and talk to me in Russian, unless a project rule says otherwise. Do not translate existing text unless asked. Edit only what was asked and what depends on it. Never drop, weaken or shorten requirements on your own: propose the cuts and let me decide.
 
-Any input language. Use natural Russian without duplicate translations for all owner communication, including approvals, reports, HTML and infographic captions, even in Git.
+## Map language
 
-Write local history, property descriptions, street and sign records and Atlas captions in Russian. Write GIS, geometry, Unity, data pipelines and technical instructions in English. Match prompts, research, tools, agents, handoffs, docs and GitHub writing to their subject. Use natural English for shared rules and Git metadata.
-
-Keep local names, addresses and terms verbatim even in searches, maps and GitHub. Preserve quotes, commands, paths, identifiers, data and localization. Retain authority, conditions, exceptions, values, evidence, uncertainty, checks and stop rules. Protect dialogue, subtitles, UI, player-facing and third-party material unless targeted.
-
-Apply these choices to one-off notes too. Write for the task. Edit only the requested scope and check dependencies. Preserve open questions. Translate every detail, example and nuance. Check for omissions and additions. Shorten or summarize only on explicit request.
-
-Use the project [writing skill](.agents/skills/ai-optimized-english/SKILL.md) once for AOE, translation, writing standards, reusable instructions and consequential edits.
+Write local history, property descriptions, street and sign records and Atlas captions in Russian. Write GIS, geometry, Unity, data pipelines and technical instructions in English. Keep local names and addresses verbatim.
 
 ## Website access
 
